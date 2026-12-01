@@ -11060,11 +11060,13 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   function openKey(){ var m=/^\/vendors\/([^\/]+)\/([^\/]+)\/?$/.exec(location.pathname); if(!m||m[1]!==vslug) return null; var s=''; try{ s=decodeURIComponent(m[2]); }catch(e){ s=m[2]; } return slug2key[s]||null; }
   function paint(k){ sec.querySelectorAll('.mp-detail').forEach(function(d){ d.hidden=d.getAttribute('data-p')!==k; }); sec.classList.toggle('mp-open',!!k); var nm=art&&art.querySelector('.m-name'), v=nm?nm.textContent:''; document.title=(k?key2name[k]+' - ':'')+v+' - Vendors - Wicked Dossier \u00b7 No Rest for the Wicked'; }
   function go(u){ try{ history.pushState(null,'',u); }catch(e){} if(window.__gcCount) window.__gcCount(); }
-  function sync(){ paint(openKey()); }
+  function onVendor(){ var id=''; try{ id=decodeURIComponent(window.__wdRawId()); }catch(e){} return id==='vendor-'+vslug; }
+  function sync(){ if(!onVendor()){ if(sec.classList.contains('mp-open')){ sec.querySelectorAll('.mp-detail').forEach(function(d){ d.hidden=true; }); sec.classList.remove('mp-open'); } return; } paint(openKey()); }
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sec.classList.contains('mp-open')){ go(base); paint(null); } });
   document.addEventListener('click',function(e){ var c=e.target.closest('#building-projects .mp-card'), b=e.target.closest('#building-projects .mp-detail .mp-pic'); if(!(c||b)) return; var k=c?c.getAttribute('data-p'):null; go(k?base+'/'+key2slug[k]:base); paint(k); (art||sec).scrollIntoView({block:'start'}); });
   window.addEventListener('popstate',function(){ setTimeout(sync,10); });
   window.addEventListener('hashchange',function(){ setTimeout(sync,10); });
+  ['pushState','replaceState'].forEach(function(k){ var o=history[k]; history[k]=function(){ var r=o.apply(this,arguments); setTimeout(sync,10); return r; }; });
   if(openKey()){ sync(); setTimeout(sync,120); }
 })();</script>
 <script>(function(){
