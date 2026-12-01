@@ -22,8 +22,8 @@
   // Archive sub-pages live at /archive/<id> (e.g. /archive/pool-quick-items); the old /archive#<id> form still works.
   // __wdRawId() is the id of the section being asked for, from either form.
   window.__rcSlugs={'recipes-weapons':'weapons','recipes-off-hands':'shields-quivers','recipes-armors':'armor','recipes-tools':'tools','recipes-food':'food','recipes-quick-items':'quick-items','recipes-structures':'structures'}; window.__rcRev={}; for(var rk in window.__rcSlugs) window.__rcRev[window.__rcSlugs[rk]]=rk; window.__rcRev['armors']='recipes-armors';
-  window.__wdRawId=function(){ var v=/^\/vendors\/([^\/]+)\/?$/.exec(location.pathname); if(v&&location.hash.length<2) return 'vendor-'+v[1]; var rcm=/^\/crafting-recipes\/([^\/]+)\/?$/.exec(location.pathname); if(rcm&&location.hash.length<2) return window.__rcRev[rcm[1]]||'recipes'; var m=/^\/archive\/(?:armory\/)?([^\/]+)\/?$/.exec(location.pathname); if(location.hash.length>1) return location.hash.slice(1); if(!m) return ''; if(m[1]==='crafting-recipes') return 'recipes'; if(m[1]==='furniture') m[1]='structures'; if(m[1]==='infusions'||m[1]==='gems') return 'pool-gems'; if(m[1]==='resources') m[1]='crafting-materials'; var d=document.getElementById('pool-'+m[1]); return d?'pool-'+m[1]:m[1]; };
-  if(/^\/profile\//.test(location.pathname)||/^\/(archive|vendors|crafting-recipes)\/[^\/]+\/?$/.test(location.pathname)||/^\/archive\/armory\/[^\/]+\/?$/.test(location.pathname)||/^\/forum\/[^\/]+(\/[^\/]+)?\/?$/.test(location.pathname)||/^\/builds\/[^\/]+\/?$/.test(location.pathname)||/^\/(archive|trove|vendors|factions|items|enchantments|crafting-recipes|armory|media|cerim-builder|builds)?\/?$/.test(location.pathname)&&/^https?:$/.test(location.protocol)){
+  window.__wdRawId=function(){ var v=/^\/vendors\/([^\/]+)(?:\/[^\/]+)?\/?$/.exec(location.pathname); if(v&&location.hash.length<2) return 'vendor-'+v[1]; var rcm=/^\/crafting-recipes\/([^\/]+)\/?$/.exec(location.pathname); if(rcm&&location.hash.length<2) return window.__rcRev[rcm[1]]||'recipes'; var m=/^\/archive\/(?:armory\/)?([^\/]+)\/?$/.exec(location.pathname); if(location.hash.length>1) return location.hash.slice(1); if(!m) return ''; if(m[1]==='crafting-recipes') return 'recipes'; if(m[1]==='furniture') m[1]='structures'; if(m[1]==='infusions'||m[1]==='gems') return 'pool-gems'; if(m[1]==='resources') m[1]='crafting-materials'; var d=document.getElementById('pool-'+m[1]); return d?'pool-'+m[1]:m[1]; };
+  if(/^\/profile\//.test(location.pathname)||/^\/(archive|vendors|crafting-recipes)\/[^\/]+\/?$/.test(location.pathname)||/^\/vendors\/[^\/]+\/[^\/]+\/?$/.test(location.pathname)||/^\/archive\/armory\/[^\/]+\/?$/.test(location.pathname)||/^\/forum\/[^\/]+(\/[^\/]+)?\/?$/.test(location.pathname)||/^\/builds\/[^\/]+\/?$/.test(location.pathname)||/^\/(archive|trove|vendors|factions|items|enchantments|crafting-recipes|armory|media|cerim-builder|builds)?\/?$/.test(location.pathname)&&/^https?:$/.test(location.protocol)){
     var b=document.createElement('base'); b.href='/'; document.head.appendChild(b);
   }
   // A shared/community build (?s=... or /builds/<id>) is only ready once the item database has
@@ -9313,7 +9313,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // reflects where the page actually started out.
   var CAN_USE_CLEAN_URLS=(function(){
     var p=location.pathname.replace(/\/$/,'')||'/';
-    return p==='/' || (p in PATH_TO_GROUP) || /^\/profile\//.test(p) || /^\/(archive|vendors|crafting-recipes)\/[^\/]+$/.test(p) || /^\/archive\/armory\/[^\/]+$/.test(p) || /^\/forum\/[^\/]+(\/[^\/]+)?$/.test(p) || /^\/builds\/[^\/]+$/.test(p);
+    return p==='/' || (p in PATH_TO_GROUP) || /^\/profile\//.test(p) || /^\/(archive|vendors|crafting-recipes)\/[^\/]+$/.test(p) || /^\/vendors\/[^\/]+\/[^\/]+$/.test(p) || /^\/archive\/armory\/[^\/]+$/.test(p) || /^\/forum\/[^\/]+(\/[^\/]+)?$/.test(p) || /^\/builds\/[^\/]+$/.test(p);
   })();
   window.__wdCleanUrls=CAN_USE_CLEAN_URLS;
   GROUPS.forEach(function(g){ g.ids.forEach(function(id){ var el=document.getElementById(id); if(el) el.setAttribute('data-page',g.id); }); });
@@ -11051,7 +11051,22 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
 </script>
-<script>(function(){document.addEventListener('keydown',function(e){var sec=document.getElementById('building-projects');if(e.key==='Escape'&&sec&&sec.classList.contains('mp-open')){sec.querySelectorAll('.mp-detail').forEach(function(d){d.hidden=true});sec.classList.remove('mp-open')}});document.addEventListener('click',function(e){var c=e.target.closest('#building-projects .mp-card'),b=e.target.closest('#building-projects .mp-detail .mp-pic'),sec=document.getElementById('building-projects');if(!sec||!(c||b))return;var ds=sec.querySelectorAll('.mp-detail');ds.forEach(function(d){d.hidden=true});if(c){var d=sec.querySelector('.mp-detail[data-p="'+c.getAttribute('data-p')+'"]');if(d)d.hidden=false;sec.classList.add('mp-open')}else sec.classList.remove('mp-open');var ar=sec.closest('article');(ar||sec).scrollIntoView({block:'start'});});})();</script>
+<script>(function(){
+  var sec=document.getElementById('building-projects'); if(!sec) return;
+  var art=sec.closest('article'), vslug=art?art.id.replace(/^vendor-/,''):'maker-danos', base='/vendors/'+vslug;
+  var key2slug={}, slug2key={}, key2name={};
+  function slug(t){ return t.toLowerCase().replace(/['\u2019]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+  sec.querySelectorAll('.mp-card').forEach(function(c){ var h=c.querySelector('h4'), k=c.getAttribute('data-p'), n=h?h.textContent.trim():k; key2name[k]=n; key2slug[k]=slug(n); slug2key[key2slug[k]]=k; });
+  function openKey(){ var m=/^\/vendors\/([^\/]+)\/([^\/]+)\/?$/.exec(location.pathname); if(!m||m[1]!==vslug) return null; var s=''; try{ s=decodeURIComponent(m[2]); }catch(e){ s=m[2]; } return slug2key[s]||null; }
+  function paint(k){ sec.querySelectorAll('.mp-detail').forEach(function(d){ d.hidden=d.getAttribute('data-p')!==k; }); sec.classList.toggle('mp-open',!!k); var nm=art&&art.querySelector('.m-name'), v=nm?nm.textContent:''; document.title=(k?key2name[k]+' - ':'')+v+' - Vendors - Wicked Dossier \u00b7 No Rest for the Wicked'; }
+  function go(u){ try{ history.pushState(null,'',u); }catch(e){} if(window.__gcCount) window.__gcCount(); }
+  function sync(){ paint(openKey()); }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sec.classList.contains('mp-open')){ go(base); paint(null); } });
+  document.addEventListener('click',function(e){ var c=e.target.closest('#building-projects .mp-card'), b=e.target.closest('#building-projects .mp-detail .mp-pic'); if(!(c||b)) return; var k=c?c.getAttribute('data-p'):null; go(k?base+'/'+key2slug[k]:base); paint(k); (art||sec).scrollIntoView({block:'start'}); });
+  window.addEventListener('popstate',function(){ setTimeout(sync,10); });
+  window.addEventListener('hashchange',function(){ setTimeout(sync,10); });
+  if(openKey()){ sync(); setTimeout(sync,120); }
+})();</script>
 <script>(function(){
   var st=document.getElementById('wmStage'); if(!st) return;
   var wd=document.getElementById('wmWorld'),base=document.getElementById('wmBase'),TL=document.getElementById('wmTl'),pins=document.getElementById('wmPins'),tip=document.getElementById('wmTip');
