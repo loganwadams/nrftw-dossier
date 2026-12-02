@@ -3366,6 +3366,8 @@ body.cat-view #catalog .m-cat-collapse{display:none!important}
 @property --t{syntax:'<number>';inherits:true;initial-value:0}
 .vd-map{--t:0;--w:250px;--h:100px;--W:560px;position:absolute;top:22px;right:22px;z-index:6;transition:--t .25s ease}
 .vd-map:hover{--t:1}
+.vd-mapbox{border:0!important}
+.vd-mapbox::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 100%/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/2px 100% no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 100% 0/2px 100% no-repeat,url(img/ui-border.webp) 50% 0/210% 2px no-repeat,url(img/ui-border.webp) 50% 100%/210% 2px no-repeat,url(img/ui-border-v.webp) 0 50%/2px 210% no-repeat,url(img/ui-border-v.webp) 100% 50%/2px 210% no-repeat}
 .vd-mapbox{position:relative;width:calc(var(--w) + (var(--W) - var(--w))*var(--t));height:calc(var(--h) + (var(--W)*var(--ar) - var(--h))*var(--t));border:1px solid var(--line,#333);overflow:hidden;background:#0a0908;box-shadow:0 6px 22px rgba(0,0,0,.55)}
 .vd-inner{position:absolute;width:calc(500px + (var(--W) - 500px)*var(--t));height:calc((500px + (var(--W) - 500px)*var(--t))*var(--ar));left:calc(min(0px,max(calc(var(--w) - 500px),calc(var(--w)/2 - var(--fx)*500px)))*(1 - var(--t)));top:calc(min(0px,max(calc(var(--h) - 500px*var(--ar)),calc(var(--h)/2 - var(--fy)*500px*var(--ar))))*(1 - var(--t)))}
 .vd-mapimg{display:block;width:100%;height:100%;max-width:none;filter:brightness(calc(1 - .38*var(--t))) saturate(calc(1 - .25*var(--t)))}
