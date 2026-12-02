@@ -3757,7 +3757,8 @@ em.m-inline-item:hover,em.m-inline-item:focus-visible{color:var(--gold);border-b
 
 @media (max-width:600px){.m-setcard{grid-column:1/-1}}
 /* armor sets: pieces typed out by slot, no tiles */
-#catalog .m-cards:has(.m-setcard),#arResults .m-cards:has(.m-setcard){grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:22px;align-items:start}
+#catalog .m-cards:has(.m-setcard),#arResults .m-cards:has(.m-setcard){grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;align-items:start}
+@media (min-width:1100px){#catalog .m-cards:has(.m-setcard),#arResults .m-cards:has(.m-setcard){grid-template-columns:repeat(4,1fr)}}
 .m-setcard .m-setcard-pieces{display:block}
 #catalog .m-setcard .m-setcard-pieces .m-card:not(.m-setcard):not(.rd-full):not(#_):not(#_),#arResults .m-setcard .m-setcard-pieces .m-card:not(.m-setcard):not(.rd-full):not(#_):not(#_),.m-setslot-empty{display:flex!important;flex-direction:row!important;align-items:baseline!important;justify-content:flex-start!important;gap:0!important;aspect-ratio:auto!important;min-height:0!important;width:auto!important;padding:6px 0 6px 8px!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;position:static!important;text-align:left!important;-webkit-mask:none!important;mask:none!important;filter:none!important;overflow:visible!important}
 #catalog .m-setcard .m-setcard-pieces .m-card:not(.m-setcard):not(.rd-full):not(#_):not(#_)::before,#arResults .m-setcard .m-setcard-pieces .m-card:not(.m-setcard):not(.rd-full):not(#_):not(#_)::before,.m-setslot-empty::before{content:attr(data-slot);flex:0 0 78px;font-family:"Arcon","Marcellus",sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7f8996}
