@@ -3739,9 +3739,6 @@ em.m-inline-item:hover,em.m-inline-item:focus-visible{color:var(--gold);border-b
 .cb-sh-grid .m-card:not(.m-setcard):not(.rd-full) .m-card-lv.lvd::after,#catalog .m-card:not(.m-setcard):not(.rd-full) .m-card-lv.lvd::after,#arResults .m-card:not(.m-setcard):not(.rd-full) .m-card-lv.lvd::after{content:"";position:absolute;inset:0;background:var(--lvd) center/contain no-repeat;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);pointer-events:none}
 .m-card-lv.lvd:empty{display:none!important}
 .m-setcard-head .m-card-lv.lvd::before{content:"Lv "}
-/* item cards: the game's own bottom frame edge under the name and requirements */
-.cb-sh-grid .m-card:not(.m-setcard):not(.rd-full)::after,#catalog .m-card:not(.m-setcard):not(.rd-full)::after,#arResults .m-card:not(.m-setcard):not(.rd-full)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:url(img/card/ex-bot.webp) bottom center/100% 100% no-repeat;pointer-events:none;z-index:0}
-.cb-sh-grid .m-card:not(.m-setcard):not(.rd-full) .m-card-name,#catalog .m-card:not(.m-setcard):not(.rd-full) .m-card-name,#arResults .m-card:not(.m-setcard):not(.rd-full) .m-card-name,.cb-sh-grid .m-card:not(.m-setcard):not(.rd-full) .m-card-req,#catalog .m-card:not(.m-setcard):not(.rd-full) .m-card-req,#arResults .m-card:not(.m-setcard):not(.rd-full) .m-card-req{position:relative;z-index:1}
 #catalog .m-card-req,#arResults .m-card-req{font-family:"Arcon","Marcellus",sans-serif;font-size:11px;letter-spacing:.06em;color:var(--gold);opacity:.85;min-height:1.2em}
 #catalog .m-card-req.none,#arResults .m-card-req.none{color:#8b8174;opacity:.7}
 #catalog .m-card-req,#arResults .m-card-req{display:flex;gap:12px;justify-content:center;align-items:center}
