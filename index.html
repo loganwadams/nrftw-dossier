@@ -277,17 +277,12 @@ body.paged .contents{display:none}
 .pgbar-plus{display:none}
 /* the logo mark lives in the bar itself on every page now - it's the bar's leftmost
    item and taps/clicks back to the homepage. */
-.pgbar-logo{display:flex;align-items:center;order:-2;flex:none;padding:0 14px 0 0;margin-right:10px;opacity:.92;transition:opacity .15s;position:relative;z-index:1}
+.pgbar-logo{display:flex;align-items:center;order:-2;flex:none;padding:0 14px 0 0;margin-right:10px;opacity:.92;transition:opacity .15s}
 .pgbar-logo:hover,.pgbar-logo:focus-visible{opacity:1}
 .pgbar-logo img{height:34px;width:auto;display:block;transition:filter .25s ease;filter:drop-shadow(0 0 2px rgba(0,0,0,.7)) drop-shadow(0 0 5px rgba(0,0,0,.6)) drop-shadow(0 2px 8px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(0,0,0,.4))}
 @media (hover:hover) and (min-width:601px){
   .pgbar-logo:hover img,.pgbar-logo:focus-visible img{filter:drop-shadow(0 0 2px rgba(255,214,140,.35)) drop-shadow(0 0 8px rgba(255,170,70,.25)) drop-shadow(0 0 16px rgba(255,140,40,.15))}
 }
-/* a still of one of the game's characters, peeking out from behind the nav logo and
-   fading away before it reaches the page links - swapped only on navigation, never mid-page. */
-.pgbar-portrait{position:absolute;left:0;top:0;bottom:0;width:min(440px,46vw);overflow:hidden;pointer-events:none;z-index:0;
-  -webkit-mask-image:linear-gradient(to right,#000 40%,transparent 78%);mask-image:linear-gradient(to right,#000 40%,transparent 78%)}
-.pgbar-portrait img{height:100%;width:auto;display:block;filter:saturate(.82) brightness(.8) contrast(1.05);opacity:.85}
 body.on-home .masthead{display:none}
 @media (max-width:760px){
   .pgbar{flex-wrap:nowrap;justify-content:flex-start;align-items:center}
@@ -3551,7 +3546,6 @@ body.on-vend:not(.vend-view) #vendors>.sect-head,body.on-vend:not(.vend-view) fo
   body:not(.on-home) .pgbar{width:100vw;margin-left:calc(-20px - var(--wl,clamp(0px,calc((100vw - 1180px)/2),60px)))}
   body .pgbar-logo{position:absolute;left:clamp(40px,8vw,140px);top:50%;transform:translateY(-50%);margin:0}
   body .pgbar-right{position:absolute;right:clamp(40px,8vw,140px);top:50%;transform:translateY(-50%);margin:0}
-  body .pgbar-portrait{left:clamp(40px,8vw,140px)}
 }
 .contents{margin:22px 0 6px;padding:12px 18px 12px;border:1px solid var(--edge);border-left:2px solid var(--gold-dim);background:linear-gradient(180deg,var(--panel-2),var(--panel));display:grid;grid-template-columns:1fr;gap:6px}
 .contents h3{margin:0 0 2px;font-size:9.5px;font-family:var(--data);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
@@ -9602,21 +9596,6 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   navLogo.innerHTML='<img src="img/logo.webp" alt="" draggable="false">';
   navLogo.addEventListener('click',function(e){ e.preventDefault(); closeMenu(); var hb=bar.querySelector('button[data-chap="home"], a[data-chap="home"]'); if(hb){ hb.click(); } else if(window.__pgGotoHome&&window.__pgGotoHome()){} else if(window.__pgGoto&&window.__pgGoto('top')){} else window.scrollTo({top:0,behavior:'smooth'}); setTimeout(function(){ window.scrollTo({top:0,behavior:'smooth'}); },80); });
   bar.insertBefore(navLogo, bar.firstChild);
-  // A rotating still of one of the game's characters, sat behind the logo at the bar's left
-  // edge and faded out (via the .pgbar-portrait mask) before it reaches the page links. Picked
-  // fresh only on navigation (hashchange), never mid-page, per NAV-PORTRAIT below.
-  var NAV_PORTRAITS=['img/nav/compendiumDarakInOrbanGlades.webp','img/nav/compendiumFindingIrmgard.webp','img/nav/compendiumHistoryWillRemember.webp','img/nav/compendiumTheMountainGate.webp','img/nav/compendiumTheRisenAttack.webp','img/nav/compendiumTheSeneschal.webp','img/nav/compendiumTheWarRoom.webp','img/nav/compendiumWinnickArrives.webp','img/nav/compendiumWarrickTheTorn.webp','img/nav/compendiumTheBreach.webp','img/nav/compendiumRattiganAtTheSewers.webp','img/nav/compendiumTheInquisitionArrives.webp','img/nav/compendiumTheWatchersWarning.webp'];
-  var navPortrait=document.createElement('div'); navPortrait.className='pgbar-portrait'; navPortrait.setAttribute('aria-hidden','true');
-  navPortrait.innerHTML='<img alt="" draggable="false">';
-  bar.insertBefore(navPortrait, bar.firstChild);
-  var navPortraitImg=navPortrait.querySelector('img');
-  function paintNavPortrait(){ // NAV-PORTRAIT: only called on hashchange (below) and once at load
-    var pick=NAV_PORTRAITS[Math.floor(Math.random()*NAV_PORTRAITS.length)];
-    if(pick===navPortraitImg.getAttribute('data-cur')&&NAV_PORTRAITS.length>1){ pick=NAV_PORTRAITS[(NAV_PORTRAITS.indexOf(pick)+1)%NAV_PORTRAITS.length]; }
-    navPortraitImg.setAttribute('data-cur',pick); navPortraitImg.src=pick;
-  }
-  paintNavPortrait();
-  window.addEventListener('hashchange',paintNavPortrait);
   function toggleMenu(){ var open=bar.classList.toggle('menu-open'); burger.setAttribute('aria-expanded',open?'true':'false'); }
   burger.addEventListener('click',function(e){ e.stopPropagation(); toggleMenu(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeMenu(); });
