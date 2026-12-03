@@ -3472,7 +3472,7 @@ body.on-vend:not(.vend-view) #vendors>.sect-head,body.on-vend:not(.vend-view) fo
 #vendors .vm-pin.vm-hl{z-index:6}
 #vendors .vm-pin.vm-hl .vm-face{transform:scale(1.3);border-color:#eaf6ff;box-shadow:0 0 18px 4px rgba(143,208,255,.55)}
 #vendors .vm-pin.vm-hl::before{opacity:1;transition:opacity .7s}
-#vendors .vm-pin.vm-hl .vm-tag,#vendors .vm-pin.vm-tag-up.vm-hl .vm-tag{opacity:1;transform:translate(-50%,0);filter:none;letter-spacing:.14em}
+#vendors .vm-pin.vm-hl .vm-tag,#vendors .vm-pin.vm-tag-up.vm-hl .vm-tag{opacity:1;transform:translate(-50%,0);filter:none;letter-spacing:.14em;transition:opacity .5s .15s,filter .65s .15s,letter-spacing .8s cubic-bezier(.2,.8,.2,1) .15s}
 #vendors .vm-pin.vm-hl .vm-tag i{letter-spacing:.24em}
 #vendors .vm-pin.vm-hl::after{opacity:1;transform:none;transition:opacity .45s,transform .9s cubic-bezier(.2,1.3,.4,1)}
 #vendors .vm-ring{position:absolute;left:-8.12px;top:-9.45px;width:62px;height:62px;background:url(img/loot-circle.webp) 50% 50%/100% 100% no-repeat;transform-origin:50.2% 52.3%;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
