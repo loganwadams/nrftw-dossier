@@ -10957,7 +10957,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   var sec=document.getElementById('recipes'); if(!sec) return;
   var jump=sec.querySelector('.rc-jump'), heads=[].slice.call(sec.querySelectorAll('.rc-head')); if(!jump||!heads.length) return;
   var grid=document.createElement('div'); grid.className='ar-grid rc-grid';
-  [].forEach.call(jump.querySelectorAll('a[data-rc]'),function(a){ var sp=a.querySelector('span'), n=sp?sp.textContent:'', t=a.textContent.replace(n,'').trim(), c=document.createElement('a'); c.className='ar-card'; c.href='#'+a.getAttribute('data-rc'); c.innerHTML='<span class="ar-k">'+n+' recipes</span><h3>'+t+'</h3><span class="ar-go">Open</span>'; grid.appendChild(c); });
+  [].forEach.call(jump.querySelectorAll('a[data-rc]'),function(a){ var sp=a.querySelector('span'), n=sp?sp.textContent:'', t=a.textContent.replace(n,'').trim(), c=document.createElement('a'); c.className='ar-card'; c.href='#'+a.getAttribute('data-rc'); c.innerHTML='<h3>'+t+'</h3><span class="ar-go">Open</span>'; grid.appendChild(c); });
   jump.parentNode.insertBefore(grid,jump.nextSibling);
   if(window.__arWire) [].forEach.call(grid.querySelectorAll('a.ar-card'),function(c){ var hid=c.getAttribute('href').slice(1);
     window.__arWire(c,function(){ var head=document.getElementById(hid), out=[], n=head&&head.nextElementSibling;
