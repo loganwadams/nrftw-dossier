@@ -11162,11 +11162,12 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   var ITEMS={}, baseTitle='', lastY=0;
   function slug(t){ return t.toLowerCase().replace(/['\u2019]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
   [['b','/bounties/','.rd-col-b'],['c','/challenges/','.rd-col-c']].forEach(function(K){
-    var col=two.querySelector(K[2]); if(!col) return; var tier='';
+    var col=two.querySelector(K[2]); if(!col) return; var tier='', cnt={};
+    [].forEach.call(col.querySelectorAll('tbody td.rd-n>span:not(.rd-fr)'),function(s){ var n=s.textContent.trim(); cnt[n]=(cnt[n]||0)+1; });
     [].forEach.call(col.querySelectorAll('.rd-tier,tbody tr'),function(el){
       if(el.classList.contains('rd-tier')){ tier=el.textContent.trim(); return; }
       var nm=el.querySelector('td.rd-n>span:not(.rd-fr)'), ic=el.querySelector('.rd-ic'); if(!nm) return;
-      var name=nm.textContent.trim(), key=K[1]+slug(name), br=el.querySelector('td:not([class])'), rc=el.querySelector('td.rd-c'), ro=el.querySelector('td.rd-o');
+      var name=nm.textContent.trim(), key=K[1]+slug(name)+(cnt[name]>1?'-'+slug(tier):''), br=el.querySelector('td:not([class])'), rc=el.querySelector('td.rd-c'), ro=el.querySelector('td.rd-o');
       var it=ITEMS[key]||(ITEMS[key]={kind:K[0],name:name,img:ic?ic.getAttribute('src'):'',brief:br?br.innerHTML:'',wk:el.classList.contains('rd-wk'),rows:[]});
       it.rows.push({tier:tier,reset:rc?rc.textContent.trim():'',where:ro?ro.innerHTML:''});
       el.setAttribute('data-rd',key); el.setAttribute('tabindex','0'); el.setAttribute('role','link');
@@ -11177,7 +11178,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     var it=k?ITEMS[k]:null;
     if(!it){ if(art.classList.contains('rd-open')){ art.classList.remove('rd-open'); det.hidden=true; det.innerHTML=''; if(baseTitle) document.title=baseTitle; } return; }
     if(!art.classList.contains('rd-open')) baseTitle=document.title;
-    var lab=it.kind==='b'?'Location':'Task', wk=it.rows.every(function(r){ return r.reset==='Weekly'; });
+    var lab=it.kind==='b'?'Location':'Task', wk=it.wk;
     var rows=it.rows.map(function(r){ var t=[r.tier,r.reset].filter(Boolean).join(' \u00b7 '); return '<div class="rd-d-row"><b>'+t+'</b>'+(r.where?'<span><i>'+lab+':</i> '+r.where+'</span>':'')+'</div>'; }).join('');
     det.innerHTML='<a class="sect-back rd-back" href="/bounties">\u2190 Bounties &amp; Challenges</a><div class="rd-d-head rd-col-'+it.kind+'"><span class="rd-d-fw'+(wk?' rd-wk':'')+'"><span class="rd-fr"><img class="rd-ic" src="'+it.img+'" alt=""></span></span><div><h2></h2><div class="rd-d-kind">'+(it.kind==='b'?'Bounty':'Challenge')+'</div></div></div><p class="rd-d-brief">'+it.brief+'</p><div class="rd-d-rows">'+rows+'</div>';
     det.querySelector('h2').textContent=it.name;
