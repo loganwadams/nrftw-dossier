@@ -1531,6 +1531,19 @@ html body .rd-page .rd-two .rd-table tr:has(td.rd-o:empty) td.rd-n>span:not(.rd-
 html body .rd-page .rd-two .rd-table td.rd-c{top:50%;transform:translateY(-50%)}
 html body .rd-page.rd-open>.vd-map,html body .rd-page.rd-open .rd-who,html body .rd-page.rd-open .m-body>.vd-side,html body .rd-page.rd-open .rd-two{display:none!important}
 html body .rd-page.rd-open .m-body{display:block!important}
+.rd-page .rd-filt{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:10px 0 6px}
+.rd-page .rd-filt input[type=search]{flex:1 1 170px;min-width:140px;max-width:260px;box-sizing:border-box;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.28);color:#fff;font:400 15px/1.2 var(--body);padding:7px 2px;outline:0;border-radius:0;-webkit-appearance:none;appearance:none}
+.rd-page .rd-filt input[type=search]::placeholder{color:#8f8a80}
+.rd-page .rd-filt input[type=search]:focus{border-bottom-color:#fff}
+.rd-page .rd-fg{display:flex;align-items:center;gap:6px}
+.rd-page .rd-fg>span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#aa9d86;margin-right:2px}
+.rd-page .rd-filt button{all:unset;box-sizing:border-box;cursor:pointer;font:700 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;color:#a9a9a9;background:#0a0a0c;border:1px solid rgba(255,255,255,.28)}
+.rd-page .rd-filt button:hover{color:#fff;border-color:rgba(255,255,255,.6)}
+.rd-page .rd-filt button[aria-pressed=true]{color:#fff;border-color:#fff;box-shadow:inset 0 -2px 0 #fff}
+.rd-page .rd-filt button:focus-visible,.rd-page .rd-filt select:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.rd-page .rd-filt select{box-sizing:border-box;font:700 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:7px 9px;color:#fff;background:#0a0a0c;border:1px solid rgba(255,255,255,.28);border-radius:0;max-width:210px}
+.rd-page .rd-none{padding:22px 0;color:#aa9d86;font-size:15px}
+html body .rd-page .rd-two .rd-table tr[data-rdh],html body .rd-page .rd-two .rd-table[data-rdh],html body .rd-page .rd-two [data-rdh]{display:none!important}
 .rd-page .rd-detail{max-width:860px;margin:0 auto;padding:6px 0 40px}
 .rd-page .rd-detail .rd-back{display:inline-block;margin:0 0 26px}
 .rd-page .rd-d-head{display:flex;align-items:center;gap:26px;margin:0 0 22px}
@@ -11202,6 +11215,42 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   window.addEventListener('hashchange',function(){ setTimeout(sync,10); });
   ['pushState','replaceState'].forEach(function(k){ var o=history[k]; history[k]=function(){ var r=o.apply(this,arguments); setTimeout(sync,10); return r; }; });
   sync(); setTimeout(sync,150);
+})();</script>
+<script>(function(){
+  var two=document.querySelector('#rd-bounties .rd-two'); if(!two) return;
+  function esc(t){ return t.replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  [['.rd-col-b','Bounties',true],['.rd-col-c','Challenges',false]].forEach(function(K){
+    var col=two.querySelector(K[0]); if(!col) return;
+    var head=col.querySelector('.rd-colhead'), tiers=[], rows=[], locs={}, cur='';
+    [].forEach.call(col.querySelectorAll('.rd-tier,tbody tr'),function(el){
+      if(el.classList.contains('rd-tier')){ cur=el.textContent.trim(); tiers.push({name:cur,h:el,t:el.nextElementSibling}); return; }
+      var nm=el.querySelector('td.rd-n>span:not(.rd-fr)'), rc=el.querySelector('td.rd-c'), ro=el.querySelector('td.rd-o');
+      var where=(ro?ro.textContent:'').split(',').map(function(s){ return s.replace(/\(.*?\)/g,'').trim(); }).filter(Boolean);
+      if(K[2]) where.forEach(function(w){ locs[w]=1; });
+      rows.push({el:el,tier:cur,name:(nm?nm.textContent:'').toLowerCase(),text:((nm?nm.textContent:'')+' '+(ro?ro.textContent:'')).toLowerCase(),reset:(rc?rc.textContent.trim():''),where:where});
+    });
+    var st={q:'',tier:'',reset:'',loc:''}, bar=document.createElement('div'); bar.className='rd-filt';
+    var tb=tiers.map(function(t){ return '<button type="button" data-f="tier" data-v="'+esc(t.name)+'" aria-pressed="false">'+esc(t.name.replace(/^Tier\s+/i,''))+'</button>'; }).join('');
+    bar.innerHTML='<input type="search" placeholder="Search '+K[1]+'" aria-label="Search '+K[1]+'" autocomplete="off">'
+      +'<div class="rd-fg" role="group" aria-label="Tier"><span>Tier</span><button type="button" data-f="tier" data-v="" aria-pressed="true">All</button>'+tb+'</div>'
+      +'<div class="rd-fg" role="group" aria-label="Daily or weekly"><button type="button" data-f="reset" data-v="" aria-pressed="true">All</button><button type="button" data-f="reset" data-v="Daily" aria-pressed="false">Daily</button><button type="button" data-f="reset" data-v="Weekly" aria-pressed="false">Weekly</button></div>'
+      +(K[2]?'<select aria-label="Location"><option value="">All locations</option>'+Object.keys(locs).sort().map(function(l){ return '<option>'+esc(l)+'</option>'; }).join('')+'</select>':'');
+    head.parentNode.insertBefore(bar,head.nextSibling);
+    var none=document.createElement('div'); none.className='rd-none'; none.hidden=true; none.textContent='No '+K[1].toLowerCase()+' match these filters.'; col.appendChild(none);
+    function apply(){
+      var shown=0, per={};
+      rows.forEach(function(r){
+        var ok=(!st.q||r.text.indexOf(st.q)>=0)&&(!st.tier||r.tier===st.tier)&&(!st.reset||r.reset===st.reset)&&(!st.loc||r.where.indexOf(st.loc)>=0);
+        if(ok){ r.el.removeAttribute('data-rdh'); shown++; per[r.tier]=1; } else r.el.setAttribute('data-rdh','');
+      });
+      tiers.forEach(function(t){ [t.h,t.t].forEach(function(e){ if(!e) return; if(per[t.name]) e.removeAttribute('data-rdh'); else e.setAttribute('data-rdh',''); }); });
+      none.hidden=shown>0;
+    }
+    bar.addEventListener('input',function(e){ if(e.target.type==='search'){ st.q=e.target.value.trim().toLowerCase(); apply(); } });
+    bar.addEventListener('change',function(e){ if(e.target.tagName==='SELECT'){ st.loc=e.target.value; apply(); } });
+    bar.addEventListener('click',function(e){ var b=e.target.closest('button[data-f]'); if(!b) return; var f=b.getAttribute('data-f'); st[f]=b.getAttribute('data-v');
+      [].forEach.call(bar.querySelectorAll('button[data-f="'+f+'"]'),function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); }); apply(); });
+  });
 })();</script>
 <script>(function(){
   var sec=document.getElementById('building-projects'); if(!sec) return;
