@@ -23,7 +23,7 @@
   // __wdRawId() is the id of the section being asked for, from either form.
   window.__rcSlugs={'recipes-weapons':'weapons','recipes-off-hands':'shields-quivers','recipes-armors':'armor','recipes-tools':'tools','recipes-food':'food','recipes-quick-items':'quick-items','recipes-structures':'structures'}; window.__rcRev={}; for(var rk in window.__rcSlugs) window.__rcRev[window.__rcSlugs[rk]]=rk; window.__rcRev['armors']='recipes-armors';
   window.__wdRawId=function(){ var v=/^\/vendors\/([^\/]+)(?:\/[^\/]+)?\/?$/.exec(location.pathname); if(v&&location.hash.length<2) return 'vendor-'+v[1]; var rcm=/^\/crafting-recipes\/([^\/]+)\/?$/.exec(location.pathname); if(rcm&&location.hash.length<2) return window.__rcRev[rcm[1]]||'recipes'; var m=/^\/archive\/(?:armory\/)?([^\/]+)\/?$/.exec(location.pathname); if(location.hash.length>1) return location.hash.slice(1); if(!m) return ''; if(m[1]==='crafting-recipes') return 'recipes'; if(m[1]==='furniture') m[1]='structures'; if(m[1]==='infusions'||m[1]==='gems') return 'pool-gems'; if(m[1]==='resources') m[1]='crafting-materials'; var d=document.getElementById('pool-'+m[1]); return d?'pool-'+m[1]:m[1]; };
-  if(/^\/profile\//.test(location.pathname)||/^\/(archive|vendors|crafting-recipes)\/[^\/]+\/?$/.test(location.pathname)||/^\/vendors\/[^\/]+\/[^\/]+\/?$/.test(location.pathname)||/^\/archive\/armory\/[^\/]+\/?$/.test(location.pathname)||/^\/forum\/[^\/]+(\/[^\/]+)?\/?$/.test(location.pathname)||/^\/builds\/[^\/]+\/?$/.test(location.pathname)||/^\/(archive|trove|vendors|factions|items|enchantments|crafting-recipes|armory|media|cerim-builder|builds)?\/?$/.test(location.pathname)&&/^https?:$/.test(location.protocol)){
+  if(/^\/profile\//.test(location.pathname)||/^\/(archive|vendors|crafting-recipes)\/[^\/]+\/?$/.test(location.pathname)||/^\/vendors\/[^\/]+\/[^\/]+\/?$/.test(location.pathname)||/^\/(bounties|challenges)\/[^\/]+\/?$/.test(location.pathname)||/^\/archive\/armory\/[^\/]+\/?$/.test(location.pathname)||/^\/forum\/[^\/]+(\/[^\/]+)?\/?$/.test(location.pathname)||/^\/builds\/[^\/]+\/?$/.test(location.pathname)||/^\/(archive|trove|vendors|factions|items|enchantments|crafting-recipes|armory|media|cerim-builder|builds)?\/?$/.test(location.pathname)&&/^https?:$/.test(location.protocol)){
     var b=document.createElement('base'); b.href='/'; document.head.appendChild(b);
   }
   // A shared/community build (?s=... or /builds/<id>) is only ready once the item database has
@@ -1503,21 +1503,47 @@ html body .rd-page .rd-two .rd-table td.rd-o:empty{display:none!important}
 @media (min-width:761px){html body #bounties{width:calc(100vw - 96px);max-width:none;margin-left:calc(50% - 50vw + 48px)}}
 html body #rd-bounties.rd-page{background:none!important;box-shadow:none!important;border:0!important;padding-left:0!important;padding-right:0!important}
 html body #rd-bounties.rd-page::before,html body #rd-bounties.rd-page::after{display:none!important}
-html body .rd-page .rd-two .rd-fr{position:relative;display:block;flex:none;width:92px;height:112px;background:url(img/randolph/frame-bounty-daily.webp) center/100% 100% no-repeat}
-html body .rd-page .rd-two .rd-col-b tr.rd-wk .rd-fr{background-image:url(img/randolph/frame-bounty-weekly.webp)}
-html body .rd-page .rd-two .rd-fr .rd-ic{position:absolute;left:3px;top:11px;width:82px;height:82px;object-fit:contain}
-html body .rd-page .rd-two .rd-col-c .rd-fr{background-image:url(img/randolph/frame-challenge-bg.webp)}
-html body .rd-page .rd-two .rd-col-c .rd-fr::after{content:"";position:absolute;inset:0;background:url(img/randolph/frame-challenge-daily.webp) center/100% 100% no-repeat;pointer-events:none}
-html body .rd-page .rd-two .rd-col-c tr.rd-wk .rd-fr::after{background-image:url(img/randolph/frame-challenge-weekly.webp)}
-html body .rd-page .rd-two .rd-col-c .rd-fr .rd-ic{left:0;top:0;width:100%;height:100%;box-sizing:border-box;padding:12px 10px 18px;object-fit:contain;-webkit-mask:url(img/randolph/frame-challenge-mask.png) center/100% 100% no-repeat;mask:url(img/randolph/frame-challenge-mask.png) center/100% 100% no-repeat}
+html body .rd-page .rd-fr{position:relative;display:block;flex:none;width:92px;height:112px;background:url(img/randolph/frame-bounty-daily.webp) center/100% 100% no-repeat}
+html body .rd-page .rd-col-b .rd-wk .rd-fr{background-image:url(img/randolph/frame-bounty-weekly.webp)}
+html body .rd-page .rd-fr .rd-ic{position:absolute;left:3.3%;top:9.8%;width:89.1%;height:73.2%;object-fit:contain}
+html body .rd-page .rd-col-c .rd-fr{background-image:url(img/randolph/frame-challenge-bg.webp)}
+html body .rd-page .rd-col-c .rd-fr::after{content:"";position:absolute;inset:0;background:url(img/randolph/frame-challenge-daily.webp) center/100% 100% no-repeat;pointer-events:none}
+html body .rd-page .rd-col-c .rd-wk .rd-fr::after{background-image:url(img/randolph/frame-challenge-weekly.webp)}
+html body .rd-page .rd-col-c .rd-fr .rd-ic{left:0;top:0;width:100%;height:100%;box-sizing:border-box;padding:13% 10.9% 19.6%;object-fit:contain;-webkit-mask:url(img/randolph/frame-challenge-mask.png) center/100% 100% no-repeat;mask:url(img/randolph/frame-challenge-mask.png) center/100% 100% no-repeat}
 html body .rd-page .rd-two .rd-table td.rd-n{gap:16px}
-html body .rd-page .rd-two .rd-col-c .rd-fr::before{content:"";position:absolute;inset:0;z-index:2;background:url(img/randolph/frame-challenge-hover.webp) center/100% 100% no-repeat;opacity:0;transition:opacity .15s;pointer-events:none}
-html body .rd-page .rd-two .rd-col-c tr:hover .rd-fr::before{opacity:1}
-html body .rd-page .rd-two .rd-col-b .rd-fr::before{content:"";position:absolute;inset:0;background:url(img/randolph/frame-bounty-hover.webp) center/100% 100% no-repeat;opacity:0;transition:opacity .15s;pointer-events:none}
-html body .rd-page .rd-two .rd-col-b tr:hover .rd-fr::before{opacity:1}
-html body .rd-page .rd-two .rd-col-b .rd-fr .rd-ic{z-index:1}
-html body .rd-page .rd-two .rd-col-b .rd-fr::after{content:"";position:absolute;left:5.7%;top:-3.95%;width:89.1%;height:94.5%;background:url(img/randolph/frame-bounty-hover-glow.webp) center/100% 100% no-repeat;opacity:0;transition:opacity .15s;pointer-events:none}
-html body .rd-page .rd-two .rd-col-b tr:hover .rd-fr::after{opacity:1}
+html body .rd-page .rd-col-c .rd-fr::before{content:"";position:absolute;inset:0;z-index:2;background:url(img/randolph/frame-challenge-hover.webp) center/100% 100% no-repeat;opacity:0;transition:opacity .15s;pointer-events:none}
+html body .rd-page .rd-col-c tr:hover .rd-fr::before{opacity:1}
+html body .rd-page .rd-col-b .rd-fr::before{content:"";position:absolute;inset:0;background:url(img/randolph/frame-bounty-hover.webp) center/100% 100% no-repeat;opacity:0;transition:opacity .15s;pointer-events:none}
+html body .rd-page .rd-col-b tr:hover .rd-fr::before{opacity:1}
+html body .rd-page .rd-col-b .rd-fr .rd-ic{z-index:1}
+html body .rd-page .rd-col-b .rd-fr::after{content:"";position:absolute;left:5.7%;top:-3.95%;width:89.1%;height:94.5%;background:url(img/randolph/frame-bounty-hover-glow.webp) center/100% 100% no-repeat;opacity:0;transition:opacity .15s;pointer-events:none}
+html body .rd-page .rd-col-b tr:hover .rd-fr::after{opacity:1}
+html body .rd-page .rd-two .rd-table tr{display:grid!important;grid-template-columns:92px minmax(0,1fr);column-gap:16px;align-items:center;padding:8px 0;cursor:pointer}
+html body .rd-page .rd-two .rd-table td.rd-n{display:contents!important}
+html body .rd-page .rd-two .rd-table td.rd-n .rd-fr{grid-column:1;grid-row:1/span 2}
+html body .rd-page .rd-two .rd-table td.rd-n>span:not(.rd-fr){grid-column:2;grid-row:1;align-self:end;font-size:19px;color:#fff;padding-right:76px;transition:color .15s}
+html body .rd-page .rd-two .rd-table tr:hover td.rd-n>span:not(.rd-fr){color:var(--gold)}
+html body .rd-page .rd-two .rd-table td:not([class]){display:none!important}
+html body .rd-page .rd-two .rd-table td.rd-o{grid-column:2;grid-row:2;align-self:start;color:#d6c4a2;font-size:15px;padding-right:76px!important}
+html body .rd-page .rd-two .rd-col-b td.rd-o::before{content:"Location: ";color:#aa9d86}
+html body .rd-page .rd-two .rd-col-c td.rd-o::before{content:"Task: ";color:#aa9d86}
+html body .rd-page .rd-two .rd-table tr:has(td.rd-o:empty) td.rd-n>span:not(.rd-fr){grid-row:1/span 2;align-self:center}
+html body .rd-page .rd-two .rd-table td.rd-c{top:50%;transform:translateY(-50%)}
+html body .rd-page.rd-open>.vd-map,html body .rd-page.rd-open .rd-who,html body .rd-page.rd-open .m-body>.vd-side,html body .rd-page.rd-open .rd-two{display:none!important}
+html body .rd-page.rd-open .m-body{display:block!important}
+.rd-page .rd-detail{max-width:860px;margin:0 auto;padding:6px 0 40px}
+.rd-page .rd-detail .rd-back{display:inline-block;margin:0 0 26px}
+.rd-page .rd-d-head{display:flex;align-items:center;gap:26px;margin:0 0 22px}
+html body .rd-page .rd-d-head .rd-fr{width:150px;height:183px}
+.rd-page .rd-d-head h2{font:400 38px/1.1 "Marcellus",var(--display);color:#fff;margin:0 0 8px;letter-spacing:.02em}
+.rd-page .rd-d-fw{display:block;flex:none}
+.rd-page .rd-d-kind{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.rd-page .rd-d-brief{font-size:18px;line-height:1.6;color:#e6dfcd;margin:0 0 26px}
+.rd-page .rd-d-rows{border-top:1px solid rgba(255,255,255,.12)}
+.rd-page .rd-d-row{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:16px;color:#d6c4a2}
+.rd-page .rd-d-row b{font-weight:400;min-width:150px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.rd-page .rd-d-row i{font-style:normal;color:#aa9d86}
+@media (max-width:760px){.rd-page .rd-d-head{gap:16px}html body .rd-page .rd-d-head .rd-fr{width:104px;height:127px}.rd-page .rd-d-head h2{font-size:28px}.rd-page .rd-d-brief{font-size:16px}html body .rd-page .rd-two .rd-table td.rd-n>span:not(.rd-fr){font-size:17px}}
 .rd-page .rd-pt{float:right;width:96px;height:auto;margin:0 0 8px 18px;border-radius:2px}
 @media (max-width:760px){html body .rd-page .rd-ic{width:48px;height:48px}html body .rd-page i.rd-ic{display:none}html body .rd-page .rd-table td.rd-n{display:flex!important;align-items:center}.rd-page .rd-pt{width:72px}}
 @media (min-width:761px){html body .rd-page .m-body:has(>.vd-side){display:grid!important;grid-template-columns:minmax(0,1fr) 480px!important;grid-template-areas:'who mp' 'wr wr'!important;column-gap:28px!important}
@@ -9378,7 +9404,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // reflects where the page actually started out.
   var CAN_USE_CLEAN_URLS=(function(){
     var p=location.pathname.replace(/\/$/,'')||'/';
-    return p==='/' || (p in PATH_TO_GROUP) || /^\/profile\//.test(p) || /^\/(archive|vendors|crafting-recipes)\/[^\/]+$/.test(p) || /^\/vendors\/[^\/]+\/[^\/]+$/.test(p) || /^\/archive\/armory\/[^\/]+$/.test(p) || /^\/forum\/[^\/]+(\/[^\/]+)?$/.test(p) || /^\/builds\/[^\/]+$/.test(p);
+    return p==='/' || (p in PATH_TO_GROUP) || /^\/profile\//.test(p) || /^\/(archive|vendors|crafting-recipes)\/[^\/]+$/.test(p) || /^\/vendors\/[^\/]+\/[^\/]+$/.test(p) || /^\/(bounties|challenges)\/[^\/]+$/.test(p) || /^\/archive\/armory\/[^\/]+$/.test(p) || /^\/forum\/[^\/]+(\/[^\/]+)?$/.test(p) || /^\/builds\/[^\/]+$/.test(p);
   })();
   window.__wdCleanUrls=CAN_USE_CLEAN_URLS;
   GROUPS.forEach(function(g){ g.ids.forEach(function(id){ var el=document.getElementById(id); if(el) el.setAttribute('data-page',g.id); }); });
@@ -9840,6 +9866,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     // Community build share link: /builds/<id>
     var bld=/^\/builds\/([^\/]+)\/?$/.exec(location.pathname);
     if(bld){ show('cerim','cerim-builder'); if(window.__cbOpenSharedId) window.__cbOpenSharedId(decodeURIComponent(bld[1])); return; }
+    if(!rawHash&&/^\/(bounties|challenges)\/[^\/]+\/?$/.test(location.pathname)){ show('bounties','bounties'); if(window.__rdSync) window.__rdSync(); window.scrollTo(0,0); return; }
     var h=decodeURIComponent(rawHash); var el=h?document.getElementById(h):null;
     var group=el?pageOf(el):null, chap=el?chapOf(el):null;
     // No hash match: check whether the pathname itself names one of the clean-path pages
@@ -11128,6 +11155,53 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
 </script>
+<script>(function(){
+  var art=document.getElementById('rd-bounties'), sec=document.getElementById('bounties'); if(!art||!sec) return;
+  var two=art.querySelector('.rd-two'); if(!two) return;
+  var det=document.createElement('div'); det.className='rd-detail'; det.hidden=true; two.parentNode.insertBefore(det,two.nextSibling);
+  var ITEMS={}, baseTitle='', lastY=0;
+  function slug(t){ return t.toLowerCase().replace(/['\u2019]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+  [['b','/bounties/','.rd-col-b'],['c','/challenges/','.rd-col-c']].forEach(function(K){
+    var col=two.querySelector(K[2]); if(!col) return; var tier='';
+    [].forEach.call(col.querySelectorAll('.rd-tier,tbody tr'),function(el){
+      if(el.classList.contains('rd-tier')){ tier=el.textContent.trim(); return; }
+      var nm=el.querySelector('td.rd-n>span:not(.rd-fr)'), ic=el.querySelector('.rd-ic'); if(!nm) return;
+      var name=nm.textContent.trim(), key=K[1]+slug(name), br=el.querySelector('td:not([class])'), rc=el.querySelector('td.rd-c'), ro=el.querySelector('td.rd-o');
+      var it=ITEMS[key]||(ITEMS[key]={kind:K[0],name:name,img:ic?ic.getAttribute('src'):'',brief:br?br.innerHTML:'',wk:el.classList.contains('rd-wk'),rows:[]});
+      it.rows.push({tier:tier,reset:rc?rc.textContent.trim():'',where:ro?ro.innerHTML:''});
+      el.setAttribute('data-rd',key); el.setAttribute('tabindex','0'); el.setAttribute('role','link');
+    });
+  });
+  function openKey(){ var m=/^\/(bounties|challenges)\/([^\/]+)\/?$/.exec(location.pathname); if(!m||location.hash.length>1) return null; var s=m[2]; try{ s=decodeURIComponent(s); }catch(e){} var k='/'+m[1]+'/'+s; return ITEMS[k]?k:null; }
+  function paint(k){
+    var it=k?ITEMS[k]:null;
+    if(!it){ if(art.classList.contains('rd-open')){ art.classList.remove('rd-open'); det.hidden=true; det.innerHTML=''; if(baseTitle) document.title=baseTitle; } return; }
+    if(!art.classList.contains('rd-open')) baseTitle=document.title;
+    var lab=it.kind==='b'?'Location':'Task', wk=it.rows.every(function(r){ return r.reset==='Weekly'; });
+    var rows=it.rows.map(function(r){ var t=[r.tier,r.reset].filter(Boolean).join(' \u00b7 '); return '<div class="rd-d-row"><b>'+t+'</b>'+(r.where?'<span><i>'+lab+':</i> '+r.where+'</span>':'')+'</div>'; }).join('');
+    det.innerHTML='<a class="sect-back rd-back" href="/bounties">\u2190 Bounties &amp; Challenges</a><div class="rd-d-head rd-col-'+it.kind+'"><span class="rd-d-fw'+(wk?' rd-wk':'')+'"><span class="rd-fr"><img class="rd-ic" src="'+it.img+'" alt=""></span></span><div><h2></h2><div class="rd-d-kind">'+(it.kind==='b'?'Bounty':'Challenge')+'</div></div></div><p class="rd-d-brief">'+it.brief+'</p><div class="rd-d-rows">'+rows+'</div>';
+    det.querySelector('h2').textContent=it.name;
+    det.hidden=false; art.classList.add('rd-open');
+    document.title=it.name+' - Bounties & Challenges - Wicked Dossier \u00b7 No Rest for the Wicked';
+  }
+  function go(u){ try{ history.pushState(null,'',u); }catch(e){} if(window.__gcCount) window.__gcCount(); }
+  function sync(){ paint(sec.classList.contains('pg-on')?openKey():null); }
+  window.__rdSync=sync;
+  function open(k){ lastY=window.pageYOffset||0; go(k); paint(k); window.scrollTo(0,0); }
+  function close(){ go('/bounties'); paint(null); window.scrollTo(0,lastY); }
+  document.addEventListener('click',function(e){
+    var bk=e.target.closest&&e.target.closest('#rd-bounties .rd-back'); if(bk){ e.preventDefault(); e.stopPropagation(); close(); return; }
+    var tr=e.target.closest&&e.target.closest('#rd-bounties .rd-two tr[data-rd]'); if(tr){ e.preventDefault(); open(tr.getAttribute('data-rd')); }
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&e.target.matches&&e.target.matches('#rd-bounties .rd-two tr[data-rd]')){ e.preventDefault(); open(e.target.getAttribute('data-rd')); }
+    else if(e.key==='Escape'&&art.classList.contains('rd-open')) close();
+  });
+  window.addEventListener('popstate',function(){ setTimeout(sync,10); });
+  window.addEventListener('hashchange',function(){ setTimeout(sync,10); });
+  ['pushState','replaceState'].forEach(function(k){ var o=history[k]; history[k]=function(){ var r=o.apply(this,arguments); setTimeout(sync,10); return r; }; });
+  sync(); setTimeout(sync,150);
+})();</script>
 <script>(function(){
   var sec=document.getElementById('building-projects'); if(!sec) return;
   var art=sec.closest('article'), vslug=art?art.id.replace(/^vendor-/,''):'maker-danos', base='/vendors/'+vslug;
