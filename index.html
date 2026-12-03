@@ -23,7 +23,7 @@
   // __wdRawId() is the id of the section being asked for, from either form.
   window.__rcSlugs={'recipes-weapons':'weapons','recipes-off-hands':'shields-quivers','recipes-armors':'armor','recipes-tools':'tools','recipes-food':'food','recipes-quick-items':'quick-items','recipes-structures':'structures'}; window.__rcRev={}; for(var rk in window.__rcSlugs) window.__rcRev[window.__rcSlugs[rk]]=rk; window.__rcRev['armors']='recipes-armors';
   window.__wdRawId=function(){ var v=/^\/vendors\/([^\/]+)(?:\/[^\/]+)?\/?$/.exec(location.pathname); if(v&&location.hash.length<2) return 'vendor-'+v[1]; var rcm=/^\/crafting-recipes\/([^\/]+)\/?$/.exec(location.pathname); if(rcm&&location.hash.length<2) return window.__rcRev[rcm[1]]||'recipes'; var m=/^\/archive\/(?:armory\/)?([^\/]+)\/?$/.exec(location.pathname); if(location.hash.length>1) return location.hash.slice(1); if(!m) return ''; if(m[1]==='crafting-recipes') return 'recipes'; if(m[1]==='furniture') m[1]='structures'; if(m[1]==='infusions'||m[1]==='gems') return 'pool-gems'; if(m[1]==='resources') m[1]='crafting-materials'; var d=document.getElementById('pool-'+m[1]); return d?'pool-'+m[1]:m[1]; };
-  if(/^\/profile\//.test(location.pathname)||/^\/(archive|vendors|crafting-recipes)\/[^\/]+\/?$/.test(location.pathname)||/^\/vendors\/[^\/]+\/[^\/]+\/?$/.test(location.pathname)||/^\/(bounties|challenges)\/[^\/]+\/?$/.test(location.pathname)||/^\/archive\/armory\/[^\/]+\/?$/.test(location.pathname)||/^\/forum\/[^\/]+(\/[^\/]+)?\/?$/.test(location.pathname)||/^\/builds\/[^\/]+\/?$/.test(location.pathname)||/^\/(archive|trove|vendors|factions|items|enchantments|crafting-recipes|armory|media|cerim-builder|builds)?\/?$/.test(location.pathname)&&/^https?:$/.test(location.protocol)){
+  if(/^\/profile\//.test(location.pathname)||/^\/(archive|vendors|crafting-recipes)\/[^\/]+\/?$/.test(location.pathname)||/^\/vendors\/[^\/]+\/[^\/]+\/?$/.test(location.pathname)||/^\/(bounties|challenges)\/[^\/]+\/?$/.test(location.pathname)||/^\/archive\/armory\/[^\/]+\/?$/.test(location.pathname)||/^\/forum\/[^\/]+(\/[^\/]+)?\/?$/.test(location.pathname)||/^\/builds\/[^\/]+\/?$/.test(location.pathname)||/^\/(archive|trove|vendors|factions|items|enchantments|crafting-recipes|armory|media|cerim-builder|builds|bounties|challenges)?\/?$/.test(location.pathname)&&/^https?:$/.test(location.protocol)){
     var b=document.createElement('base'); b.href='/'; document.head.appendChild(b);
   }
   // A shared/community build (?s=... or /builds/<id>) is only ready once the item database has
@@ -11168,7 +11168,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       if(el.classList.contains('rd-tier')){ tier=el.textContent.trim(); return; }
       var nm=el.querySelector('td.rd-n>span:not(.rd-fr)'), ic=el.querySelector('.rd-ic'); if(!nm) return;
       var name=nm.textContent.trim(), key=K[1]+slug(name)+(cnt[name]>1?'-'+slug(tier):''), br=el.querySelector('td:not([class])'), rc=el.querySelector('td.rd-c'), ro=el.querySelector('td.rd-o');
-      var it=ITEMS[key]||(ITEMS[key]={kind:K[0],name:name,img:ic?ic.getAttribute('src'):'',brief:br?br.innerHTML:'',wk:el.classList.contains('rd-wk'),rows:[]});
+      var it=ITEMS[key]||(ITEMS[key]={kind:K[0],name:name,img:ic?(ic.src||ic.getAttribute('src')):'',brief:br?br.innerHTML:'',wk:el.classList.contains('rd-wk'),rows:[]});
       it.rows.push({tier:tier,reset:rc?rc.textContent.trim():'',where:ro?ro.innerHTML:''});
       el.setAttribute('data-rd',key); el.setAttribute('tabindex','0'); el.setAttribute('role','link');
     });
