@@ -279,7 +279,10 @@ body.paged .contents{display:none}
    item and taps/clicks back to the homepage. */
 .pgbar-logo{display:flex;align-items:center;order:-2;flex:none;padding:0 14px 0 0;margin-right:10px;opacity:.92;transition:opacity .15s}
 .pgbar-logo:hover,.pgbar-logo:focus-visible{opacity:1}
-.pgbar-logo img{height:34px;width:auto;display:block}
+.pgbar-logo img{height:34px;width:auto;display:block;transition:filter .25s ease;filter:drop-shadow(0 0 2px rgba(0,0,0,.7)) drop-shadow(0 0 5px rgba(0,0,0,.6)) drop-shadow(0 2px 8px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(0,0,0,.4))}
+@media (hover:hover) and (min-width:601px){
+  .pgbar-logo:hover img,.pgbar-logo:focus-visible img{filter:drop-shadow(0 0 2px rgba(255,214,140,.35)) drop-shadow(0 0 8px rgba(255,170,70,.25)) drop-shadow(0 0 16px rgba(255,140,40,.15))}
+}
 body.on-home .masthead{display:none}
 @media (max-width:760px){
   .pgbar{flex-wrap:nowrap;justify-content:flex-start;align-items:center}
