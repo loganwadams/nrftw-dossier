@@ -245,7 +245,7 @@ html.auth-popup .auth-popup-note{position:fixed;inset:0;display:grid;place-items
    out of .wrap's max-width (and its mobile padding), while the nav itself (and its buttons,
    and the burger-panel dropdown below it) stay where they were - only the backdrop is
    full-bleed, same left:50%/100vw/-50vw technique used for the footer scene. */
-.pgbar::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;z-index:-1;backdrop-filter:blur(6px);background:url(img/ui-underline.webp) 50% 100%/100% 4px no-repeat,rgba(10,8,7,.92)}
+.pgbar::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;z-index:-1;backdrop-filter:blur(6px);background:rgba(10,8,7,.92)}
 .pgbar button{appearance:none;background:none;border:1px solid transparent;color:var(--muted);font-family:var(--data);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;cursor:pointer;transition:color .15s,border-color .15s}
 .pgbar button:hover{color:var(--bone)}
 .pgbar button[aria-current="page"]{color:var(--gold);font-weight:600}
@@ -3309,7 +3309,7 @@ body.on-home footer .legal-short a{color:var(--gold)!important}
   body.on-home .header-bg,body.on-home .footer-bg,body.on-home .masthead .keybar{display:none!important}
   body.on-home .masthead .logo{width:150px;margin:-1px 0 0 -8px;transform:none}
   body.on-home .pgbar{position:fixed;left:0;right:0;top:0;width:auto;background:none;z-index:70;margin:0}
-  body.on-home .pgbar::before{background:url(img/ui-underline.webp) 50% 100%/100% 4px no-repeat;backdrop-filter:none}
+  body.on-home .pgbar::before{display:none}
   body.on-home .masthead .logo{position:relative;z-index:65}
   body.on-home footer .src-toggle,body.on-home footer .srcs,body.on-home footer .legal:not(.legal-short){display:none}
   body.on-home footer{max-height:none;top:auto}
