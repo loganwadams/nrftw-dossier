@@ -97,7 +97,8 @@ html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     e.preventDefault();
     var v=function(id){return document.getElementById(id).value.trim();};
     var d={name:v('cfName'),email:v('cfEmail'),topic:document.getElementById('cfTopic').value,message:v('cfMsg'),website:document.getElementById('cfWeb').value,elapsed:Date.now()-t0};
-    if(!d.name||!d.email||!d.topic||d.message.length<10){out.textContent='Please fill in every field.';return;}
+    if(!d.name||!d.email||!d.topic||!d.message){out.textContent='Please fill in every field.';return;}
+    if(d.message.length<10){out.textContent='Please write a little more (at least 10 characters).';return;}
     btn.disabled=true;out.textContent='Sending...';
     fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
