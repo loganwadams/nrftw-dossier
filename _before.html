@@ -6992,12 +6992,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
   if(!VIDEOS.length){ return; }
   empty.hidden=true;
   if(toolbar) toolbar.hidden=false;
-  // on the hosted site YouTube's own player is embedded; inside the sandboxed preview viewer other
-  // sites' frames are blocked, so there each video is a card that opens on YouTube instead
   var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
   function fmt(d){ var p=d.split('-'); return parseInt(p[2],10)+' '+MONTHS[parseInt(p[1],10)-1]+' '+p[0]; }
   function meta(v){ return (v.date?fmt(v.date):'')+(v.date&&v.note?' &middot; ':'')+(v.note||''); }
-  var canEmbed = !/claude\.ai$|claudeusercontent\.com$/.test(location.hostname);
+  var canEmbed = true;
   var sub=document.getElementById('vid-sub');
 
   var SORTERS={
@@ -7076,7 +7074,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
   var yearEl=document.getElementById('md-year'), brand=yearEl&&yearEl.parentNode, evs=[].slice.call(tl.querySelectorAll('.md-ev'));
   function setYear(){ if(!yearEl||!evs.length) return; var line=brand.getBoundingClientRect().bottom, y=evs[0].dataset.y; for(var i=0;i<evs.length;i++){ if(evs[i].getBoundingClientRect().bottom>line+8){ y=evs[i].dataset.y; break; } y=evs[i].dataset.y; } if(yearEl.textContent!==y) yearEl.textContent=y; }
   window.addEventListener('scroll',setYear,{passive:true}); window.addEventListener('resize',setYear); new MutationObserver(function(){ setTimeout(setYear,60); }).observe(document.body,{attributes:true,attributeFilter:['class']}); setYear(); setTimeout(setYear,400);
-  var canEmbed=!/claude\.ai$|claudeusercontent\.com$/.test(location.hostname);
+  var canEmbed=true;
   tl.addEventListener('click',function(e){ var a=e.target.closest('.md-ev'); if(!a||!canEmbed) return; e.preventDefault();
     var lb=document.createElement('div'); lb.className='md-lb'; lb.innerHTML='<button type="button" aria-label="Close">&times;</button><div><iframe src="https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1" title="'+a.dataset.t+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
     function close(){ lb.remove(); document.removeEventListener('keydown',key); } function key(ev){ if(ev.key==='Escape') close(); }
