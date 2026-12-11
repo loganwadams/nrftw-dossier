@@ -505,6 +505,9 @@ header.masthead form.search{display:none!important}
 #ipMats{min-width:0;grid-column:2;grid-row:1/span 2}
 #ipBody>.rn-under{grid-column:1;min-width:0;max-width:460px;margin-top:14px;font-family:var(--body);font-size:17px;line-height:1.45;color:#e4e0d8;text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.8)}
 #ipBody>.rn-under .rn-more{border:0;margin:0;padding:0}
+#ipBody>.rn-under{display:flex;align-items:baseline;gap:10px}
+#ipBody>.rn-under .rn-ul{flex:none;font-variant:small-caps;color:#b9b9bb;letter-spacing:.02em;padding-left:4px}
+#ipBody>.rn-under .rn-more{flex:1;min-width:0}
 #ipBody>.rn-under .wd-card{padding:0}
 #ipBody>.rn-under .wd-row,#ipBody>.rn-under .wd-kv{padding-left:4px;padding-right:4px}
 .ip-srckey{grid-column:1;grid-row:2;margin:14px 0 0;padding:10px 14px;border:1px solid var(--edge);border-left:2px solid var(--gold-dim);background:linear-gradient(180deg,var(--panel-2),var(--panel));display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
@@ -9776,7 +9779,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       var HIA=window.__artFor(c); if(HIA){ wmCls=' tt-rune tt-rune-hi tt-qhi'; wmSty=' style="--rx:'+(-c.p[0]*300)+'px;--ry:'+(-c.p[1]*300)+'px;--ra:url('+HIA+')"'; }
       var qk=(c.n||'').toLowerCase().replace(/[^a-z0-9]/g,''); if(wmSty&&(c.t==='Potion'||c.t==='Weapon Oil'||c.t==='Ember'||c.t==='Readable')&&window.__QUICK_HI&&window.__QUICK_HI.indexOf(qk)>-1){ wmCls+=' tt-rune-hi tt-qhi'; wmSty=wmSty.slice(0,-1)+';--ra:url(img/quick/'+qk+'.webp?v=2)"'; }
       if(c.t==='Rune'&&c.p&&!c.ex&&window.__runeCardFull){
-        body.innerHTML='<div class="tt ip-tt tt-rn'+wmCls+' r-'+(c.r||'standard')+'"'+wmSty+'>'+window.__runeCard(c)+'</div>'+(function(){ var m=window.__runeMore?window.__runeMore(c):''; return m?'<div class="rn-under">'+m+'</div>':''; })()+'<div id="ipMats"></div>';
+        body.innerHTML='<div class="tt ip-tt tt-rn'+wmCls+' r-'+(c.r||'standard')+'"'+wmSty+'>'+window.__runeCard(c)+'</div>'+(function(){ var m=window.__runeMore?window.__runeMore(c):''; return m?'<div class="rn-under">'+(/>\s*Effects:?\s*</i.test(m)?'':'<span class="rn-ul">Effects:</span>')+m+'</div>':''; })()+'<div id="ipMats"></div>';
         if(h2) h2.textContent=c.n||'Item';
         document.title=(c.n?c.n+' - ':'')+BASE_TITLE;
         return;
