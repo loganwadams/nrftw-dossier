@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · Wicked Dossier</title>
+<meta property="og:site_name" content="Wicked Dossier">
+<link rel="canonical" href="https://wickeddossier.com/contact">
+<meta name="description" content="Contact Wicked Dossier: report a bug, suggest a correction or ask a question.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap">
+<style>
+@font-face{font-family:"Marcellus";src:url("/fonts/Marcellus-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Arcon";src:url("/fonts/Arcon-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+:root{--ink:#0a0807;--panel:#16110e;--edge:#33271d;--gold:#c8a04a;--bone:#d6c4a2;--muted:#aa9d86;
+--display:"Marcellus","Palatino Linotype",Palatino,Georgia,serif;--body:"Arcon","Poppins","Helvetica Neue",Arial,sans-serif;--data:"Poppins","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:#fff;font-family:var(--body);font-size:15px;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:36px 20px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:34px}
+.top img{height:44px;width:auto;display:block}
+.top a.back{color:var(--gold);text-decoration:none;font-family:var(--data);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.top a.back:hover,.top a.back:focus-visible{color:#fff}
+h1{font-family:var(--display);font-weight:400;font-size:36px;letter-spacing:.04em;color:var(--gold);margin:0 0 6px}
+.upd{color:#fff;font-family:var(--data);font-size:12px;letter-spacing:.04em;margin:0 0 28px}
+h2{font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.04em;color:var(--gold);margin:34px 0 8px;padding-top:12px;border-top:1px solid var(--edge)}
+p,li{color:#fff}
+ul{padding-left:20px}
+a{color:var(--gold)}
+.note{background:var(--panel);border:1px solid var(--edge);padding:14px 16px;margin:18px 0;color:#fff}
+.field{margin:0 0 18px}
+label{display:block;font-family:var(--data);font-size:12px;letter-spacing:.06em;margin:0 0 6px;color:#fff}
+input,select,textarea{width:100%;background:var(--panel);color:#fff;border:1px solid var(--edge);border-radius:0;padding:11px 13px;font:inherit;font-size:15px}
+textarea{min-height:170px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button.send{background:transparent;color:var(--gold);border:1px solid var(--edge);padding:11px 26px;font-family:var(--data);font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+button.send:hover,button.send:focus-visible{border-color:var(--gold);background:var(--gold);color:var(--ink)}
+button.send:disabled{opacity:.5;cursor:default}
+.msg{margin:18px 0 0;min-height:1.7em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/"><img src="/img/logo.webp" alt="Wicked Dossier"></a><a class="back" href="/">Back to the site</a></div>
+  <h1>Contact</h1>
+  <p class="upd">Wicked Dossier is run by one person. Messages go straight to the inbox.</p>
+
+  <p>Found a bug, a wrong stat, or something missing? Send a note below, or email <a href="mailto:contact@wickeddossier.com">contact@wickeddossier.com</a> directly. For a data correction, include the item or page and what the game shows.</p>
+
+  <form id="cf" novalidate>
+    <div class="field"><label for="cfName">Name</label><input id="cfName" name="name" type="text" maxlength="100" autocomplete="name" required></div>
+    <div class="field"><label for="cfEmail">Email</label><input id="cfEmail" name="email" type="email" maxlength="200" autocomplete="email" required></div>
+    <div class="field"><label for="cfTopic">Topic</label>
+      <select id="cfTopic" name="topic" required>
+        <option value="">Choose one</option>
+        <option>Bug report</option>
+        <option>Data correction</option>
+        <option>Suggestion</option>
+        <option>Account or data deletion</option>
+        <option>Other</option>
+      </select></div>
+    <div class="field"><label for="cfMsg">Message</label><textarea id="cfMsg" name="message" maxlength="5000" required></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="cfWeb">Leave this empty</label><input id="cfWeb" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <button class="send" type="submit" id="cfSend">Send message</button>
+    <p class="msg" id="cfMsgOut" role="status" aria-live="polite"></p>
+  </form>
+</div>
+<script>
+(function(){
+  var f=document.getElementById('cf'),out=document.getElementById('cfMsgOut'),btn=document.getElementById('cfSend'),t0=Date.now();
+  var URL_='https://cwwuxeatwevnzizztisy.supabase.co/functions/v1/contact';
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(id){return document.getElementById(id).value.trim();};
+    var d={name:v('cfName'),email:v('cfEmail'),topic:document.getElementById('cfTopic').value,message:v('cfMsg'),website:document.getElementById('cfWeb').value,elapsed:Date.now()-t0};
+    if(!d.name||!d.email||!d.topic||d.message.length<10){out.textContent='Please fill in every field.';return;}
+    btn.disabled=true;out.textContent='Sending...';
+    fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(x){
+        if(x.ok){f.reset();t0=Date.now();out.textContent='Thanks, your message was sent.';}
+        else{out.textContent=x.j.error||'Something went wrong. Please email contact@wickeddossier.com instead.';}
+        btn.disabled=false;
+      })
+      .catch(function(){out.textContent='Could not send. Please email contact@wickeddossier.com instead.';btn.disabled=false;});
+  });
+})();
+</script>
+</body>
+</html>
