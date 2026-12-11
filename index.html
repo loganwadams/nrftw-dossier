@@ -3520,6 +3520,7 @@ body.vend-view article.merchant.vd-on{position:relative}
 #arResults .ar-none{color:var(--muted)}
 #catalog[data-cv="Quivers"] .pg-filter,#catalog[data-cv="Quivers"] .pgf-bar,#catalog[data-cv="Throwable Items"] .pg-filter,#catalog[data-cv="Throwable Items"] .pgf-bar{display:none!important}
 #catalog[data-cv="Readables"] .pg-filter,#catalog[data-cv="Readables"] .pgf-bar{display:none!important}
+body.proj-view #vendors .sect-head h2{display:none}
 body.vend-view #vendors .vd-grid,body.vend-view #vendors .pgf-bar,body.vend-view #vendors .pg-filter{display:none}
 body.vend-view #vendors .m-grid:has(.vd-on){display:grid}
 body.vend-view #vendors article.merchant.vd-on{display:block}
@@ -11314,12 +11315,16 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   function slug(t){ return t.toLowerCase().replace(/['\u2019]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
   sec.querySelectorAll('.mp-card').forEach(function(c){ var h=c.querySelector('h4'), k=c.getAttribute('data-p'), n=h?h.textContent.trim():k; key2name[k]=n; key2slug[k]=slug(n); slug2key[key2slug[k]]=k; });
   function openKey(){ var m=/^\/vendors\/([^\/]+)\/([^\/]+)\/?$/.exec(location.pathname); if(!m||m[1]!==vslug) return null; var s=''; try{ s=decodeURIComponent(m[2]); }catch(e){ s=m[2]; } return slug2key[s]||null; }
-  function paint(k){ sec.querySelectorAll('.mp-detail').forEach(function(d){ d.hidden=d.getAttribute('data-p')!==k; }); sec.classList.toggle('mp-open',!!k); var nm=art&&art.querySelector('.m-name'), v=nm?nm.textContent:''; document.title=(k?key2name[k]+' - ':'')+v+' - Vendors - Wicked Dossier \u00b7 No Rest for the Wicked'; }
+  function paint(k){ sec.querySelectorAll('.mp-detail').forEach(function(d){ d.hidden=d.getAttribute('data-p')!==k; }); sec.classList.toggle('mp-open',!!k); setBack(!!k); var nm=art&&art.querySelector('.m-name'), v=nm?nm.textContent:''; document.title=(k?key2name[k]+' - ':'')+v+' - Vendors - Wicked Dossier \u00b7 No Rest for the Wicked'; }
   function go(u){ try{ history.pushState(null,'',u); }catch(e){} if(window.__gcCount) window.__gcCount(); }
+  var vname=(art&&art.querySelector('.m-name')||{}).textContent||'Vendor';
+  function setBack(on){ document.body.classList.toggle('proj-view',on); var b=document.querySelector('#vendors .cv-back'); if(!b) return; b.textContent=on?'\u2190 '+vname:'\u2190 Vendors'; b.setAttribute('href',on?base:'#vendors'); b.setAttribute('data-proj',on?'1':''); }
+  function top(){ window.scrollTo(0,0); setTimeout(function(){window.scrollTo(0,0)},80); setTimeout(function(){window.scrollTo(0,0)},350); }
   function onVendor(){ var id=''; try{ id=decodeURIComponent(window.__wdRawId()); }catch(e){} return id==='vendor-'+vslug; }
-  function sync(){ if(!onVendor()){ if(sec.classList.contains('mp-open')){ sec.querySelectorAll('.mp-detail').forEach(function(d){ d.hidden=true; }); sec.classList.remove('mp-open'); } return; } paint(openKey()); }
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sec.classList.contains('mp-open')){ go(base); paint(null); } });
-  document.addEventListener('click',function(e){ var c=e.target.closest('#building-projects .mp-card'), b=e.target.closest('#building-projects .mp-detail .mp-pic'); if(!(c||b)) return; var k=c?c.getAttribute('data-p'):null; go(k?base+'/'+key2slug[k]:base); paint(k); (art||sec).scrollIntoView({block:'start'}); });
+  function sync(){ if(!onVendor()){ if(sec.classList.contains('mp-open')){ sec.querySelectorAll('.mp-detail').forEach(function(d){ d.hidden=true; }); sec.classList.remove('mp-open'); } setBack(false); return; } paint(openKey()); }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sec.classList.contains('mp-open')){ go(base); paint(null); top(); } });
+  document.addEventListener('click',function(e){ var c=e.target.closest('#building-projects .mp-card'), b=e.target.closest('#building-projects .mp-detail .mp-pic'); if(!(c||b)) return; var k=c?c.getAttribute('data-p'):null; go(k?base+'/'+key2slug[k]:base); paint(k); top(); });
+  document.addEventListener('click',function(e){ var b=e.target.closest('#vendors .cv-back[data-proj="1"]'); if(!b) return; e.preventDefault(); e.stopImmediatePropagation(); go(base); paint(null); top(); },true);
   window.addEventListener('popstate',function(){ setTimeout(sync,10); });
   window.addEventListener('hashchange',function(){ setTimeout(sync,10); });
   ['pushState','replaceState'].forEach(function(k){ var o=history[k]; history[k]=function(){ var r=o.apply(this,arguments); setTimeout(sync,10); return r; }; });
