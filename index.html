@@ -802,7 +802,7 @@ body.on-cerim .header-bg,body.on-builds .header-bg,body:not(.on-home).on-cerim .
 #edit-profile .standfirst{color:#b4b4b4}
 #edit-profile .ep-box{border:0!important;padding:26px 28px!important;background:url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 4px no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 4px no-repeat,url(img/ui-border-v.webp) 0 var(--ul-x,50%)/4px var(--ul-s,100%) no-repeat,url(img/ui-border-v.webp) 100% var(--ul-x,50%)/4px var(--ul-s,100%) no-repeat,rgba(2,2,3,.88) url(img/frame/bg-big-gray.webp) var(--ul-x,50%) var(--ul-x,50%)/2400px auto no-repeat!important;box-shadow:0 14px 26px -10px rgba(0,0,0,.7)}
 #edit-profile .ep-id{align-items:center;gap:18px;margin-bottom:26px}
-#edit-profile .ep-avatar{border:1px solid rgba(255,255,255,.28)}
+#edit-profile .ep-avatar{border:0}
 #edit-profile .ep-username{color:#fff;margin-top:2px}
 #edit-profile .cb-pub-l{color:#a9a9a9}
 #edit-profile .ep-box .cb-pub-l>small,#edit-profile .ep-box .cb-pub-chk small,#edit-profile .ep-note{color:#8f8f8f}
@@ -2441,6 +2441,13 @@ body.cb-shared .cb-acct-hint{display:none!important}
 .cb-pub-l+.cb-mbtn{margin-top:14px}
 #cbRegName{border:0;background:transparent;font-size:22px;padding-left:0;padding-right:0}
 #cbRegName:focus,#cbRegName:focus-visible{outline:0;box-shadow:none}
+#cbRegGo{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 22px;font:700 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#fff;transition:color .2s;background-color:#0a0a0c;background-image:linear-gradient(transparent,transparent),linear-gradient(transparent,transparent),linear-gradient(transparent,transparent),linear-gradient(transparent,transparent),url(img/ui-border.webp),url(img/ui-border.webp),url(img/ui-border-v.webp),url(img/ui-border-v.webp);background-size:100% 2px,100% 2px,2px 100%,2px 100%,100% 2px,100% 2px,2px 100%,2px 100%;background-position:0 0,0 100%,0 0,100% 0,50% 0,50% 100%,0 50%,100% 50%;background-repeat:no-repeat}
+#cbRegGo:hover,#cbRegGo:focus-visible{color:#333;outline:none;background-image:linear-gradient(rgba(200,160,74,.6),rgba(200,160,74,.6)),linear-gradient(rgba(200,160,74,.6),rgba(200,160,74,.6)),linear-gradient(rgba(200,160,74,.6),rgba(200,160,74,.6)),linear-gradient(rgba(200,160,74,.6),rgba(200,160,74,.6)),url(img/ui-border.webp),url(img/ui-border.webp),url(img/ui-border-v.webp),url(img/ui-border-v.webp),linear-gradient(#c8a04a,#c8a04a);background-size:100% 2px,100% 2px,2px 100%,2px 100%,100% 2px,100% 2px,2px 100%,2px 100%,calc(100% - 4px) calc(100% - 4px);background-position:0 0,0 100%,0 0,100% 0,50% 0,50% 100%,0 50%,100% 50%,50% 50%}
+/* Edit profile / Save profile / View my profile: match the Contact page's "Send message" button
+   (flat dark fill, thin pixel-border frame on all four edges, bold uppercase body font) instead of
+   the gold/gray textured frame they used before. */
+#cmPfEdit,#edit-profile #epSave,#edit-profile #epView{border:0!important;font:700 13px/1 var(--body)!important;font-variant:normal!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#fff!important;background-color:#0a0a0c!important;background-image:linear-gradient(transparent,transparent),linear-gradient(transparent,transparent),linear-gradient(transparent,transparent),linear-gradient(transparent,transparent),url(img/ui-border.webp),url(img/ui-border.webp),url(img/ui-border-v.webp),url(img/ui-border-v.webp)!important;background-size:100% 2px,100% 2px,2px 100%,2px 100%,100% 2px,100% 2px,2px 100%,2px 100%!important;background-position:0 0,0 100%,0 0,100% 0,50% 0,50% 100%,0 50%,100% 50%!important;background-repeat:no-repeat!important;box-shadow:none!important;text-shadow:none!important}
+#cmPfEdit:hover,#cmPfEdit:focus-visible,#edit-profile #epSave:hover,#edit-profile #epSave:focus-visible,#edit-profile #epView:hover,#edit-profile #epView:focus-visible{color:#333!important;filter:none!important;background-image:linear-gradient(rgba(200,160,74,.6),rgba(200,160,74,.6)),linear-gradient(rgba(200,160,74,.6),rgba(200,160,74,.6)),linear-gradient(rgba(200,160,74,.6),rgba(200,160,74,.6)),linear-gradient(rgba(200,160,74,.6),rgba(200,160,74,.6)),url(img/ui-border.webp),url(img/ui-border.webp),url(img/ui-border-v.webp),url(img/ui-border-v.webp),linear-gradient(#c8a04a,#c8a04a)!important;background-size:100% 2px,100% 2px,2px 100%,2px 100%,100% 2px,100% 2px,2px 100%,2px 100%,calc(100% - 4px) calc(100% - 4px)!important;background-position:0 0,0 100%,0 0,100% 0,50% 0,50% 100%,0 50%,100% 50%,50% 50%!important}
 .cb-bl-act button,.cb-modal .cb-mbtn{font-family:var(--data);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--bone);background:rgba(255,255,255,.04);border:1px solid var(--edge);padding:7px 12px;cursor:pointer}
 .cb-bl-act button:hover,.cb-modal .cb-mbtn:hover{border-color:var(--gold)}
 .cb-bl-act .danger,.cb-modal .danger{color:#e07a6a}
@@ -2467,7 +2474,7 @@ body.cb-shared .cb-acct-hint{display:none!important}
 .cb-modal .cb-mmsg.err{color:#e07a6a}
 .cb-modal-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--edge);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .nav-acct{position:relative;display:inline-flex;align-items:center}
-.nav-avatar{width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid var(--gold-dim);flex:none;margin-right:5px}
+.nav-avatar{width:22px;height:22px;border-radius:50%;object-fit:cover;border:0;flex:none;margin-right:5px}
 .nav-acct>button.has-avatar{display:inline-flex;align-items:center;height:34px;box-sizing:border-box;padding-top:0;padding-bottom:0}
 .nav-acct>button{appearance:none;background:none;border:1px solid transparent;color:var(--muted);font-family:var(--data);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;cursor:pointer;white-space:nowrap}
 .nav-acct>button:hover{color:var(--bone)}
