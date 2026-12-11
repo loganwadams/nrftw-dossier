@@ -2669,6 +2669,7 @@ body.cb-shared .cb-hold-hint{display:none!important}
 .cb-detail-row select,.cb-detail-row input[type="text"],.cb-detail-row input[type="number"]{
   font-family:var(--body);font-size:13px;background:var(--panel);color:var(--bone);
   border:1px solid var(--edge);padding:5px 8px;border-radius:2px}
+.cb-detail-row select{-webkit-appearance:none!important;appearance:none!important;padding-right:38px!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6d6d6' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:14px 14px!important}
 .cb-detail-level{width:60px}
 .cb-detail-slots{display:flex;flex-wrap:wrap;gap:6px}
 .cb-detail-slot{width:118px}
@@ -5837,11 +5838,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     }
     function detailSlotInputs(id,group,values,placeholder){
       var mm=itemMeta[id]||{}, plan=(group==='enchants'&&mm.cat!=='ring')?enchantPlan(mm.rarity,mm.level):null;
-      var stockN=group==='runes'?stockRuneCount(id):0;
-      return values.map(function(v,i){
+            return values.map(function(v,i){
         var ownT=(group==='enchants'&&(mm.rarity==='unique'||mm.cat==='ring')&&uniqueOwn(id)&&i<uniqueOwn(id).length&&v)?uniqueOwn(id)[i]:null;
         var ownR=ownT?((OWN_RNG[equipped[id]]||[])[i]||''):'';
-        var locked=(i<stockN&&!!v)||(ownT&&ownT.indexOf('__')<0); // a fixed unique enchant with a value to roll stays editable for the number only
+        var locked=!!(ownT&&ownT.indexOf('__')<0); // preset weapon runes stay selected by default but can be cleared // a fixed unique enchant with a value to roll stays editable for the number only
         var pl=plan&&plan[i], ph=placeholder+' '+(i+1);
         if(pl){
           var same=plan.filter(function(x){ return x.type===pl.type; }).length, nth=plan.filter(function(x,j){ return j<=i&&x.type===pl.type; }).length;
