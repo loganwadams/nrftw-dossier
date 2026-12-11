@@ -8730,7 +8730,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       var body=document.getElementById('cbPickerBody');
       body.innerHTML='';
       loadCards().then(function(){
-        var pool=allItems.filter(function(it){ return slotFilter(it,cat); });
+        var pool=allItems.filter(function(it){ return slotFilter(it,cat)&&it.n!=='Unarmed'; });
         if(q) pool=pool.filter(function(it){ return it.n.toLowerCase().indexOf(q.toLowerCase())>-1; });
         if(!pool.length){ body.innerHTML='<p class="cb-picker-empty">No items match.</p>'; return; }
         var groups={}, order=[];
