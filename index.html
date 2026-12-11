@@ -168,7 +168,9 @@
     }
     return '';
   }
-  function cardHtml(c,adj){ var s=(c&&c.s)||[]; return '<div class="wd-card">'+s.map(function(b){ return blockHtml(b,adj); }).join('')+'</div>'; }
+  // Meals: the description already states the effects, so the separate Effects row is left off
+  function noMealFx(c,s){ if(!c||!/^(Raw Meal|Simple Meal|Elegant Platter|Succulent Feast)$/.test(c.t||'')) return s; var o=[], skip=false; s.forEach(function(b){ if(b.k==='kv'&&b.label==='Effects'){ skip=true; return; } if(skip&&b.k==='hr'){ skip=false; return; } skip=false; o.push(b); }); return o; }
+  function cardHtml(c,adj){ var s=noMealFx(c,(c&&c.s)||[]); return '<div class="wd-card">'+s.map(function(b){ return blockHtml(b,adj); }).join('')+'</div>'; }
 
   // ---- plain text of a card (search, matching)
   function pText(ps){ return (ps||[]).map(function(p){ if('t' in p&&!('sc' in p)) return p.t; if('v' in p) return p.v; if('r' in p) return '('+p.r.join(' - ')+')'; if('b' in p) return p.b; if('sc' in p) return p.t; if('link' in p) return p.link.name; if('src' in p) return SRC[p.src]||''; return ''; }).filter(Boolean).join(' '); }
