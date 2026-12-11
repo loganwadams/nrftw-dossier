@@ -16,7 +16,7 @@
 :root{--ink:#0a0807;--panel:#16110e;--edge:#33271d;--gold:#c8a04a;--bone:#d6c4a2;--muted:#aa9d86;
 --display:"Marcellus","Palatino Linotype",Palatino,Georgia,serif;--body:"Arcon","Poppins","Helvetica Neue",Arial,sans-serif;--data:"Poppins","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:#fff;font-family:var(--body);font-size:15px;line-height:1.7}
+body{margin:0;color:#fff;font-family:var(--body);font-size:15px;line-height:1.7}
 .wrap{max-width:720px;margin:0 auto;padding:36px 20px 80px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:34px}
 .top img{height:44px;width:auto;display:block}
@@ -29,6 +29,11 @@ p,li{color:#fff}
 ul{padding-left:20px}
 a{color:var(--gold)}
 .note{background:var(--panel);border:1px solid var(--edge);padding:14px 16px;margin:18px 0;color:#fff}
+/* ground matches the main site: near-black radial sheet, faint fibre lines, light grain */
+body{background:#040404}
+body::before{content:"";position:fixed;inset:-10%;z-index:-3;pointer-events:none;transform:translateZ(0);background:radial-gradient(90% 70% at 50% 40%,#0c0c0c 0%,#080808 55%,#040404 100%),#040404}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;transform:translateZ(0);background:repeating-linear-gradient(100deg,rgba(255,255,255,.014) 0 1px,transparent 1px 9px),repeating-linear-gradient(8deg,rgba(0,0,0,.1) 0 1px,transparent 1px 14px),linear-gradient(90deg,rgba(0,0,0,.45),transparent 10%,transparent 90%,rgba(0,0,0,.45)),linear-gradient(180deg,rgba(0,0,0,.35),transparent 12%,transparent 88%,rgba(0,0,0,.5))}
+html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.1;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
