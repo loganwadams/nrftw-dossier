@@ -11319,7 +11319,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   function go(u){ try{ history.pushState(null,'',u); }catch(e){} if(window.__gcCount) window.__gcCount(); }
   var vname=(art&&art.querySelector('.m-name')||{}).textContent||'Vendor';
   function setBack(on){ document.body.classList.toggle('proj-view',on); var b=document.querySelector('#vendors .cv-back'); if(!b) return; b.textContent=on?'\u2190 '+vname:'\u2190 Vendors'; b.setAttribute('href',on?base:'#vendors'); b.setAttribute('data-proj',on?'1':''); }
-  function top(){ window.scrollTo(0,0); setTimeout(function(){window.scrollTo(0,0)},80); setTimeout(function(){window.scrollTo(0,0)},350); }
+  function top(){ var j=function(){ window.scrollTo({top:0,left:0,behavior:'instant'}); }; j(); setTimeout(j,80); setTimeout(j,350); }
   function onVendor(){ var id=''; try{ id=decodeURIComponent(window.__wdRawId()); }catch(e){} return id==='vendor-'+vslug; }
   function sync(){ if(!onVendor()){ if(sec.classList.contains('mp-open')){ sec.querySelectorAll('.mp-detail').forEach(function(d){ d.hidden=true; }); sec.classList.remove('mp-open'); } setBack(false); return; } paint(openKey()); }
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sec.classList.contains('mp-open')){ go(base); paint(null); top(); } });
