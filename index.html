@@ -1424,7 +1424,8 @@ body:not(.cb-shared) #cerim-builder .cb-gmstats section,body:not(.cb-shared) #ce
 .merchant .mp-pic::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.72))}
 .merchant .mp-pic>h4{position:relative;margin:0;font-family:var(--display);font-weight:400;font-size:24px;color:#fff;line-height:1.15;text-shadow:0 2px 6px #000}
 .merchant .mp-card>.mp-lv{margin:0 20px}
-.merchant .mp-card{display:block;width:100%;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;border:4px solid transparent;border-image:url(img/ui-frame.webp?v=2) 4/4px/0 stretch;background:#050506}
+.merchant .mp-card{position:relative;display:block;width:100%;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;border:0;background:#050506}
+.merchant .mp-card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 100%/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/2px 100% no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 100% 0/2px 100% no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 2px no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 2px no-repeat,url(img/ui-border-v.webp) 0 var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,url(img/ui-border-v.webp) 100% var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat}
 .merchant .mp-card .mp-pic{margin:0;transition:filter .3s;filter:brightness(.85)}
 .merchant .mp-card:hover .mp-pic,.merchant .mp-card:focus-visible .mp-pic{filter:brightness(1.1)}
 .merchant .mp-detail{max-width:620px}
