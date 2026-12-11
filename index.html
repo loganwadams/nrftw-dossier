@@ -8728,6 +8728,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     }
     function renderPicker(cat,q){
       var body=document.getElementById('cbPickerBody');
+      var oldNav=body.querySelector('.cb-pk-nav'), navTop=oldNav?oldNav.scrollTop:0;
       body.innerHTML='';
       loadCards().then(function(){
         var pool=allItems.filter(function(it){ return slotFilter(it,cat)&&it.n!=='Unarmed'; });
@@ -8754,6 +8755,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
           order.forEach(function(g){ tabBtn(g,g,groups[g].length); });
           main=document.createElement('div'); main.className='cb-pk-main';
           lay.appendChild(nav); lay.appendChild(main); body.appendChild(lay);
+          nav.scrollTop=navTop;
         }
         order.forEach(function(g){
           if(tabbed&&pickerTab&&g!==pickerTab) return;
