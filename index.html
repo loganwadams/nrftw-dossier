@@ -2777,6 +2777,14 @@ body.cb-cfg-open,html:has(body.cb-cfg-open){overflow:hidden;overscroll-behavior:
 .cb-picker-body h5{margin:18px 0 8px;font-family:var(--display);font-size:13px;letter-spacing:.06em;color:var(--gold);text-transform:uppercase}
 .cb-picker-body h5:first-child{margin-top:0}
 .cb-picker-body h5 span{font-family:var(--data);font-size:9.5px;letter-spacing:.08em;color:var(--w1,#8b8174);text-transform:none;margin-left:6px}
+.cb-pk-layout{display:flex;gap:18px;align-items:flex-start}
+.cb-pk-nav{flex:none;width:170px;position:sticky;top:0;max-height:470px;overflow-y:auto;display:flex;flex-direction:column;border-right:1px solid var(--edge);padding-right:6px}
+.cb-pk-tab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;gap:8px;padding:8px 10px;font:700 12px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#a9a9a9;border-left:2px solid transparent}
+.cb-pk-tab em{font-style:normal;font-weight:400;color:#6f6f6f}
+.cb-pk-tab:hover,.cb-pk-tab:focus-visible{color:#fff}
+.cb-pk-tab.on{color:#fff;border-left-color:#c8a04a;background:rgba(255,255,255,.04)}
+.cb-pk-main{flex:1;min-width:0}
+@media(max-width:820px){.cb-pk-layout{flex-direction:column;gap:10px}.cb-pk-nav{width:auto;max-height:none;flex-direction:row;overflow-x:auto;overflow-y:hidden;border-right:0;padding:0 0 6px;position:static}.cb-pk-tab{flex:none;border-left:0;border-bottom:2px solid transparent}.cb-pk-tab.on{border-bottom-color:#c8a04a}}
 .cb-picker-empty{font-size:14.5px;color:var(--muted);font-style:italic;padding:10px 0}
 
 @media (max-width:1100px){
@@ -8681,6 +8689,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     loadCards().then(restoreBuild);
 
     var pickerOpenFor=null;
+    var pickerTab='';
     var pickerOpenPanel=null;
     function scrollBackToPanel(){
       // On mobile the picker is a fixed full-screen overlay (see openPicker) that never
@@ -8699,7 +8708,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     var CB_WANTS_AUTOFOCUS=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
     function openPicker(id){
       var meta=slotEls[id]; if(!meta) return;
-      pickerOpenFor=id;
+      pickerOpenFor=id; pickerTab='';
       pickerOpenPanel=meta.el.closest('.cb-panel');
       var picker=document.getElementById('cbPicker');
       document.getElementById('cbPickerTitle').textContent='Choose '+(CAT_META[meta.cat]?CAT_META[meta.cat].title:'Item')+(meta.ord>1?' ('+meta.ord+')':'');
@@ -8734,19 +8743,39 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
           groups[g].push(it);
         });
         order.sort();
+        var tabbed=order.length>1&&order[0]!=='';
+        if(tabbed&&pickerTab&&order.indexOf(pickerTab)<0) pickerTab='';
+        var main=body;
+        if(tabbed){
+          var lay=document.createElement('div'); lay.className='cb-pk-layout';
+          var nav=document.createElement('div'); nav.className='cb-pk-nav'; nav.setAttribute('role','tablist');
+          function tabBtn(key,label,n){
+            var b=document.createElement('button'); b.type='button'; b.className='cb-pk-tab'+(pickerTab===key?' on':''); b.dataset.g=key; b.setAttribute('role','tab');
+            b.innerHTML='<span>'+label+'</span><em>'+n+'</em>'; nav.appendChild(b);
+          }
+          tabBtn('','All',pool.length);
+          order.forEach(function(g){ tabBtn(g,g,groups[g].length); });
+          main=document.createElement('div'); main.className='cb-pk-main';
+          lay.appendChild(nav); lay.appendChild(main); body.appendChild(lay);
+        }
         order.forEach(function(g){
+          if(tabbed&&pickerTab&&g!==pickerTab) return;
           var items=groups[g].sort(function(a,b){ return a.n.localeCompare(b.n); });
-          if(g){ var h5=document.createElement('h5'); h5.innerHTML=g+' <span>'+items.length+'</span>'; body.appendChild(h5); }
+          if(g&&!(tabbed&&pickerTab)){ var h5=document.createElement('h5'); h5.innerHTML=g+' <span>'+items.length+'</span>'; main.appendChild(h5); }
           var grid=document.createElement('div'); grid.className='m-cards';
           items.forEach(function(it){
             var card=document.createElement('span'); card.className='m-card'+(UNIQ_BY_ITEM[it.k]?' m-card-uniq':''); card.tabIndex=0; card.dataset.k=it.k;
             card.innerHTML=icHtml(it.p)+'<span class="m-card-name">'+it.n+'</span><span class="m-card-lv lvd">'+(it.lv||'')+'</span>';
             grid.appendChild(card);
           });
-          body.appendChild(grid);
+          main.appendChild(grid);
         });
       });
     }
+    document.getElementById('cbPickerBody').addEventListener('click',function(e){
+      var t=e.target.closest('.cb-pk-tab'); if(!t||!pickerOpenFor) return;
+      pickerTab=t.dataset.g; renderPicker(slotEls[pickerOpenFor].cat,document.getElementById('cbPickerSearch').value);
+    });
     document.getElementById('cbPickerSearch').addEventListener('input',function(){
       if(!pickerOpenFor) return;
       renderPicker(slotEls[pickerOpenFor].cat,this.value);
