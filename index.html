@@ -510,6 +510,15 @@ body.on-cerim .totop:hover,body.on-cerim .totop:focus-visible{color:#c8a04a}
 #ipMats{min-width:0;grid-column:2;grid-row:1/span 2}
 #ipBody>.rn-under{grid-column:1;min-width:0;max-width:460px;margin-top:14px;font-family:var(--body);font-size:17px;line-height:1.45;color:#e4e0d8;text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.8)}
 #ipBody>.rn-under .rn-more{border:0;margin:0;padding:0}
+#ipDrops{grid-column:1;min-width:0;max-width:460px;font-family:var(--body);color:#e4e0d8;text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.8)}
+#ipDrops:empty{display:none}
+#ipDrops h3{margin:18px 0 6px;padding-left:4px;font-family:var(--body);font-size:17px;font-weight:400;font-variant:small-caps;letter-spacing:.02em;color:#b9b9bb}
+#ipDrops table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.35}
+#ipDrops th{text-align:left;font-weight:400;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8d8d90;padding:4px;border-bottom:1px solid rgba(255,255,255,.14)}
+#ipDrops td{padding:5px 4px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.07)}
+#ipDrops th:last-child,#ipDrops td:last-child{text-align:right;white-space:nowrap}
+#ipDrops td i{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#b9b9bb;border:1px solid rgba(255,255,255,.3);padding:0 4px;margin-left:4px;white-space:nowrap}
+#ipDrops p{margin:8px 0 0;padding-left:4px;font-size:13px;color:#8d8d90}
 #ipBody>.rn-under{display:flex;align-items:baseline;gap:10px}
 #ipBody>.rn-under .rn-ul{flex:none;font-variant:small-caps;color:#b9b9bb;letter-spacing:.02em;padding-left:4px}
 #ipBody>.rn-under .rn-more{flex:1;min-width:0}
@@ -9890,6 +9899,18 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     if(!ids.length) return '';
     return '<div class="ip-srckey"><span class="src-key-label">Where it comes from</span>'+ids.map(function(i){ return '<span class="src-item">'+WDCARD.src(i)+'</span>'; }).join('')+'</div>';
   }
+  // Enemy drops for an item: which enemy drops it, the region where the game data states one, and the
+  // chance, worked out from the game's loot tables (data/drops.json).
+  var dropsLoading=null;
+  function loadDrops(){ if(!dropsLoading) dropsLoading=fetch('data/drops.json').then(function(r){return r.json()}).catch(function(){ return {}; }); return dropsLoading; }
+  function ipDrops(key,body){
+    loadDrops().then(function(D){
+      var box=document.getElementById('ipDrops'); if(!box||document.getElementById('ipBody')!==body) return;
+      var L=D&&D[key]; if(!L||!L.length) return;
+      box.innerHTML='<h3>Dropped by</h3><table><thead><tr><th>Enemy</th><th>Region</th><th>Chance</th></tr></thead><tbody>'+L.map(function(r){
+        return '<tr><td>'+r[0]+(r[3]?' <i>Boss</i>':'')+'</td><td>'+(r[1]||'&ndash;')+'</td><td>'+r[2]+'</td></tr>'; }).join('')+'</tbody></table><p>Chance per kill, calculated from the game&rsquo;s loot tables.</p>';
+    });
+  }
   function ipRender(key){
     var body=document.getElementById('ipBody'); if(!body) return;
     var h2=document.querySelector('#item-page .sect-head h2');
@@ -9911,7 +9932,8 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         document.title=(c.n?c.n+' - ':'')+BASE_TITLE;
         return;
       }
-      body.innerHTML='<div class="tt ip-tt'+wmCls+' r-'+(c.r||'standard')+'"'+wmSty+'><div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div><div class="tt-head">'+ic+'<div><div class="tt-name">'+c.n+'</div><div class="tt-type">'+wdTorso(c.t)+'</div></div>'+((c.lv&&!/^\/item\/trinkets\//.test(key))?'<div class="tt-lv">'+lvFill(c.lv,c.cr)+'<span>'+c.lv+'</span></div>':'<div></div>')+'</div>'+WDCARD.html(c)+'</div><div id="ipMats"></div>';
+      body.innerHTML='<div class="tt ip-tt'+wmCls+' r-'+(c.r||'standard')+'"'+wmSty+'><div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div><div class="tt-head">'+ic+'<div><div class="tt-name">'+c.n+'</div><div class="tt-type">'+wdTorso(c.t)+'</div></div>'+((c.lv&&!/^\/item\/trinkets\//.test(key))?'<div class="tt-lv">'+lvFill(c.lv,c.cr)+'<span>'+c.lv+'</span></div>':'<div></div>')+'</div>'+WDCARD.html(c)+'</div><div id="ipDrops"></div><div id="ipMats"></div>';
+      ipDrops(key,body);
       var hasOwnCraft=(c.s||[]).some(function(b){ return b.k==='craft'; });
       loadCraft().then(function(D){
         var box=document.getElementById('ipMats'); if(!box||document.getElementById('ipBody')!==body) return;
