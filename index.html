@@ -554,6 +554,9 @@ header.masthead form.search{display:none!important}
 .cm-board-av-empty{display:inline-block;background:rgba(var(--gold-rgb),.12);border:1px solid rgba(var(--gold-rgb),.25)}
 .cm-board li a{color:var(--bone);text-decoration:none;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cm-board li a:hover{color:var(--gold)}
+.cm-board li a.cm-board-by{flex:none;display:inline-flex;align-items:center;gap:8px;max-width:45%;color:#8b8174;font-size:12px}
+.cm-board li a.cm-board-by span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-board li a.cm-board-by:hover{color:#c8a04a}
 .cm-board li small{color:#8b8174;font-size:12px;white-space:nowrap}
 .cm-board li b{font-family:var(--data);font-size:11px;color:var(--gold);font-weight:600;white-space:nowrap}
 .cm-board .cm-board-by{color:#8b8174;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
@@ -8252,7 +8255,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
             client().then(function(c){ return c.from('profiles').select('user_id,avatar_url').in('user_id',need); })
               .then(function(r){ (r.data||[]).forEach(function(x){ avatarCache[x.user_id]=x.avatar_url||null; }); renderBoards(); try{ render(); }catch(e){} }).catch(function(){}); }
           var liked=rows.slice().sort(function(a,b){ return (b.likes-a.likes)||((new Date(b.published_at||b.updated_at))-(new Date(a.published_at||a.updated_at))); }).slice(0,5);
-          $('cmTopLiked').innerHTML=liked.map(function(r){ return '<li><a href="#" data-open="'+escH(String(r.id))+'">'+escH(r.name)+'</a><span class="cm-board-by">'+escH(r.author_name||'Anonymous')+'</span><b>\u2665 '+r.likes+'</b></li>'; }).join('');
+          $('cmTopLiked').innerHTML=liked.map(function(r){ return '<li><a href="#" data-open="'+escH(String(r.id))+'">'+escH(r.name)+'</a>'+(function(){ var nm=escH(r.author_name||'Anonymous'); if(!(r.user_id&&r.author_name)) return '<span class="cm-board-by">'+nm+'</span>'; var av=avatarCache[r.user_id], pic=av?'<img class="cm-board-av" src="'+escH(av)+'" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async">':'<span class="cm-board-av cm-board-av-empty"></span>'; return '<a class="cm-board-by" href="/profile/'+encodeURIComponent(r.author_name)+'" data-u="'+nm+'">'+pic+'<span>'+nm+'</span></a>'; })()+'<b>\u2665 '+r.likes+'</b></li>'; }).join('');
           boards.hidden=!!curProfile;
         }
         $('cmBoards').addEventListener('click',function(e){
