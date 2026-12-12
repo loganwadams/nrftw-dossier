@@ -7583,8 +7583,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         function ownBy(){ var uid=window.__cbAcct&&window.__cbAcct.userId&&window.__cbAcct.userId(); var nm=us&&us.querySelector('.cb-sh-name'); if(nm&&uid&&info.user_id&&uid===info.user_id) nm.innerHTML='<em class="cb-sh-own">You created this build.</em>'; var pa=us.querySelector('.cb-sh-av'); if(pa) pa.remove(); us.classList.add('own'); }
         ownBy(); if(window.__cbAcct&&window.__cbAcct.onUser) window.__cbAcct.onUser(function(){ ownBy(); });
         // author's profile photo (if they added one) beside their name
-        if(us&&info.user_id&&window.__cbAcct&&window.__cbAcct.client) window.__cbAcct.client().then(function(c){ return c.from('profiles').select('avatar_url').eq('user_id',info.user_id).maybeSingle(); })
-          .then(function(r){ var u=r&&r.data&&r.data.avatar_url; if(!u||!us.isConnected||us.querySelector('.cb-sh-av')||us.classList.contains('own')) return; var im=document.createElement('img'); im.className='cb-sh-av'; im.alt=''; im.referrerPolicy='no-referrer'; im.src=u; us.insertBefore(im,us.firstChild); us.classList.add('has-av'); }).catch(function(){});
+        if(us&&info.user_id&&window.__cbAcct&&window.__cbAcct.client) window.__cbProfiles('avatar_url',[info.user_id])
+          .then(function(r){ var u=r&&r[0]&&r[0].avatar_url; if(!u||!us.isConnected||us.querySelector('.cb-sh-av')||us.classList.contains('own')) return; var im=document.createElement('img'); im.className='cb-sh-av'; im.alt=''; im.referrerPolicy='no-referrer'; im.src=u; us.insertBefore(im,us.firstChild); us.classList.add('has-av'); }).catch(function(){});
         if(info.description){ var d=document.createElement('p'); d.className='cb-sh-community'; d.textContent='\u201c'+info.description+'\u201d'; var row=hero.querySelector('.cb-sh-titlerow'); if(row) row.insertAdjacentElement('afterend',d); }
         try{ document.title=(info.name||'Shared Cerim Build')+' \u2014 Community Builds \u2014 Wicked Dossier'; }catch(e){}
       });
@@ -7676,6 +7676,15 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     (function cloudSaves(){
       var SB_URL='https://cwwuxeatwevnzizztisy.supabase.co';
       var SB_KEY='sb_publishable_hBo38oGdjwI8Falq0bQYqw_R3lvLyle';
+      /* Reads other people's profile rows (picture, name). Tries a plain public request first so a signed-in session can't change what other people's profiles look like, then falls back to the signed-in client. */
+      window.__cbProfiles=function(cols,ids){
+        ids=(ids||[]).filter(Boolean); if(!ids.length) return Promise.resolve([]);
+        var q='profiles?select='+cols+'&user_id=in.('+ids.map(encodeURIComponent).join(',')+')';
+        return fetch(SB_URL+'/rest/v1/'+q,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}}).then(function(r){ return r.ok?r.json():[]; }).catch(function(){ return []; })
+          .then(function(rows){ if(Array.isArray(rows)&&rows.length) return rows;
+            return window.__cbAcct&&window.__cbAcct.client?window.__cbAcct.client().then(function(c){ return c.from('profiles').select(cols).in('user_id',ids); }).then(function(r){ return (r&&r.data)||[]; }):[]; })
+          .catch(function(){ return []; });
+      };
       var SB_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
       var $=function(i){ return document.getElementById(i); };
       if(!$('cbAcctSave')) return;
@@ -8281,8 +8290,8 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
           // Profile pictures live on the profiles table: fetch the ones we don't have yet, then redraw.
           var need=[]; rows.forEach(function(x){ if(x.user_id&&!(x.user_id in avatarCache)&&need.indexOf(x.user_id)<0) need.push(x.user_id); });
           if(need.length){ need.forEach(function(u){ avatarCache[u]=null; });
-            client().then(function(c){ return c.from('profiles').select('user_id,avatar_url').in('user_id',need); })
-              .then(function(r){ (r.data||[]).forEach(function(x){ avatarCache[x.user_id]=x.avatar_url||null; }); renderBoards(); try{ render(); }catch(e){} }).catch(function(){}); }
+            window.__cbProfiles('user_id,avatar_url',need)
+              .then(function(r){ (r||[]).forEach(function(x){ avatarCache[x.user_id]=x.avatar_url||null; }); renderBoards(); try{ render(); }catch(e){} }).catch(function(){}); }
           var liked=rows.slice().sort(function(a,b){ return (b.likes-a.likes)||((new Date(b.published_at||b.updated_at))-(new Date(a.published_at||a.updated_at))); }).slice(0,5);
           $('cmTopLiked').innerHTML=liked.map(function(r){ return '<li><a href="#" data-open="'+escH(String(r.id))+'">'+escH(r.name)+'</a>'+(function(){ var nm=escH(r.author_name||'Anonymous'); if(!(r.user_id&&r.author_name)) return '<span class="cm-board-by">'+nm+'</span>'; var av=avatarCache[r.user_id], pic=av?'<img class="cm-board-av" src="'+escH(av)+'" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async">':'<span class="cm-board-av cm-board-av-empty"></span>'; return '<a class="cm-board-by" href="/profile/'+encodeURIComponent(r.author_name)+'" data-u="'+nm+'">'+pic+'<span>'+nm+'</span></a>'; })()+'<b>\u2665 '+r.likes+'</b></li>'; }).join('');
           boards.hidden=!!curProfile;
@@ -8540,8 +8549,8 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       function names(ids){
         var need=ids.filter(function(id){ return id&&!profCache[id]; });
         if(!need.length) return Promise.resolve();
-        return client().then(function(c){ return c.from('profiles').select('user_id,display_name,avatar_url').in('user_id',need); })
-          .then(function(r){ (r.data||[]).forEach(function(p){ profCache[p.user_id]={name:p.display_name||'Wanderer',avatar:p.avatar_url||''}; }); })
+        return window.__cbProfiles('user_id,display_name,avatar_url',need)
+          .then(function(r){ (r||[]).forEach(function(p){ profCache[p.user_id]={name:p.display_name||'Wanderer',avatar:p.avatar_url||''}; }); })
           .catch(function(){});
       }
       function who(id){ return profCache[id]||{name:'Wanderer',avatar:''}; }
