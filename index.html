@@ -7464,10 +7464,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         var TITLE={weapon:'Main Hand',offhand:'Off Hand',helm:'Helmet',chest:'Body Armor',legs:'Pants',gloves:'Gloves',ring:'Ring'};
         c.strokeStyle='rgba(200,160,74,.3)'; c.beginPath(); c.moveTo(80,1262); c.lineTo(W-80,1262); c.stroke();
         var half=Math.ceil(list.length/2);
-        list.forEach(function(id,i){ var col=i<half?0:1, row=col?i-half:i, x=80+col*550, y=1312+row*40, item=cards[equipped[id]], m=itemMeta[id]||{}, rr=POSTER_RAR[m.rarity||'standard']||POSTER_RAR.standard;
-          c.textAlign='left'; c.fillStyle='#8e8e90'; c.font='17px Arcon, sans-serif'; c.fillText((TITLE[slotEls[id]&&slotEls[id].cat]||'').toUpperCase(),x,y);
-          c.fillStyle='#ece8e0'; c.font='25px Arcon, sans-serif'; var nm=item.n; while(c.measureText(nm).width>215&&nm.length>4) nm=nm.slice(0,-2); if(nm!==item.n) nm+='…'; c.fillText(nm,x+135,y);
-          c.fillStyle=rr.c; c.font='18px Arcon, sans-serif'; c.textAlign='right'; c.fillText(rr.n+(m.level?' · Lv '+m.level:''),x+520,y); c.textAlign='left'; });
+        list.forEach(function(id,i){ var col=i<half?0:1, row=col?i-half:i, x=80+col*540, y=1312+row*40, item=cards[equipped[id]], m=itemMeta[id]||{}, rr=POSTER_RAR[m.rarity||'standard']||POSTER_RAR.standard;
+          c.fillStyle='#8e8e90'; c.font='19px Arcon, sans-serif'; c.fillText((TITLE[slotEls[id]&&slotEls[id].cat]||'').toUpperCase(),x,y);
+          c.fillStyle='#ece8e0'; c.font='25px Arcon, sans-serif'; var nm=item.n; while(c.measureText(nm).width>250&&nm.length>4) nm=nm.slice(0,-2); if(nm!==item.n) nm+='…'; c.fillText(nm,x+150,y);
+          c.fillStyle=rr.c; c.font='19px Arcon, sans-serif'; c.fillText(rr.n+(m.level?' · Lv '+m.level:''),x+410,y); });
         // stats
         var sy=1312+half*40+30; c.strokeStyle='rgba(200,160,74,.3)'; c.beginPath(); c.moveTo(80,sy-26); c.lineTo(W-80,sy-26); c.stroke();
         var stats=[]; if(cs){ stats=[['Health',cs.health],['Stamina',cs.stamina],['Focus',cs.focus],['Armor',Math.round(cs.armor)],['Fire Res',(cs.res.fire||0)+'%'],['Ice Res',(cs.res.cold||0)+'%'],['Lightning Res',(cs.res.lightning||0)+'%'],['Plague Res',(cs.res.plague||0)+'%'],['Weight',cs.cls?cs.cls.name+' ('+Math.round(cs.ratio*100)+'%)':'']]; }
