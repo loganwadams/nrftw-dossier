@@ -7541,8 +7541,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           var n=0, on=false, busy=false;
           function paint(){ hb.classList.toggle('on',on); hb.setAttribute('aria-pressed',on?'true':'false'); hb.querySelector('span').textContent=n; }
           function load(){ window.__cbLikes.info(cbId).then(function(r){ if(r){ n=r.likes; on=r.liked; paint(); } }); }
-          function ownCheck(u){ var own=!!(u&&info.user_id&&u.id===info.user_id); hb.disabled=own; hb.classList.toggle('cm-like-own',own); hb.title=own?'You can\u2019t like your own build':'Like this build'; }
-          load(); if(window.__cbAcct&&window.__cbAcct.onUser) window.__cbAcct.onUser(function(u){ ownCheck(u); if(u) load(); });
+          function ownCheck(){ var uid=window.__cbAcct&&window.__cbAcct.userId&&window.__cbAcct.userId(); var own=!!(uid&&info.user_id&&uid===info.user_id); hb.disabled=own; hb.classList.toggle('cm-like-own',own); hb.title=own?'You can\u2019t like your own build':'Like this build'; }
+          function nowUser(){ var id=window.__cbAcct&&window.__cbAcct.userId&&window.__cbAcct.userId(); return id?{id:id}:null; }
+          ownCheck(nowUser());
+          load(); if(window.__cbAcct&&window.__cbAcct.onUser) window.__cbAcct.onUser(function(u){ ownCheck(u||nowUser()); if(u) load(); });
           hb.addEventListener('click',function(){ if(busy||hb.disabled) return; busy=true;
             window.__cbLikes.toggle(cbId,on,function(ok){ busy=false; if(ok){ if(on){ on=false; n=Math.max(0,n-1); } else { on=true; n++; } paint(); } });
           });
