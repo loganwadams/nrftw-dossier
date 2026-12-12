@@ -979,6 +979,9 @@ body::before{background:radial-gradient(90% 70% at 50% 40%,#0c0c0c 0%,#080808 55
 .cm-card .cm-back{transform:perspective(1400px) rotateY(180deg);visibility:hidden}
 .cm-card:hover .cm-front,.cm-card:focus-visible .cm-front,.cm-card:focus-within .cm-front{transform:perspective(1400px) rotateY(-180deg);visibility:hidden}
 .cm-card:hover .cm-back,.cm-card:focus-visible .cm-back,.cm-card:focus-within .cm-back{transform:perspective(1400px) rotateY(0deg);visibility:visible}
+/* cards no longer flip to the grade breakdown */
+.cm-card:hover .cm-front,.cm-card:focus-visible .cm-front,.cm-card:focus-within .cm-front{transform:perspective(1400px) rotateY(0deg)!important;visibility:visible!important}
+.cm-card:hover .cm-back,.cm-card:focus-visible .cm-back,.cm-card:focus-within .cm-back{transform:perspective(1400px) rotateY(180deg)!important;visibility:hidden!important}
 .cm-fog{position:absolute;left:-10%;right:-10%;bottom:-8%;height:52%;background:url(img/card-fog.webp) center bottom/cover;opacity:.32;mix-blend-mode:screen;z-index:2;pointer-events:none;animation:cmDrift 16s ease-in-out infinite alternate;transition:opacity .8s}
 .cm-ember{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.55;transition:opacity .9s;background:radial-gradient(70% 45% at 50% 100%,rgba(230,120,40,.42),rgba(160,60,20,.16) 55%,transparent 80%)}
 .cm-card:hover .cm-ember,.cm-card:focus-within .cm-ember{opacity:1}
