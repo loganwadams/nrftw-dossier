@@ -9619,7 +9619,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     // an Archive category (Quick Items, Runes, Weapons...) is a view of the item database but belongs to the Archive: /archive/<id>
     if(group==='vend' && id && /^vendor-/.test(id)) return '/vendors/'+id.slice(7);
     if(id&&window.__rcSlugs[id]) return '/crafting-recipes/'+window.__rcSlugs[id];
-    var ce=id&&document.getElementById(id); if(ce&&ce.classList&&ce.classList.contains('m-cat-head')) return '/archive/'+(/^pool-(weapons|armor|rings|quivers|shields|armor-sets|throwable-items)$/.test(id)?'armory/':'')+(id==='pool-gems'?'infusions':id.replace(/^pool-/,''));
+    var ce=id&&document.getElementById(id); if(ce&&ce.classList&&ce.classList.contains('m-cat-head')) return '/archive/'+(/^pool-(weapons|armor|rings|quivers|shields|armor-sets|throwable-items)$/.test(id)?'armory/':'')+(id==='pool-gems'?'gems':id.replace(/^pool-/,''));
     if(group in CLEAN_PATHS){
       var base=CLEAN_PATHS[group];
       return (id && id!==GROUP_FIRST_CHAP[group] && id!==GROUP_FIRST_TGT[group]) ? (base+(group==='archive'?'/':'#')+id) : base;
