@@ -7672,6 +7672,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         user=u; if(changed) myProfile=null;
         $('cbAcctIn2').hidden=!u; $('cbAcctHint').hidden=!!u;
         notify();
+        try{ var mbS=document.getElementById('my-builds'); if(changed&&mbS&&mbS.classList.contains('pg-on')) listBuilds(); }catch(e){}
         // First sign-in: every account registers a username before it can do anything public.
         if(u&&changed) loadMyProfile().then(function(p){
           if(p&&p.display_name){ notify(); var av=avatarOf(u); if(av&&p.avatar_url!==av&&!isCustomAv(p.avatar_url)) client().then(function(c){ return c.from('profiles').update({avatar_url:av}).eq('user_id',u.id); }).catch(function(){}); return; }
