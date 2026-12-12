@@ -1055,6 +1055,7 @@ body::before{background:radial-gradient(90% 70% at 50% 40%,#0c0c0c 0%,#080808 55
 .cb-sh-hero #cbSharedSave.is-on svg{fill:currentColor;color:#ffd56b}
 .cb-bm-msg{position:absolute;top:12px;right:76px;z-index:4;opacity:0;pointer-events:none;transform:translateX(6px);transition:opacity .2s,transform .2s;white-space:nowrap;font:600 11px var(--data);letter-spacing:.2em;text-transform:uppercase;color:#ffd56b;text-shadow:0 1px 3px #000}
 .cb-sh-hero .cb-shared-btns{display:flex;justify-content:flex-end;align-items:center;gap:6px!important;margin-top:4px}
+.cb-sh-hero .cb-sh-like:disabled{cursor:default;opacity:.45;pointer-events:none}
 .cb-sh-hero .cb-sh-like{display:inline-flex;align-items:center;gap:7px;font:600 15px var(--data)!important;letter-spacing:.04em}
 .cb-sh-hero .cb-sh-like svg{width:26px;height:26px;fill:transparent;stroke:currentColor;stroke-width:1.8;transition:fill .18s,color .18s}
 .cb-sh-hero .cb-sh-like:hover svg,.cb-sh-hero .cb-sh-like.on svg{fill:#e5604f;color:#e5604f}
@@ -7529,8 +7530,9 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           var n=0, on=false, busy=false;
           function paint(){ hb.classList.toggle('on',on); hb.setAttribute('aria-pressed',on?'true':'false'); hb.querySelector('span').textContent=n; }
           function load(){ window.__cbLikes.info(cbId).then(function(r){ if(r){ n=r.likes; on=r.liked; paint(); } }); }
-          load(); if(window.__cbAcct&&window.__cbAcct.onUser) window.__cbAcct.onUser(function(u){ if(u) load(); });
-          hb.addEventListener('click',function(){ if(busy) return; busy=true;
+          function ownCheck(u){ var own=!!(u&&info.user_id&&u.id===info.user_id); hb.disabled=own; hb.classList.toggle('cm-like-own',own); hb.title=own?'You can\u2019t like your own build':'Like this build'; }
+          load(); if(window.__cbAcct&&window.__cbAcct.onUser) window.__cbAcct.onUser(function(u){ ownCheck(u); if(u) load(); });
+          hb.addEventListener('click',function(){ if(busy||hb.disabled) return; busy=true;
             window.__cbLikes.toggle(cbId,on,function(ok){ busy=false; if(ok){ if(on){ on=false; n=Math.max(0,n-1); } else { on=true; n++; } paint(); } });
           });
         })();
