@@ -11045,14 +11045,18 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
 /* Dividers on shared builds: each line shows a random slice of the game's underline sprite, sometimes flipped, so they don't all look identical */
 (function(){
   var SEL='#cbShTop>.cb-panel h3,#cbShTop #cbProfileBars .attr,#cbShTop .cb-sh-attr,.cb-sh-head,.cm-board li,.cm-foot-row,.cm-back-head,.cm-card,.cm-board,#cbReport .panel,#cbReport .cb-grade,.cb-dmg-table thead tr,.cb-dmg-notes,.cb-report-head,#cerim-builder .cb-panel,#cerim-builder .cb-picker,#cerim-builder .cb-panel h3,#cerim-builder .cb-attr-row,.ar-card:not(.vd-card),.md-gal a,table.m-recipes,#cmPfEdit,#epSave,#epView,#cbShTop>.cb-sh-hero,#cbShTop>.cb-panel',busy=0;
+  var CACHE={};
   function r(a,b){return a+Math.random()*(b-a)}
   function seed(){ busy=0;
     document.querySelectorAll(SEL).forEach(function(e){
       if(e.__ul) return; e.__ul=1;
-      e.style.setProperty('--ul-s',Math.round(r(100,230))+'%');
-      e.style.setProperty('--ul-x',Math.round(r(0,100))+'%');
-      e.style.setProperty('--ul-f',Math.random()<.5?-1:1);
-      e.style.setProperty('--ul-o',r(.3,.55).toFixed(2));
+      // A build card keeps the same look when it is redrawn (e.g. after a like): remember each card's values by build id.
+      var host=e.closest&&e.closest('[data-id]'), key=host?(host.getAttribute('data-id')+'|'+(e===host?'card':String(e.className).split(' ')[0])):null, v=key&&CACHE[key];
+      if(!v){ v={s:Math.round(r(100,230))+'%',x:Math.round(r(0,100))+'%',f:Math.random()<.5?-1:1,o:r(.3,.55).toFixed(2)}; if(key) CACHE[key]=v; }
+      e.style.setProperty('--ul-s',v.s);
+      e.style.setProperty('--ul-x',v.x);
+      e.style.setProperty('--ul-f',v.f);
+      e.style.setProperty('--ul-o',v.o);
     });
   }
   new MutationObserver(function(){ if(!busy){ busy=1; requestAnimationFrame(seed); } }).observe(document.documentElement,{childList:true,subtree:true});
