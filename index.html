@@ -614,6 +614,7 @@ header.masthead form.search{display:none!important}
 .cm-by a{color:var(--bone);text-decoration:none;border-bottom:1px solid rgba(var(--gold-rgb),.35)}
 .cm-by a:hover{color:var(--gold);border-bottom-color:var(--gold)}
 .cm-by a,.cm-by a:hover,.cm-who a,.cm-who a:hover{border-bottom:0!important;text-decoration:none!important;background-image:none!important;box-shadow:none!important}
+.cm-own,.cb-sh-own{font-style:italic}
 .cm-who-av,.cb-sh-av{transition:border-color .15s}
 .cm-who a,.cb-sh-user a,a[href^="/profile/"],a[data-u]{transition:color .15s}
 .cm-who:has(a[data-u]):hover a,.cm-by a:hover,.cb-sh-user:hover a,.cb-sh-user a:hover,a[href^="/profile/"]:hover,a[data-u]:hover{color:#c8a04a!important}
@@ -7547,7 +7548,9 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         if(ti) ti.textContent=info.name||ti.textContent;
         var by=escH(info.author_name||'Anonymous'); if(info.user_id&&info.author_name) by='<a href="/profile/'+encodeURIComponent(info.author_name)+'">'+by+'</a>';
         if(su) su.innerHTML='by '+by+' &middot; Level '+lvl+' &middot; view only';
-        var us=hero.querySelector('.cb-sh-user'); if(us) us.innerHTML=by;
+        var us=hero.querySelector('.cb-sh-user'); if(us) us.innerHTML='<span class="cb-sh-name">'+by+'</span>';
+        function ownBy(){ var uid=window.__cbAcct&&window.__cbAcct.userId&&window.__cbAcct.userId(); var nm=us&&us.querySelector('.cb-sh-name'); if(nm&&uid&&info.user_id&&uid===info.user_id) nm.innerHTML='<em class="cb-sh-own">You created this build.</em>'; }
+        ownBy(); if(window.__cbAcct&&window.__cbAcct.onUser) window.__cbAcct.onUser(function(){ ownBy(); });
         // author's profile photo (if they added one) beside their name
         if(us&&info.user_id&&window.__cbAcct&&window.__cbAcct.client) window.__cbAcct.client().then(function(c){ return c.from('profiles').select('avatar_url').eq('user_id',info.user_id).maybeSingle(); })
           .then(function(r){ var u=r&&r.data&&r.data.avatar_url; if(!u||!us.isConnected||us.querySelector('.cb-sh-av')) return; var im=document.createElement('img'); im.className='cb-sh-av'; im.alt=''; im.referrerPolicy='no-referrer'; im.src=u; us.insertBefore(im,us.firstChild); us.classList.add('has-av'); }).catch(function(){});
@@ -8302,7 +8305,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
             }).join('')+'</span></div>';
           }).join('')+'</div>';
         }
-        function footHtml(r){ return '<div class="cm-foot-row"><span class="cm-who">'+(function(){ var av=r.user_id&&avatarCache[r.user_id], nm=r.author_name||'Anonymous'; return (av?'<img class="cm-who-av" src="'+escH(av)+'" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async">':'<span class="cm-who-av cm-who-ini">'+escH(nm.charAt(0).toUpperCase())+'</span>')+'<span class="cm-who-t"><span class="cm-by">by <b>'+authorHtml(r)+'</b></span><span class="cm-date">'+escH(fmtDate(r.published_at||r.updated_at))+'</span></span>'; })()+'</span></div>'; }
+        function footHtml(r){ return '<div class="cm-foot-row"><span class="cm-who">'+(function(){ var av=r.user_id&&avatarCache[r.user_id], nm=r.author_name||'Anonymous'; return (av?'<img class="cm-who-av" src="'+escH(av)+'" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async">':'<span class="cm-who-av cm-who-ini">'+escH(nm.charAt(0).toUpperCase())+'</span>')+'<span class="cm-who-t"><span class="cm-by">'+((user&&r.user_id&&r.user_id===user.id)?'<em class="cm-own">You created this build.</em>':'by <b>'+authorHtml(r)+'</b>')+'</span><span class="cm-date">'+escH(fmtDate(r.published_at||r.updated_at))+'</span></span>'; })()+'</span></div>'; }
         function actsHtml(r){ var own=!!(user&&r.user_id&&r.user_id===user.id); return '<div class="cm-actbar">'+
                 '<button type="button" class="cm-like'+(liked[r.id]?' on':'')+(own?' cm-like-own':'')+'"'+(own?' disabled':'')+' data-a="like" aria-pressed="'+(liked[r.id]?'true':'false')+'" title="'+(own?'You can&rsquo;t like your own build':'Like this build')+'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>'+r.likes+'</span></button></div>'; }
         function norm(t){ return (t||'').toLowerCase(); }
