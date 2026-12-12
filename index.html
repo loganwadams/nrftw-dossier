@@ -7085,7 +7085,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var focus=etot?emax/etot:1;
       out.push({id:'syn',label:'Synergy',w:.07,score:clamp(10*focus),why:ek.length>1?'Gear mixes '+ek.length+' elements, so each element’s bonuses only reach part of your damage.':(ek.length?'Everything leans one element.':'Physical build, no mixed elements.')});
       // 8. Rarity and item level
-      var rareN=0,lvSum=0; det.forEach(function(id){ var m=itemMeta[id]; var rv={standard:0,magical:.6,plagued:.8,unique:1}[m.rarity]; rareN+=(rv==null?.6:rv); lvSum+=Math.min(16,m.level||1)/16; });
+      var rareN=0,lvSum=0; det.forEach(function(id){ var m=itemMeta[id]; var rv={standard:0,magical:.6,plagued:.8,unique:1}[m.rarity]; if(rv==null) rv=.6; var best=(UNIQ_BY_ITEM[equipped[id]]||m.rarity==='unique')?1:.8; rareN+=Math.min(1,rv/best);   // only a true Unique item can be Unique, so any other item is graded against Plagued as its best rarity lvSum+=Math.min(16,m.level||1)/16; });
       var q=det.length?(5*rareN/det.length+5*lvSum/det.length):0;
       var qw=[]; if(det.length){ var com=det.filter(function(id){ return itemMeta[id].rarity==='standard'; }).length; if(com) qw.push(com+' Common item'+(com>1?'s':'')); var low=det.filter(function(id){ return (itemMeta[id].level||1)<16; }).length; if(low) qw.push(low+' item'+(low>1?'s':'')+' below level 16'); }
       out.push({id:'qual',label:'Rarity & Level',w:.08,score:clamp(q),why:qw.length?qw.join(', ')+'.':(det.length?'Top rarity and max level throughout.':'No gear yet.')});
