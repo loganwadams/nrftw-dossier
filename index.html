@@ -4187,6 +4187,8 @@ body.cb-shared #cbShTop .cb-sh-pt .m-ic{position:absolute;left:50%;top:44%;trans
 body.cb-shared #cbShTop .cb-sh-pt b{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);z-index:2;font:400 26px/1 var(--display);color:#f1ede2;text-shadow:0 1px 3px #000}
 body.cb-shared #cbShTop .cb-sh-user{font:400 15px/1.3 "Marcellus",var(--display);letter-spacing:.02em;color:#b9b5a6;margin-top:4px}
 body.cb-shared #cbShTop .cb-sh-user a{color:inherit;text-decoration:none}
+body.cb-shared #cbShTop .cb-sh-user.has-av{display:flex;align-items:center;gap:10px}
+body.cb-shared #cbShTop .cb-sh-av{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;border:1px solid rgba(var(--gold-rgb),.35)}
 body.cb-shared #cbShTop .cb-sh-user a:hover{text-decoration:underline}
 body.cb-shared #cbShTop .cb-sh-titlerow .cb-sh-title{font-size:22px!important;color:#f1ede2!important;margin:0}
 body.cb-shared #cbShTop .cb-sh-titlerow .cb-sh-sub{display:none}
@@ -7539,6 +7541,9 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         var by=escH(info.author_name||'Anonymous'); if(info.user_id&&info.author_name) by='<a href="/profile/'+encodeURIComponent(info.author_name)+'">'+by+'</a>';
         if(su) su.innerHTML='by '+by+' &middot; Level '+lvl+' &middot; view only';
         var us=hero.querySelector('.cb-sh-user'); if(us) us.innerHTML=by;
+        // author's profile photo (if they added one) beside their name
+        if(us&&info.user_id&&window.__cbAcct&&window.__cbAcct.client) window.__cbAcct.client().then(function(c){ return c.from('profiles').select('avatar_url').eq('user_id',info.user_id).maybeSingle(); })
+          .then(function(r){ var u=r&&r.data&&r.data.avatar_url; if(!u||!us.isConnected||us.querySelector('.cb-sh-av')) return; var im=document.createElement('img'); im.className='cb-sh-av'; im.alt=''; im.referrerPolicy='no-referrer'; im.src=u; us.insertBefore(im,us.firstChild); us.classList.add('has-av'); }).catch(function(){});
         if(info.description){ var d=document.createElement('p'); d.className='cb-sh-community'; d.textContent='\u201c'+info.description+'\u201d'; var row=hero.querySelector('.cb-sh-titlerow'); if(row) row.insertAdjacentElement('afterend',d); }
         try{ document.title=(info.name||'Shared Cerim Build')+' \u2014 Community Builds \u2014 Wicked Dossier'; }catch(e){}
       });
