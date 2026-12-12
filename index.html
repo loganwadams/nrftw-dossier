@@ -4487,7 +4487,7 @@ body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
 <!-- GEN:infusions -->
   <section id="infusions">
     <a class="sect-back" href="#archive">← Archive</a>
-    <div class="sect-head"><h2>Infusions</h2></div>
+    <div class="sect-head"><h2>Gems</h2></div>
     <div class="cols2" style="margin-bottom:30px" data-m="intro:infusions">
       <div>
         <p>Infusions are the gems. Every one of them socketed into a weapon, a shield or a piece of armor, and what it does depends on where it sits: the same stone reads differently on a blade than on a helmet. There are forty-two in the live game, in twenty-one families of two tiers each &mdash; the chipped, tiny and small stones are tier one, the mottled and medium stones tier two. </p>
@@ -9693,7 +9693,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     // to save room on the bar. Both targets stay ordinary same-page hash links, same as every
     // other dropdown item, so the existing hashchange/route() handling picks them up unchanged.
     gear:function(){ var ul=document.createElement('ul'); ul.className='toc-drop';
-      [['recipes','Crafting Recipes'],['infusions','Infusions'],['enchantments','Enchantments']].forEach(function(pair){
+      [['recipes','Crafting Recipes'],['infusions','Gems'],['enchantments','Enchantments']].forEach(function(pair){
         var li=document.createElement('li'); var row=document.createElement('div'); row.className='toc-drop-row';
         var a=document.createElement('a'); a.href='#'+pair[0]; a.textContent=pair[1];
         navLink(a,pair[0]);
@@ -10877,7 +10877,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     'pool-ingredients':{t:'Ingredients & Food',ids:['pool-ingredients'],back:['archive','Archive']},
     'pool-crafting-materials':{t:'Crafting Materials',ids:['pool-crafting-materials','pool-refined-resources','pool-components','pool-fuels'],back:['archive','Archive']},
     'pool-refined-resources':{t:'Crafting Materials',ids:['pool-crafting-materials','pool-refined-resources','pool-components','pool-fuels'],back:['archive','Archive']},
-    'pool-gems':{t:'Infusions',ids:['pool-gems'],back:['archive','Archive']},
+    'pool-gems':{t:'Gems',ids:['pool-gems'],back:['archive','Archive']},
     'pool-embers':{t:'Embers',ids:['pool-embers'],back:['archive','Archive']},
     'pool-structures':{t:'Structures',ids:['pool-structures'],back:['archive','Archive']},
     'pool-readables':{t:'Readables',ids:['pool-readables'],back:['archive','Archive']},
@@ -10900,7 +10900,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     'Runes':[['fire','Fire runes'],['lightning','Lightning runes'],['plague','Plague runes'],['whirl','Whirl attacks'],['dash','Dash runes'],['heal','Healing']],
     'Ingredients & Food':[['soup','Soups'],['fish','Fish dishes'],['meat','Meat'],['herb','Herbs'],['pie','Pies']],
     'Crafting Materials':[['ingot','Refined ingots'],['skull','Skulls'],['claw','Claws'],['planks','Planks'],['sap','Fuel saps']],
-    'Infusions':[['chipped','Chipped gems'],['mottled','Mottled gems'],['ruby','Rubies'],['shield emblem','Shield emblems']],
+    'Gems':[['chipped','Chipped gems'],['mottled','Mottled gems'],['ruby','Rubies'],['shield emblem','Shield emblems']],
     'Structures':[['table','Crafting tables'],['anvil','Anvils'],['stove','Stoves'],['bed','Beds'],['chair','Chairs'],['vase','Vases']],
     'Readables':[['scroll','Scrolls'],['codex','Codexes'],['chronicle','Chronicles'],['tablet','Tablets']],
     'Quick Items':[['vial','Vials'],['potion','Potions'],['oil','Weapon oils'],['repair','Repair powders'],['large','Large sizes']]
