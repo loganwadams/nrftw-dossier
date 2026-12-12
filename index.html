@@ -7957,7 +7957,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         if(!mbPage){ mbPage=null; }
         if(mbPage){ modal.hidden=true; var sec0=$('my-builds'); if(sec0&&!sec0.classList.contains('pg-on')&&window.__pgGoto) window.__pgGoto('my-builds'); mbPage.innerHTML='<p>Loading…</p>'; }
         else openModal('My builds','<p>Loading…</p>');
-        client().then(function(c){ return c.from('builds').select('id,name,code,updated_at,is_public,description,author_name,published_at').order('updated_at',{ascending:false}); })
+        client().then(function(c){ if(!user) return {data:[]}; return c.from('builds').select('id,name,code,updated_at,is_public,description,author_name,published_at').eq('user_id',user.id).order('updated_at',{ascending:false}); })
           .then(function(r){ if(r.error) throw r.error; var d=r.data||[]; if(mbPage&&window.__cmCardsReady){ return Promise.resolve(window.__cmCardsReady()).catch(function(){}).then(function(){ paint(d); }); } paint(d); })
           .catch(function(e){ (mbPage||mB).innerHTML='<p>'+escH(cleanErr(e))+'</p>'; });
       }
