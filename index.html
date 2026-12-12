@@ -880,7 +880,7 @@ body .pgbar button.pg-cerim[aria-current="page"]{font-weight:600!important}
 body .pgbar-right .nav-acct>button,body .pgbar-right .nav-provs>button.nav-connect,body .pgbar-right .nav-provs,body .pgbar-right .pgbar-search,body.on-cerim .pgbar-right .nav-acct>button,body.on-cerim .pgbar-right .nav-provs>button.nav-connect,body.on-cerim .pgbar-right .pgbar-search,body .pgbar-right .nav-acct,body .pgbar-right .nav-acct *{color:#fff!important}
 body .pgbar-search::before,body.on-cerim .pgbar-search::before{color:#fff!important}
 /* Community Builds: portrait trading-card shape (5:7); hover flips the card to the grade graph on its back */
-#cmList,#cmPfList{grid-template-columns:repeat(auto-fill,minmax(250px,300px))!important;gap:22px!important;justify-content:start}
+#cmList,#cmPfList,#cmPfLiked{grid-template-columns:repeat(auto-fill,minmax(250px,300px))!important;gap:22px!important;justify-content:start}
 .cm-card{position:relative;aspect-ratio:5/7;display:block!important;padding:0!important;border:0!important;border-radius:0!important;overflow:visible;perspective:1400px;background:none!important;box-shadow:none!important;transition:transform .3s!important}
 .cm-card:hover{transform:translateY(-6px)!important;box-shadow:none!important}
 .cm-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.35,.1,.2,1)}
@@ -1369,6 +1369,9 @@ body:not(.cb-shared) #cerim-builder .cb-gmstats section,body:not(.cb-shared) #ce
 #my-builds .mb-card .cb-bl-act .danger:hover,#my-builds .mb-card .cb-bl-act .danger:hover .mb-lab{color:#fff}
 @media (hover:none){#my-builds .mb-card .cb-bl-act{opacity:1;background:linear-gradient(transparent 55%,rgba(0,0,0,.9))}}
 #cmPfList .mb-card .cm-card{cursor:pointer}
+.cm-pf-liked{margin-top:48px}
+.cm-pf-sub{font-family:var(--display);font-size:26px;font-weight:400;color:#fff;margin:0 0 6px}
+.cm-pf-liked .cm-pf-empty{color:#9a9a9c;margin:6px 0 0}
 #cmPfList .mb-toggle{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;cursor:default;color:#9a9a9c;font-family:var(--data);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
 #cmPfList .mb-card .cb-bl-act .mb-toggle{margin-left:auto!important;padding:4px 0!important}
 #cmPfList .mb-sw{position:relative;width:38px;height:20px;border:2px solid #8e8e90;box-sizing:border-box;border-radius:11px;transition:background .15s,border-color .15s}
@@ -4744,6 +4747,7 @@ body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
     <div id="cmProfile" class="cm-profile" hidden>
       <div class="cm-pf-head"><div class="cm-pf-name" id="cmPfName">&hellip;</div><div class="cm-pf-bio" id="cmPfBio"></div><div class="cm-pf-count" id="cmPfCount"></div></div>
       <div id="cmPfList" class="cm-grid"></div>
+      <div id="cmPfLikedWrap" class="cm-pf-liked" hidden><h3 class="cm-pf-sub">Liked builds</h3><div id="cmPfLiked" class="cm-grid"></div></div>
     </div>
   </section>
 <!-- /COMMUNITY BUILDS -->
@@ -7672,7 +7676,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         user=u; if(changed) myProfile=null;
         $('cbAcctIn2').hidden=!u; $('cbAcctHint').hidden=!!u;
         notify();
-        try{ var mbS=document.getElementById('my-builds'); if(changed&&mbS&&mbS.classList.contains('pg-on')) listBuilds(); }catch(e){}
+        try{ var mbS=document.getElementById('my-builds'); if(changed&&mbS&&mbS.classList.contains('pg-on')) listBuilds(); }catch(e){} try{ if(changed&&window.__cmUserChanged) window.__cmUserChanged(); }catch(e){}
         // First sign-in: every account registers a username before it can do anything public.
         if(u&&changed) loadMyProfile().then(function(p){
           if(p&&p.display_name){ notify(); var av=avatarOf(u); if(av&&p.avatar_url!==av&&!isCustomAv(p.avatar_url)) client().then(function(c){ return c.from('profiles').update({avatar_url:av}).eq('user_id',u.id); }).catch(function(){}); return; }
@@ -8220,7 +8224,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         var sec=$('community-builds'), list=$('cmList'); if(!sec||!list) return;
         var rows=null, liked={}, loadedFor=null, loading=false;
         var qEl=$('cmQ'), sortEl=$('cmSort'), metaEl=$('cmMeta');
-        var pf=$('cmProfile'), pfList=$('cmPfList'), pfName=$('cmPfName'), pfBio=$('cmPfBio'), pfCount=$('cmPfCount'), secH2=sec.querySelector('.sect-head h2');
+        var pf=$('cmProfile'), pfList=$('cmPfList'), pfLiked=$('cmPfLiked'), pfLikedWrap=$('cmPfLikedWrap'), pfName=$('cmPfName'), pfBio=$('cmPfBio'), pfCount=$('cmPfCount'), secH2=sec.querySelector('.sect-head h2');
         function setHeading(t){ if(secH2) secH2.textContent=t; }
         var listParts=[sec.querySelector('.standfirst'),sec.querySelector('.cm-tools'),metaEl,list,sec.querySelector('.cm-foot'),$('cmBoards')];
         // Top 5 contributors (public builds per author) and top 5 most-liked builds, from the same rows.
@@ -8344,6 +8348,14 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
               '<button type="button" role="switch" aria-checked="'+(pub?'true':'false')+'" data-a="'+(pub?'unpub':'pub')+'" data-pid="'+escH(String(r.id))+'" class="mb-toggle'+(pub?' on':'')+'" title="'+(pub?'Listed on Community Builds - click to unpublish':'Not listed - click to publish to Community Builds')+'"><span class="mb-sw"><i></i></span><span class="mb-sw-l">Public</span></button>'+
               '</div></div>';
           }:cardHtml).join(''):'';
+          // Own profile only: the public builds this user has liked (likes are private to everyone else).
+          if(pfLikedWrap){
+            pfLikedWrap.hidden=!isOwner;
+            if(isOwner){
+              var lk=(rows||[]).filter(function(r){ return liked[r.id]; });
+              pfLiked.innerHTML=lk.length?lk.map(cardHtml).join(''):'<p class="cm-pf-empty">You haven&rsquo;t liked any builds yet.</p>';
+            }
+          }
           if(!pfName.dataset.set){ var n=mine.length&&mine[0].author_name; if(n) pfName.textContent=n; }
           setHeading(pfName.textContent==='\u2026'?'Profile':pfName.textContent);
         }
@@ -8390,6 +8402,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
             .catch(function(e){ list.innerHTML='<p class="cm-empty">Couldn&rsquo;t load the community builds. '+escH(cleanErr(e))+'</p>'; })
             .then(function(){ loading=false; });
         }
+        window.__cmUserChanged=function(){ if(!rows) return; loadLiked().then(function(){ render(); if(curProfile) renderProfileList(); }); };
         window.__cmRefresh=function(){ rows=null; if(sec.classList.contains('pg-on')) load(true); };
         window.__cmCardHtml=function(r){ r.likes=+r.likes||0; return cardHtml(r); };
         window.__cmCardsReady=function(){ return loadCards(); };
@@ -8441,7 +8454,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
             if(r.user_id&&r.user_id===user.id) return;
             var on=!!liked[r.id];
             client().then(function(c){ return on?c.from('build_likes').delete().eq('build_id',r.id).eq('user_id',user.id):c.from('build_likes').insert({build_id:r.id,user_id:user.id}); })
-              .then(function(x){ if(x.error) throw x.error; if(on){ delete liked[r.id]; r.likes=Math.max(0,r.likes-1); } else { liked[r.id]=1; r.likes++; } render(); renderBoards(); })
+              .then(function(x){ if(x.error) throw x.error; if(on){ delete liked[r.id]; r.likes=Math.max(0,r.likes-1); } else { liked[r.id]=1; r.likes++; } render(); renderBoards(); if(curProfile) renderProfileList(); })
               .catch(function(err){ openModal('Like',"<p>Couldn't save that. "+escH(cleanErr(err))+'</p>'); });
           } else if(b.dataset.a==='report'){
             openModal('Report \u201c'+r.name+'\u201d','<p>Tell us what&rsquo;s wrong with this build listing (an offensive name or description, say). Reports go only to the site owner.</p><label class="cb-pub-l">Reason<input type="text" id="cmRepReason" maxlength="200" placeholder="What is the problem?"></label><button type="button" class="cb-mbtn" id="cmRepGo">Send report</button><div class="cb-mmsg" role="status"></div>');
@@ -8460,9 +8473,9 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
           var n=this.dataset.name||''; var tag=document.getElementById('cmPfDname'); if(!tag){ tag=document.createElement('span'); tag.id='cmPfDname'; tag.className='cm-pf-dname'; this.parentNode.insertAdjacentElement('afterend',tag); }
           tag.textContent=n; tag.hidden=false; try{ if(navigator.clipboard) navigator.clipboard.writeText(n); }catch(x){}
         });
-        list.addEventListener('click',onListClick); pfList.addEventListener('click',onListClick);
+        list.addEventListener('click',onListClick); pfList.addEventListener('click',onListClick); if(pfLiked) pfLiked.addEventListener('click',onListClick);
         function onListKey(e){ if(e.key!=='Enter') return; var card=e.target.closest('.cm-card'); if(card&&e.target===card) card.click(); }
-        list.addEventListener('keydown',onListKey); pfList.addEventListener('keydown',onListKey);
+        list.addEventListener('keydown',onListKey); pfList.addEventListener('keydown',onListKey); if(pfLiked) pfLiked.addEventListener('keydown',onListKey);
 
         // Load when the page is shown (the router toggles .pg-on on the section), and again if the
         // signed-in user changes so the like states are theirs.
