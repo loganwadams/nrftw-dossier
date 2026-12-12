@@ -11153,8 +11153,11 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     var t=null;
     if(document.body.classList.contains('on-home')) t=document.querySelector('.hero-kicker');
     else{ var hs=document.querySelectorAll('.pg-on h2,[data-page].pg-on .sect-head h2'); for(var i=0;i<hs.length;i++){ if(hs[i].getClientRects().length){ t=hs[i]; break; } } }
-    if(!t) return;
-    var d=Math.round(t.getBoundingClientRect().left-l.getBoundingClientRect().left);
+    var tl=null;
+    if(t) tl=t.getBoundingClientRect().left;
+    else{ var w=document.querySelector('.wrap'); if(w) tl=w.getBoundingClientRect().left+(parseFloat(getComputedStyle(w).paddingLeft)||0); }
+    if(tl==null) return;
+    var d=Math.round(tl-l.getBoundingClientRect().left);
     if(Math.abs(d)>0&&Math.abs(d)<400) l.style.setProperty('margin-left',d+'px','important');
   }
   var q=0; function soon(){ clearTimeout(q); q=setTimeout(align,60); setTimeout(align,500); }
