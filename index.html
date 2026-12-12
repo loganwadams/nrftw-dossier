@@ -7371,6 +7371,13 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       if(reportBox) reportBox.hidden=true;
     }
     document.getElementById('cbResetBuild').addEventListener('click', function(){ if(window.siteConfirm){ window.siteConfirm('Reset build?','Are you sure you want to reset your build? This clears your class, level, attributes and gear.','Reset').then(function(y){ if(y) resetBuild(); }); } else resetBuild(); });
+    // Each icon in the sheet sits a little differently inside its cell; data/icon-offsets.json holds how far to
+    // nudge each one so the visible art is centred in its square (measured from the sheet's own pixels).
+    // The icon is drawn 1.2x in the slot, so the nudge is scaled to match.
+    var ICON_OFF=null;
+    function iconShift(item){ var o=ICON_OFF&&item&&item.p&&ICON_OFF[item.p[0]+','+item.p[1]]; return o?(';translate:'+(o[0]*120).toFixed(1)+'% '+(o[1]*120).toFixed(1)+'%'):''; }
+    function applyIconShifts(){ Array.prototype.forEach.call(document.querySelectorAll('.cb-slot-main[data-k]'),function(el){ var it=cards&&cards[el.getAttribute('data-k')]; var o=ICON_OFF&&it&&it.p&&ICON_OFF[it.p[0]+','+it.p[1]]; el.style.translate=o?((o[0]*120).toFixed(1)+'% '+(o[1]*120).toFixed(1)+'%'):''; }); }
+    try{ fetch('data/icon-offsets.json').then(function(r){ return r.json(); }).then(function(j){ ICON_OFF=j; applyIconShifts(); }).catch(function(){}); }catch(e){}
     function equipSlot(id,key){
       var meta=slotEls[id]; if(!meta) return;
       var item=cards[key]; if(!item) return;
@@ -7389,7 +7396,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         delete itemMeta[id];
       }
       meta.el.classList.add('filled'); syncSlotGlow();
-      meta.el.innerHTML='<span class="cb-slot-main m-ic" data-k="'+key+'" style="background-position:-'+(item.p?item.p[0]*48:0)+'px -'+(item.p?item.p[1]*48:0)+'px"></span>'+
+      meta.el.innerHTML='<span class="cb-slot-main m-ic" data-k="'+key+'" style="background-position:-'+(item.p?item.p[0]*48:0)+'px -'+(item.p?item.p[1]*48:0)+'px'+iconShift(item)+'"></span>'+
         (item.lv?'<span class="cb-slot-lv">'+item.lv+'</span>':'')+
         (itemMeta[id]?'<span class="cb-slot-edit">Edit</span>':'')+
         '<button type="button" class="cb-slot-clear" aria-label="Remove">&times;</button>';
