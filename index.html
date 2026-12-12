@@ -2545,6 +2545,9 @@ body.cb-shared .cb-acct-hint{display:none!important}
   body .nav-acct-menu button{white-space:nowrap}
 }
 @media (max-width:760px){.pgbar-burger,.pgbar-burger:hover,.pgbar-burger:focus-visible{border-color:transparent!important;background:none}.pgbar.menu-open .pgbar-burger{background:none;color:#f0d9a0;text-shadow:0 0 10px rgba(240,217,160,.55)}.pgbar.menu-open .pgbar-burger .bg-ic{filter:drop-shadow(0 0 4px rgba(240,217,160,.6))}.masthead form.search{display:none!important}.nav-acct.in-panel{margin:0 0 6px;padding:0 0 6px;border-bottom:1px solid rgba(var(--gold-rgb),.08)}.nav-acct{width:100%;flex-direction:column;align-items:stretch}.nav-acct>button{text-align:left}.nav-acct-menu{position:static;box-shadow:none;border:0;padding:0 0 0 10px}}
+html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns{position:relative}
+html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg{display:block!important;position:absolute;right:0;top:100%;margin:8px 0 0;padding:5px 10px;white-space:nowrap;background:rgba(10,8,7,.95);border:1px solid var(--edge-hot);color:#e6e1d4;z-index:5;pointer-events:none}
+html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{display:none!important}
 .cb-share-msg{display:inline-block;margin-left:12px;font-family:var(--data);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--verdigris);vertical-align:middle}
 .cb-reset-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .cb-reset-btn:active{filter:brightness(.95);transform:translateY(0)}
@@ -7601,7 +7604,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       function say(t){ msg.textContent=t; setTimeout(function(){ msg.textContent=''; },3500); }
       cp.addEventListener('click',function(){
         var url=shareId?base:(base+'?s='+code);
-        if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ say('Link copied'); },function(){ say('Copy failed'); }); else say('Copy failed');
+        function oldCopy(){ try{ var ta=document.createElement('textarea'); ta.value=url; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;left:-9999px;top:0'; document.body.appendChild(ta); ta.select(); var ok=document.execCommand('copy'); document.body.removeChild(ta); say(ok?'Link copied':'Copy failed'); }catch(e){ say('Copy failed'); } }
+        if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ say('Link copied'); },oldCopy); else oldCopy();
       });
       document.getElementById('cbSharedSave').addEventListener('click',function(){
         var oo=decodeBuild(code)||o, cr=oo.cr&&oo.cr.a?oo.cr:(CB_SHARED_INFO&&CB_SHARED_INFO.author_name?{n:CB_SHARED_INFO.name||'',a:CB_SHARED_INFO.author_name}:null);
