@@ -7767,7 +7767,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       }
       function form(){
         if(!me()){ formEl.innerHTML='<button type="button" class="cb-tool primary" id="cbCmSignIn">Sign in to comment</button>'; return; }
-        formEl.innerHTML='<textarea id="cbCmText" maxlength="500" rows="3" placeholder="Add a comment (500 characters max)" aria-label="Add a comment"></textarea><div class="cb-cm-row"><span class="cb-cm-left" id="cbCmLeft">500</span><span class="cb-cm-err" id="cbCmErr" role="alert"></span><button type="button" class="cb-tool primary" id="cbCmPost">Post comment</button></div>';
+        formEl.innerHTML='<textarea id="cbCmText" maxlength="500" rows="3" placeholder="Add a comment (500 characters max)" aria-label="Add a comment"></textarea><div class="cb-cm-row"><span class="cb-cm-err" id="cbCmErr" role="alert"></span><button type="button" class="cb-tool primary" id="cbCmPost">Post comment</button></div>';
       }
       form();
       if(window.__cbAcct&&window.__cbAcct.onUser) window.__cbAcct.onUser(function(){ if(!sec.isConnected) return; form(); paint(); });
