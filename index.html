@@ -6737,10 +6737,6 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         if(ei>-1) s[ei]=eb; else { var hi=s.findIndex(function(b){ return b.k==='h'&&b.t==='Gems'; }); if(hi<0) hi=s.findIndex(function(b){ return b.k==='desc'; });
           if(hi<0) hi=s.length; s.splice(hi,0,eb,{k:'hr',full:false}); }
       } else if(ei>-1 && (m.enchants||[]).length) s.splice(ei,1);
-      // an infusion gem changes the weapon's damage type shown on its card
-      var infEl=null; (m.gems||[]).forEach(function(g){ var gn=dmgNorm(g); if(gn&&GEM_INFUSE[gn]) infEl=GEM_INFUSE[gn].toLowerCase(); });
-      if(infEl&&DMG_SCHOOL_LABEL[infEl]){ var di=s.findIndex(function(b){ return b.k==='kv'&&/^Damage Type/i.test(b.label||''); });
-        if(di>-1) s[di]=Object.assign({},s[di],{parts:[{sc:infEl,t:DMG_SCHOOL_LABEL[infEl]}]}); }
       // facet
       var ff=m.facet&&String(m.facet).trim()&&facetByName(m.facet,enchPoolFor(id));
       if(ff){ var fi=[]; if(ff.inf) fi.push({kind:'standard',parts:[{t:'Gain'},{sc:FACET_SCHOOL[ff.inf].toLowerCase(),t:FACET_SCHOOL[ff.inf]},{t:'Infusion'}]});
