@@ -8222,7 +8222,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         remove:function(id){ return client().then(function(c){ return c.from('build_comments').delete().eq('id',id); }).then(function(r){ if(r.error) throw new Error(cleanErr(r.error)); return true; }); }
       };
       window.__cbNotes={
-        list:function(){ return client().then(function(c){ return c.from('notifications').select('id,kind,build_id,comment_id,actor_name,build_name,snippet,created_at,read_at').order('created_at',{ascending:false}).limit(20); })
+        list:function(){ return client().then(function(c){ return c.from('notifications').select('id,kind,build_id,comment_id,conversation_id,actor_name,build_name,snippet,created_at,read_at').order('created_at',{ascending:false}).limit(20); })
           .then(function(r){ if(r.error) throw r.error; return r.data||[]; }); },
         unread:function(){ return client().then(function(c){ return c.from('notifications').select('id',{count:'exact',head:true}).is('read_at',null); })
           .then(function(r){ if(r.error) throw r.error; return r.count||0; }); },
@@ -11049,7 +11049,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     window.__cbNotes.list().then(function(rows){
       var html='<div class="nav-bell-head"><span>Notifications</span>'+(rows.some(function(r){ return !r.read_at; })?'<button type="button" data-all="1">Mark all read</button>':'')+'</div>';
       if(!rows.length) html+='<div class="nav-bell-empty">Nothing yet. You will see it here when someone likes your build or @mentions you in a comment.</div>';
-      rows.forEach(function(r){ html+='<button type="button" class="nav-bell-item'+(r.read_at?'':' unread')+'" data-id="'+r.id+'" data-b="'+esc2(r.build_id)+'" data-c="'+esc2(r.comment_id)+'"><b>'+esc2(r.actor_name||'Someone')+'</b> '+(r.kind==='like'?'liked your build':'mentioned you on')+' <b>'+esc2(r.build_name||'a build')+'</b></button>'; });
+      rows.forEach(function(r){ html+='<button type="button" class="nav-bell-item'+(r.read_at?'':' unread')+'" data-id="'+r.id+'" data-b="'+esc2(r.build_id)+'" data-c="'+esc2(r.comment_id)+'" data-v="'+esc2(r.conversation_id)+'"><b>'+esc2(r.actor_name||'Someone')+'</b> '+(r.kind==='message'?'sent you a message':(r.kind==='like'?'liked your build':'mentioned you on')+' <b>'+esc2(r.build_name||'a build')+'</b>')+'</button>'; });
       bellP.innerHTML=html;
     }).catch(function(){ bellP.innerHTML='<div class="nav-bell-empty">Notifications are not available right now.</div>'; });
   }
@@ -11059,12 +11059,14 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   bellP.addEventListener('click',function(e){
     e.stopPropagation(); var t=e.target.closest('button'); if(!t) return;
     if(t.getAttribute('data-all')){ window.__cbNotes.readAll().then(function(){ bellCount(); bellPaint(); }); return; }
-    var id=t.getAttribute('data-id'), b=t.getAttribute('data-b'), c=t.getAttribute('data-c');
+    var id=t.getAttribute('data-id'), b=t.getAttribute('data-b'), c=t.getAttribute('data-c'), v=t.getAttribute('data-v');
+    if(v&&window.__wdMsg){ bell.classList.remove('open'); window.__wdMsg.openConversation(Number(v)); return; }
     window.__cbNotes.read(id).then(function(){},function(){}).then(function(){ if(b) location.assign('/builds/'+encodeURIComponent(b)+(c?('#comment-'+c):'')); });
   });
   document.addEventListener('click',function(){ bell.classList.remove('open'); });
   box.insertBefore(bell,box.firstChild);
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) bellCount(); });
+  document.addEventListener('wdnotes',function(){ bellCount(); });
   var panel=bar.querySelector('.pgbar-panel'), amq=window.matchMedia('(max-width:760px)');
   function placeAcct(){ if(amq.matches&&panel){ box.classList.add('in-panel'); panel.insertBefore(box,panel.firstChild); } else { box.classList.remove('in-panel'); right.insertBefore(box,right.firstChild); var sb=bar.querySelector('.pgbar-search'); if(sb&&sb.parentNode===right) right.insertBefore(sb,box); } }
   placeAcct(); (amq.addEventListener?amq.addEventListener('change',placeAcct):amq.addListener(placeAcct));
@@ -11118,7 +11120,8 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   var target=null;
   function goPage(){ if(window.__pgGoto) window.__pgGoto('messages'); if(isOpen()) init(); }
   function isOpen(){ return sec.classList.contains('pg-on'); }
-  window.__wdMsg={ openWith:function(u){ target=u; goPage(); } };
+  var wantConv=null;
+  window.__wdMsg={ openWith:function(u){ target=u; goPage(); }, openConversation:function(id){ wantConv=id; target=null; goPage(); } };
   new MutationObserver(function(){ if(isOpen()) init(); }).observe(sec,{attributes:true,attributeFilter:['class']});
 
   function init(){
@@ -11134,6 +11137,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       convs=rows||[];
       if(select){
         var tg=target; target=null;
+        if(wantConv){ var wc=convs.filter(function(c){ return c.id===wantConv; })[0]; wantConv=null; if(wc) selectConv(wc,true); }
         if(tg){ var hit=convs.filter(function(c){ return c.other_id===tg.id; })[0]; if(hit) selectConv(hit,true); else selectNew(tg); }
       } else if(cur&&cur.id){ var h=convs.filter(function(c){ return c.id===cur.id; })[0]; if(h) cur=Object.assign(cur,rowToCur(h)); else { cur=null; msgs=[]; } }
       renderList(); renderThread();
@@ -11240,7 +11244,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     if(!me) return;
     A.client().then(function(c){
       if(chan&&chanClient===c) return; chanClient=c;
-      var h=function(){ clearTimeout(deb); deb=setTimeout(function(){ refreshCount(); if(isOpen()){ loadList(false); if(cur&&cur.id) loadThread(); } },300); };
+      var h=function(){ clearTimeout(deb); deb=setTimeout(function(){ refreshCount(); try{ document.dispatchEvent(new Event('wdnotes')); }catch(e){} if(isOpen()){ loadList(false); if(cur&&cur.id) loadThread(); } },300); };
       chan=c.channel('wd-msgs-'+me).on('postgres_changes',{event:'*',schema:'public',table:'messages'},h).on('postgres_changes',{event:'*',schema:'public',table:'conversations'},h).subscribe();
     }).catch(function(){});
   }
