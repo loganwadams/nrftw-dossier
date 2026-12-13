@@ -2317,6 +2317,11 @@ section{padding-block:48px}
 /* damage breakdown (inside the build analysis): one row per equipped weapon, read left to right as
    Listed -> Stat scaling -> Weapon bonus = Weapon total -> Build bonus = Damage per hit */
 .cb-dmg h3{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cb-dmg-util{margin:4px 0 14px;font-size:14px}
+.cb-dmg-util-h{font-family:var(--data);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:6px}
+.cb-dmg-util-row{display:flex;gap:10px;align-items:center;margin:4px 0;cursor:pointer;color:#d8d4c6}
+.cb-dmg-util-row b{font-weight:500;color:var(--bone)}
+.cb-dmg-util-row span{color:#9a9a9c}
 .cb-dmg-chip{font-family:var(--data);font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;color:var(--w7,#d9a98c);border:1px solid var(--rust);border-radius:3px;padding:2px 8px}
 .cb-dmg-formula{font-family:var(--data);font-size:11.5px;letter-spacing:.05em;color:var(--muted);margin:-6px 0 14px}
 .cb-dmg-formula b{color:var(--bone);font-weight:500}
@@ -4960,6 +4965,7 @@ body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
         <h3>Damage Output</h3>
         <div class="panel">
         <label class="cb-dmg-cond"><input type="checkbox" id="cbDmgCond"> Count conditional damage bonuses as if their condition is always met (full health, full focus, large enemies and similar)</label>
+        <div class="cb-dmg-util" id="cbDmgUtil" hidden></div>
         <div class="cb-dmg-shield" id="cbDmgShield" hidden></div>
         <div class="cb-dmg-scroll">
           <table class="cb-dmg-table">
@@ -6809,6 +6815,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       if(m && /Armor Penetration/i.test(t)) return {kind:'armorPen',pct:+m[1],text:t};
       if(/^Gain \d+(?:\.\d+)?\s*%\s*[–-]\s*\d+(?:\.\d+)?\s*%\s*Armor Penetration$/i.test(t)) return {kind:'range',text:t};
       if(/^(?:Attack |Physical |Fire |Ice |Lightning |Plague )?Damage increased by \d+(?:\.\d+)?\s*[–-]\s*\d+(?:\.\d+)?\s*%\s*$/i.test(t)) return {kind:'range',text:t};
+      m=t.match(/^Damage Dealt increased by (\d+(?:\.\d+)?)\s*%\s*$/i);
+      if(m) return {kind:'flat',pct:+m[1],type:null,text:t};
       m=t.match(/^(Attack |Physical |Fire |Ice |Lightning |Plague )?Damage increased by (\d+(?:\.\d+)?)\s*%\s*$/i);
       if(m){
         var lead=(m[1]||'').trim().toLowerCase();
@@ -6846,6 +6854,15 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     function slotOrder(a,b){
       var pa=/^r(\d+)c(\d+)$/.exec(a)||[0,99,99], pb=/^r(\d+)c(\d+)$/.exec(b)||[0,99,99];
       return (+pa[1]-+pb[1])||(+pa[2]-+pb[2]);
+    }
+    // Utility runes that change damage: the Enchantment runes (60s infusion) and Damage Surge (+20% overall damage dealt for 120s).
+    // Each can be switched on or off under the Damage Output table; they count as on by default.
+    var UTIL_DMG={'cold enchantment':{inf:'ice',txt:'Ice infusion for 60 seconds'},'electric enchantment':{inf:'lightning',txt:'Lightning infusion for 60 seconds'},'heat enchantment':{inf:'fire',txt:'Fire infusion for 60 seconds'},'plague enchantment':{inf:'plague',txt:'Plague infusion for 60 seconds'},'damage surge':{pct:20,txt:'+20% overall damage dealt for 120 seconds'}};
+    var utilOff={};
+    function utilRunes(){
+      var out=[]; ['u0','u1','u2','u3'].forEach(function(uid){ var uk=equipped[uid], uc=uk&&cards[uk]; if(!uc) return; var n=dmgNorm(uc.n), d=UTIL_DMG[n]; if(!d) return;
+        out.push({name:uc.n,key:n,inf:d.inf||null,pct:d.pct||0,txt:d.txt,on:!utilOff[n]}); });
+      return out;
     }
     function computeDamage(){
       var res={rows:[],shields:0,shieldRows:[],totals:{lifesteal:0,thorns:0,armorPen:0},powerNotes:[]};
@@ -6926,8 +6943,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         var infEl=null; (m.gems||[]).forEach(function(g){ var n=dmgNorm(g); if(n&&GEM_INFUSE[n]) infEl=GEM_INFUSE[n].toLowerCase(); });
         if(infEl && DMG_SCHOOL_LABEL[infEl] && infEl!==st.school){ st.school=infEl; st.schoolLabel=DMG_SCHOOL_LABEL[infEl]+' (infused)'; }
         // an Enchantment utility rune gives the same infusion for 60 seconds once cast; counted when no gem already infuses
-        if(!infEl){ var RUNE_INF={'cold enchantment':'ice','electric enchantment':'lightning','heat enchantment':'fire','plague enchantment':'plague'}, rel=null;
-          ['u0','u1','u2','u3'].forEach(function(uid){ var uk=equipped[uid], uc=uk&&cards[uk]; if(uc&&RUNE_INF[dmgNorm(uc.n)]) rel=RUNE_INF[dmgNorm(uc.n)]; });
+        if(!infEl){ var rel=null;
+          utilRunes().forEach(function(u){ if(u.inf&&u.on) rel=u.inf; });
           if(rel && rel!==st.school){ st.school=rel; st.schoolLabel=DMG_SCHOOL_LABEL[rel]+' (rune infused)'; } }
         var L=newDmgBucket();
         if(reqPen>0) L.parts.push('Below requirement ('+reqTxt+'): −'+dmgFmt(reqPen)+' damage');
@@ -6954,6 +6971,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
 
         var G=newDmgBucket();
         armorEnch.forEach(function(a){ applyDmgEnchant(a.p,G,st,a.src,item.n); });
+        utilRunes().forEach(function(u){ if(u.pct&&u.on){ G.pct+=u.pct; G.parts.push(u.name+' rune: '+u.txt); } });
 
         // weapon-local bonuses add to the upgrade bonus (+20% per upgrade level) instead of multiplying it
         var upPct=(lvNow-1)*20, locMul=(1+(upPct+L.pct)/100)/(1+upPct/100);
@@ -6980,6 +6998,12 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var keyEl=document.getElementById('cbDmgKey');
       var notesEl=document.getElementById('cbDmgNotes');
       var res=computeDamage();
+      var utEl=document.getElementById('cbDmgUtil'), uList=utilRunes();
+      if(utEl){
+        utEl.hidden=!uList.length;
+        utEl.innerHTML=uList.length?('<div class="cb-dmg-util-h">Utility runes</div>'+uList.map(function(u){ return '<label class="cb-dmg-util-row"><input type="checkbox" data-rune="'+dmgEsc(u.key)+'"'+(u.on?' checked':'')+'> <b>'+dmgEsc(u.name)+'</b> <span>'+dmgEsc(u.txt)+' &mdash; '+(u.on?'counted in the table':'not counted')+'</span></label>'; }).join('')):'';
+        if(!utEl._wired){ utEl._wired=true; utEl.addEventListener('change',function(ev){ var cb=ev.target; if(cb&&cb.dataset&&cb.dataset.rune){ utilOff[cb.dataset.rune]=!cb.checked; scheduleReport(); } }); }
+      }
       var shEl=document.getElementById('cbDmgShield');
       if(shEl){
         shEl.innerHTML=res.shieldRows.map(function(r){
