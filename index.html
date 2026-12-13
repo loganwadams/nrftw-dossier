@@ -510,13 +510,14 @@ body.on-cerim .totop:hover,body.on-cerim .totop:focus-visible{color:#c8a04a}
 #ipMats{min-width:0;grid-column:2;grid-row:1/span 2}
 #ipBody>.rn-under{grid-column:1;min-width:0;max-width:460px;margin-top:14px;font-family:var(--body);font-size:17px;line-height:1.45;color:#e4e0d8;text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.8)}
 #ipBody>.rn-under .rn-more{border:0;margin:0;padding:0}
-#ipDrops{grid-column:2;grid-row:2;min-width:0}
-#ipMats:empty+#ipDrops{grid-row:1}
-#ipMats{grid-row:1}
+#ipBody{grid-template-rows:auto 1fr}
+#ipDrops{grid-column:1;grid-row:2;min-width:0}
+#ipMats{grid-row:1/span 2}
 #ipDrops:empty{display:none}
-#ipDrops .ip-craft{max-width:none;margin:14px 0 0}
-#ipMats:empty+#ipDrops .ip-craft{margin-top:0}
-.ip-drops .ip-upt tr{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 90px;column-gap:14px}
+#ipDrops .ip-craft{max-width:none;margin:28px 0 0}
+.ip-drops .ip-upt tr{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 64px;column-gap:10px}
+#ipDrops .ip-craft{padding:24px 18px}
+.ip-drops .ip-upt td{font-size:14px}
 .ip-drops .ip-upt th:last-child,.ip-drops .ip-upt td:last-child{text-align:right;white-space:nowrap}
 .ip-drops .ip-upt td{font-size:15px;line-height:1.35}
 .ip-drops .ip-upt td:first-child{white-space:normal}
