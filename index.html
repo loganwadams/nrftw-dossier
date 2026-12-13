@@ -864,6 +864,12 @@ body.on-cerim .header-bg,body.on-builds .header-bg,body:not(.on-home).on-cerim .
 .ep-pk:hover,.ep-pk:focus-visible{filter:brightness(1.25);outline-color:#c8a04a}
 .ep-pk.on{outline-color:#c8a04a}
 .ep-pick-foot{margin-top:14px;text-align:center}
+@supports (-moz-appearance:none){.ep-pick{scrollbar-width:thin;scrollbar-color:#e6c36a #08080a}}
+.ep-pick::-webkit-scrollbar{width:12px}
+.ep-pick::-webkit-scrollbar-track{background:#08080a}
+.ep-pick::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#8a6a2a,#e6c36a 50%,#8a6a2a);border:3px solid #08080a;border-radius:0;min-height:48px}
+.ep-pick::-webkit-scrollbar-thumb:hover{background:linear-gradient(90deg,#b8923c,#fff0b8 50%,#b8923c)}
+.ep-pick::-webkit-scrollbar-button{display:none;width:0;height:0}
 #edit-profile .ep-avwrap{position:relative;display:block;flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;cursor:pointer}
 #edit-profile .ep-avwrap .ep-avatar{display:block}
 #edit-profile .ep-avedit{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.7);color:#fff;font-family:var(--display);font-variant:small-caps;font-size:17px;letter-spacing:.05em;opacity:0;transition:opacity .15s}
