@@ -961,6 +961,14 @@ body.on-cerim .header-bg,body.on-builds .header-bg,body:not(.on-home).on-cerim .
 .ms-msgs{flex:1;max-height:50vh;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
 .ms-m{max-width:78%;padding:9px 13px;font:400 16px/1.4 var(--body);color:#eee;background:rgba(255,255,255,.07);align-self:flex-start;white-space:pre-wrap;word-break:break-word}
 .ms-m.me{align-self:flex-end;background:rgba(255,255,255,.14);border-right:0}
+.ms-bc{align-self:flex-start;width:min(280px,70%);margin:4px 0 2px}
+.ms-bc.me{align-self:flex-end}
+.ms-bc.ms-bc-on{cursor:pointer}
+.ms-bc .cm-actbar{display:none!important}
+.ms-bc .cm-slot{display:block}
+.ms-bc-fb{color:#c8a04a;font:400 15px var(--body)}
+.ms-bt{align-self:flex-start;font:normal 400 10px var(--data);letter-spacing:.08em;color:#8f8f8f;margin-top:-2px}
+.ms-bt.me{align-self:flex-end}
 .ms-m time{display:block;margin-top:3px;font:normal 400 10px var(--data);letter-spacing:.08em;color:#8f8f8f}
 .ms-comp{border-top:1px solid rgba(255,255,255,.08);padding:12px 18px;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
 .ms-comp textarea{flex:1;min-width:200px;min-height:44px;max-height:140px;resize:vertical;box-sizing:border-box;background:rgba(0,0,0,.34);border:0;color:#fff;font:400 16px/1.38 var(--body);padding:11px 13px;outline:0}
@@ -11112,6 +11120,35 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   function ago(d){ var t=new Date(d), s=(Date.now()-t)/1000; if(s<60) return 'now'; if(s<3600) return Math.floor(s/60)+'m'; if(s<86400) return Math.floor(s/3600)+'h'; if(s<604800) return Math.floor(s/86400)+'d'; return t.toLocaleDateString(undefined,{month:'short',day:'numeric'}); }
   function avatar(o,cls){ var n=(o.name||'?'); return o.avatar?('<img class="ms-av" src="'+esc(o.avatar)+'" alt="" referrerpolicy="no-referrer">'):('<span class="ms-av">'+esc(n.charAt(0).toUpperCase())+'</span>'); }
 
+  // ---- Build links in messages turn into the build card
+  var BLD_RE=new RegExp('https?:\\/\\/(?:www\\.)?(?:wickeddossier\\.com|'+location.host.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')\\/builds\\/([A-Za-z0-9-]+)\\/?','gi');
+  var bcCache={};
+  function msgHtml(m){
+    var mine=m.sender_id===me, ids=[], t=esc(ago(m.created_at));
+    var txt=String(m.body||'').replace(BLD_RE,function(u,id){ if(ids.indexOf(id)<0) ids.push(id); return ''; }).replace(/[ \t]+\n/g,'\n').trim();
+    if(!ids.length) return '<div class="ms-m'+(mine?' me':'')+'">'+esc(m.body)+'<time>'+t+'</time></div>';
+    var h=txt?'<div class="ms-m'+(mine?' me':'')+'">'+esc(txt)+'</div>':'';
+    ids.slice(0,3).forEach(function(id){ h+='<div class="ms-bc'+(mine?' me':'')+'" data-bid="'+esc(id)+'"><a class="ms-bc-fb" href="/builds/'+esc(id)+'">Open this build</a></div>'; });
+    return h+'<time class="ms-bt'+(mine?' me':'')+'">'+t+'</time>';
+  }
+  function hydrateCards(){
+    var els=[].slice.call(document.querySelectorAll('#msThread .ms-bc[data-bid]:not([data-done])'));
+    if(!els.length||!window.__cmCardHtml) return;
+    var ready=window.__cmCardsReady?Promise.resolve(window.__cmCardsReady()).catch(function(){}):Promise.resolve();
+    var ids=[]; els.forEach(function(el){ var id=el.getAttribute('data-bid'); if(!(id in bcCache)&&ids.indexOf(id)<0) ids.push(id); });
+    var got=ids.length?A.client().then(function(c){ return Promise.all(ids.map(function(id){
+      return c.from('community_builds').select('id,name,code,description,author_name,published_at,updated_at,likes,user_id').eq('id',id).maybeSingle()
+        .then(function(r){ if(!r.error) bcCache[id]=r.data||null; },function(){}); })); }):Promise.resolve();
+    Promise.all([ready,got]).then(function(){
+      els.forEach(function(el){
+        if(!document.body.contains(el)) return;
+        var r=bcCache[el.getAttribute('data-bid')]; if(!r) return;
+        try{ r.likes=+r.likes||0; el.innerHTML=window.__cmCardHtml(r); el.setAttribute('data-done','1'); el.classList.add('ms-bc-on'); }catch(e){}
+      });
+      var ml=$('msMsgs'); if(ml&&ml.dataset.stick==='1') ml.scrollTop=ml.scrollHeight;
+    }).catch(function(){});
+  }
+
   // ---- Inbox entry in the account dropdown (with the unread count)
   var acctMenu=document.querySelector('.nav-acct .nav-acct-menu:not(.nav-pmenu)'), menuBtn=null;
   if(acctMenu){
@@ -11157,7 +11194,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     convs.forEach(function(r){
       var inc=r.status==='pending'&&r.requested_by!==me, mine=r.last_sender===me;
       h+='<button type="button" class="ms-row'+(cur&&cur.id===r.id?' on':'')+'" data-id="'+r.id+'">'+avatar({name:r.other_name,avatar:r.other_avatar})
-       +'<span class="ms-rt"><span class="ms-nm"><span>'+esc(r.other_name||'Wanderer')+'</span><i>'+esc(ago(r.last_message_at))+'</i></span><span class="ms-sn">'+(mine?'You: ':'')+esc(r.last_body||'')+'</span></span>'
+       +'<span class="ms-rt"><span class="ms-nm"><span>'+esc(r.other_name||'Wanderer')+'</span><i>'+esc(ago(r.last_message_at))+'</i></span><span class="ms-sn">'+(mine?'You: ':'')+esc(String(r.last_body||'').replace(BLD_RE,'Shared a build').trim())+'</span></span>'
        +(inc?'<span class="ms-req">Request</span>':'')+(Number(r.unread)?'<span class="ms-un">'+Number(r.unread)+'</span>':'')+'</button>';
     });
     $('msConvs').innerHTML=h;
@@ -11210,7 +11247,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     if(pendingIn) h+='<div class="ms-ask"><span>'+esc(o.name)+' wants to message you.</span><button type="button" class="ms-act" data-a="accept">Accept</button><button type="button" class="ms-act danger" data-a="decline">Decline</button></div>';
     h+='<div class="ms-msgs" id="msMsgs">';
     if(!msgs.length&&!cur.id) h+='<div class="ms-th-empty">Your first message is sent as a request. '+esc(o.name)+' can accept or decline it.</div>';
-    msgs.forEach(function(m){ h+='<div class="ms-m'+(m.sender_id===me?' me':'')+'">'+esc(m.body)+'<time>'+esc(ago(m.created_at))+'</time></div>'; });
+    msgs.forEach(function(m){ h+=msgHtml(m); });
     h+='</div>';
     if(blocked) h+='<div class="ms-wait">You blocked '+esc(o.name)+'. Unblock them to send messages.</div>';
     else if(pendingOut&&msgs.length>=1) h+='<div class="ms-wait">Waiting for '+esc(o.name)+' to accept your message request.</div>';
@@ -11218,7 +11255,8 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     var keep=$('msText')?$('msText').value:'';
     box.innerHTML=h;
     if($('msText')&&keep) $('msText').value=keep;
-    var ml=$('msMsgs'); if(ml) ml.scrollTop=ml.scrollHeight;
+    var ml=$('msMsgs'); if(ml){ ml.scrollTop=ml.scrollHeight; ml.dataset.stick='1'; }
+    hydrateCards();
   }
 
   function send(){
@@ -11231,6 +11269,13 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   }
   $('msThread').addEventListener('keydown',function(e){ if(e.target.id==='msText'&&e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); send(); } });
   $('msThread').addEventListener('click',function(e){
+    var bc=e.target.closest('.ms-bc-on');
+    if(bc){
+      var who=e.target.closest('a[data-u]');
+      if(who){ e.preventDefault(); if(window.__pgGoto&&window.__cmGoProfile){ window.__pgGoto('community-builds'); window.__cmGoProfile(who.getAttribute('data-u')); } return; }
+      if(e.target.closest('button')) return;
+      location.assign('/builds/'+encodeURIComponent(bc.getAttribute('data-bid'))); return;
+    }
     var b=e.target.closest('[data-a]'); if(!b||!cur) return; var a=b.getAttribute('data-a'), o=cur.other;
     if(a==='send') return send();
     if(a==='back'){ cur=null; msgs=[]; renderList(); renderThread(); return; }
