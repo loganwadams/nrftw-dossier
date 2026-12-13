@@ -703,6 +703,29 @@ body.on-cerim .totop:hover,body.on-cerim .totop:focus-visible{color:#c8a04a}
 .cb-pub-l.cb-pub-chk{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-family:var(--body);font-size:13.5px;color:var(--bone)}
 .cb-pub-l.cb-pub-chk input{width:auto;margin:0}
 .cb-pub-l textarea{display:block;width:100%;margin-top:6px;box-sizing:border-box;background:rgba(0,0,0,.35);border:1px solid var(--edge);color:var(--bone);font-family:var(--body);font-size:14px;padding:9px 10px;min-height:64px;resize:vertical}
+/* Comments on a community build */
+.cb-comments{max-width:none;margin:34px 0 10px;padding:0 18px}
+.cb-comments h3{margin:0 0 14px;font-family:var(--data);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.cb-cm-count{color:var(--bone);letter-spacing:.05em}
+.cb-cm-form textarea{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;padding:12px 14px;background:rgba(0,0,0,.35);border:1px solid rgba(var(--gold-rgb),.25);color:var(--bone);font:inherit;font-size:15px;border-radius:2px}
+.cb-cm-form textarea:focus{outline:none;border-color:#c8a04a}
+.cb-cm-row{display:flex;align-items:center;gap:14px;margin-top:8px}
+.cb-cm-left{font-size:12.5px;color:#8b8174;min-width:30px}
+.cb-cm-err{flex:1;font-size:13.5px;color:#e0a08a}
+.cb-cm-list{margin-top:18px}
+.cb-cm-item{display:flex;gap:12px;padding:14px 0;border-top:1px solid rgba(var(--gold-rgb),.14)}
+.cb-cm-item:first-child{border-top:0}
+.cb-cm-av{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
+.cb-cm-ini{display:inline-flex;align-items:center;justify-content:center;background:#2a2620;color:#e8dcc0;font-size:15px}
+.cb-cm-main{min-width:0;flex:1}
+.cb-cm-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cb-cm-name{color:var(--bone);text-decoration:none;font-size:15px}
+.cb-cm-name:hover{color:#c8a04a}
+.cb-cm-date{font-size:12.5px;color:#8b8174}
+.cb-cm-del{margin-left:auto;background:none;border:0;color:#8b8174;font:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline;padding:0}
+.cb-cm-del:hover{color:#e8dcc0}
+.cb-cm-body{margin:4px 0 0;font-size:15px;line-height:1.5;color:#cfc9ba;white-space:pre-wrap;overflow-wrap:anywhere}
+.cb-cm-empty{margin:0;color:#8b8174;font-size:14.5px}
 .cb-sh-community{margin:14px 0 0;font-size:14.5px;color:var(--bone);line-height:1.5;font-style:italic;max-width:70ch}
 .cb-sh-sub a{color:var(--bone);text-decoration:none;border-bottom:1px solid rgba(var(--gold-rgb),.35)}
 .cb-sh-sub a:hover{color:var(--gold)}
@@ -7716,7 +7739,58 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         }
         if(info.description){ var d=document.createElement('p'); d.className='cb-sh-community'; d.textContent='\u201c'+info.description+'\u201d'; var row=hero.querySelector('.cb-sh-titlerow'); if(row) row.insertAdjacentElement('afterend',d); }
         try{ document.title=(info.name||'Shared Cerim Build')+' \u2014 Community Builds \u2014 Wicked Dossier'; }catch(e){}
+        renderComments(cbId,info.user_id||null);
       });
+    }
+    function renderComments(cbId,ownerId){
+      var rep=document.getElementById('cbReport'); if(!rep||!window.__cbComments) return;
+      var sec=document.getElementById('cbComments');
+      if(!sec){ sec=document.createElement('section'); sec.id='cbComments'; sec.className='cb-comments'; rep.insertAdjacentElement('afterend',sec); }
+      sec.innerHTML='<h3>Comments <span class="cb-cm-count" id="cbCmCount"></span></h3><div class="cb-cm-form" id="cbCmForm"></div><div class="cb-cm-list" id="cbCmList"><p class="cb-cm-empty">Loading comments\u2026</p></div>';
+      var listEl=sec.querySelector('#cbCmList'), formEl=sec.querySelector('#cbCmForm'), cntEl=sec.querySelector('#cbCmCount');
+      var rows=[], avs={};
+      function me(){ return window.__cbAcct&&window.__cbAcct.userId&&window.__cbAcct.userId(); }
+      function when(t){ try{ return new Date(t).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}); }catch(e){ return ''; } }
+      function paint(){
+        var uid=me(); cntEl.textContent=rows.length?('('+rows.length+')'):'';
+        if(!rows.length){ listEl.innerHTML='<p class="cb-cm-empty">No comments yet. Be the first to say something about this build.</p>'; return; }
+        listEl.innerHTML=rows.map(function(r){
+          var nm=r.author_name||'Anonymous', av=avs[r.user_id];
+          var pic=av?'<img class="cb-cm-av" src="'+escH(av)+'" alt="" referrerpolicy="no-referrer" loading="lazy">':'<span class="cb-cm-av cb-cm-ini" aria-hidden="true">'+escH(nm.charAt(0).toUpperCase())+'</span>';
+          var del=(uid&&(uid===r.user_id||(ownerId&&uid===ownerId)))?'<button type="button" class="cb-cm-del" data-id="'+r.id+'" aria-label="Delete this comment">Delete</button>':'';
+          return '<div class="cb-cm-item">'+pic+'<div class="cb-cm-main"><div class="cb-cm-head"><a href="/profile/'+encodeURIComponent(nm)+'" class="cb-cm-name">'+escH(nm)+'</a><span class="cb-cm-date">'+escH(when(r.created_at))+'</span>'+del+'</div><p class="cb-cm-body">'+escH(r.body)+'</p></div></div>';
+        }).join('');
+      }
+      function loadAvatars(){
+        var ids=[]; rows.forEach(function(r){ if(r.user_id&&ids.indexOf(r.user_id)<0&&!(r.user_id in avs)) ids.push(r.user_id); }); if(!ids.length||!window.__cbProfiles) return;
+        window.__cbProfiles('user_id,avatar_url',ids).then(function(pr){ (pr||[]).forEach(function(x){ avs[x.user_id]=x.avatar_url||null; }); ids.forEach(function(i){ if(!(i in avs)) avs[i]=null; }); if(sec.isConnected) paint(); });
+      }
+      function form(){
+        if(!me()){ formEl.innerHTML='<button type="button" class="cb-tool primary" id="cbCmSignIn">Sign in to comment</button>'; return; }
+        formEl.innerHTML='<textarea id="cbCmText" maxlength="500" rows="3" placeholder="Add a comment (500 characters max)" aria-label="Add a comment"></textarea><div class="cb-cm-row"><span class="cb-cm-left" id="cbCmLeft">500</span><span class="cb-cm-err" id="cbCmErr" role="alert"></span><button type="button" class="cb-tool primary" id="cbCmPost">Post comment</button></div>';
+      }
+      form();
+      if(window.__cbAcct&&window.__cbAcct.onUser) window.__cbAcct.onUser(function(){ if(!sec.isConnected) return; form(); paint(); });
+      sec.addEventListener('input',function(e){ if(e.target.id==='cbCmText'){ var l=sec.querySelector('#cbCmLeft'); if(l) l.textContent=500-e.target.value.length; } });
+      sec.addEventListener('click',function(e){
+        var t=e.target.closest&&e.target.closest('button'); if(!t) return;
+        if(t.id==='cbCmSignIn'){ if(window.__cbAcct&&window.__cbAcct.chooseSignIn) window.__cbAcct.chooseSignIn(); return; }
+        if(t.id==='cbCmPost'){
+          var ta=sec.querySelector('#cbCmText'), er=sec.querySelector('#cbCmErr'), txt=(ta.value||'').trim(); er.textContent='';
+          if(!txt){ er.textContent='Write something first.'; return; }
+          t.disabled=true;
+          window.__cbComments.add(cbId,txt).then(function(row){ t.disabled=false; if(!row) return; rows.push(row); ta.value=''; var l=sec.querySelector('#cbCmLeft'); if(l) l.textContent='500'; paint(); loadAvatars(); })
+            .catch(function(err){ t.disabled=false; er.textContent=(err&&err.message)||'Could not post that comment.'; });
+          return;
+        }
+        if(t.classList.contains('cb-cm-del')){
+          if(!window.confirm('Delete this comment?')) return;
+          var id=t.getAttribute('data-id'); t.disabled=true;
+          window.__cbComments.remove(id).then(function(){ rows=rows.filter(function(r){ return String(r.id)!==String(id); }); paint(); }).catch(function(){ t.disabled=false; });
+        }
+      });
+      window.__cbComments.list(cbId).then(function(r){ rows=r; paint(); loadAvatars(); })
+        .catch(function(){ listEl.innerHTML='<p class="cb-cm-empty">Comments are not available right now.</p>'; });
     }
     function enterSharedMode(code,o,shareId){
       CB_SHARED=true;
@@ -8033,6 +8107,14 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       window.__cbCommunityInfo=function(id){
         return client().then(function(c){ return c.from('community_builds').select('id,name,description,author_name,user_id').eq('id',id).maybeSingle(); })
           .then(function(r){ return (r&&r.data)||null; }).catch(function(){ return null; });
+      };
+      window.__cbComments={
+        list:function(id){ return client().then(function(c){ return c.from('build_comments').select('id,user_id,author_name,body,created_at').eq('build_id',id).order('created_at',{ascending:true}).limit(300); })
+          .then(function(r){ if(r.error) throw r.error; return r.data||[]; }); },
+        add:function(id,body){ if(!user){ chooseSignIn(); return Promise.resolve(null); }
+          return client().then(function(c){ return c.from('build_comments').insert({build_id:id,body:body}).select('id,user_id,author_name,body,created_at').single(); })
+            .then(function(r){ if(r.error) throw new Error(cleanErr(r.error)); return r.data; }); },
+        remove:function(id){ return client().then(function(c){ return c.from('build_comments').delete().eq('id',id); }).then(function(r){ if(r.error) throw new Error(cleanErr(r.error)); return true; }); }
       };
       window.__cbLikes={
         info:function(id){
