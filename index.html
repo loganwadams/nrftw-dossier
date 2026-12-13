@@ -6925,6 +6925,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         // an infusion gem overrides the weapon's damage type (the game's damage-school override); only one applies at a time
         var infEl=null; (m.gems||[]).forEach(function(g){ var n=dmgNorm(g); if(n&&GEM_INFUSE[n]) infEl=GEM_INFUSE[n].toLowerCase(); });
         if(infEl && DMG_SCHOOL_LABEL[infEl] && infEl!==st.school){ st.school=infEl; st.schoolLabel=DMG_SCHOOL_LABEL[infEl]+' (infused)'; }
+        // an Enchantment utility rune gives the same infusion for 60 seconds once cast; counted when no gem already infuses
+        if(!infEl){ var RUNE_INF={'cold enchantment':'ice','electric enchantment':'lightning','heat enchantment':'fire','plague enchantment':'plague'}, rel=null;
+          ['u0','u1','u2','u3'].forEach(function(uid){ var uk=equipped[uid], uc=uk&&cards[uk]; if(uc&&RUNE_INF[dmgNorm(uc.n)]) rel=RUNE_INF[dmgNorm(uc.n)]; });
+          if(rel && rel!==st.school){ st.school=rel; st.schoolLabel=DMG_SCHOOL_LABEL[rel]+' (rune infused)'; } }
         var L=newDmgBucket();
         if(reqPen>0) L.parts.push('Below requirement ('+reqTxt+'): −'+dmgFmt(reqPen)+' damage');
         (m.gems||[]).forEach(function(g){
