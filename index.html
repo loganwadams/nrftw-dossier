@@ -11141,7 +11141,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
 
   function renderList(){
     var h='';
-    if(!convs.length) h='<div class="ms-empty">No conversations yet. Open someone\'s profile and press Message to start one.</div>';
+    if(!convs.length) h='<div class="ms-empty">No conversations yet. Search for a user above to start one.</div>';
     convs.forEach(function(r){
       var inc=r.status==='pending'&&r.requested_by!==me, mine=r.last_sender===me;
       h+='<button type="button" class="ms-row'+(cur&&cur.id===r.id?' on':'')+'" data-id="'+r.id+'">'+avatar({name:r.other_name,avatar:r.other_avatar})
@@ -11188,7 +11188,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
 
   function renderThread(){
     var app=$('msApp'), box=$('msThread');
-    if(!cur){ app.classList.remove('ms-show-thread'); box.innerHTML='<div class="ms-th-empty">Select a conversation, or open someone\'s profile and press Message.</div>'; return; }
+    if(!cur){ app.classList.remove('ms-show-thread'); box.innerHTML='<div class="ms-th-empty">Select a conversation, or search for a user to start a new one.</div>'; return; }
     app.classList.add('ms-show-thread');
     var o=cur.other, pendingIn=cur.status==='pending'&&cur.requested_by!==me, pendingOut=cur.status==='pending'&&cur.requested_by===me;
     var h='<div class="ms-th-head"><button type="button" class="ms-act ms-back" data-a="back">&larr; Back</button>'+avatar(o)+'<button type="button" class="ms-th-name" data-a="profile">'+esc(o.name)+'</button>'
