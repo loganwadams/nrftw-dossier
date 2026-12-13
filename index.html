@@ -510,15 +510,17 @@ body.on-cerim .totop:hover,body.on-cerim .totop:focus-visible{color:#c8a04a}
 #ipMats{min-width:0;grid-column:2;grid-row:1/span 2}
 #ipBody>.rn-under{grid-column:1;min-width:0;max-width:460px;margin-top:14px;font-family:var(--body);font-size:17px;line-height:1.45;color:#e4e0d8;text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.8)}
 #ipBody>.rn-under .rn-more{border:0;margin:0;padding:0}
-#ipDrops{grid-column:1;min-width:0;max-width:460px;font-family:var(--body);color:#e4e0d8;text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.8)}
+#ipDrops{grid-column:2;grid-row:2;min-width:0}
+#ipMats:empty+#ipDrops{grid-row:1}
+#ipMats{grid-row:1}
 #ipDrops:empty{display:none}
-#ipDrops h3{margin:18px 0 6px;padding-left:4px;font-family:var(--body);font-size:17px;font-weight:400;font-variant:small-caps;letter-spacing:.02em;color:#b9b9bb}
-#ipDrops table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.35}
-#ipDrops th{text-align:left;font-weight:400;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8d8d90;padding:4px;border-bottom:1px solid rgba(255,255,255,.14)}
-#ipDrops td{padding:5px 4px;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.07)}
-#ipDrops th:last-child,#ipDrops td:last-child{text-align:right;white-space:nowrap}
-#ipDrops td i{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#b9b9bb;border:1px solid rgba(255,255,255,.3);padding:0 4px;margin-left:4px;white-space:nowrap}
-#ipDrops p{margin:8px 0 0;padding-left:4px;font-size:13px;color:#8d8d90}
+#ipDrops .ip-craft{max-width:none;margin:14px 0 0}
+#ipMats:empty+#ipDrops .ip-craft{margin-top:0}
+.ip-drops .ip-upt tr{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 90px;column-gap:14px}
+.ip-drops .ip-upt th:last-child,.ip-drops .ip-upt td:last-child{text-align:right;white-space:nowrap}
+.ip-drops .ip-upt td{font-size:15px;line-height:1.35}
+.ip-drops .ip-upt td:first-child{white-space:normal}
+.ip-drops .ip-boss{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--edge);padding:0 4px;margin-left:6px;white-space:nowrap}
 #ipBody>.rn-under{display:flex;align-items:baseline;gap:10px}
 #ipBody>.rn-under .rn-ul{flex:none;font-variant:small-caps;color:#b9b9bb;letter-spacing:.02em;padding-left:4px}
 #ipBody>.rn-under .rn-more{flex:1;min-width:0}
@@ -9908,8 +9910,9 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       var box=document.getElementById('ipDrops'); if(!box||document.getElementById('ipBody')!==body) return;
       var L=D&&D[key]; if(!L||!L.length) return;
       var pool=L.some(function(r){ return r[4]; });
-      box.innerHTML='<h3>Where it drops</h3><table><thead><tr><th>Source</th><th>Region</th><th>Chance</th></tr></thead><tbody>'+L.map(function(r){
-        return '<tr><td>'+r[0]+(r[3]?' <i>Boss</i>':'')+'</td><td>'+(r[1]||'&ndash;')+'</td><td>'+r[2]+(r[4]?'*':'')+'</td></tr>'; }).join('')+'</tbody></table><p>Chance each time, calculated from the game&rsquo;s loot tables.'+(pool?' * Chance that an item of this type drops; which one depends on the area&rsquo;s level.':'')+'</p>';
+      box.innerHTML='<div class="ip-craft ip-drops"><h3>Where It Drops</h3><p class="ip-craft-station">Chance each time, calculated from the game&rsquo;s loot tables.'+(pool?' * Chance that an item of this type drops; which one depends on the area&rsquo;s level.':'')+'</p><table class="ip-upt"><thead><tr><th>Source</th><th>Region</th><th>Chance</th></tr></thead><tbody>'+L.map(function(r){
+        return '<tr><td>'+r[0]+(r[3]?'<span class="ip-boss">Boss</span>':'')+'</td><td>'+(r[1]||'&ndash;')+'</td><td>'+r[2]+(r[4]?'*':'')+'</td></tr>'; }).join('')+'</tbody></table></div>';
+      [].forEach.call(box.querySelectorAll('.ip-upt tr,.ip-craft'),function(e){ e.style.setProperty('--ul-s',(100+Math.random()*170)+'%'); e.style.setProperty('--ul-x',(Math.random()*100)+'%'); e.style.setProperty('--ul-f',Math.random()<.5?-1:1); e.style.setProperty('--ul-o',(.6+Math.random()*.4).toFixed(2)); });
     });
   }
   function ipRender(key){
@@ -9933,7 +9936,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         document.title=(c.n?c.n+' - ':'')+BASE_TITLE;
         return;
       }
-      body.innerHTML='<div class="tt ip-tt'+wmCls+' r-'+(c.r||'standard')+'"'+wmSty+'><div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div><div class="tt-head">'+ic+'<div><div class="tt-name">'+c.n+'</div><div class="tt-type">'+wdTorso(c.t)+'</div></div>'+((c.lv&&!/^\/item\/trinkets\//.test(key))?'<div class="tt-lv">'+lvFill(c.lv,c.cr)+'<span>'+c.lv+'</span></div>':'<div></div>')+'</div>'+WDCARD.html(c)+'</div><div id="ipDrops"></div><div id="ipMats"></div>';
+      body.innerHTML='<div class="tt ip-tt'+wmCls+' r-'+(c.r||'standard')+'"'+wmSty+'><div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div><div class="tt-head">'+ic+'<div><div class="tt-name">'+c.n+'</div><div class="tt-type">'+wdTorso(c.t)+'</div></div>'+((c.lv&&!/^\/item\/trinkets\//.test(key))?'<div class="tt-lv">'+lvFill(c.lv,c.cr)+'<span>'+c.lv+'</span></div>':'<div></div>')+'</div>'+WDCARD.html(c)+'</div><div id="ipMats"></div><div id="ipDrops"></div>';
       ipDrops(key,body);
       var hasOwnCraft=(c.s||[]).some(function(b){ return b.k==='craft'; });
       loadCraft().then(function(D){
