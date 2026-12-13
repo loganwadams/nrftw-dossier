@@ -7114,6 +7114,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         if(!reqOk) bits.push('a weapon is under its requirement (a flat damage penalty)');
         if(inv<.6) bits.push(scaleN.length?'few points in '+scaleN.join('/')+' for '+best.item.n:'weapon has no attribute scaling');
         if(bonus<.4) bits.push('little bonus damage from enchants, gems or facet');
+        var mis=((best.L&&best.L.notes)||[]).concat((best.G&&best.G.notes)||[]).filter(function(t){ return /left out of the per-hit figure/.test(t); }).length; if(mis) bits.push(mis+' enchantment'+(mis>1?'s':'')+' or gem'+(mis>1?'s':'')+' for another element not counted because '+best.item.n+' deals '+best.st.schoolLabel);
         offWhy=bits.length?cap(bits):'Requirements met, damage attributes invested, bonuses stacked.';
         var urOn=utilRunes().filter(function(u){ return u.on; }); if(urOn.length) offWhy+=' Counts '+urOn.map(function(u){ return u.name; }).join(' and ')+' (utility rune'+(urOn.length>1?'s':'')+').';
       }
