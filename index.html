@@ -6972,7 +6972,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
 
         var G=newDmgBucket();
         armorEnch.forEach(function(a){ applyDmgEnchant(a.p,G,st,a.src,item.n); });
-        utilRunes().forEach(function(u){ if(u.pct&&u.on){ G.pct+=u.pct; G.parts.push(u.name+' rune: '+u.txt); } });
+        utilRunes().forEach(function(u){ if(u.pct&&u.on){ G.pct+=u.pct; G.runePct=(G.runePct||0)+u.pct; G.parts.push(u.name+' rune: '+u.txt); } });
 
         // weapon-local bonuses add to the upgrade bonus (+20% per upgrade level) instead of multiplying it
         var upPct=(lvNow-1)*20, locMul=(1+(upPct+L.pct)/100)/(1+upPct/100);
@@ -7108,7 +7108,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         var reqOk=!rows.some(function(r){ return r.reqTxt; });
         var scaleN=best.st.scales||[], pts=0; scaleN.forEach(function(n){ pts+=Math.max(0,(attrVals[n.toLowerCase()]||10)-10); });
         var inv=spent>0?Math.min(1,pts/Math.max(1,spent*.5)):0;
-        var bonus=sat(Math.max(0,(best.L&&best.L.pct)||0)+Math.max(0,(best.G&&best.G.pct)||0)*.5,45);   // +45% bonus damage = half marks, no hard cap
+        var bonus=sat(Math.max(0,(best.L&&best.L.pct)||0)+Math.max(0,((best.G&&best.G.pct)||0)-((best.G&&best.G.runePct)||0))*.5,45);   // +45% bonus damage = half marks, no hard cap
         var crit=Math.min(1,(best.cc||0)/.25);
         off=(reqOk?3.5:0)+2.5*inv+2.5*bonus+.5*crit+1;
         if(!reqOk) bits.push('a weapon is under its requirement (a flat damage penalty)');
@@ -7116,7 +7116,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         if(bonus<.4) bits.push('little bonus damage from enchants, gems or facet');
         var mis=((best.L&&best.L.notes)||[]).concat((best.G&&best.G.notes)||[]).filter(function(t){ return /left out of the per-hit figure/.test(t); }).length; if(mis) bits.push(mis+' enchantment'+(mis>1?'s':'')+' or gem'+(mis>1?'s':'')+' for another element not counted because '+best.item.n+' deals '+best.st.schoolLabel);
         offWhy=bits.length?cap(bits):'Requirements met, damage attributes invested, bonuses stacked.';
-        var urOn=utilRunes().filter(function(u){ return u.on; }); if(urOn.length) offWhy+=' Counts '+urOn.map(function(u){ return u.name; }).join(' and ')+' (utility rune'+(urOn.length>1?'s':'')+').';
+        var urOn=utilRunes().filter(function(u){ return u.on&&u.inf; }); if(urOn.length) offWhy+=' Counts '+urOn.map(function(u){ return u.name; }).join(' and ')+' (utility rune'+(urOn.length>1?'s':'')+').';
       }
       out.push({id:'off',label:'Offense',w:.20,score:clamp(off),why:offWhy});
       // 3. Defense: armor coverage and item level, resistance coverage AND amounts
