@@ -36,7 +36,7 @@ PAGES = {
                'Browse No Rest for the Wicked builds published by other players, open the full loadout and analysis, and copy any build into your own Cerim Builder.'),
     'crafting-recipes': ('Crafting Recipes \u2014 No Rest for the Wicked | Wicked Dossier',
                          'Every crafting and refinery recipe in No Rest for the Wicked: what each item takes to make, at which station, straight from the game files.'),
-    'archive/quests': ('Quests \u2014 No Rest for the Wicked Journal Entries | Wicked Dossier',
+    'quests': ('Quests \u2014 No Rest for the Wicked Journal Entries | Wicked Dossier',
                 'Every main and side quest in No Rest for the Wicked with the game\'s own journal entries, straight from the game files.'),
     'factions': ('Factions & Classes \u2014 No Rest for the Wicked | Wicked Dossier',
                  'The factions of Isola Sacra and the classes of No Rest for the Wicked: who they are, how they fight and where they fit in the story of Sacrament.'),
