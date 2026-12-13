@@ -100,8 +100,11 @@ html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   // When signed in on the main site, prefill name and email from the saved session (same origin storage).
   (function(){
     try{
-      var raw=localStorage.getItem('sb-cwwuxeatwevnzizztisy-auth-token'); if(!raw) return;
-      var ses=JSON.parse(raw), u=ses&&ses.user; if(!u) return;
+      var raw=null;
+      for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf('sb-')===0&&/-auth-token$/.test(k)){ raw=localStorage.getItem(k); if(raw) break; } }
+      if(!raw) return;
+      var ses=JSON.parse(raw); if(ses&&ses.currentSession) ses=ses.currentSession;
+      var u=ses&&ses.user; if(!u) return;
       var nameEl=document.getElementById('cfName'),mailEl=document.getElementById('cfEmail');
       function fill(el,v){ if(v&&!el.value) el.value=v; }
       var md=u.user_metadata||{};
