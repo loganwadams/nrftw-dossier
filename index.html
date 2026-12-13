@@ -7408,8 +7408,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // nudge each one so the visible art is centred in its square (measured from the sheet's own pixels).
     // The icon is drawn 1.2x in the slot, so the nudge is scaled to match.
     var ICON_OFF=null;
-    function iconShift(item){ var o=ICON_OFF&&item&&item.p&&ICON_OFF[item.p[0]+','+item.p[1]]; return o?(';translate:'+(o[0]*120).toFixed(1)+'% '+(o[1]*120).toFixed(1)+'%'):''; }
-    function applyIconShifts(){ Array.prototype.forEach.call(document.querySelectorAll('.cb-slot-main[data-k]'),function(el){ var it=cards&&cards[el.getAttribute('data-k')]; var o=ICON_OFF&&it&&it.p&&ICON_OFF[it.p[0]+','+it.p[1]]; el.style.translate=o?((o[0]*120).toFixed(1)+'% '+(o[1]*120).toFixed(1)+'%'):''; }); }
+    function iconShift(item){ var o=ICON_OFF&&item&&item.p&&ICON_OFF[item.p[0]+','+item.p[1]]; if(!o) return ''; var k=o[2]||1; return ';translate:'+(o[0]*120*k).toFixed(1)+'% '+(o[1]*120*k).toFixed(1)+'%'+(k!==1?(';scale:'+k):''); }
+    function applyIconShifts(){ Array.prototype.forEach.call(document.querySelectorAll('.cb-slot-main[data-k]'),function(el){ var it=cards&&cards[el.getAttribute('data-k')]; var o=ICON_OFF&&it&&it.p&&ICON_OFF[it.p[0]+','+it.p[1]]; var k=(o&&o[2])||1; el.style.translate=o?((o[0]*120*k).toFixed(1)+'% '+(o[1]*120*k).toFixed(1)+'%'):''; el.style.scale=k!==1?String(k):''; }); }
     try{ fetch('data/icon-offsets.json').then(function(r){ return r.json(); }).then(function(j){ ICON_OFF=j; applyIconShifts(); }).catch(function(){}); }catch(e){}
     function equipSlot(id,key){
       var meta=slotEls[id]; if(!meta) return;
