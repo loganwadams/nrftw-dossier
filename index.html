@@ -6866,13 +6866,29 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     (function(){ var was=true; function chk(){ var r=document.getElementById('cerim-builder'); var vis=!!(r&&r.offsetParent); if(was&&!vis) resetUtilRunes(); was=vis; }
       ['hashchange','popstate'].forEach(function(ev){ window.addEventListener(ev,function(){ setTimeout(chk,60); }); });
       document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('a')) setTimeout(chk,120); }); })();
+    var utilForGrade=false;   // the grade is worked out as if the best-fitting infusion rune were active, whatever is ticked
+    var ELEM_WORDS={fire:/fire|flame|burn|inferno|heat|ember|blaze|scorch|magma|molten/i,ice:/\bice\b|cold|frost|frigid|chill|freez|glacial/i,lightning:/lightning|electric|shock|thunder|storm|static|spark/i,plague:/plague|poison|toxic|rot\b|pestilen|venom/i};
+    function elemLean(){
+      var sc={fire:0,ice:0,lightning:0,plague:0};
+      Object.keys(equipped).forEach(function(id){ var m=itemMeta[id]; if(!m) return;
+        (m.enchants||[]).concat(m.gems||[],m.runes||[],m.facet?[m.facet]:[]).forEach(function(t){ t=String(t||''); if(/resist/i.test(t)) return; Object.keys(sc).forEach(function(k){ if(ELEM_WORDS[k].test(t)) sc[k]++; }); }); });
+      return sc;
+    }
     function utilRunes(){
       var out=[]; ['u0','u1','u2','u3'].forEach(function(uid){ var uk=equipped[uid], uc=uk&&cards[uk]; if(!uc) return; var n=dmgNorm(uc.n), d=UTIL_DMG[n]; if(!d) return;
         if(out.some(function(o){ return o.key===n; })) return;
-        out.push({name:uc.n,key:n,inf:d.inf||null,pct:d.pct||0,txt:d.txt,on:d.inf?utilPick===n:!!utilOnMap[n]}); });
+        out.push({name:uc.n,key:n,inf:d.inf||null,pct:d.pct||0,txt:d.txt,on:utilForGrade?false:(d.inf?utilPick===n:!!utilOnMap[n])}); });
+      if(utilForGrade){
+        var infs=out.filter(function(o){ return o.inf; });
+        if(infs.length){ var sc=elemLean(), best=-1, bk=null; infs.forEach(function(o){ if(sc[o.inf]>best){ best=sc[o.inf]; bk=o.key; } });
+          infs.forEach(function(o){ o.on=(best>0||infs.length===1)&&o.key===bk; }); }
+      }
       return out;
     }
-    function computeDamage(){
+    function computeDamage(forGrade){
+      var prevG=utilForGrade; utilForGrade=!!forGrade; try{ return computeDamageInner(); } finally{ utilForGrade=prevG; }
+    }
+    function computeDamageInner(){
       var res={rows:[],shields:0,shieldRows:[],totals:{lifesteal:0,thorns:0,armorPen:0},powerNotes:[]};
       var armorEnch=[];
       var armorEntries=armorSlotEntries();
@@ -7123,7 +7139,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         if(bonus<.4) bits.push('little bonus damage from enchants, gems or facet');
         var mis=((best.L&&best.L.notes)||[]).concat((best.G&&best.G.notes)||[]).filter(function(t){ return /left out of the per-hit figure/.test(t); }).length; if(mis) bits.push(mis+' enchantment'+(mis>1?'s':'')+' or gem'+(mis>1?'s':'')+' for another element not counted because '+best.item.n+' deals '+best.st.schoolLabel);
         offWhy=bits.length?cap(bits):'Requirements met, damage attributes invested, bonuses stacked.';
-        var urOn=utilRunes().filter(function(u){ return u.on&&u.inf; }); if(urOn.length) offWhy+=' Counts '+urOn.map(function(u){ return u.name; }).join(' and ')+' (utility rune'+(urOn.length>1?'s':'')+').';
+        utilForGrade=true; var urOn=utilRunes().filter(function(u){ return u.on&&u.inf; }); utilForGrade=false; if(urOn.length) offWhy+=' Counts '+urOn.map(function(u){ return u.name; }).join(' and ')+' (utility rune'+(urOn.length>1?'s':'')+').';
       }
       out.push({id:'off',label:'Offense',w:.20,score:clamp(off),why:offWhy});
       // 3. Defense: armor coverage and item level, resistance coverage AND amounts
@@ -7243,7 +7259,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       }
 
       // Damage per weapon, and what one more point in each scaling attribute is worth
-      var dmg=computeDamage();
+      var dmg=computeDamage(true);
       dmg.rows.forEach(function(r){
         pros.push(r.item.n+': '+Math.floor(r.attackDmg)+' damage per hit'+(r.cc>0?' ('+dmgFmt(r.avg)+' average with '+Math.round(r.cc*100)+'% crit)':'')+'.');
         var mult=(r.st.base+r.attrBonus)>0?r.attackDmg/(r.st.base+r.attrBonus):1;
