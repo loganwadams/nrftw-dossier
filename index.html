@@ -10510,6 +10510,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     mkBar(sec,'Search the Archive',function(P,meta){
       if(!P){ res.hidden=true; res.innerHTML=''; if(grid) grid.classList.remove('ar-hide'); return; }
       var hits=all().filter(function(c){ return cardPass(P,c); });
+      hits=hits.filter(function(c){ var sc=c.parentNode&&c.parentNode.closest&&c.parentNode.closest('.m-setcard'); return !(sc&&hits.indexOf(sc)>-1); });
       var groups=[], map=new Map();
       hits.forEach(function(c){ var h=headOf(c), nm=h?txt(h.querySelector('h3')):'Items'; var g=map.get(nm); if(!g){ g={nm:nm,els:[]}; map.set(nm,g); groups.push(g); } g.els.push(c); });
       res.innerHTML=''; var shown=0, CAP=240;
