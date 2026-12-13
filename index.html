@@ -968,6 +968,12 @@ body.on-cerim .header-bg,body.on-builds .header-bg,body:not(.on-home).on-cerim .
 .ms-comp .cb-tool{border:0!important;font:700 13px/1 var(--body)!important;font-variant:normal!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#fff!important;padding:13px 20px}
 .ms-comp .cb-tool{transition:color .2s;filter:none!important}
 .ms-comp .cb-tool:hover,.ms-comp .cb-tool:focus-visible{color:#333!important;outline:0}
+@supports (-moz-appearance:none){.ms-list,.ms-msgs,.ms-comp textarea{scrollbar-width:thin;scrollbar-color:#e6c36a transparent}}
+.ms-list::-webkit-scrollbar,.ms-msgs::-webkit-scrollbar,.ms-comp textarea::-webkit-scrollbar{width:12px}
+.ms-list::-webkit-scrollbar-track,.ms-msgs::-webkit-scrollbar-track,.ms-comp textarea::-webkit-scrollbar-track{background:transparent}
+.ms-list::-webkit-scrollbar-thumb,.ms-msgs::-webkit-scrollbar-thumb,.ms-comp textarea::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#8a6a2a,#e6c36a 50%,#8a6a2a);border:3px solid transparent;background-clip:padding-box;border-radius:0;min-height:48px}
+.ms-list::-webkit-scrollbar-thumb:hover,.ms-msgs::-webkit-scrollbar-thumb:hover,.ms-comp textarea::-webkit-scrollbar-thumb:hover{background-image:linear-gradient(90deg,#b8923c,#fff0b8 50%,#b8923c)}
+.ms-list::-webkit-scrollbar-button,.ms-msgs::-webkit-scrollbar-button,.ms-comp textarea::-webkit-scrollbar-button{display:none;width:0;height:0}
 .ms-comp .ms-hint{flex-basis:100%;font:400 14px var(--body);color:#8f8f8f}
 .ms-comp .ms-err{color:#e07a6a}
 .ms-wait{padding:16px 18px;color:#8f8f8f;font:400 15px var(--body);border-top:1px solid rgba(255,255,255,.08)}
