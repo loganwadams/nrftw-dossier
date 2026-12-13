@@ -97,6 +97,24 @@ html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   var msgEl=document.getElementById('cfMsg'),hint=document.getElementById('cfHint');
   function hintUpdate(){var n=msgEl.value.trim().length;hint.textContent=n<10?n+' of 10 characters minimum':'Minimum 10 characters met';}
   msgEl.addEventListener('input',hintUpdate);
+  // When signed in on the main site, prefill name and email from the saved session (same origin storage).
+  (function(){
+    try{
+      var raw=localStorage.getItem('sb-cwwuxeatwevnzizztisy-auth-token'); if(!raw) return;
+      var ses=JSON.parse(raw), u=ses&&ses.user; if(!u) return;
+      var nameEl=document.getElementById('cfName'),mailEl=document.getElementById('cfEmail');
+      function fill(el,v){ if(v&&!el.value) el.value=v; }
+      var md=u.user_metadata||{};
+      fill(mailEl,u.email||md.email||'');
+      fill(nameEl,md.full_name||md.name||'');
+      if(ses.access_token&&u.id){
+        fetch('https://cwwuxeatwevnzizztisy.supabase.co/rest/v1/profiles?select=display_name&user_id=eq.'+encodeURIComponent(u.id),{headers:{apikey:'sb_publishable_hBo38oGdjwI8Falq0bQYqw_R3lvLyle',Authorization:'Bearer '+ses.access_token}})
+          .then(function(r){return r.ok?r.json():[];})
+          .then(function(rows){var n=rows&&rows[0]&&rows[0].display_name; if(n&&(!nameEl.value||nameEl.value===(md.full_name||md.name||''))) nameEl.value=n;})
+          .catch(function(){});
+      }
+    }catch(e){}
+  })();
   var URL_='https://cwwuxeatwevnzizztisy.supabase.co/functions/v1/contact';
   f.addEventListener('submit',function(e){
     e.preventDefault();
