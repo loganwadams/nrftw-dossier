@@ -1816,7 +1816,6 @@ html body .rd-page.merchant:has(>.m-body>.vd-side)>.m-top,html body .rd-page.mer
 #map .wm-help{margin:10px 0 0;opacity:.7;font-size:.9rem}
 @media(min-height:560px){html:has(body.on-map),body.on-map{overflow:hidden}}
 @media(max-width:700px){html:has(body.on-map),body.on-map{overflow:auto}}
-body.on-map footer{display:none}
 #map .wm-side{position:absolute;left:0;top:0;bottom:0;width:334px;z-index:5;background:rgba(8,8,10,.9);color:#fff;transition:transform .22s ease;cursor:default;display:flex;flex-direction:column}
 #map .wm-side.closed{transform:translateX(-100%)}
 #map .wm-side-tg{all:unset;box-sizing:border-box;position:absolute;left:100%;top:14px;width:34px;height:44px;display:grid;place-items:center;background:rgba(8,8,10,.9);color:#fff;cursor:pointer}
@@ -11670,30 +11669,6 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   window.addEventListener('popstate',function(){ setTimeout(run,0); });
   ['pushState','replaceState'].forEach(function(k){ var o=history[k]; history[k]=function(){ var r=o.apply(this,arguments); setTimeout(run,0); return r; }; });
   run();
-})();
-</script>
-<script>
-/* footer text starts on the same left edge as the page's own content (home: the kicker line; other pages: the page heading) */
-(function(){
-  function align(){
-    var l=document.querySelector('footer .legal-short'); if(!l||!l.offsetParent&&getComputedStyle(l).display==='none') return;
-    l.style.setProperty('margin-left','0px','important');
-    if(window.innerWidth<=760) return;
-    var t=null;
-    if(document.body.classList.contains('on-home')) t=document.querySelector('.hero-kicker');
-    else if(document.body.classList.contains('on-armory')&&document.querySelector('.qs-nav')&&document.querySelector('.qs-nav').getClientRects().length) t=document.querySelector('.qs-nav');
-    else{ var hs=document.querySelectorAll('.pg-on h2,[data-page].pg-on .sect-head h2'); for(var i=0;i<hs.length;i++){ if(hs[i].getClientRects().length){ t=hs[i]; break; } } }
-    var tl=null;
-    if(t) tl=t.getBoundingClientRect().left;
-    else{ var w=document.querySelector('.wrap'); if(w) tl=w.getBoundingClientRect().left+(parseFloat(getComputedStyle(w).paddingLeft)||0); }
-    if(tl==null) return;
-    var d=Math.round(tl-l.getBoundingClientRect().left);
-    if(Math.abs(d)>0&&Math.abs(d)<400) l.style.setProperty('margin-left',d+'px','important');
-  }
-  var q=0; function soon(){ clearTimeout(q); q=setTimeout(align,60); setTimeout(align,500); }
-  window.addEventListener('resize',soon); window.addEventListener('hashchange',soon); window.addEventListener('popstate',soon); window.addEventListener('load',soon);
-  var ps=history.pushState; history.pushState=function(){ var r=ps.apply(this,arguments); soon(); return r; };
-  soon();
 })();
 </script>
 <script>
