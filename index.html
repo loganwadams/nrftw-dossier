@@ -7654,7 +7654,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         var by=escH(info.author_name||'Anonymous'); if(info.user_id&&info.author_name) by='<a href="/profile/'+encodeURIComponent(info.author_name)+'">'+by+'</a>';
         if(su) su.innerHTML='by '+by+' &middot; Level '+lvl+' &middot; view only';
         var us=hero.querySelector('.cb-sh-user'); if(us) us.innerHTML='<span class="cb-sh-name">'+by+'</span>';
-        function ownBy(){ var uid=window.__cbAcct&&window.__cbAcct.userId&&window.__cbAcct.userId(); var nm=us&&us.querySelector('.cb-sh-name'); if(nm&&uid&&info.user_id&&uid===info.user_id) nm.innerHTML='<em class="cb-sh-own">You created this build.</em>'; var pa=us.querySelector('.cb-sh-av'); if(pa) pa.remove(); us.classList.add('own'); }
+        function ownBy(){ var uid=window.__cbAcct&&window.__cbAcct.userId&&window.__cbAcct.userId(); var nm=us&&us.querySelector('.cb-sh-name'); if(nm&&uid&&info.user_id&&uid===info.user_id){ nm.innerHTML='<em class="cb-sh-own">You created this build.</em>'; var pa=us.querySelector('.cb-sh-av'); if(pa) pa.remove(); us.classList.add('own'); } else { us.classList.remove('own'); } }
         ownBy(); if(window.__cbAcct&&window.__cbAcct.onUser) window.__cbAcct.onUser(function(){ ownBy(); });
         // author's profile photo (if they added one) beside their name
         if(us&&info.user_id&&info.author_name){
