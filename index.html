@@ -10977,7 +10977,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   box.appendChild(main); box.appendChild(menu);
   // notification bell (signed in only)
   var bell=document.createElement('span'); bell.className='nav-bell'; bell.style.display='none';
-  bell.innerHTML='<button type="button" aria-label="Notifications" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="nav-bell-n" hidden></span></button><div class="nav-bell-panel" role="menu"></div>';
+  bell.innerHTML='<button type="button" aria-label="Notifications" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="nav-bell-n" hidden></span></button><div class="nav-bell-panel" role="menu"></div>';
   var bellBtn=bell.querySelector('button'), bellN=bell.querySelector('.nav-bell-n'), bellP=bell.querySelector('.nav-bell-panel'), bellTimer=null;
   function esc2(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function bellCount(){ if(!u||!window.__cbNotes) return; window.__cbNotes.unread().then(function(n){ bellN.textContent=n>99?'99+':n; bellN.hidden=!n; }).catch(function(){}); }
