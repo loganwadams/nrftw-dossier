@@ -10170,6 +10170,18 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     e.preventDefault(); e.stopPropagation();
     window.__gotoItem(card.getAttribute('data-k'));
   });
+  // Archive search results are built later, outside #catalog, so they are caught at the document.
+  function arCard(e){ var card=e.target.closest&&e.target.closest('.m-card[data-k]'); return card&&card.closest('#arResults')?card:null; }
+  document.addEventListener('touchstart',function(e){ if(!arCard(e)) return; var t=e.touches[0]; tsX=t.clientX; tsY=t.clientY; tMoved=false; },{passive:true,capture:true});
+  document.addEventListener('touchmove',function(e){ if(!arCard(e)) return; var t=e.touches[0]; if(Math.abs(t.clientX-tsX)>10||Math.abs(t.clientY-tsY)>10) tMoved=true; },{passive:true,capture:true});
+  document.addEventListener('touchend',function(e){
+    if(window.__holdActive||tMoved) return; var card=arCard(e); if(!card) return;
+    e.preventDefault(); e.stopPropagation(); window.__gotoItem(card.getAttribute('data-k'));
+  },{passive:false,capture:true});
+  document.addEventListener('click',function(e){
+    if(window.__holdActive) return; var card=arCard(e); if(!card) return;
+    e.preventDefault(); e.stopPropagation(); window.__gotoItem(card.getAttribute('data-k'));
+  },true);
 })();
 </script>
 <!-- /TROVE-ITEM-NAV -->
