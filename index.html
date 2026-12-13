@@ -9899,7 +9899,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     if(!ids.length) return '';
     return '<div class="ip-srckey"><span class="src-key-label">Where it comes from</span>'+ids.map(function(i){ return '<span class="src-item">'+WDCARD.src(i)+'</span>'; }).join('')+'</div>';
   }
-  // Enemy drops for an item: which enemy drops it, the region where the game data states one, and the
+  // Drops for an item: which enemy or node drops it, the region where the game data states one, and the
   // chance, worked out from the game's loot tables (data/drops.json).
   var dropsLoading=null;
   function loadDrops(){ if(!dropsLoading) dropsLoading=fetch('data/drops.json').then(function(r){return r.json()}).catch(function(){ return {}; }); return dropsLoading; }
@@ -9907,8 +9907,9 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     loadDrops().then(function(D){
       var box=document.getElementById('ipDrops'); if(!box||document.getElementById('ipBody')!==body) return;
       var L=D&&D[key]; if(!L||!L.length) return;
-      box.innerHTML='<h3>Dropped by</h3><table><thead><tr><th>Enemy</th><th>Region</th><th>Chance</th></tr></thead><tbody>'+L.map(function(r){
-        return '<tr><td>'+r[0]+(r[3]?' <i>Boss</i>':'')+'</td><td>'+(r[1]||'&ndash;')+'</td><td>'+r[2]+'</td></tr>'; }).join('')+'</tbody></table><p>Chance per kill, calculated from the game&rsquo;s loot tables.</p>';
+      var pool=L.some(function(r){ return r[4]; });
+      box.innerHTML='<h3>Where it drops</h3><table><thead><tr><th>Source</th><th>Region</th><th>Chance</th></tr></thead><tbody>'+L.map(function(r){
+        return '<tr><td>'+r[0]+(r[3]?' <i>Boss</i>':'')+'</td><td>'+(r[1]||'&ndash;')+'</td><td>'+r[2]+(r[4]?'*':'')+'</td></tr>'; }).join('')+'</tbody></table><p>Chance each time, calculated from the game&rsquo;s loot tables.'+(pool?' * Chance that an item of this type drops; which one depends on the area&rsquo;s level.':'')+'</p>';
     });
   }
   function ipRender(key){
