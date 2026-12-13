@@ -3965,6 +3965,9 @@ em.m-inline-item:hover,em.m-inline-item:focus-visible{color:var(--gold);border-b
 .m-card-lv.lvd:empty{display:none!important}
 #catalog .m-card-req,#arResults .m-card-req{font-family:"Arcon","Marcellus",sans-serif;font-size:11px;letter-spacing:.06em;color:var(--gold);opacity:.85;min-height:1.2em}
 #catalog .m-card-req.none,#arResults .m-card-req.none{color:#8b8174;opacity:.7}
+/* rune cards: the type and cost row is the bottom line, no empty requirements row under it */
+#catalog .m-card:has(.rn-meta) .m-card-req.none,#arResults .m-card:has(.rn-meta) .m-card-req.none{display:none!important}
+#catalog .m-card .rn-meta,#arResults .m-card .rn-meta{margin-top:auto!important}
 #catalog .m-card-req,#arResults .m-card-req{display:flex;gap:12px;justify-content:center;align-items:center}
 #catalog .m-card-req .rq,#arResults .m-card-req .rq{display:inline-flex;align-items:center;gap:4px}
 #catalog .m-card-req b,#arResults .m-card-req b{font-weight:400;font-size:13px;letter-spacing:.04em}
