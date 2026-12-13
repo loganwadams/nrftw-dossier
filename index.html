@@ -858,6 +858,12 @@ body.on-cerim .header-bg,body.on-builds .header-bg,body:not(.on-home).on-cerim .
 #edit-profile .cb-tool.primary:hover{background:rgba(255,255,255,.18);border-color:#fff;color:#fff}
 #edit-profile input:focus,#edit-profile input:focus-visible,#edit-profile textarea:focus,#edit-profile textarea:focus-visible{outline:0!important;box-shadow:none!important}
 #edit-profile .ep-locked .ep-url{opacity:.75}
+.ep-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px;max-height:58vh;overflow-y:auto;padding:2px}
+.ep-pk{padding:0;border:0;background:none;border-radius:50%;overflow:hidden;cursor:pointer;line-height:0;aspect-ratio:1;outline:2px solid transparent;outline-offset:-2px;transition:filter .15s,outline-color .15s}
+.ep-pk img{width:100%;height:100%;display:block;border-radius:50%}
+.ep-pk:hover,.ep-pk:focus-visible{filter:brightness(1.25);outline-color:#c8a04a}
+.ep-pk.on{outline-color:#c8a04a}
+.ep-pick-foot{margin-top:14px;text-align:center}
 #edit-profile .ep-avwrap{position:relative;display:block;flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;cursor:pointer}
 #edit-profile .ep-avwrap .ep-avatar{display:block}
 #edit-profile .ep-avedit{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.7);color:#fff;font-family:var(--display);font-variant:small-caps;font-size:17px;letter-spacing:.05em;opacity:0;transition:opacity .15s}
@@ -8221,7 +8227,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       function loadMyProfile(){ if(!user) return Promise.resolve(null); return client().then(function(c){ return c.from('profiles').select('display_name,bio,is_public,discord_name,discord_id,avatar_url,twitch,youtube,kick,steam,reddit').eq('user_id',user.id).maybeSingle(); }).then(function(r){ myProfile=(r&&r.data)||null; return myProfile; }).catch(function(){ return null; }); }
       // Profile picture: whatever Google or Discord handed over at sign-in (user_metadata.avatar_url /
       // picture). Stored on the profile row so other visitors can see it on the author page.
-      function isCustomAv(v){ return typeof v==='string'&&v.indexOf('data:image/')===0; }
+      function isCustomAv(v){ return typeof v==='string'&&(v.indexOf('data:image/')===0||v.indexOf('/img/avatars/')===0); }
       function pickAvatar(){ var mp=myProfile&&myProfile.avatar_url; return isCustomAv(mp)?mp:(avatarOf(user)||mp||null); }
       function avatarOf(u){ var m=(u&&u.user_metadata)||{}; return m.avatar_url||m.picture||null; }
       // ---- username registration: asked once, right after the first sign-in, and fixed after that.
@@ -8235,7 +8241,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
           var nm=inp.value.trim();
           if(!USERNAME_RE.test(nm)){ msg('3\u201320 characters: letters, numbers and underscores only.',1); return; }
           msg('Checking\u2026');
-          client().then(function(c){ return c.from('profiles').upsert({user_id:user.id,display_name:nm,is_public:true,avatar_url:avatarOf(user),updated_at:new Date().toISOString()},{onConflict:'user_id'}); })
+          client().then(function(c){ return c.from('profiles').upsert({user_id:user.id,display_name:nm,is_public:true,avatar_url:(discordId(user)?avatarOf(user):'/img/avatars/shrug.webp'),updated_at:new Date().toISOString()},{onConflict:'user_id'}); })
             .then(function(x){ if(x.error) throw x.error; myProfile=Object.assign(myProfile||{},{display_name:nm,is_public:(myProfile&&myProfile.is_public!==false)}); notify(); closeModal(); if(then) then(); })
             .catch(function(e){ var t=(e&&e.message)||''; msg(/23505|duplicate|unique/i.test(t)?'That username is taken \u2014 try another.':cleanErr(e),1); });
         }
@@ -8334,7 +8340,16 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
           im.onerror=function(){ URL.revokeObjectURL(url); done(null); };
           im.src=url;
         }
-        $('epAvatar').parentNode.addEventListener('click',function(){ $('epAvFile').click(); });
+        var AV_N=['shrug'];for(var ai_=1;ai_<=149;ai_++) AV_N.push(ai_);
+        $('epAvatar').parentNode.addEventListener('click',function(){
+          var cur=(myProfile&&myProfile.avatar_url)||'';
+          var h='<div class="ep-pick">'+AV_N.map(function(n){ var u='/img/avatars/'+n+'.webp'; return '<button type="button" class="ep-pk'+(u===cur?' on':'')+'" data-av="'+u+'" aria-label="Avatar '+n+'"><img src="'+u+'" alt="" loading="lazy" width="72" height="72"></button>'; }).join('')+'</div><div class="ep-pick-foot"><button type="button" class="cb-mbtn" id="epPickUp">Upload your own</button></div>';
+          openModal('Choose your picture',h);
+        });
+        mB.addEventListener('click',function(e){
+          var b=e.target.closest&&e.target.closest('.ep-pk'); if(b){ closeModal(); saveAvatar(b.getAttribute('data-av'),'Picture updated.'); return; }
+          if(e.target.id==='epPickUp'){ closeModal(); $('epAvFile').click(); }
+        });
         $('epAvFile').addEventListener('change',function(){
           var f=this.files&&this.files[0]; this.value=''; var m=$('epMsg'); if(!f) return;
           if(!/^image\//.test(f.type)||f.size>12*1024*1024){ m.textContent='Choose an image file under 12 MB.'; m.className='cb-mmsg err'; return; }
