@@ -4026,6 +4026,10 @@ em.m-inline-item:hover,em.m-inline-item:focus-visible{color:var(--gold);border-b
 .m-setcard-head .m-card-lv.lvd::after{content:"";position:absolute;inset:0;background:var(--lvd) center/contain no-repeat;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);pointer-events:none}
 .m-services{font-size:13.4px;min-width:0}
 .m-services th{width:auto;white-space:nowrap;font-size:12px}
+.m-services tr{position:relative}
+.m-services th,.m-services td{border-bottom:0!important;border-top:0!important}
+.m-services tr:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 2px no-repeat;pointer-events:none}
+.m-services tr:last-child:after{display:none}
 .m-services td{color:#bdac8b;font-size:13.4px;padding:7px 8px}
 .m-projects{margin-top:18px;border-top:1px solid var(--edge);padding-top:6px}
 .cost{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:var(--bone);font-family:var(--data);font-size:11.5px;font-weight:500;letter-spacing:.05em}
