@@ -2570,9 +2570,6 @@ body.cb-shared .cb-acct-hint{display:none!important}
 html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns{position:relative}
 html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg{display:block!important;position:absolute;right:0;top:100%;margin:8px 0 0;padding:5px 10px;white-space:nowrap;background:rgba(10,8,7,.95);border:1px solid var(--edge-hot);color:#e6e1d4;z-index:5;pointer-events:none}
 html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{display:none!important}
-#cbTextToast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:rgba(14,13,12,.95);color:#e6e1d4;border:1px solid rgba(200,160,74,.5);padding:10px 18px;font-size:14px;z-index:9999;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
-#cbTextToast.show{opacity:1;transform:translate(-50%,0)}
-html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns #cbSharedText{order:4;margin-top:8px!important}
 .cb-share-msg{display:inline-block;margin-left:12px;font-family:var(--data);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--verdigris);vertical-align:middle}
 .cb-reset-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .cb-reset-btn:active{filter:brightness(.95);transform:translateY(0)}
@@ -4911,7 +4908,7 @@ body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
     <div class="sect-head"><h2>Cerim Builder</h2><span class="coming-soon-badge">Early Preview</span></div>
     <p class="standfirst">An interactive planner for building out a character &mdash; weapon, armor, infusions and rings, assembled on screen as you choose them, pulled from the same item data as the Archive.</p>
 
-    <div class="cb-reset-wrap"><span id="cbAcct" class="cb-acct"><span id="cbAcctIn2" hidden><button type="button" class="cb-tool primary" id="cbAcctSave" title="Save Build" aria-label="Save Build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>Save Build</button></span></span><button type="button" class="cb-tool share" id="cbShareBuild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy Build Link</button><button type="button" class="cb-tool" id="cbCopyText" title="Copy build as text" aria-label="Copy build as text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h7M9 15h7M9 18h5"/></svg></button><button type="button" class="cb-tool ghost" id="cbResetBuild" title="Reset Build" aria-label="Reset Build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset Build</button><span class="cb-acct-hint" id="cbAcctHint"><button type="button" class="cb-acct-link" id="cbAcctHintIn">Login to save</button><button type="button" class="cb-acct-link" id="cbAcctPriv" hidden>Privacy</button></span><span class="cb-share-msg" id="cbShareMsg" role="status" aria-live="polite"></span></div>
+    <div class="cb-reset-wrap"><span id="cbAcct" class="cb-acct"><span id="cbAcctIn2" hidden><button type="button" class="cb-tool primary" id="cbAcctSave" title="Save Build" aria-label="Save Build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>Save Build</button></span></span><button type="button" class="cb-tool share" id="cbShareBuild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy Build Link</button><button type="button" class="cb-tool ghost" id="cbResetBuild" title="Reset Build" aria-label="Reset Build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset Build</button><span class="cb-acct-hint" id="cbAcctHint"><button type="button" class="cb-acct-link" id="cbAcctHintIn">Login to save</button><button type="button" class="cb-acct-link" id="cbAcctPriv" hidden>Privacy</button></span><span class="cb-share-msg" id="cbShareMsg" role="status" aria-live="polite"></span></div>
 
     <div class="cb-sh-hero" id="cbSharedBar" hidden></div>
 
@@ -7468,55 +7465,6 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     function iconShift(item){ var o=ICON_OFF&&item&&item.p&&ICON_OFF[item.p[0]+','+item.p[1]]; if(!o) return ''; var k=o[2]||1; return ';translate:'+(o[0]*120*k).toFixed(1)+'% '+(o[1]*120*k).toFixed(1)+'%'+(k!==1?(';scale:'+k):''); }
     function applyIconShifts(){ Array.prototype.forEach.call(document.querySelectorAll('.cb-slot-main[data-k]'),function(el){ var it=cards&&cards[el.getAttribute('data-k')]; var o=ICON_OFF&&it&&it.p&&ICON_OFF[it.p[0]+','+it.p[1]]; var k=(o&&o[2])||1; el.style.translate=o?((o[0]*120*k).toFixed(1)+'% '+(o[1]*120*k).toFixed(1)+'%'):''; el.style.scale=k!==1?String(k):''; }); }
     try{ fetch('data/icon-offsets.json').then(function(r){ return r.json(); }).then(function(j){ ICON_OFF=j; applyIconShifts(); }).catch(function(){}); }catch(e){}
-    // ---- Copy as text: a plain-text summary of the whole build (items, enchantments, gems, runes) ----
-    function buildAsText(){
-      var L=[], info=(typeof CB_SHARED_INFO!=='undefined'&&CB_SHARED_INFO)||null;
-      var title=(info&&info.name)||'Cerim Build', by=info&&info.author_name;
-      var rep=null; try{ rep=computeReport(); }catch(e){}
-      var g=rep&&rep.grade;
-      L.push(title.toUpperCase()+(by?' - by '+by:''));
-      if(g&&g.score!=null) L.push('Build grade: '+(Math.round(g.score*10)/10)+(g.label?' ('+g.label+')':''));
-      var cl=CLASSES.filter(function(x){ return x.id===selectedClass; })[0]; if(cl) L.push('Class: '+cl.name);
-      L.push('');
-      L.push('ATTRIBUTES');
-      L.push(ATTRS.map(function(a){ return a.name+' '+(attrVals[a.id]!=null?attrVals[a.id]:''); }).join(' | '));
-      var cs=null; try{ cs=computeCharStats(); }catch(e){}
-      if(cs){
-        var st=[]; if(cs.armor!=null) st.push('Armor '+Math.round(cs.armor));
-        var rn={fire:'Fire',cold:'Ice',lightning:'Lightning',plague:'Plague'}; Object.keys(cs.res||{}).forEach(function(k){ if(rn[k]) st.push(rn[k]+' resist '+Math.round(cs.res[k])+'%'); });
-        if(st.length){ L.push(''); L.push('DEFENSE'); L.push(st.join(' | ')); }
-      }
-      var NAMES={r0:'Main Hand',r1:'Off Hand',r3:'Ring'}, ARM={r2c0:'Helmet',r2c1:'Torso',r2c2:'Pants',r2c3:'Gloves'};
-      var order=['r0c0','r0c1','r0c2','r1c0','r1c1','r1c2','r2c0','r2c1','r2c2','r2c3','r3c0','r3c1','r3c2'];
-      L.push(''); L.push('EQUIPMENT');
-      order.forEach(function(id){
-        var key=equipped[id], it=key&&cards[key]; if(!it) return;
-        var m=itemMeta[id]||{}, label=ARM[id]||(NAMES[id.slice(0,2)]+' '+(+id.slice(3)+1));
-        var rar={standard:'Common',magical:'Magical',plagued:'Plagued',unique:'Unique'}[m.rarity]||'Common';
-        L.push(''); L.push(label+': '+it.n+(it.t?' ('+it.t+')':'')+' - '+rar+(m.level?', level '+m.level:'')+(m.creation&&m.creation!==m.level?', creation level '+m.creation:''));
-        var ex=m.exalts||[], tot=0; ex.forEach(function(n){ tot+=n||0; });
-        var en=(m.enchants||[]).map(function(t,i){ t=String(t||'').trim(); if(!t) return null; var n=ex[i]||0; return '  - '+t+(n?' [exalted x'+n+']':''); }).filter(Boolean);
-        if(en.length){ L.push('  Enchantments'+(tot?' ('+tot+' of 4 exalts used)':'')+':'); en.forEach(function(x){ L.push(x); }); }
-        (m.resists||[]).forEach(function(r){ if(r&&r.k&&parseFloat(r.v)>0) L.push('  - '+r.k.charAt(0).toUpperCase()+r.k.slice(1)+' resistance '+r.v+'%'); });
-        var gems=(m.gems||[]).map(function(x){ return String(x||'').trim(); }).filter(Boolean); if(gems.length) L.push('  Gems: '+gems.join(', '));
-        var runes=(m.runes||[]).map(function(x){ return String(x||'').trim(); }).filter(Boolean); if(runes.length) L.push('  Runes: '+runes.join(', '));
-        if(m.facet&&String(m.facet).trim()) L.push('  Facet: '+String(m.facet).trim());
-      });
-      var ur=['u0','u1','u2','u3'].map(function(id){ var k=equipped[id]; return k&&cards[k]?cards[k].n:''; }).filter(Boolean);
-      if(ur.length){ L.push(''); L.push('UTILITY RUNES: '+ur.join(', ')); }
-      L.push(''); L.push(location.origin+location.pathname);
-      return L.join('\n');
-    }
-    function cbToast(t){
-      var el=document.getElementById('cbTextToast'); if(!el){ el=document.createElement('div'); el.id='cbTextToast'; el.setAttribute('role','status'); document.body.appendChild(el); }
-      el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(function(){ el.classList.remove('show'); },2600);
-    }
-    function copyBuildText(){
-      var txt=buildAsText();
-      function old(){ try{ var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;left:-9999px;top:0'; document.body.appendChild(ta); ta.select(); var ok=document.execCommand('copy'); document.body.removeChild(ta); cbToast(ok?'Build copied as text':'Could not copy'); }catch(e){ cbToast('Could not copy'); } }
-      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ cbToast('Build copied as text'); },old); else old();
-    }
-    document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#cbCopyText,#cbSharedText')){ e.preventDefault(); copyBuildText(); } });
     function equipSlot(id,key){
       var meta=slotEls[id]; if(!meta) return;
       var item=cards[key]; if(!item) return;
@@ -7664,7 +7612,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         '<div class="cb-sh-titlerow">'+(item?'<span class="m-ic cb-sh-wic" style="background-position:-'+(item.p?item.p[0]*48:0)+'px -'+(item.p?item.p[1]*48:0)+'px"></span>':'')+'<span class="cb-sh-pt">'+(item?'<span class="m-ic" style="background-position:-'+(item.p?item.p[0]*48:0)+'px -'+(item.p?item.p[1]*48:0)+'px"></span>':'')+'<b>'+lvl+'</b></span><div><div class="cb-sh-user">Shared build</div><h2 class="cb-sh-title">'+(item?'<span class="r-'+rar+'">'+escH(item.n)+'</span> build':'Cerim build')+'</h2>'+
         '<div class="cb-sh-sub">Level '+lvl+' &middot; view only</div></div></div>'+
         '<div class="cb-sh-attrs">'+at+'</div>'+
-        '<div class="cb-shared-btns"><button type="button" class="cb-tool primary" id="cbSharedSave" title="Save build" aria-label="Save build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 -1v22l6-4 6 4V-1"/></svg></button><button type="button" class="cb-tool share" id="cbSharedCopy" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg></button><button type="button" class="cb-tool" id="cbSharedText" title="Copy build as text" aria-label="Copy build as text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h7M9 15h7M9 18h5"/></svg></button><span class="cb-share-msg" id="cbSharedMsg" role="status" aria-live="polite"></span></div>';
+        '<div class="cb-shared-btns"><button type="button" class="cb-tool primary" id="cbSharedSave" title="Save build" aria-label="Save build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 -1v22l6-4 6 4V-1"/></svg></button><button type="button" class="cb-tool share" id="cbSharedCopy" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg></button><span class="cb-share-msg" id="cbSharedMsg" role="status" aria-live="polite"></span></div>';
       hero.hidden=false; arrangeShTop();
       if(o.cr&&o.cr.a){ var cl=document.createElement('p'); cl.className='cb-sh-community cb-credit-line'; cl.textContent=creditLine(o.cr); var row0=hero.querySelector('.cb-sh-titlerow'); if(row0) row0.insertAdjacentElement('afterend',cl); }
       // Opened from Community Builds: swap in the listing's own title, author and description.
