@@ -11681,6 +11681,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     if(window.innerWidth<=760) return;
     var t=null;
     if(document.body.classList.contains('on-home')) t=document.querySelector('.hero-kicker');
+    else if(document.body.classList.contains('on-armory')&&document.querySelector('.qs-nav')&&document.querySelector('.qs-nav').getClientRects().length) t=document.querySelector('.qs-nav');
     else{ var hs=document.querySelectorAll('.pg-on h2,[data-page].pg-on .sect-head h2'); for(var i=0;i<hs.length;i++){ if(hs[i].getClientRects().length){ t=hs[i]; break; } } }
     var tl=null;
     if(t) tl=t.getBoundingClientRect().left;
