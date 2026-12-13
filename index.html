@@ -815,7 +815,7 @@ window.__gcCount=(function(){ var last=location.pathname+location.hash; return f
 <style id="bg-dim">:root{--bgdim:.08;--grounddim:.2}
 body:not(.on-home) .header-bg{filter:grayscale(1) brightness(.6)!important;z-index:-2!important;display:block!important}
 body:not(.on-home) .footer-bg,body:not(.on-home) footer .footer-bg{filter:grayscale(1) brightness(.6)!important;z-index:-2!important;display:block!important}
-body.on-cerim .footer-bg,body.on-cerim footer .footer-bg{filter:none!important;opacity:1!important}
+body.on-cerim .footer-bg,body.on-cerim footer .footer-bg{opacity:1!important}
 body.on-cerim .header-bg,body.on-builds .header-bg,body:not(.on-home).on-cerim .header-bg,body:not(.on-home).on-builds .header-bg{display:none!important}
 .vd-card h3,.vd-card .ar-k,.vd-card .vd-loc,.vd-card:hover .ar-k,.vd-card:hover .vd-loc,.vd-card:focus-visible .ar-k,.vd-card:focus-visible .vd-loc{color:#fff!important}
 #catalog .m-cat[data-m="mcat:readables:0"] .m-cards,.m-cat[data-m="mcat:readables:0"] .m-cards{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))!important;gap:18px!important;align-items:start}
@@ -970,7 +970,7 @@ body .pgbar-search::before,body.on-cerim .pgbar-search::before{color:#fff!import
 body.on-arch footer .footer-bg,body.on-archive footer .footer-bg,body.on-vend footer .footer-bg{height:min(600px,75vh)!important}
 /* soft fade at the top of every footer scene so no hard edge shows where its box begins (seen in Firefox) */
 body:not(.on-home) .footer-bg,body:not(.on-home) footer .footer-bg{-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 40px,rgba(0,0,0,.08) 90px,rgba(0,0,0,.25) 150px,rgba(0,0,0,.52) 220px,rgba(0,0,0,.8) 290px,#000 360px)!important;mask-image:linear-gradient(to bottom,transparent 0,transparent 40px,rgba(0,0,0,.08) 90px,rgba(0,0,0,.25) 150px,rgba(0,0,0,.52) 220px,rgba(0,0,0,.8) 290px,#000 360px)!important}
-body.on-arch .footer-bg,body.on-arch footer .footer-bg,body.on-archive .footer-bg,body.on-vend .footer-bg,body.on-archive footer .footer-bg,body.on-vend footer .footer-bg{background-image:url(img/footer-scene-archive.webp)!important;filter:none!important;opacity:1!important}
+body.on-arch .footer-bg,body.on-arch footer .footer-bg,body.on-archive .footer-bg,body.on-vend .footer-bg,body.on-archive footer .footer-bg,body.on-vend footer .footer-bg{background-image:url(img/footer-scene-archive.webp)!important;opacity:1!important}
 body.on-vend .footer-bg,body.on-vend footer .footer-bg{background-image:url(img/footer-scene-vendors.webp)!important}
 .m-card.rd-full:hover .ip-tt{filter:brightness(1.12)}
 .ar-card h3,.ar-card p,.ar-card .ar-k,.ar-card .ar-go,.ar-card:hover h3,.ar-card:hover p,.ar-card:hover .ar-k,.ar-card:hover .ar-go,.ar-card:focus-visible h3{color:#fff!important}
@@ -1892,7 +1892,7 @@ body.on-cerim #vellum{
     linear-gradient(180deg, rgba(0,0,0,.28), transparent 12%, transparent 88%, rgba(0,0,0,.4));
 }
 body.on-cerim .footer-bg{background-image:url(img/footer-scene-cerim.webp);filter:grayscale(1) contrast(1.05) brightness(.5)}
-body.on-media .footer-bg,body.on-media footer .footer-bg{background-image:url(img/footer-scene-media.webp)!important;filter:none!important;opacity:1!important}
+body.on-media .footer-bg,body.on-media footer .footer-bg{background-image:url(img/footer-scene-media.webp)!important;opacity:1!important}
 body.on-cerim footer .footer-bg{height:min(600px,75vh)!important}
 body.on-cerim .cb-row-icon img{filter:grayscale(1) brightness(1.3) contrast(1.05)}
 body.on-cerim .pgbar-right .nav-acct>button,body.on-cerim .pgbar-right .nav-provs>button.nav-connect{color:#c8c8c8}
