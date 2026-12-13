@@ -7882,7 +7882,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
             var l=Math.max(0,Math.round((screen.width-w)/2)), t=Math.max(0,Math.round((screen.height-h)/2));
             if(authPop&&!authPop.closed) authPop.close();
             pop=window.open('','wdAuth','popup=yes,width='+w+',height='+h+',left='+l+',top='+t+',resizable=yes,scrollbars=yes');
-            if(pop){ try{ pop.document.write('<!doctype html><title>Sign in</title><body style="margin:0;background:#0a0807;color:#c8a04a;font:1.1rem Georgia,serif;display:grid;place-items:center;height:100vh">Connecting\u2026</body>'); }catch(e){} }
+            if(pop){ try{ pop.document.write('<!doctype html><title>Sign in</title><body style="margin:0;background:#0a0a0c;color:#fff;font:1.1rem Georgia,serif;display:grid;place-items:center;height:100vh">Connecting\u2026</body>'); }catch(e){} }
           }catch(e){ pop=null; }
         }
         authPop=pop;
