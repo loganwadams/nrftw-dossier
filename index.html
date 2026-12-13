@@ -517,13 +517,16 @@ body.on-cerim .totop:hover,body.on-cerim .totop:focus-visible{color:#c8a04a}
 #ipDrops .ip-craft{max-width:none;margin:28px 0 0}
 .ip-drops .ip-upt tr{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 64px;column-gap:10px}
 #ipDrops .ip-craft{padding:24px 18px}
-#ipBody #ipMats .ip-craft,#ipDrops .ip-craft.ip-drops{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 100%/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/2px 100% no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 100% 0/2px 100% no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 2px no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 2px no-repeat,url(img/ui-border-v.webp) 0 var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,url(img/ui-border-v.webp) 100% var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,rgba(2,2,3,.88) url(img/frame/bg-tile-gray.webp) 50% 0/2400px auto repeat-y!important}
+#ipBody #ipMats .ip-craft,#ipBody>.rn-under.ip-craft,#ipDrops .ip-craft.ip-drops{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 100%/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/2px 100% no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 100% 0/2px 100% no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 2px no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 2px no-repeat,url(img/ui-border-v.webp) 0 var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,url(img/ui-border-v.webp) 100% var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,rgba(2,2,3,.88) url(img/frame/bg-tile-gray.webp) 50% 0/2400px auto repeat-y!important}
 .ip-drops .ip-upt td{font-size:14px}
 .ip-drops .ip-upt th:last-child,.ip-drops .ip-upt td:last-child{text-align:right;white-space:nowrap}
 .ip-drops .ip-upt td{font-size:15px;line-height:1.35}
 .ip-drops .ip-upt td:first-child{white-space:normal}
 .ip-drops .ip-boss{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--edge);padding:0 4px;margin-left:6px;white-space:nowrap}
-#ipBody>.rn-under{display:flex;align-items:baseline;gap:10px}
+#ipBody{grid-template-rows:auto auto 1fr}
+#ipMats{grid-row:1/span 3}
+#ipBody>.rn-under.ip-craft{display:block;grid-row:2;max-width:none;margin:28px 0 0;padding:24px 18px;font-size:15px;line-height:1.45;text-shadow:none;color:var(--text,#e4e0d8)}
+#ipBody>.rn-under~#ipDrops{grid-row:3}
 #ipBody>.rn-under .rn-ul{flex:none;font-variant:small-caps;color:#b9b9bb;letter-spacing:.02em;padding-left:4px}
 #ipBody>.rn-under .rn-more{flex:1;min-width:0}
 #ipBody>.rn-under .wd-card{padding:0}
@@ -9936,7 +9939,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       var HIA=window.__artFor(c); if(HIA){ wmCls=' tt-rune tt-rune-hi tt-qhi'; wmSty=' style="--rx:'+(-c.p[0]*300)+'px;--ry:'+(-c.p[1]*300)+'px;--ra:url('+HIA+')"'; }
       var qk=(c.n||'').toLowerCase().replace(/[^a-z0-9]/g,''); if(wmSty&&(c.t==='Potion'||c.t==='Weapon Oil'||c.t==='Ember'||c.t==='Readable')&&window.__QUICK_HI&&window.__QUICK_HI.indexOf(qk)>-1){ wmCls+=' tt-rune-hi tt-qhi'; wmSty=wmSty.slice(0,-1)+';--ra:url(img/quick/'+qk+'.webp?v=2)"'; }
       if(c.t==='Rune'&&c.p&&!c.ex&&window.__runeCardFull){
-        body.innerHTML='<div class="tt ip-tt tt-rn'+wmCls+' r-'+(c.r||'standard')+'"'+wmSty+'>'+window.__runeCard(c)+'</div>'+(function(){ var m=window.__runeMore?window.__runeMore(c):''; return m?'<div class="rn-under">'+(/>\s*Effects:?\s*</i.test(m)?'':'<span class="rn-ul">Effects:</span>')+m+'</div>':''; })()+'<div id="ipMats"></div>';
+        body.innerHTML='<div class="tt ip-tt tt-rn'+wmCls+' r-'+(c.r||'standard')+'"'+wmSty+'>'+window.__runeCard(c)+'</div>'+(function(){ var m=window.__runeMore?window.__runeMore(c):''; return m?'<div class="rn-under ip-craft"><h3>Effects</h3>'+m.replace(/<(div|span)[^>]*>\s*Effects:?\s*<\/\1>/i,'')+'</div>':''; })()+'<div id="ipMats"></div>';
         if(h2) h2.textContent=c.n||'Item';
         document.title=(c.n?c.n+' - ':'')+BASE_TITLE;
         return;
