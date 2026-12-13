@@ -10984,8 +10984,8 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   function bellPaint(){
     window.__cbNotes.list().then(function(rows){
       var html='<div class="nav-bell-head"><span>Notifications</span>'+(rows.some(function(r){ return !r.read_at; })?'<button type="button" data-all="1">Mark all read</button>':'')+'</div>';
-      if(!rows.length) html+='<div class="nav-bell-empty">Nothing yet. You will see it here when someone @mentions you in a comment.</div>';
-      rows.forEach(function(r){ html+='<button type="button" class="nav-bell-item'+(r.read_at?'':' unread')+'" data-id="'+r.id+'" data-b="'+esc2(r.build_id)+'" data-c="'+esc2(r.comment_id)+'"><b>'+esc2(r.actor_name||'Someone')+'</b> mentioned you on <b>'+esc2(r.build_name||'a build')+'</b></button>'; });
+      if(!rows.length) html+='<div class="nav-bell-empty">Nothing yet. You will see it here when someone likes your build or @mentions you in a comment.</div>';
+      rows.forEach(function(r){ html+='<button type="button" class="nav-bell-item'+(r.read_at?'':' unread')+'" data-id="'+r.id+'" data-b="'+esc2(r.build_id)+'" data-c="'+esc2(r.comment_id)+'"><b>'+esc2(r.actor_name||'Someone')+'</b> '+(r.kind==='like'?'liked your build':'mentioned you on')+' <b>'+esc2(r.build_name||'a build')+'</b></button>'; });
       bellP.innerHTML=html;
     }).catch(function(){ bellP.innerHTML='<div class="nav-bell-empty">Notifications are not available right now.</div>'; });
   }
