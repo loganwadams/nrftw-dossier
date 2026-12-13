@@ -4050,6 +4050,7 @@ table.m-recipes th,table.m-recipes td{border-top:0!important;border-bottom:0!imp
 .merchant .m-table tr{display:grid;grid-template-columns:var(--gc,repeat(4,minmax(0,1fr)));position:relative;align-items:center;padding:6px 0 5px}
 .merchant .m-table tr:after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:url(img/ui-underline-dim.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 100% no-repeat;transform:scaleX(var(--ul-f,1));opacity:var(--ul-o,1);pointer-events:none}
 .merchant .m-table tbody tr:last-child:after{display:none}
+.merchant .m-table tr:after{bottom:-1px;height:2px;background:url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 2px no-repeat;transform:none;opacity:1}
 @media (max-width:760px){table.m-recipes th,table.m-recipes td{border-bottom:1px solid rgba(255,255,255,.12)!important}}
 table.m-recipes tbody td{padding-bottom:9px}
 table.m-recipes thead th{padding-top:18px}table.m-recipes tbody tr:last-child td{padding-bottom:18px}
