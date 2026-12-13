@@ -6860,6 +6860,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     var UTIL_DMG={'cold enchantment':{inf:'ice',txt:'Ice infusion for 60 seconds'},'electric enchantment':{inf:'lightning',txt:'Lightning infusion for 60 seconds'},'heat enchantment':{inf:'fire',txt:'Fire infusion for 60 seconds'},'plague enchantment':{inf:'plague',txt:'Plague infusion for 60 seconds'},'damage surge':{pct:20,txt:'+20% overall damage dealt for 120 seconds'}};
     var utilPick;   // key of the infusion rune the player ticked; nothing counts until they tick it
     var utilOnMap={};
+    function resetUtilRunes(){ utilPick=null; utilOnMap={}; }
+    (function(){ var was=true; function chk(){ var r=document.getElementById('cerim-builder'); var vis=!!(r&&r.offsetParent); if(was&&!vis) resetUtilRunes(); was=vis; }
+      ['hashchange','popstate'].forEach(function(ev){ window.addEventListener(ev,function(){ setTimeout(chk,60); }); });
+      document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('a')) setTimeout(chk,120); }); })();
     function utilRunes(){
       var out=[]; ['u0','u1','u2','u3'].forEach(function(uid){ var uk=equipped[uid], uc=uk&&cards[uk]; if(!uc) return; var n=dmgNorm(uc.n), d=UTIL_DMG[n]; if(!d) return;
         if(out.some(function(o){ return o.key===n; })) return;
@@ -7566,6 +7570,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       },500);
     }
     function applyBuild(o){
+      resetUtilRunes();
       cbRestoring=true; CB_CREDIT=(o&&o.cr&&o.cr.a)?{n:String(o.cr.n||'').slice(0,60),a:String(o.cr.a).slice(0,40)}:null; showCreditNote();
       try{
         Object.keys(equipped).forEach(function(id){ setSlotEmpty(id); });
