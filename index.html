@@ -860,12 +860,10 @@ body.on-cerim .header-bg,body.on-builds .header-bg,body:not(.on-home).on-cerim .
 #edit-profile .ep-locked .ep-url{opacity:.75}
 .ep-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:16px;max-height:58vh;overflow-y:auto;padding:14px 18px 14px 14px;margin-right:-22px}
 .ep-pk{position:relative;padding:0;border:0;background:none;cursor:pointer;line-height:0;aspect-ratio:1;outline:0;z-index:0}
-.ep-pk img{width:100%;height:100%;display:block;border-radius:50%;background:#0b0b0d;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.ep-pk::after{content:"";position:absolute;left:-17.65%;top:-20.5%;width:134.8%;height:134.8%;background:url(img/loot-circle.webp) 50% 50%/100% 100% no-repeat;transform-origin:50.2% 52.3%;opacity:0;transform:scale(.8);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.ep-pk img{width:100%;height:100%;display:block;border-radius:50%;background:#0b0b0d}
+.ep-pk::after{content:"";position:absolute;left:-13.5%;top:-16.2%;width:126.5%;height:126.5%;background:url(img/loot-circle.webp) 50% 50%/100% 100% no-repeat;transform-origin:50.2% 52.3%;opacity:0;transition:opacity .2s;pointer-events:none}
 .ep-pk:hover,.ep-pk:focus-visible{z-index:2}
-.ep-pk:hover img,.ep-pk:focus-visible img{transform:scale(1.12)}
-.ep-pk:hover::after,.ep-pk:focus-visible::after,.ep-pk.on::after{opacity:1;transform:scale(1)}
-.ep-pk:hover::after,.ep-pk:focus-visible::after{transform:scale(1.12)}
+.ep-pk:hover::after,.ep-pk:focus-visible::after,.ep-pk.on::after{opacity:1}
 .ep-pick-foot{margin-top:14px;text-align:center}
 @supports (-moz-appearance:none){.ep-pick{scrollbar-width:thin;scrollbar-color:#e6c36a transparent}}
 .ep-pick::-webkit-scrollbar{width:12px}
