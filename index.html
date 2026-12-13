@@ -6856,13 +6856,14 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       return (+pa[1]-+pb[1])||(+pa[2]-+pb[2]);
     }
     // Utility runes that change damage: the Enchantment runes (60s infusion) and Damage Surge (+20% overall damage dealt for 120s).
-    // Each can be switched on or off under the Damage Output table; they count as on by default.
+    // Each can be switched on or off under the Damage Output table; none count until ticked.
     var UTIL_DMG={'cold enchantment':{inf:'ice',txt:'Ice infusion for 60 seconds'},'electric enchantment':{inf:'lightning',txt:'Lightning infusion for 60 seconds'},'heat enchantment':{inf:'fire',txt:'Fire infusion for 60 seconds'},'plague enchantment':{inf:'plague',txt:'Plague infusion for 60 seconds'},'damage surge':{pct:20,txt:'+20% overall damage dealt for 120 seconds'}};
-    var utilOff={};
+    var utilPick;   // key of the infusion rune the player ticked; nothing counts until they tick it
+    var utilOnMap={};
     function utilRunes(){
-      var out=[], taken=false; ['u0','u1','u2','u3'].forEach(function(uid){ var uk=equipped[uid], uc=uk&&cards[uk]; if(!uc) return; var n=dmgNorm(uc.n), d=UTIL_DMG[n]; if(!d) return;
-        var on=!utilOff[n]; if(d.inf&&on){ if(taken) on=false; else taken=true; } // only one infusion is active on a weapon at a time
-        out.push({name:uc.n,key:n,inf:d.inf||null,pct:d.pct||0,txt:d.txt,on:on}); });
+      var out=[]; ['u0','u1','u2','u3'].forEach(function(uid){ var uk=equipped[uid], uc=uk&&cards[uk]; if(!uc) return; var n=dmgNorm(uc.n), d=UTIL_DMG[n]; if(!d) return;
+        if(out.some(function(o){ return o.key===n; })) return;
+        out.push({name:uc.n,key:n,inf:d.inf||null,pct:d.pct||0,txt:d.txt,on:d.inf?utilPick===n:!!utilOnMap[n]}); });
       return out;
     }
     function computeDamage(){
@@ -7003,7 +7004,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       if(utEl){
         utEl.hidden=!uList.length;
         utEl.innerHTML=uList.length?('<div class="cb-dmg-util-h">Utility runes</div>'+uList.map(function(u){ return '<label class="cb-dmg-util-row"><input type="checkbox" data-rune="'+dmgEsc(u.key)+'"'+(u.on?' checked':'')+'> <b>'+dmgEsc(u.name)+'</b> <span>'+dmgEsc(u.txt)+' &mdash; '+(u.on?'counted in the table':'not counted')+'</span></label>'; }).join('')):'';
-        if(!utEl._wired){ utEl._wired=true; utEl.addEventListener('change',function(ev){ var cb=ev.target; if(cb&&cb.dataset&&cb.dataset.rune){ utilOff[cb.dataset.rune]=!cb.checked; if(cb.checked&&UTIL_DMG[cb.dataset.rune]&&UTIL_DMG[cb.dataset.rune].inf){ Object.keys(UTIL_DMG).forEach(function(k){ if(k!==cb.dataset.rune&&UTIL_DMG[k].inf) utilOff[k]=true; }); } scheduleReport(); } }); }
+        if(!utEl._wired){ utEl._wired=true; utEl.addEventListener('change',function(ev){ var cb=ev.target; if(cb&&cb.dataset&&cb.dataset.rune){ if(UTIL_DMG[cb.dataset.rune]&&UTIL_DMG[cb.dataset.rune].inf) utilPick=cb.checked?cb.dataset.rune:null; else utilOnMap[cb.dataset.rune]=cb.checked; scheduleReport(); } }); }
       }
       var shEl=document.getElementById('cbDmgShield');
       if(shEl){
