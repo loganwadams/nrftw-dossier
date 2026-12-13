@@ -706,6 +706,31 @@ body.on-cerim .totop:hover,body.on-cerim .totop:focus-visible{color:#c8a04a}
 .cb-pub-l.cb-pub-chk{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-family:var(--body);font-size:13.5px;color:var(--bone)}
 .cb-pub-l.cb-pub-chk input{width:auto;margin:0}
 .cb-pub-l textarea{display:block;width:100%;margin-top:6px;box-sizing:border-box;background:rgba(0,0,0,.35);border:1px solid var(--edge);color:var(--bone);font-family:var(--body);font-size:14px;padding:9px 10px;min-height:64px;resize:vertical}
+.cb-cm-head .cb-cm-reply{margin-left:auto}
+.cb-cm-head .cb-cm-reply+.cb-cm-del{margin-left:14px}
+.cb-cm-at{color:#c8a04a;text-decoration:none}
+.cb-cm-at:hover{text-decoration:underline}
+.cb-cm-hit{background:rgba(200,160,74,.10);outline:1px solid rgba(200,160,74,.35);outline-offset:6px}
+/* Notification bell in the menu bar */
+.nav-bell{position:relative;display:inline-flex;align-items:center}
+.nav-bell>button{appearance:none;background:none;border:0;color:var(--muted);cursor:pointer;padding:6px 8px;display:inline-flex;align-items:center;position:relative}
+.nav-bell>button:hover,.nav-bell.open>button{color:var(--bone)}
+.nav-bell svg{width:19px;height:19px}
+.nav-bell-n{position:absolute;top:-1px;right:0;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#c8a04a;color:#1a1408;font:700 10.5px/16px var(--data);text-align:center}
+.nav-bell-n[hidden]{display:none}
+.nav-bell-panel{display:none;position:absolute;right:0;top:100%;width:340px;max-width:92vw;max-height:70vh;overflow:auto;background:#0b0c0e;border:1px solid rgba(255,255,255,.22);box-shadow:0 14px 26px -8px rgba(0,0,0,.8);z-index:60}
+.nav-bell.open .nav-bell-panel{display:block}
+.nav-bell-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.14);font-family:var(--data);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.nav-bell-head button{appearance:none;background:none;border:0;padding:0;cursor:pointer;font-family:var(--display);font-variant:small-caps;text-transform:none;letter-spacing:.04em;font-size:15px;color:#b98a82}
+.nav-bell-head button:hover{color:#e07a6a}
+.nav-bell-item{display:block;width:100%;box-sizing:border-box;text-align:left;appearance:none;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.08);padding:11px 14px;cursor:pointer;color:#bdb8a9;font:inherit;font-size:14px;line-height:1.4}
+.nav-bell-item:hover{background:rgba(255,255,255,.05)}
+.nav-bell-item b{color:#e8e4d6;font-weight:600}
+.nav-bell-item.unread{background:rgba(200,160,74,.08)}
+.nav-bell-item.unread::before{content:"New \00b7  ";color:#c8a04a;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.nav-bell-item small{display:block;color:#8b8174;font-size:12.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-bell-empty{padding:16px 14px;color:#8b8174;font-size:14px}
+@media (max-width:760px){.nav-bell-panel{position:fixed;left:8px;right:8px;top:60px;width:auto}}
 /* Comments on a community build */
 /* Comment buttons: the same look as the map region tabs */
 #cbComments .cb-tool{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 22px;font-family:inherit;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#d6d3c8;background-color:#0a0a0c;transition:color .2s}
@@ -7765,8 +7790,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         listEl.innerHTML=rows.map(function(r){
           var nm=r.author_name||'Anonymous', av=avs[r.user_id];
           var pic=av?'<img class="cb-cm-av" src="'+escH(av)+'" alt="" referrerpolicy="no-referrer" loading="lazy">':'<span class="cb-cm-av cb-cm-ini" aria-hidden="true">'+escH(nm.charAt(0).toUpperCase())+'</span>';
-          var del=(uid&&(uid===r.user_id||(ownerId&&uid===ownerId)))?'<button type="button" class="cb-cm-del" data-id="'+r.id+'" aria-label="Delete this comment">Delete</button>':'';
-          return '<div class="cb-cm-item">'+pic+'<div class="cb-cm-main"><div class="cb-cm-head"><a href="/profile/'+encodeURIComponent(nm)+'" class="cb-cm-name">'+escH(nm)+'</a><span class="cb-cm-date">'+escH(when(r.created_at))+'</span>'+del+'</div><p class="cb-cm-body">'+escH(r.body)+'</p></div></div>';
+          var rep=(uid&&uid!==r.user_id&&r.author_name)?'<button type="button" class="cb-cm-del cb-cm-reply" data-name="'+escH(r.author_name)+'">Reply</button>':''; var del=(uid&&(uid===r.user_id||(ownerId&&uid===ownerId)))?'<button type="button" class="cb-cm-del" data-id="'+r.id+'" aria-label="Delete this comment">Delete</button>':'';
+          return '<div class="cb-cm-item" id="comment-'+r.id+'">'+pic+'<div class="cb-cm-main"><div class="cb-cm-head"><a href="/profile/'+encodeURIComponent(nm)+'" class="cb-cm-name">'+escH(nm)+'</a><span class="cb-cm-date">'+escH(when(r.created_at))+'</span>'+(rep?rep:'')+del+'</div><p class="cb-cm-body">'+escH(r.body).replace(/@([A-Za-z0-9_]{3,20})/g,'<a class="cb-cm-at" href="/profile/$1">@$1</a>')+'</p></div></div>';
         }).join('');
       }
       function loadAvatars(){
@@ -7791,13 +7816,21 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
             .catch(function(err){ t.disabled=false; er.textContent=(err&&err.message)||'Could not post that comment.'; });
           return;
         }
+        if(t.classList.contains('cb-cm-reply')){
+          if(!me()){ if(window.__cbAcct&&window.__cbAcct.chooseSignIn) window.__cbAcct.chooseSignIn(); return; }
+          var ta2=sec.querySelector('#cbCmText'); if(!ta2) return;
+          var tag='@'+t.getAttribute('data-name')+' ';
+          if(ta2.value.indexOf(tag)<0) ta2.value=tag+ta2.value;
+          ta2.focus(); try{ ta2.setSelectionRange(ta2.value.length,ta2.value.length); }catch(e){} ta2.scrollIntoView({block:'center',behavior:'smooth'});
+          return;
+        }
         if(t.classList.contains('cb-cm-del')){
           if(!window.confirm('Delete this comment?')) return;
           var id=t.getAttribute('data-id'); t.disabled=true;
           window.__cbComments.remove(id).then(function(){ rows=rows.filter(function(r){ return String(r.id)!==String(id); }); paint(); }).catch(function(){ t.disabled=false; });
         }
       });
-      window.__cbComments.list(cbId).then(function(r){ rows=r; paint(); loadAvatars(); })
+      window.__cbComments.list(cbId).then(function(r){ rows=r; paint(); loadAvatars(); try{ var hm=/^#comment-(\d+)$/.exec(location.hash); var el=hm&&document.getElementById('comment-'+hm[1]); if(el){ el.classList.add('cb-cm-hit'); setTimeout(function(){ el.scrollIntoView({block:'center'}); },150); } }catch(e){} })
         .catch(function(){ listEl.innerHTML='<p class="cb-cm-empty">Comments are not available right now.</p>'; });
     }
     function enterSharedMode(code,o,shareId){
@@ -8123,6 +8156,14 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           return client().then(function(c){ return c.from('build_comments').insert({build_id:id,body:body}).select('id,user_id,author_name,body,created_at').single(); })
             .then(function(r){ if(r.error) throw new Error(cleanErr(r.error)); return r.data; }); },
         remove:function(id){ return client().then(function(c){ return c.from('build_comments').delete().eq('id',id); }).then(function(r){ if(r.error) throw new Error(cleanErr(r.error)); return true; }); }
+      };
+      window.__cbNotes={
+        list:function(){ return client().then(function(c){ return c.from('notifications').select('id,kind,build_id,comment_id,actor_name,build_name,snippet,created_at,read_at').order('created_at',{ascending:false}).limit(20); })
+          .then(function(r){ if(r.error) throw r.error; return r.data||[]; }); },
+        unread:function(){ return client().then(function(c){ return c.from('notifications').select('id',{count:'exact',head:true}).is('read_at',null); })
+          .then(function(r){ if(r.error) throw r.error; return r.count||0; }); },
+        read:function(id){ return client().then(function(c){ return c.from('notifications').update({read_at:new Date().toISOString()}).eq('id',id); }); },
+        readAll:function(){ return client().then(function(c){ return c.from('notifications').update({read_at:new Date().toISOString()}).is('read_at',null); }); }
       };
       window.__cbLikes={
         info:function(id){
@@ -10932,6 +10973,30 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   item('My Profile',function(){ window.__cbAcct.openProfile(); });
   item('Sign Out',function(){ window.__cbAcct.signOut(); });
   box.appendChild(main); box.appendChild(menu);
+  // notification bell (signed in only)
+  var bell=document.createElement('span'); bell.className='nav-bell'; bell.style.display='none';
+  bell.innerHTML='<button type="button" aria-label="Notifications" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="nav-bell-n" hidden></span></button><div class="nav-bell-panel" role="menu"></div>';
+  var bellBtn=bell.querySelector('button'), bellN=bell.querySelector('.nav-bell-n'), bellP=bell.querySelector('.nav-bell-panel'), bellTimer=null;
+  function esc2(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function bellCount(){ if(!u||!window.__cbNotes) return; window.__cbNotes.unread().then(function(n){ bellN.textContent=n>99?'99+':n; bellN.hidden=!n; }).catch(function(){}); }
+  function bellPaint(){
+    window.__cbNotes.list().then(function(rows){
+      var html='<div class="nav-bell-head"><span>Notifications</span>'+(rows.some(function(r){ return !r.read_at; })?'<button type="button" data-all="1">Mark all read</button>':'')+'</div>';
+      if(!rows.length) html+='<div class="nav-bell-empty">Nothing yet. You will see it here when someone @mentions you in a comment.</div>';
+      rows.forEach(function(r){ html+='<button type="button" class="nav-bell-item'+(r.read_at?'':' unread')+'" data-id="'+r.id+'" data-b="'+esc2(r.build_id)+'" data-c="'+esc2(r.comment_id)+'"><b>'+esc2(r.actor_name||'Someone')+'</b> mentioned you on <b>'+esc2(r.build_name||'a build')+'</b><small>'+esc2(r.snippet||'')+'</small></button>'; });
+      bellP.innerHTML=html;
+    }).catch(function(){ bellP.innerHTML='<div class="nav-bell-empty">Notifications are not available right now.</div>'; });
+  }
+  bellBtn.addEventListener('click',function(e){ e.stopPropagation(); var o=bell.classList.toggle('open'); box.classList.remove('open'); if(o) bellPaint(); });
+  bellP.addEventListener('click',function(e){
+    e.stopPropagation(); var t=e.target.closest('button'); if(!t) return;
+    if(t.getAttribute('data-all')){ window.__cbNotes.readAll().then(function(){ bellCount(); bellPaint(); }); return; }
+    var id=t.getAttribute('data-id'), b=t.getAttribute('data-b'), c=t.getAttribute('data-c');
+    window.__cbNotes.read(id).then(function(){},function(){}).then(function(){ if(b) location.assign('/builds/'+encodeURIComponent(b)+(c?('#comment-'+c):'')); });
+  });
+  document.addEventListener('click',function(){ bell.classList.remove('open'); });
+  box.insertBefore(bell,box.firstChild);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) bellCount(); });
   var panel=bar.querySelector('.pgbar-panel'), amq=window.matchMedia('(max-width:760px)');
   function placeAcct(){ if(amq.matches&&panel){ box.classList.add('in-panel'); panel.insertBefore(box,panel.firstChild); } else { box.classList.remove('in-panel'); right.insertBefore(box,right.firstChild); var sb=bar.querySelector('.pgbar-search'); if(sb&&sb.parentNode===right) right.insertBefore(sb,box); } }
   placeAcct(); (amq.addEventListener?amq.addEventListener('change',placeAcct):amq.addListener(placeAcct));
@@ -10951,7 +11016,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   document.addEventListener('click',function(){ box.classList.remove('open'); provs.classList.remove('open'); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ box.classList.remove('open'); provs.classList.remove('open'); } });
   window.__cbAcct.onUser(function(x){
-    u=x;
+    u=x; bell.style.display=x?'':'none'; bell.classList.remove('open'); clearInterval(bellTimer); if(x){ bellCount(); bellTimer=setInterval(function(){ if(!document.hidden) bellCount(); },60000); }
     provs.style.display=x?'none':'';
     main.style.display=x?'':'none';
     if(x){ main.className=x.avatar?'has-avatar':''; main.textContent=''; if(x.avatar){ var im=document.createElement('img'); im.className='nav-avatar'; im.src=x.avatar; im.alt=''; im.referrerPolicy='no-referrer'; main.appendChild(im); var un=document.createElement('span'); un.className='nav-uname'; un.textContent=x.name||''; main.appendChild(un); main.appendChild(document.createTextNode('▾')); } else main.appendChild(document.createTextNode(x.name+' ▾')); }
