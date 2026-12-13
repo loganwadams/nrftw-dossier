@@ -44,6 +44,7 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:none}
 .dd-list button[aria-selected=true]{color:#fff}
 .dd-list button:hover,.dd-list button:focus-visible{background:#c8a04a;color:#333}
 .hint{margin:6px 0 0;font-family:var(--data);font-size:12px;letter-spacing:.04em;color:#fff;opacity:.7}
+input.locked{opacity:.75;cursor:default}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 button.send{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 22px;font:700 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#fff;transition:color .2s;background-color:#0a0a0c;background-image:linear-gradient(transparent,transparent),linear-gradient(transparent,transparent),linear-gradient(transparent,transparent),linear-gradient(transparent,transparent),url(/img/ui-border.webp),url(/img/ui-border.webp),url(/img/ui-border-v.webp),url(/img/ui-border-v.webp);background-size:100% 2px,100% 2px,2px 100%,2px 100%,100% 2px,100% 2px,2px 100%,2px 100%;background-position:0 0,0 100%,0 0,100% 0,50% 0,50% 100%,0 50%,100% 50%;background-repeat:no-repeat}
 button.send:hover,button.send:focus-visible{color:#333;outline:none;background-image:linear-gradient(rgba(200,160,74,.6),rgba(200,160,74,.6)),linear-gradient(rgba(200,160,74,.6),rgba(200,160,74,.6)),linear-gradient(rgba(200,160,74,.6),rgba(200,160,74,.6)),linear-gradient(rgba(200,160,74,.6),rgba(200,160,74,.6)),url(/img/ui-border.webp),url(/img/ui-border.webp),url(/img/ui-border-v.webp),url(/img/ui-border-v.webp),linear-gradient(#c8a04a,#c8a04a);background-size:100% 2px,100% 2px,2px 100%,2px 100%,100% 2px,100% 2px,2px 100%,2px 100%,calc(100% - 4px) calc(100% - 4px);background-position:0 0,0 100%,0 0,100% 0,50% 0,50% 100%,0 50%,100% 50%,50% 50%}
@@ -106,14 +107,14 @@ html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
       var ses=JSON.parse(raw); if(ses&&ses.currentSession) ses=ses.currentSession;
       var u=ses&&ses.user; if(!u) return;
       var nameEl=document.getElementById('cfName'),mailEl=document.getElementById('cfEmail');
-      function fill(el,v){ if(v&&!el.value) el.value=v; }
+      function fill(el,v){ if(!v) return; el.value=v; el.defaultValue=v; el.readOnly=true; el.classList.add('locked'); el.setAttribute('aria-readonly','true'); }
       var md=u.user_metadata||{};
       fill(mailEl,u.email||md.email||'');
       fill(nameEl,md.full_name||md.name||'');
       if(ses.access_token&&u.id){
         fetch('https://cwwuxeatwevnzizztisy.supabase.co/rest/v1/profiles?select=display_name&user_id=eq.'+encodeURIComponent(u.id),{headers:{apikey:'sb_publishable_hBo38oGdjwI8Falq0bQYqw_R3lvLyle',Authorization:'Bearer '+ses.access_token}})
           .then(function(r){return r.ok?r.json():[];})
-          .then(function(rows){var n=rows&&rows[0]&&rows[0].display_name; if(n&&(!nameEl.value||nameEl.value===(md.full_name||md.name||''))) nameEl.value=n;})
+          .then(function(rows){var n=rows&&rows[0]&&rows[0].display_name; if(n) fill(nameEl,n);})
           .catch(function(){});
       }
     }catch(e){}
