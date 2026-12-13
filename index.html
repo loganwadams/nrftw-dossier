@@ -7115,6 +7115,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         if(inv<.6) bits.push(scaleN.length?'few points in '+scaleN.join('/')+' for '+best.item.n:'weapon has no attribute scaling');
         if(bonus<.4) bits.push('little bonus damage from enchants, gems or facet');
         offWhy=bits.length?cap(bits):'Requirements met, damage attributes invested, bonuses stacked.';
+        var urOn=utilRunes().filter(function(u){ return u.on; }); if(urOn.length) offWhy+=' Counts '+urOn.map(function(u){ return u.name; }).join(' and ')+' (utility rune'+(urOn.length>1?'s':'')+').';
       }
       out.push({id:'off',label:'Offense',w:.20,score:clamp(off),why:offWhy});
       // 3. Defense: armor coverage and item level, resistance coverage AND amounts
