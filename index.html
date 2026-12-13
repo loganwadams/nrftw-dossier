@@ -667,7 +667,10 @@ body.on-cerim .totop:hover,body.on-cerim .totop:focus-visible{color:#c8a04a}
 .ep-actions .cb-mmsg{margin:0}
 .ep-actions a.cb-tool{text-decoration:none}
 .ep-del{margin-left:auto;appearance:none;background:none;border:0;padding:0;cursor:pointer;font-family:var(--data);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#a8675b}
-.ep-del:hover{color:#e07a6a;text-decoration:underline}
+.ep-del:hover{color:#e07a6a;text-decoration:none}
+#edit-profile .ep-del:hover{text-decoration:none}
+#edit-profile .ep-del[data-sure="1"]{color:#ff4d3d;text-shadow:0 0 6px rgba(255,60,40,.9),0 0 14px rgba(255,40,20,.6);animation:epDelGlow 1.4s ease-in-out infinite}
+@keyframes epDelGlow{0%,100%{text-shadow:0 0 5px rgba(255,60,40,.8),0 0 11px rgba(255,40,20,.45)}50%{text-shadow:0 0 8px rgba(255,70,50,1),0 0 20px rgba(255,40,20,.75)}}
 @media (max-width:600px){.ep-del{margin-left:0;flex-basis:100%;text-align:left;margin-top:6px}}
 .cm-pf-links{display:inline-flex;align-items:center;gap:10px;align-self:center}
 .cm-pf-dname{align-self:center;font-family:var(--data);font-size:12px;color:var(--bone);background:rgba(0,0,0,.35);border:1px solid var(--edge);padding:4px 9px}
