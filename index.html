@@ -11320,6 +11320,15 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       var h0=t.querySelector('thead th'); if(n===4&&h0&&/^project$/i.test(h0.textContent.trim())){ t.style.setProperty('--gc','minmax(0,1.2fr) minmax(0,.4fr) minmax(0,2.6fr) minmax(0,2.4fr)'); t.classList.add('m-proj'); } else t.style.setProperty('--gc',n>1?'minmax(0,1.7fr) repeat('+(n-1)+',minmax(0,1fr))':'minmax(0,1fr)');
       var hs=t.querySelectorAll('thead th'), hx=[].map.call(hs,function(h){ return h.textContent.trim().toLowerCase(); }).join('|');
       if(hx==='drawn from|chance|rarity|each'){ t.style.setProperty('--gc','minmax(0,150px) minmax(0,100px) minmax(0,270px) minmax(0,44px)'); t.classList.add('m-wp'); }
+      var SIG={
+        'drawn from|rarity|each|level 1|level 2|level 3':['minmax(0,160px) minmax(0,100px) minmax(0,64px) minmax(0,84px) minmax(0,84px) minmax(0,84px)',576],
+        'drawn from|rarity|each|level 1':['minmax(0,160px) minmax(0,100px) minmax(0,64px) minmax(0,84px)',408],
+        'item|type|lvl|count|price':['minmax(0,200px) minmax(0,110px) minmax(0,60px) minmax(0,70px) minmax(0,120px)',560],
+        'item|type|lvl|count|price|from':['minmax(0,200px) minmax(0,110px) minmax(0,60px) minmax(0,70px) minmax(0,120px) minmax(0,90px)',650],
+        'give||receive|stock':['minmax(0,300px) minmax(0,44px) minmax(0,210px) minmax(0,70px)',624],
+        'upgrade|cost each|availability':['minmax(0,200px) minmax(0,210px) minmax(0,110px)',520]
+      };
+      if(SIG[hx]){ t.style.setProperty('--gc',SIG[hx][0]); t.style.maxWidth=SIG[hx][1]+'px'; }
       if(hx==='offering|what it awakens|cost') t.style.setProperty('--gc','minmax(0,1fr) minmax(0,2.5fr) minmax(0,1.1fr)');
       [].forEach.call(hs,function(h,i){ var c=r.children[i]; if(!c||!h.textContent.trim()) return; var ta=getComputedStyle(c).textAlign; h.style.textAlign=(ta==='start'||ta==='left')?'':ta; });
       [].forEach.call(t.querySelectorAll('tr'),function(e){ e.style.setProperty('--ul-s',(100+Math.random()*170)+'%'); e.style.setProperty('--ul-x',(Math.random()*100)+'%'); e.style.setProperty('--ul-f',Math.random()<.5?-1:1); e.style.setProperty('--ul-o',(.6+Math.random()*.4).toFixed(2)); });
