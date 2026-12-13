@@ -7758,7 +7758,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       window.__cbProfiles=function(cols,ids){
         ids=(ids||[]).filter(Boolean); if(!ids.length) return Promise.resolve([]);
         var q='profiles?select='+cols+'&user_id=in.('+ids.map(encodeURIComponent).join(',')+')';
-        return fetch(SB_URL+'/rest/v1/'+q,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}}).then(function(r){ return r.ok?r.json():[]; }).catch(function(){ return []; })
+        return fetch(SB_URL+'/rest/v1/'+q,{headers:(/^eyJ/.test(SB_KEY)?{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}:{apikey:SB_KEY})}).then(function(r){ return r.ok?r.json():[]; }).catch(function(){ return []; })
           .then(function(rows){ if(Array.isArray(rows)&&rows.length) return rows;
             return window.__cbAcct&&window.__cbAcct.client?window.__cbAcct.client().then(function(c){ return c.from('profiles').select(cols).in('user_id',ids); }).then(function(r){ return (r&&r.data)||[]; }):[]; })
           .catch(function(){ return []; });
