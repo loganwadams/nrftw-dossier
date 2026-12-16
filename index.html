@@ -3602,6 +3602,9 @@ body.on-home footer .legal-short a{color:var(--gold)!important}
 .md-lb{position:fixed;inset:0;z-index:200;background:rgba(5,4,3,.92);display:grid;place-items:center;padding:4vw}
 .md-lb div{width:min(1100px,100%);aspect-ratio:16/9}.md-lb iframe{width:100%;height:100%;border:0}
 .md-lb button{position:absolute;top:18px;right:24px;appearance:none;background:none;border:0;color:var(--bone);font-size:34px;cursor:pointer}
+/* One close X for dialogs: same as the popup X */
+.cb-picker-close,.cb-cfg-x,.md-lb button{background:none;border:0;color:#9a9a9c;font-size:26px;line-height:1;cursor:pointer;transition:color .15s}
+.cb-picker-close:hover,.cb-cfg-x:hover,.md-lb button:hover{color:#fff}
 @media (max-width:860px){.md-tl{margin-left:0}.md-sec{margin-top:80px}.md-ev{grid-template-columns:104px 1fr}.md-ev em{display:none}.md-gal a:nth-child(n){grid-column:span 6;grid-row:auto}.md-gal-more a:nth-child(n){grid-column:span 6}}
 
 /* media page: top and bottom scenes stay put while the content scrolls over them */
