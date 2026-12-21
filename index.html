@@ -1910,6 +1910,13 @@ html body .rd-page.merchant:has(>.m-body>.vd-side)>.m-top,html body .rd-page.mer
 </head><body>
 <style>
 @font-face{
+  font-family:"MarcellusSC";
+  src:url("fonts/MarcellusSC-Regular.otf") format("opentype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
   font-family:"Marcellus";
   src:url("fonts/Marcellus-Regular.ttf") format("truetype");
   font-weight:400;
@@ -3162,9 +3169,8 @@ a:hover{color:#dcb561}
 #factions .cls-tile .cls-info{display:flex;flex-direction:column}
 #factions .cls-tile .cls-info .cls-kw{order:-1;margin-bottom:12px}
 #factions .cls-tile .cls-info p{grid-column:auto;margin:0;font-size:14px;line-height:1.5;color:var(--bone);text-shadow:0 1px 4px #000}
-#factions .cls-tile .cls-kw{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-#factions .cls-tile .cls-kw li{position:relative;padding:5px 11px;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:12px;letter-spacing:.04em}
-#factions .cls-tile .cls-kw li::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 100%/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/2px 100% no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 100% 0/2px 100% no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 2px no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 2px no-repeat,url(img/ui-border-v.webp) 0 var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,url(img/ui-border-v.webp) 100% var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat}
+#factions .cls-tile .cls-kw{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+#factions .cls-tile .cls-kw li{width:100%;max-width:300px;box-sizing:border-box;padding:8px 18px 9px;text-align:center;background:url(img/kw-stripe.webp) center/100% 100% no-repeat;color:#efe3c4;font-family:"MarcellusSC","Marcellus",serif;font-size:15px;letter-spacing:.05em;text-shadow:0 1px 2px #000}
 #factions .cls-tile>.cls-pic,#factions .cls-tile>.cls-shade{position:absolute;inset:0;z-index:0;pointer-events:none}
 #factions .cls-tile>.cls-glow{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .5s ease;background:radial-gradient(ellipse 58% 54% at 62% 48%,var(--glow,#fff) 0%,transparent 78%)}
 #factions .cls-tile:hover>.cls-glow,#factions .cls-tile:focus-visible>.cls-glow{opacity:.9}
