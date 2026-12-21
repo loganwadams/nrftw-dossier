@@ -3181,7 +3181,7 @@ body.cli-editing #factions .cls-tile{cursor:grab;touch-action:none}
 body.cli-editing #factions .cls-tile.cli-sel{outline:2px solid #efe3c4;outline-offset:-2px}
 body.cli-editing #factions .cls-tile *{user-select:none}
 @media(max-width:1100px){#factions .fac .cls-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){#factions .fac .cls-grid{grid-template-columns:1fr}#factions .cls-tile{min-height:300px}}
+@media(max-width:560px){#factions .fac .cls-grid{grid-template-columns:1fr}#factions .cls-tile{min-height:300px}#factions .cls-tile>.cls-pic{transform:translate(var(--mtx,0%),var(--mty,0%)) scale(var(--mz,1))}}
 
 /* --- class spread ------------------------------------------------------- */
 #classes + .klass{border-top:none}
@@ -4714,13 +4714,13 @@ body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
   </section>
 <script>(function(){
 var sec=document.getElementById('factions');if(!sec)return;
-var KEY='wd-cls-icons',DEF={};/* baked defaults: {slug:{x,y,z}} */
+var KEY='wd-cls-icons',DEF={browser:{},mobile:{}};/* baked defaults: {browser:{slug:{x,y,z}},mobile:{slug:{x,y,z}}} */
 var cur={};try{cur=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 var root=document.documentElement;if(/[?&]edit=icons\b/.test(location.search))root.classList.add('cli-force');var tiles=[].slice.call(sec.querySelectorAll('.cls-tile'));
 var FORCE=/[?&]edit=icons\b/.test(location.search);function own(){return FORCE||root.classList.contains('wd-own')}
 function slug(t){return t.id.replace('class-','')}
-function val(sl){var o=(own()&&cur[sl])||DEF[sl]||{};return{x:+o.x||0,y:+o.y||0,z:+o.z||1}}
-function apply(t){var v=val(slug(t));t.style.setProperty('--tx',v.x+'%');t.style.setProperty('--ty',v.y+'%');t.style.setProperty('--z',v.z)}
+function val(sl){var o=(own()&&cur[sl])||DEF.browser[sl]||{};return{x:+o.x||0,y:+o.y||0,z:+o.z||1}}
+function apply(t){var v=val(slug(t));t.style.setProperty('--tx',v.x+'%');t.style.setProperty('--ty',v.y+'%');t.style.setProperty('--z',v.z);var m=DEF.mobile[slug(t)]||{};t.style.setProperty('--mtx',(+m.x||0)+'%');t.style.setProperty('--mty',(+m.y||0)+'%');t.style.setProperty('--mz',+m.z||1)}
 function applyAll(){tiles.forEach(apply)}
 applyAll();new MutationObserver(function(){applyAll();ui()}).observe(root,{attributes:true,attributeFilter:['class']});
 var btn,panel,sel=null,editing=false,els={};
