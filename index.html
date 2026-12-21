@@ -3728,7 +3728,8 @@ body.cat-view #catalog .m-cat-collapse{display:none!important}
 .ar-grid.ch-grid{grid-template-columns:repeat(2,minmax(0,440px));gap:28px}
 .ar-grid.ch-grid .ar-card{min-height:0;aspect-ratio:2/3}
 @media (max-width:760px){.ar-grid.ch-grid{grid-template-columns:minmax(0,1fr)}}
-.ch-grid .ar-card[href="#cerim-builder"]{background:url(img/archive-armor-sets.webp) center/cover no-repeat}
+.ch-grid .ar-card[href="#cerim-builder"]{background:#050506 url(img/cerim-builder-card.webp) center/cover no-repeat}
+.ch-grid .ar-card[href="#cerim-builder"] h3{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 16px}
 .ch-grid .ar-card[href="#community-builds"]{background:url(img/archive-weapons.webp) center/cover no-repeat}
 .ar-card[href="#pool-gems"]{background:url(img/archive-infusions.webp) 28% 48%/210% auto no-repeat}
 .ar-card[href="#enchantments"]{background:url(img/archive-enchantments.webp) 80% 50%/160% auto no-repeat}
@@ -4973,7 +4974,7 @@ body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
 <!-- COMMUNITY BUILDS -->
   <section id="cerim-hub">
     <div class="ar-grid ch-grid">
-      <a class="ar-card" href="#cerim-builder"><h3>Cerim Builder</h3><span class="ar-go">Open</span></a>
+      <a class="ar-card" href="#cerim-builder" aria-label="Cerim Builder"><h3>Build Your Own</h3><span class="ar-go">Open</span></a>
       <a class="ar-card" href="#community-builds"><h3>Community Builds</h3><span class="ar-go">Open</span></a>
     </div>
   </section>
