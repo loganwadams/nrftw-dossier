@@ -10238,6 +10238,9 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         var mo=new MutationObserver(mark); mo.observe(b,{attributes:true,attributeFilter:['aria-current']}); mark();
       })();
     }
+    if(c.id==='factions'){   // "New" tag on Factions & Classes for three weeks from launch (2026-12-21), whether or not the page has been opened
+      if((Date.now()-Date.parse('2026-12-21T00:00:00'))/864e5<=21){ var ftag=document.createElement('span'); ftag.className='pg-new'; ftag.textContent='new'; b.appendChild(ftag); }
+    }
     // the label always navigates in one tap, on mobile or off; a separate "+" (mobile only,
     // added below) expands the sub-list on its own without navigating
     b.addEventListener('click',function(e){
