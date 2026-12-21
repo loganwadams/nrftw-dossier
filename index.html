@@ -3166,7 +3166,7 @@ a:hover{color:#dcb561}
 #factions .cls-tile>.cls-pic{background:var(--img) 50% 0/cover no-repeat;transform:translate(var(--tx,0%),var(--ty,0%)) scale(var(--z,1));transform-origin:50% 30%}
 #factions .cls-tile>.cls-shade{background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.15) 30%,rgba(0,0,0,.82) 66%,rgba(0,0,0,.92))}
 #cliEditBtn{position:fixed;right:18px;bottom:18px;z-index:90;display:none;padding:10px 16px;border:1px solid var(--edge);background:rgba(8,6,5,.92);color:#fff;font:400 13px var(--display);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
-html.wd-own #cliEditBtn{display:block}
+html.wd-own #cliEditBtn,html.cli-force #cliEditBtn{display:block}
 body:not(.on-factions-page) #cliEditBtn{}
 #cliPanel{position:fixed;right:18px;bottom:66px;z-index:91;width:290px;padding:16px 18px;border:1px solid var(--edge);background:rgba(8,6,5,.96);color:var(--bone);font-size:13px;display:none}
 #cliPanel.on{display:block}
@@ -4716,8 +4716,8 @@ body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
 var sec=document.getElementById('factions');if(!sec)return;
 var KEY='wd-cls-icons',DEF={};/* baked defaults: {slug:{x,y,z}} */
 var cur={};try{cur=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
-var root=document.documentElement,tiles=[].slice.call(sec.querySelectorAll('.cls-tile'));
-function own(){return root.classList.contains('wd-own')}
+var root=document.documentElement;if(/[?&]edit=icons\b/.test(location.search))root.classList.add('cli-force');var tiles=[].slice.call(sec.querySelectorAll('.cls-tile'));
+var FORCE=/[?&]edit=icons\b/.test(location.search);function own(){return FORCE||root.classList.contains('wd-own')}
 function slug(t){return t.id.replace('class-','')}
 function val(sl){var o=(own()&&cur[sl])||DEF[sl]||{};return{x:+o.x||0,y:+o.y||0,z:+o.z||1}}
 function apply(t){var v=val(slug(t));t.style.setProperty('--tx',v.x+'%');t.style.setProperty('--ty',v.y+'%');t.style.setProperty('--z',v.z)}
