@@ -44,7 +44,7 @@ PAGES = {
                          'Every crafting and refinery recipe in No Rest for the Wicked: what each item takes to make, at which station, straight from the game files.'),
     'quests': ('Quests \u2014 No Rest for the Wicked Journal Entries | Wicked Dossier',
                 'Every main and side quest in No Rest for the Wicked with the game\'s own journal entries, straight from the game files.'),
-    'factions': ('Factions & Classes \u2014 No Rest for the Wicked | Wicked Dossier',
+    'factions-and-classes': ('Factions & Classes \u2014 No Rest for the Wicked | Wicked Dossier',
                  'The factions of Isola Sacra and the classes of No Rest for the Wicked: who they are, how they fight and where they fit in the story of Sacrament.'),
     'items': ('Infusions & Enchantments \u2014 No Rest for the Wicked | Wicked Dossier',
               'How gear works in No Rest for the Wicked: infusions, enchantments, gems and the rules that decide what a weapon or armor piece can roll.'),
