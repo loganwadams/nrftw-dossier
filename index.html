@@ -9954,8 +9954,8 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // Every top-level section gets a clean path. A group's first chapter is the bare path
   // (/factions, /items = Infusions); later chapters in a shared page hang a hash off it
   // (/items#enchantments). Old /#factions and /#infusions links still resolve via the hash.
-  var CLEAN_PATHS={world:'/factions', gear:'/items', enchant:'/archive/enchantments', archive:'/archive', vend:'/vendors', bosses:'/bosses', bounties:'/bounties', map:'/map', cat:'/trove', recipes:'/archive/crafting-recipes', armory:'/archive/armory', quests:'/quests', vid:'/media', cerim:'/cerim-builder', builds:'/community-builds', cerimhub:'/cerim-builds', forum:'/forum'};
-  var PATH_TO_GROUP={}; for(var cpk in CLEAN_PATHS) PATH_TO_GROUP[CLEAN_PATHS[cpk]]=cpk; PATH_TO_GROUP['/enchantments']='enchant'; PATH_TO_GROUP['/builds']='builds'; PATH_TO_GROUP['/armory']='armory'; PATH_TO_GROUP['/crafting-recipes']='recipes'; PATH_TO_GROUP['/challenges']='bounties';
+  var CLEAN_PATHS={world:'/factions', gear:'/items', enchant:'/archive/enchantments', archive:'/archive', vend:'/vendors', bosses:'/bosses', bounties:'/bounties-and-challenges', map:'/map', cat:'/trove', recipes:'/archive/crafting-recipes', armory:'/archive/armory', quests:'/quests', vid:'/media', cerim:'/cerim-builder', builds:'/community-builds', cerimhub:'/cerim-builds', forum:'/forum'};
+  var PATH_TO_GROUP={}; for(var cpk in CLEAN_PATHS) PATH_TO_GROUP[CLEAN_PATHS[cpk]]=cpk; PATH_TO_GROUP['/enchantments']='enchant'; PATH_TO_GROUP['/builds']='builds'; PATH_TO_GROUP['/armory']='armory'; PATH_TO_GROUP['/crafting-recipes']='recipes'; PATH_TO_GROUP['/challenges']='bounties'; PATH_TO_GROUP['/bounties']='bounties'; if(/^\/(bounties|challenges)\/?$/.test(location.pathname)&&location.hash.length<2){ try{ history.replaceState(null,'','/bounties-and-challenges'+location.search); }catch(e){} }
   // Every URL this router writes is root-absolute ("/", "/cerim-builder", ...), which only
   // resolves correctly when the page is actually served from the domain root - true on the
   // live site, but not inside the sandboxed preview, which serves this same page from a
@@ -12020,7 +12020,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     if(!art.classList.contains('rd-open')) baseTitle=document.title;
     var lab=it.kind==='b'?'Location':'Task', wk=it.wk;
     var rows=it.rows.map(function(r){ var t=[r.tier,r.reset].filter(Boolean).join(' \u00b7 '); return '<div class="rd-d-row"><b>'+t+'</b>'+'<span class="rd-d-info">'+(r.where?'<span><i>'+lab+':</i> '+r.where+'</span>':'')+(r.more||'')+'</span></div>'; }).join('');
-    det.innerHTML='<a class="sect-back rd-back" href="/bounties">\u2190 Bounties &amp; Challenges</a><div class="rd-d-head rd-col-'+it.kind+'"><span class="rd-d-fw'+(wk?' rd-wk':'')+'"><span class="rd-fr"><img class="rd-ic" src="'+it.img+'" alt=""></span></span><div><h2></h2><div class="rd-d-kind">'+(it.kind==='b'?'Bounty':'Challenge')+'</div></div></div><p class="rd-d-brief">'+it.brief+'</p><div class="rd-d-rows">'+rows+'</div>';
+    det.innerHTML='<a class="sect-back rd-back" href="/bounties-and-challenges">\u2190 Bounties &amp; Challenges</a><div class="rd-d-head rd-col-'+it.kind+'"><span class="rd-d-fw'+(wk?' rd-wk':'')+'"><span class="rd-fr"><img class="rd-ic" src="'+it.img+'" alt=""></span></span><div><h2></h2><div class="rd-d-kind">'+(it.kind==='b'?'Bounty':'Challenge')+'</div></div></div><p class="rd-d-brief">'+it.brief+'</p><div class="rd-d-rows">'+rows+'</div>';
     det.querySelector('h2').textContent=it.name;
     det.hidden=false; art.classList.add('rd-open');
     document.title=it.name+' - Bounties & Challenges - Wicked Dossier \u00b7 No Rest for the Wicked';
@@ -12029,7 +12029,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   function sync(){ paint(sec.classList.contains('pg-on')?openKey():null); }
   window.__rdSync=sync;
   function open(k){ lastY=window.pageYOffset||0; go(k); paint(k); window.scrollTo(0,0); }
-  function close(){ go('/bounties'); paint(null); window.scrollTo(0,lastY); }
+  function close(){ go('/bounties-and-challenges'); paint(null); window.scrollTo(0,lastY); }
   document.addEventListener('click',function(e){
     var bk=e.target.closest&&e.target.closest('#rd-bounties .rd-back'); if(bk){ e.preventDefault(); e.stopPropagation(); close(); return; }
     var tr=e.target.closest&&e.target.closest('#rd-bounties .rd-two tr[data-rd]'); if(tr){ e.preventDefault(); open(tr.getAttribute('data-rd')); }
