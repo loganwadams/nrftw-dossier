@@ -3176,8 +3176,6 @@ body.cls-detail #factions .factions{display:none}
 #clsDetail{display:none;max-width:1100px;margin:0 auto;padding:6px 0 60px}
 @media (min-width:761px){html body #clsDetail{width:calc(100vw - 96px);max-width:none;margin-left:calc(50% - 50vw + 48px)}}
 body.cls-detail #clsDetail{display:block}
-#clsDetail .cd-back{display:inline-block;margin:0 0 18px;color:#fff;text-decoration:none;font-family:"MarcellusSC","Marcellus",serif;font-size:15px;letter-spacing:.08em;opacity:.85}
-#clsDetail .cd-back:hover{opacity:1;text-decoration:underline}
 #clsDetail .cd-hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px;padding:30px 34px 28px;overflow:hidden;background:var(--tint,#3a3330) url(img/paper.webp) center/cover no-repeat;background-blend-mode:soft-light;box-shadow:0 0 0 1px rgba(255,255,255,.07)}
 #clsDetail .cd-hero::before{content:"";position:absolute;inset:0;background:var(--img) right 6% bottom/auto 118% no-repeat}
 #clsDetail .cd-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.25) 55%,rgba(0,0,0,0)),linear-gradient(rgba(0,0,0,0) 55%,rgba(0,0,0,.6))}
@@ -3192,6 +3190,22 @@ body.cls-detail #clsDetail{display:block}
 #clsDetail .cd-sec h2 img{height:40px;width:auto;filter:brightness(1.7) drop-shadow(0 1px 3px #000)}
 #clsDetail .cd-sec h2 b{font-weight:400;opacity:.85}
 #clsDetail .cd-sec p{margin:0;color:#fff;opacity:.75;font-size:15px}
+#clsDetail .tr-note{margin:0 0 18px;font-size:13px;opacity:.6}
+#clsDetail .tr-tier{margin:0 0 6px}
+#clsDetail .tr-tier h3{margin:0 0 4px;padding:6px 0;color:#fff;font:400 20px/1 "MarcellusSC","Marcellus",serif;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.12)}
+#clsDetail .tr-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0 12px}
+#clsDetail .tr-it{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 6px 14px}
+#clsDetail .tr-ic{position:relative;width:136px;height:136px}
+#clsDetail .tr-ic img{position:absolute;display:block}
+#clsDetail .tr-ic .tr-fr{inset:0;width:100%;height:100%}
+#clsDetail .tr-ic .tr-sp{width:77.9%;height:auto;left:11.4%;top:12.3%;filter:brightness(.62)}
+#clsDetail .tr-it.on .tr-sp{filter:none}
+#clsDetail .tr-nm{margin-top:4px;color:#fff;font:400 20px/1.15 "MarcellusSC","Marcellus",serif;letter-spacing:.03em;text-transform:uppercase}
+#clsDetail .tr-ty{margin-top:6px;font:400 15px/1 "MarcellusSC","Marcellus",serif;letter-spacing:.04em;text-transform:uppercase}
+#clsDetail .tr-ty.off{color:#e8847f}#clsDetail .tr-ty.def{color:#aebdf0}#clsDetail .tr-ty.utl{color:#98d6a4}#clsDetail .tr-ty.asc{color:#e0d585}
+#clsDetail .tr-co{margin-top:8px;color:#fff;font:400 17px/1 "MarcellusSC","Marcellus",serif;letter-spacing:.04em}
+#clsDetail .tr-co.lk{opacity:.55;font-size:15px;text-transform:uppercase}
+@media (max-width:760px){#clsDetail .tr-row{grid-template-columns:repeat(2,1fr)}}
 #factions .cls-tile .cls-kw{position:relative;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;container-type:inline-size}
 #factions .cls-tile .cls-kw li{position:relative;width:84%;aspect-ratio:767/81;display:flex;align-items:center;justify-content:flex-start;white-space:nowrap;box-sizing:border-box;padding:0 0 0 7%;text-align:left;isolation:isolate;color:#fff;font-family:"MarcellusSC","Marcellus",serif;font-size:max(11px,4.4cqw);letter-spacing:.05em;text-shadow:0 1px 2px #000}
 #factions .cls-tile .cls-kw li::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/kw-stripe.webp) center/100% 100% no-repeat;transform:translateX(var(--kx,0%)) rotate(var(--kr,0deg))}
@@ -4756,10 +4770,31 @@ var sec=document.getElementById('factions'),box=document.getElementById('clsDeta
 var TITLE=' - Classes - Wicked Dossier \u00b7 No Rest for the Wicked';
 function slugNow(){var m=/^\/classes\/([^\/]+)\/?$/.exec(location.pathname);return m?decodeURIComponent(m[1]):null}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var TRAITS={dragoon:{note:'Tiers, types and costs are from an in-game screenshot, not the game files. A cost is shown only where it was visible.',spear:'img/tr-spear-dragoon.webp',tiers:[
+[['Spear\u2019s Reach','off',0,1],['Windstep','def',250],['Thunder Veil','utl',350],['Wind Shear','def',400]],
+[['Stormborne','off',0,0,1],['Failsafe Landing','def',0,0,1],['Tailwind','utl',0,0,1],['Aiming Discipline','off',0,0,1]],
+[['Feint and Counter','def',0,0,1],['Studied Kill','utl',0,0,1],['Death From Above','off',0,0,1],['Slipstream Reversal','utl',0,0,1]],
+[['Distance Discipline','asc',0,0,1],['Measured Thrust','asc',0,0,1],['Skybreaker','asc',0,0,1],['Slipstream Recovery','asc',0,0,1]]]}};
+var TYPE={off:'Offensive',def:'Defensive',utl:'Utility',asc:'Ascension'};
+function traitGrid(g){
+  var w=el('div','tr-wrap');w.appendChild(el('p','tr-note',g.note));
+  g.tiers.forEach(function(row,i){
+    var t=el('div','tr-tier');t.appendChild(el('h3',null,'Tier '+(i+1)));var r=el('div','tr-row');
+    row.forEach(function(x){
+      var it=el('div','tr-it'+(x[3]?' on':'')),ic=el('div','tr-ic'),f=el('img','tr-fr'),s=el('img','tr-sp');
+      f.src='img/tr-'+x[1]+'.webp';f.alt='';s.src=g.spear;s.alt='';ic.appendChild(f);ic.appendChild(s);it.appendChild(ic);
+      it.appendChild(el('div','tr-nm',x[0]));it.appendChild(el('div','tr-ty '+x[1],TYPE[x[1]]));
+      if(x[4])it.appendChild(el('div','tr-co lk','Locked'));else if(x[2])it.appendChild(el('div','tr-co',x[2]+' \u2726'));
+      r.appendChild(it);
+    });
+    t.appendChild(r);w.appendChild(t);
+  });
+  return w;
+}
 function render(card){
   var name=card.querySelector('h3').textContent,fac=card.closest('.fac'),cs=getComputedStyle(card),grid=card.closest('.cls-grid');
   box.textContent='';
-  var back=el('a','cd-back','\u2190 Classes');back.href='/classes';box.appendChild(back);
+  var back=el('a','sect-back cd-back','\u2190 Classes');back.href='/classes';box.appendChild(back);
   var hero=el('div','cd-hero');hero.style.setProperty('--img',cs.getPropertyValue('--img'));
   if(grid)hero.style.setProperty('--tint',getComputedStyle(grid).getPropertyValue('--tint'));
   var fn=fac&&fac.querySelector('.fac-name');if(fn)hero.appendChild(el('div','cd-fac',fn.textContent));
@@ -4773,7 +4808,10 @@ function render(card){
     if(d[1]){var im=el('img');im.src=d[1];im.alt='';h.appendChild(im)}
     h.appendChild(document.createTextNode(d[0]));
     if(d[2])h.appendChild(el('b',null,'\u00b7 '+d[2].textContent.trim()));
-    sc.appendChild(h);sc.appendChild(el('p',null,'Details coming soon.'));box.appendChild(sc);
+    sc.appendChild(h);
+    var tg=d[0]==='Traits'&&TRAITS[card.id.slice(6)];
+    if(tg)sc.appendChild(traitGrid(tg));else sc.appendChild(el('p',null,'Details coming soon.'));
+    box.appendChild(sc);
   });
   document.title=name+TITLE;
   var cn=document.querySelector('link[rel="canonical"]');if(cn)cn.href='https://wickeddossier.com/classes/'+card.id.slice(6);
