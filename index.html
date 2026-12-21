@@ -3140,7 +3140,7 @@ a:hover{color:#dcb561}
 .cls-card.has-art h3{grid-column:1}.cls-card.has-art p{grid-column:1;grid-row:2}
 .fac .cls-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}@media (max-width:760px){.fac .cls-grid{grid-template-columns:1fr}}
 .cls-none{color:var(--muted);font-style:italic}
-/* Factions & Classes: roster, no cards. Banner + white name over the site underline rule, classes as ruled rows */
+/* Classes page: roster, no cards. Banner + white name over the site underline rule, classes as ruled rows */
 #factions .factions{display:block}
 #factions .fac{margin:0;padding:30px 0 6px;border:0;background:none}
 #factions .fac-head{display:flex;align-items:center;gap:18px;padding:0 0 14px;margin:0 0 6px;border:0}
@@ -3182,7 +3182,6 @@ a:hover{color:#dcb561}
 #factions .cls-tile>.cls-pic{background:var(--img) 50% 50%/contain no-repeat;transform:translate(var(--tx,0%),var(--ty,0%)) scale(var(--z,1));transform-origin:50% 50%}
 #factions .cls-tile>.cls-shade{background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.15) 30%,rgba(0,0,0,.82) 66%,rgba(0,0,0,.92))}
 #cliEditBtn{position:fixed;right:18px;bottom:18px;z-index:90;display:none;padding:10px 16px;border:1px solid var(--edge);background:rgba(8,6,5,.92);color:#fff;font:400 13px var(--display);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
-html.wd-own #cliEditBtn,html.cli-force #cliEditBtn{display:block}
 body:not(.on-factions-page) #cliEditBtn{}
 #cliPanel{position:fixed;right:18px;bottom:66px;z-index:91;width:290px;padding:16px 18px;border:1px solid var(--edge);background:rgba(8,6,5,.96);color:var(--bone);font-size:13px;display:none}
 #cliPanel.on{display:block}
@@ -4671,7 +4670,7 @@ body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
   </section>
 
   <section id="factions">
-    <h2 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Factions &amp; Classes</h2>
+    <h2 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Classes</h2>
     <div class="factions">
     <div class="fac">
       <div class="fac-head"><img class="fflag" src="img/flag/born-god.png" alt="" loading="lazy" decoding="async"><span class="fac-name">House of the Born God</span></div>
@@ -10021,9 +10020,9 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     {id:'infusions',    num:'04', label:'Infusions',         group:'gear',  target:'infusions', tag:['infusions'], hidden:true},
     {id:'enchantments', num:'05', label:'Enchantments',      group:'enchant', target:'enchantments', tag:['enchantments'], hidden:true},
     {id:'gear',         num:'04', label:'Archive',            group:'archive', target:'archive', tag:['archive']},
-    {id:'factions',     num:'02', label:'Factions & Classes',          group:'world', target:'factions', tag:['factions']},
+    {id:'factions',     num:'02', label:'Classes',                     group:'world', target:'factions', tag:['factions']},
     {id:'systems',      num:'03', label:'Systems',            group:'world', target:'systems', tag:['systems'], cls:'pg-hide', hidden:true},
-    {id:'lore',         num:'',   label:'Codex',              group:'world', target:'factions', tag:[], drop:true, hidden:true}, // Codex dropdown retired: Factions & Classes is its own tab
+    {id:'lore',         num:'',   label:'Codex',              group:'world', target:'factions', tag:[], drop:true, hidden:true}, // Codex dropdown retired: Classes is its own tab
     {id:'vendors',      num:'06', label:'Vendors',           group:'vend',  target:'vendors', tag:['vendors']},
     {id:'bosses',       num:'',   label:'Bosses',            group:'bosses', target:'bosses', tag:['bosses'], hidden:true},
     {id:'bounties',     num:'',   label:'Bounties & Challenges', group:'bounties', target:'bounties', tag:['bounties']},
@@ -10047,8 +10046,8 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // Every top-level section gets a clean path. A group's first chapter is the bare path
   // (/factions, /items = Infusions); later chapters in a shared page hang a hash off it
   // (/items#enchantments). Old /#factions and /#infusions links still resolve via the hash.
-  var CLEAN_PATHS={world:'/factions-and-classes', gear:'/items', enchant:'/archive/enchantments', archive:'/archive', vend:'/vendors', bosses:'/bosses', bounties:'/bounties-and-challenges', map:'/map', cat:'/trove', recipes:'/archive/crafting-recipes', armory:'/archive/armory', quests:'/quests', vid:'/media', cerim:'/cerim-builder', builds:'/community-builds', cerimhub:'/cerim-builds', forum:'/forum'};
-  var PATH_TO_GROUP={}; for(var cpk in CLEAN_PATHS) PATH_TO_GROUP[CLEAN_PATHS[cpk]]=cpk; PATH_TO_GROUP['/enchantments']='enchant'; PATH_TO_GROUP['/builds']='builds'; PATH_TO_GROUP['/armory']='armory'; PATH_TO_GROUP['/crafting-recipes']='recipes'; PATH_TO_GROUP['/challenges']='bounties'; PATH_TO_GROUP['/bounties']='bounties'; if(/^\/(bounties|challenges)\/?$/.test(location.pathname)&&location.hash.length<2){ try{ history.replaceState(null,'','/bounties-and-challenges'+location.search); }catch(e){} } PATH_TO_GROUP['/factions']='world'; if(/^\/factions\/?$/.test(location.pathname)&&location.hash.length<2){ try{ history.replaceState(null,'','/factions-and-classes'+location.search); }catch(e){} }
+  var CLEAN_PATHS={world:'/classes', gear:'/items', enchant:'/archive/enchantments', archive:'/archive', vend:'/vendors', bosses:'/bosses', bounties:'/bounties-and-challenges', map:'/map', cat:'/trove', recipes:'/archive/crafting-recipes', armory:'/archive/armory', quests:'/quests', vid:'/media', cerim:'/cerim-builder', builds:'/community-builds', cerimhub:'/cerim-builds', forum:'/forum'};
+  var PATH_TO_GROUP={}; for(var cpk in CLEAN_PATHS) PATH_TO_GROUP[CLEAN_PATHS[cpk]]=cpk; PATH_TO_GROUP['/enchantments']='enchant'; PATH_TO_GROUP['/builds']='builds'; PATH_TO_GROUP['/armory']='armory'; PATH_TO_GROUP['/crafting-recipes']='recipes'; PATH_TO_GROUP['/challenges']='bounties'; PATH_TO_GROUP['/bounties']='bounties'; if(/^\/(bounties|challenges)\/?$/.test(location.pathname)&&location.hash.length<2){ try{ history.replaceState(null,'','/bounties-and-challenges'+location.search); }catch(e){} } PATH_TO_GROUP['/factions']='world'; PATH_TO_GROUP['/factions-and-classes']='world'; if(/^\/(factions|factions-and-classes)\/?$/.test(location.pathname)&&location.hash.length<2){ try{ history.replaceState(null,'','/classes'+location.search); }catch(e){} }
   // Every URL this router writes is root-absolute ("/", "/cerim-builder", ...), which only
   // resolves correctly when the page is actually served from the domain root - true on the
   // live site, but not inside the sandboxed preview, which serves this same page from a
@@ -10083,7 +10082,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // its own two chapters have no button of their own. Landing on Infusions by default should
   // read as "Infusions" in the title (not the generic "Gear"), and viewing either one by its
   // dropdown link or a direct #hash should still light up the Gear tab as the active button.
-  CHAP_TITLE['gear']='Archive'; CHAP_TITLE['systems']='Factions & Classes';
+  CHAP_TITLE['gear']='Archive'; CHAP_TITLE['systems']='Classes';
   var CHAP_NAV_ALIAS={infusions:'gear',enchantments:'gear',catalog:'gear',recipes:'gear',armory:'gear','item-page':'gear',systems:'factions','community-builds':'cerim-hub','cerim-builder':'cerim-hub'};
   function syncNavTg(){ if(!navTg) return; var m=document.body.classList.contains('nav-min'); navTg.setAttribute('aria-label',m?'Show menu':'Hide menu'); navTg.setAttribute('aria-expanded',m?'false':'true'); }
   function show(group,chap){ current=group; currentChap=chap;
@@ -10202,7 +10201,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         row.appendChild(a); li.appendChild(row); ul.appendChild(li); });
       return ul; },
     lore:function(){ var ul=document.createElement('ul'); ul.className='toc-drop';
-      [['factions','Factions & Classes']].forEach(function(pair){ // 'systems' (Rules That Govern) hidden for now
+      [['factions','Classes']].forEach(function(pair){ // 'systems' (Rules That Govern) hidden for now
         var li=document.createElement('li'); var row=document.createElement('div'); row.className='toc-drop-row';
         var a=document.createElement('a'); a.href='#'+pair[0]; a.textContent=pair[1];
         navLink(a,pair[0]);
@@ -10252,7 +10251,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         var mo=new MutationObserver(mark); mo.observe(b,{attributes:true,attributeFilter:['aria-current']}); mark();
       })();
     }
-    if(c.id==='factions'){   // "New" tag on Factions & Classes for three weeks from launch (2026-12-21), whether or not the page has been opened
+    if(c.id==='factions'){   // "New" tag on Classes for three weeks from launch (2026-12-21), whether or not the page has been opened
       if((Date.now()-Date.parse('2026-12-21T00:00:00'))/864e5<=21){ var ftag=document.createElement('span'); ftag.className='pg-new'; ftag.textContent='new'; b.appendChild(ftag); }
     }
     // the label always navigates in one tap, on mobile or off; a separate "+" (mobile only,
