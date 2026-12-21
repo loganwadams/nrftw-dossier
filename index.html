@@ -10004,7 +10004,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // its own two chapters have no button of their own. Landing on Infusions by default should
   // read as "Infusions" in the title (not the generic "Gear"), and viewing either one by its
   // dropdown link or a direct #hash should still light up the Gear tab as the active button.
-  CHAP_TITLE['gear']='Archive';
+  CHAP_TITLE['gear']='Archive'; CHAP_TITLE['systems']='Factions & Classes';
   var CHAP_NAV_ALIAS={infusions:'gear',enchantments:'gear',catalog:'gear',recipes:'gear',armory:'gear','item-page':'gear',systems:'factions','community-builds':'cerim-hub','cerim-builder':'cerim-hub'};
   function syncNavTg(){ if(!navTg) return; var m=document.body.classList.contains('nav-min'); navTg.setAttribute('aria-label',m?'Show menu':'Hide menu'); navTg.setAttribute('aria-expanded',m?'false':'true'); }
   function show(group,chap){ current=group; currentChap=chap;
