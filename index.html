@@ -4770,11 +4770,127 @@ var sec=document.getElementById('factions'),box=document.getElementById('clsDeta
 var TITLE=' - Classes - Wicked Dossier \u00b7 No Rest for the Wicked';
 function slugNow(){var m=/^\/classes\/([^\/]+)\/?$/.exec(location.pathname);return m?decodeURIComponent(m[1]):null}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-var TRAITS={dragoon:{spear:'img/tr-spear-dragoon.webp',tiers:[
-[['Spear\u2019s Reach','off',150,1],['Windstep','def',250],['Thunder Veil','utl',350],['Wind Shear','def',400]],
+var TRAITS={
+"crusader":{spear:'img/tr-glyph-crusader.webp',tiers:[
+[['Circuit Breaker','off',150],['Break Their Will','def',250],["Penitent's Breath","utl",350],['Divine Conduit','off',400]],
+[['Storm Infusion','utl',500],["Martyr's Answer","def",550],['Judgement','utl',600],['Consecrated Ground','off',700]],
+[['Divine Endurance','utl',800],['Hallowed Ground','off',900],['Purge the Wicked','utl',1000],['Herald of the Storm','off',1100]],
+[['Storm-Forged Harness','def',1200],['Battle Hymn','asc',1200],['Smiting Ground','asc',1500],['Living Lightning','asc',1500]]]},
+"paladin":{spear:'img/tr-glyph-paladin.webp',tiers:[
+[['Rite of Embers','off',150],['Tempering Blows','def',250],['Forging Blows','off',350],['Ward of Embers','utl',400]],
+[['Counterweight','def',500],['Stoke the Flames','off',600],['Mercy of Embers','def',700],['Oath of Embers','utl',700]],
+[['Zealous Cadence','utl',800],['Incandescence','off',800],['Afterglow','def',900],['Zealous Grace','def',1000]],
+[['Everglow','asc',1200],['Final Ember','asc',1500],['Ascend to Grace','asc',1500],['Hammerfall','asc',1500]]]},
+"frost-mage":{spear:'img/tr-glyph-frost-mage.webp',tiers:[
+[['Shatter Into Pieces','off',150],['Veil of Rime','def',250],['Stillness','utl',350],['Glacial Echo','off',400]],
+[['Frost Trail','def',500],['Creeping Frost','off',600],["Winter's Calm","def",700],['Cold Discipline','utl',800]],
+[['No Rest in Winter','off',900],['Shardstorm','off',1000],['Glacier Hoard','utl',1100],['Heart of Winter','def',1150]],
+[['Eternal Winter','def',1200],['Rime Harvest','asc',1500],['Frostburst','asc',1500],['Thin Ice','asc',1500]]]},
+"stormbringer":{spear:'img/tr-glyph-stormbringer.webp',tiers:[
+[['Conductor','off',150],['Insulated','def',250],['Live Wire','utl',350],['Arc Step','off',400]],
+[['Thunderclap','off',600],['Grounding Rod','def',700],['Capacitor','utl',700],['Razor Gale','utl',900]],
+[['Flashpoint','off',1000],['Stormcrown','off',1100],['Weathered Storm','utl',1150],['Calm Before the Storm','def',1200]],
+[['Tempest Conduit','asc',1200],['Eye of the Storm','asc',1500],['Stormcaller','asc',1500],['Overclock','asc',1500]]]},
+"sentinel":{spear:'img/tr-glyph-sentinel.webp',tiers:[
+[["Warden's Reach","off",150],['Unbroken Watch','def',250],['Tireless Watch','utl',350],['Holdfast','off',400]],
+[['Trade Blows','def',600],['Iron Burden','utl',700],['Standfast','def',800],['Long Vigil','utl',900]],
+[['Oathspear','off',900],['Spirit Reserve','off',1000],['Wall of Iron','def',1100],['Unfelled','utl',1100]],
+[['Hold the Line','off',1200],['The Last Bastion','asc',1500],['Living Steel','asc',1500],['Twin Spirit','asc',1500]]]},
+"harbinger":{spear:'img/tr-glyph-harbinger.webp',tiers:[
+[['Putrescence','off',150],['Grave Debt','def',250],['Last Rites','utl',350],['Grave Thirst','def',400]],
+[['Vigor Mortis','utl',450],['Grave Hunger','off',500],['Mortification','def',550],['Deathwatch','utl',600]],
+[['Carrion Air','def',850],['Festering','off',1000],['Plague Wind','utl',1100],['Harrowing','def',1150]],
+[['Reap What You Sow','off',1200],["Reaper's Shroud","asc",1500],['Feed It With My Own Flesh','asc',1500],['Wasting Plague','asc',1500]]]},
+"guardian":{spear:'img/tr-glyph-guardian.webp',tiers:[
+[['Steady Cadence','off',150],['Consecrated Mail','def',250],['Hallowed Guard','utl',350],['Suppress','off',500]],
+[['Aegis Charge','def',600],['Magnificent Sword','utl',700],['Answering Blow','off',700],['Take the Weight','def',800]],
+[['Smite the Fallen','off',850],['Holy Step','def',900],['Sworn Shield','def',1000],['Guardian Angel','utl',1100]],
+[['Shield Doctrine','def',1200],['Divine Repulse','asc',1200],['Divine Retribution','asc',1500],['Hallowed Bulwark','asc',1500]]]},
+"marauder":{spear:'img/tr-glyph-marauder.webp',tiers:[
+[['Glacial Charge','off',150],['Rimeskin','def',250],['Frost Rites','utl',350],['Rime Shell','def',400]],
+[['King','utl',500],['Winter King','off',600],['Frozen Bulwark','def',800],['Cold Blood','off',800]],
+[['Rime Crown','def',900],['Frostforged','off',1000],['Wolf of Winter','off',1050],['Avalanche','off',1100]],
+[['Savage Winter','def',1200],['Shed Winter','asc',1500],['Glacial Heart','asc',1500],["Winter's Mantle","asc",1500]]]},
+"knight":{spear:'img/tr-glyph-knight.webp',tiers:[
+[['Long Edge','off',150],['Unbreakable','def',250],['Second Wind','utl',350],['Pike Breaker','off',400]],
+[['Dig In','def',500],['Answering Cut','off',600],['Heavy Plate','utl',700],['Crossguard','def',700]],
+[['Murder Stroke','off',800],['Full Swing','def',800],['Groundbreaker','off',900],['Iron Will','utl',1000]],
+[['Complete Harness','def',1200],['Juggernaut','asc',1500],['Rebuke','asc',1500],['Colossus','asc',1500]]]},
+"plaguebearer":{spear:'img/tr-glyph-plaguebearer.webp',tiers:[
+[['Incubation','off',150],['Plague Mask','def',250],['Open Vein','utl',350],['Epidemic','off',400]],
+[['Quarantine','def',500],['Plague Kiss','utl',1000],['Rabies','off',800],['Carrier','def',900]],
+[['Devour','utl',700],['Feeding Time','off',1100],['Bad Blood','def',1150],['Bloodletting','def',1150]],
+[['Outbreak','asc',1200],['Rat King','asc',1500],['It Festers','asc',1500],['Patient Zero','asc',1500]]]},
+"fencer":{spear:'img/tr-glyph-fencer.webp',tiers:[
+[['Probing Thrust','off',150],['Keen Eye','utl',250],['Light Footwork','def',350],['Slip the Blade','def',400]],
+[['Measured Reply','def',500],['Stop Hit','off',600],['Cutting Reply','utl',700],['Still Mind','def',800]],
+[['Answering Steel','off',900],['Unbroken Advance','off',1000],["Razor's Edge","utl",1100],['Time Thrust','def',1150]],
+[['Through the Guard','asc',1200],['Runic Counter','asc',1500],['Mortal Point','asc',1500],['Unbroken Flow','asc',1500]]]},
+"assassin":{spear:'img/tr-glyph-assassin.webp',tiers:[
+[['Stakeout','utl',100],['Sentence','off',250],['Vanish','def',350],['Veiled Presence','def',400]],
+[['Killing Intent','off',500],['Loophole','off',600],['Mistrial','def',700],['Echo','utl',700]],
+[['Apparition','def',800],['Restitution','off',800],['Death Warrant','utl',900],['Intangible','def',1000]],
+[['Ghost Story','asc',1200],['Through the Veil','asc',1500],['Phantom Limb','asc',1500],['Bad Omen','asc',1500]]]},
+"monk":{spear:'img/tr-glyph-monk.webp',tiers:[
+[['Way of the Fist','off',150],['Second Breath','def',250],['One-Two','off',350],['Unbroken Form','utl',400]],
+[['Counterflow','def',500],['Cadence','off',600],['Rushing Water','utl',700],['Open Palm','def',800]],
+[['Wind Walker','utl',900],['Master of Forms','off',1000],['Still Water','def',1100],['Unbroken Chain','utl',1150]],
+[['Hand of the Tiger','asc',1500],['Hand of Thunder','asc',1500],['Hand of Fury','asc',1500],['Hand of the Elements','asc',1500]]]},
+"cutthroat":{spear:'img/tr-glyph-cutthroat.webp',tiers:[
+[['Parting Gift','off',150],['Cherry on Top','def',250],["Dead Man's Drop","def",500],['Liquid Courage','off',500]],
+[['Powder Keg','utl',600],['Sleight of Hand','def',700],['Breaking Bread','utl',800],['On the House','utl',900]],
+[['Light the Fuse','def',1000],["Fool's Fortune","off",1000],["Devil's Brew","off",1100],['Iron Stomach','def',1200]],
+[['Addict','asc',1500],['Unstable Reaction','asc',1500],['Double or Nothing','asc',1500],['Tainted Powder','asc',1500]]]},
+"pyromancer":{spear:'img/tr-glyph-pyromancer.webp',tiers:[
+[['Kindling','off',150],['Ember Ward','def',250],['Wildfire','utl',350],['Combustion','off',500]],
+[['Heat Haze','def',600],['Stoke','off',700],['Bellows','utl',800],['Phoenix Flame','utl',800]],
+[['To Ashes With Them','utl',900],['Everburn','off',1000],['Watchfire','def',1100],['Hellfire Rite','off',1100]],
+[['Eternal Furnace','def',1200],['Pride of the Sun','asc',1500],['Cinder Trail','asc',1500],['Azurefire','asc',1500]]]},
+"archer":{spear:'img/tr-glyph-archer.webp',tiers:[
+[['Kinship','off',150],['Fleetfoot','def',250],['Ricochet','utl',300],['Relentless Hunt','off',400]],
+[['Light Step','def',500],['Feather Shot','off',600],['Eagle Eye','utl',700],['Composure','def',800]],
+[['Perfect Precision','off',900],['Spirit Bond','utl',950],['Untouched','def',1000],['Razor Rain','off',1100]],
+[['Keep Distance','def',1200],['Talon Strike','asc',1500],['Apex Predator','asc',1500],['Guardian Wing','asc',1500]]]},
+"berserker":{spear:'img/tr-glyph-berserker.webp',tiers:[
+[['Wounded Beast','off',150],['Breaking Point','def',250],['Double Edged Axe','utl',350],['Coup','off',400]],
+[['Grit','def',500],['Open Wounds','utl',600],['Lean In','def',700],['Battle Hunger','off',700]],
+[['Red Thirst','def',800],['See Red','utl',800],["Berserker's Bargain","utl",900],["Struggler's Resolve","off",1000]],
+[['Blood Rite','def',1200],['Blood Rage','asc',1500],['Monster','asc',1500],['Blood Furnace','asc',1500]]]},
+"wraith":{spear:'img/tr-glyph-wraith.webp',tiers:[
+[['Spectral Rhythm','off',150],['Dread Step','def',250],['Light Touch','utl',350],['Unburdened','def',400]],
+[['Spirit Tithe','utl',500],['Riposte Shade','def',600],['Ghost Tempo','off',700],['Vanishing Riposte','def',800]],
+[['Shade Rite','off',800],['Spirit Veil','utl',900],['Vanishing Act','off',1000],['Ghost Dance','def',1100]],
+[['Smoke Image','asc',1200],['Echoing Steps','asc',1500],['Phantom Guard','asc',1500],['Ember Wake','asc',1500]]]},
+"rogue":{spear:'img/tr-glyph-rogue.webp',tiers:[
+[['Relentless','off',150],['Blindside','off',250],['Endless Dance','def',350],['Deep Cuts','utl',400]],
+[['Treacherous Blade','off',500],['Fancy Footwork','def',600],['Sharpened Evasion','def',700],['Blood Rush','utl',700]],
+[['Death by a Thousand Cuts','off',800],['Ragged Cuts','off',800],['Lightfooted','def',900],['Adrenaline Spike','utl',1000]],
+[['Over the Edge','asc',1500],['Cruel Verdict','asc',1500],['Bleed Out','asc',1500],['Killing Rhythm','asc',1500]]]},
+"warlord":{spear:'img/tr-glyph-warlord.webp',tiers:[
+[['Hack','off',150],['Coagulate','def',250],['Blood Drinker','utl',350],['First Cut','off',400]],
+[['Bloodiron','utl',500],['Blood Rain','off',600],['Reckless Butcher','utl',700],['Gutting Step','def',800]],
+[['Tear Them Apart','off',900],['Blood Offering','utl',1000],['Master of Battle','off',1100],['Blood Debt','def',1200]],
+[['Choice Cuts','asc',1200],['Gut Rip','asc',1500],["Butcher's Verdict","asc",1500],['Red Rupture','asc',1500]]]},
+"dragoon":{spear:'img/tr-glyph-dragoon.webp',tiers:[
+[["Spear's Reach","off",150,1],['Windstep','def',250],['Thunder Veil','utl',350],['Wind Shear','def',400]],
 [['Stormborne','off',500],['Failsafe Landing','def',600],['Tailwind','utl',700],['Aiming Discipline','off',700]],
 [['Feint and Counter','def',800],['Studied Kill','utl',800],['Death From Above','off',900],['Slipstream Reversal','utl',1000]],
-[['Distance Discipline','asc',1200],['Measured Thrust','asc',1500],['Skybreaker','asc',1500],['Slipstream Recovery','asc',1500]]]}};
+[['Distance Discipline','asc',1200],['Measured Thrust','asc',1500],['Skybreaker','asc',1500],['Slipstream Recovery','asc',1500]]]},
+"brute":{spear:'img/tr-glyph-brute.webp',tiers:[
+[['Bristleback','off',150],['Thick Skin','def',250],['Weighted Quills','utl',350],['Turtle Up','def',400]],
+[['Old Scores','off',500],['Slow Growth','utl',600],['Hardened Shell','def',700],['Quillward','utl',700]],
+[['Spite','def',800],['Hard Knocks','off',800],['Pincushion','utl',900],['Vengeful Hide','def',1000]],
+[['Brittle Shell','asc',1200],['Thornwake','asc',1500],['Skewer','asc',1500],['Stoneshell','asc',1500]]]},
+"cleric":{spear:'img/tr-glyph-cleric.webp',tiers:[
+[['Offering','off',150],['Toll','def',250],['Measured Blows','off',350],['Overflow','utl',400]],
+[['War Chant','off',500],['Warding Verse','def',600],['Wellspring','utl',700],['Tithe','off',700]],
+[['Refrain','def',800],['Open Hand','utl',800],['Devotion','off',900],['Stand Fast','def',1000]],
+[['Trial by Fire','def',1200],['Living Shrine','asc',1500],['Anathema','asc',1500],['Aegis Chant','asc',1500]]]},
+"barbarian":{spear:'img/tr-glyph-barbarian.webp',tiers:[
+[['Heavy Hands','off',150],['Brawn','utl',250],['Shrug It Off','def',400],['Follow Through','off',500]],
+[['Grudge','def',600],['Meet It Head On','def',700],['Pain is Fuel','utl',700],['Thick Hide','utl',800]],
+[['Savage Swing','off',800],['Pile On','utl',1000],['Bloodied','def',1200],['Wrath of the Ancients','off',1200]],
+[['Blood Feud','asc',1500],['Weight of the Ages','asc',1500],['Demon Within','asc',1500],['Earthshaker','asc',1500]]]}};
 var TYPE={off:'Offensive',def:'Defensive',utl:'Utility',asc:'Ascension'};
 function traitGrid(g){
   var w=el('div','tr-wrap');
@@ -4800,7 +4916,6 @@ function render(card){
   var fn=fac&&fac.querySelector('.fac-name');if(fn)hero.appendChild(el('div','cd-fac',fn.textContent));
   hero.appendChild(el('h1',null,name));
   hero.appendChild(el('p','cd-desc',card.querySelector('.cls-info p').textContent));
-  var kw=el('ul','cd-kw');card.querySelectorAll('.cls-kw li').forEach(function(li){kw.appendChild(el('li',null,li.textContent))});hero.appendChild(kw);
   box.appendChild(hero);
   var ct=card.querySelectorAll('.cls-ct span');
   [['Traits','img/ct-traits.webp',ct[0]],['Runes','img/ct-runes.webp',ct[1]],['Gear',null,null]].forEach(function(d){
