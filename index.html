@@ -3174,6 +3174,9 @@ a:hover{color:#dcb561}
 #factions .cls-tile{cursor:pointer}
 body.cls-detail #factions .factions{display:none}
 #clsDetail{display:none;max-width:1100px;margin:0 auto;padding:0 0 60px}
+/* one navbar height on every page, logged in or out */
+@media (min-width:761px){html body:not(.on-home) .pgbar{height:52px;min-height:52px;box-sizing:border-box;align-content:center;align-items:center}}
+@media (max-width:760px){html body:not(.on-home) .pgbar{height:53px;min-height:53px;box-sizing:border-box;align-content:center;align-items:center}}
 body.cls-detail section.pg-on{padding-top:0}
 body.cls-detail .pgbar::before{background:url(img/ui-underline.webp) 50% calc(100% + 1.4px)/100% 4px no-repeat,rgba(10,8,7,.92)}
 #clsDetail .cd-back{display:inline-block;margin:14px 0 0}
