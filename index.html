@@ -3173,7 +3173,9 @@ a:hover{color:#dcb561}
 /* Class pages: /classes/<name> */
 #factions .cls-tile{cursor:pointer}
 body.cls-detail #factions .factions{display:none}
-#clsDetail{display:none;max-width:1100px;margin:0 auto;padding:6px 0 60px}
+#clsDetail{display:none;max-width:1100px;margin:0 auto;padding:0 0 60px}
+body.cls-detail section.pg-on{padding-top:0}
+#clsDetail .cd-back{display:inline-block;margin:14px 0 0}
 @media (min-width:761px){html body #clsDetail{width:calc(100vw - 96px);max-width:none;margin-left:calc(50% - 50vw + 48px)}}
 body.cls-detail #clsDetail{display:block}
 #clsDetail .cd-hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:max(110px,8.9vw);padding:0 max(16px,4.27vw) max(14px,1.46vw);overflow:hidden;background:var(--tint,#3a3330) url(img/paper.webp) center/cover no-repeat;background-blend-mode:soft-light;box-shadow:0 0 0 1px rgba(255,255,255,.07)}
@@ -4986,13 +4988,13 @@ var BANNERS={"cleric":[-4.6,29.5,1.72],"crusader":[-0.9,22.5,1.46],"monk":[0.6,3
 function render(card){
   var name=card.querySelector('h3').textContent,fac=card.closest('.fac'),cs=getComputedStyle(card),grid=card.closest('.cls-grid');
   box.textContent='';
-  var back=el('a','sect-back cd-back','\u2190 Classes');back.href='/classes';box.appendChild(back);
+  var back=el('a','sect-back cd-back','\u2190 Classes');back.href='/classes';
   var hero=el('div','cd-hero');hero.style.setProperty('--img',cs.getPropertyValue('--img'));
   var bn=BANNERS[card.id.replace(/^class-/,'')];if(bn){hero.style.setProperty('--tx',bn[0]+'%');hero.style.setProperty('--ty',bn[1]+'%');hero.style.setProperty('--z',bn[2])}
   if(grid)hero.style.setProperty('--tint',getComputedStyle(grid).getPropertyValue('--tint'));
   var fn=fac&&fac.querySelector('.fac-name');if(fn)hero.appendChild(el('div','cd-fac',fn.textContent));
   hero.appendChild(el('h1',null,name));
-  box.appendChild(hero);
+  box.appendChild(hero);box.appendChild(back);
   var tabs=el('div','cd-tabs');tabs.setAttribute('role','tablist');var secs=[];
   ['Traits','Runes','Gear'].forEach(function(d,k){
     var sc=el('section','cd-sec'),tg=d==='Traits'&&TRAITS[card.id.slice(6)];
