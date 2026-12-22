@@ -4915,7 +4915,6 @@ function render(card){
   if(grid)hero.style.setProperty('--tint',getComputedStyle(grid).getPropertyValue('--tint'));
   var fn=fac&&fac.querySelector('.fac-name');if(fn)hero.appendChild(el('div','cd-fac',fn.textContent));
   hero.appendChild(el('h1',null,name));
-  hero.appendChild(el('p','cd-desc',card.querySelector('.cls-info p').textContent));
   box.appendChild(hero);
   var ct=card.querySelectorAll('.cls-ct span');
   [['Traits','img/ct-traits.webp',ct[0]],['Runes','img/ct-runes.webp',ct[1]],['Gear',null,null]].forEach(function(d){
