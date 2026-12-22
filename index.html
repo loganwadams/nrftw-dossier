@@ -3205,6 +3205,16 @@ body.cls-detail #clsDetail{display:block}
 #clsDetail .cd-sec h2 img{height:40px;width:auto;filter:brightness(1.7) drop-shadow(0 1px 3px #000)}
 #clsDetail .cd-sec h2 b{font-weight:400;opacity:.85}
 #clsDetail .cd-sec p{margin:0;color:#fff;opacity:.75;font-size:15px}
+#clsDetail .gr-wrap{container-type:inline-size}
+#clsDetail .gr-wrap h2.gr-h{display:block;margin:0;font:400 clamp(17px,2.05cqw,28px)/1.1 "MarcellusSC","Marcellus",serif;letter-spacing:0;text-transform:uppercase;color:#cbcccf}
+#clsDetail .gr-rule{display:block;width:72.2%;height:auto;margin:1.1cqw 0 2.1cqw}
+#clsDetail .gr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:2.6cqw;margin:0 0 3.6cqw}
+#clsDetail .gr-it{display:flex;align-items:center;gap:1.6cqw;min-width:0;padding-left:.8cqw}
+#clsDetail .gr-ic{position:relative;flex:none;width:7.9cqw;aspect-ratio:1}
+#clsDetail .gr-ic img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}
+#clsDetail .gr-ic img.gr-q{left:32.5%;top:30.5%;width:35%;height:51%}
+#clsDetail .gr-nm{min-width:0;color:#b4b4b4;font:400 clamp(12px,1.78cqw,24px)/1.15 "MarcellusSC","Marcellus",serif}
+@media (max-width:760px){#clsDetail .gr-wrap h2.gr-h{font-size:18px}#clsDetail .gr-rule{width:100%}#clsDetail .gr-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px;margin-bottom:26px}#clsDetail .gr-it{gap:8px;padding:0}#clsDetail .gr-ic{width:52px}#clsDetail .gr-nm{font-size:14px}}
 #clsDetail .tr-wrap{width:56%}
 #clsDetail .tr-lay{display:flex;align-items:flex-start;gap:44px}
 #clsDetail .tr-lay .tr-wrap{flex:none}
@@ -4955,6 +4965,23 @@ function traitGrid(g,show){
   });
   return w;
 }
+var GEAR=null;
+function gearGrid(w,cls,list){
+  [['Weapons',list.w],['Armors',list.a]].forEach(function(p){
+    var h=el('h2','gr-h',cls+' '+p[0]),rl=el('img','gr-rule'),g=el('div','gr-grid');rl.src='img/gear/rule.webp';rl.alt='';
+    p[1].forEach(function(x){
+      var it=el('div','gr-it'),ic=el('div','gr-ic'),f=el('img'),a=el('img',x?null:'gr-q');
+      f.src='img/gear/slot.webp';f.alt='';a.src=x?'img/gear/'+x[1]+'.webp':'img/gear/unknown.webp';a.alt='';f.loading=a.loading='lazy';
+      ic.appendChild(f);ic.appendChild(a);it.appendChild(ic);it.appendChild(el('div','gr-nm',x?x[0]:'Undiscovered'));g.appendChild(it);
+    });
+    w.appendChild(h);w.appendChild(rl);w.appendChild(g);
+  });
+}
+function gearTab(slug,cls){
+  var w=el('div','gr-wrap');
+  (GEAR||(GEAR=fetch('data/classgear.json').then(function(r){if(!r.ok)throw 0;return r.json()}))).then(function(d){if(d[slug])gearGrid(w,cls,d[slug])}).catch(function(){GEAR=null;w.appendChild(el('p',null,'Gear could not be loaded. Reload the page to try again.'))});
+  return w;
+}
 function render(card){
   var name=card.querySelector('h3').textContent,fac=card.closest('.fac'),cs=getComputedStyle(card),grid=card.closest('.cls-grid');
   box.textContent='';
@@ -4967,7 +4994,7 @@ function render(card){
   var tabs=el('div','cd-tabs');tabs.setAttribute('role','tablist');var secs=[];
   ['Traits','Runes','Gear'].forEach(function(d,k){
     var sc=el('section','cd-sec'),tg=d==='Traits'&&TRAITS[card.id.slice(6)];
-    if(tg){var slug=card.id.slice(6),lay=el('div','tr-lay'),pn=el('aside','tr-pn');lay.appendChild(traitGrid(tg,function(k){var x=tg.tiers[k>>2][k&3],ds=(TRDESC[slug]||[])[k];pn.textContent='';pn.appendChild(el('h2','tr-pt',x[0]));var ln=el('img','tr-pl');ln.src='img/tr-panel-line.webp';ln.alt='';pn.appendChild(ln);var rl=[0,11,17,21][k>>2];if(ds||rl){var dv=el('div','tr-pd');dv.innerHTML=ds||'';if(rl){var rq=el('div','tr-rl','Required Level: '+rl);if(ds)rq.style.marginTop='1.19em';dv.appendChild(rq)}pn.appendChild(dv)}}));lay.appendChild(pn);sc.appendChild(lay)}else sc.appendChild(el('p',null,'Details coming soon.'));
+    if(tg){var slug=card.id.slice(6),lay=el('div','tr-lay'),pn=el('aside','tr-pn');lay.appendChild(traitGrid(tg,function(k){var x=tg.tiers[k>>2][k&3],ds=(TRDESC[slug]||[])[k];pn.textContent='';pn.appendChild(el('h2','tr-pt',x[0]));var ln=el('img','tr-pl');ln.src='img/tr-panel-line.webp';ln.alt='';pn.appendChild(ln);var rl=[0,11,17,21][k>>2];if(ds||rl){var dv=el('div','tr-pd');dv.innerHTML=ds||'';if(rl){var rq=el('div','tr-rl','Required Level: '+rl);if(ds)rq.style.marginTop='1.19em';dv.appendChild(rq)}pn.appendChild(dv)}}));lay.appendChild(pn);sc.appendChild(lay)}else if(d==='Gear')sc.appendChild(gearTab(card.id.slice(6),name));else sc.appendChild(el('p',null,'Details coming soon.'));
     secs.push(sc);
     var b=el('button','cd-tab'),lb=el('span','cd-tl',d);b.type='button';b.setAttribute('role','tab');b.appendChild(lb);
     b.addEventListener('click',function(){pick(k)});tabs.appendChild(b);
