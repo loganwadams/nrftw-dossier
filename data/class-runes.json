@@ -1,0 +1,46 @@
+{
+ "dragoon": [
+  {
+   "n": "Spear Throw",
+   "id": "3918430973488077293",
+   "ic": "piercingdash",
+   "c": 100,
+   "res": "StatStamina",
+   "rc": 25,
+   "arch": "Ranged"
+  },
+  {
+   "n": "Skyward",
+   "id": "905004433513745083",
+   "ic": "skyfallshot",
+   "c": 200,
+   "res": "StatFocus",
+   "rc": 50,
+   "h": 1,
+   "rl": 11,
+   "d": "Leap to where you aim and slam down for <span class=\"tx-TraitDamage\">250% base damage</span> to enemies within 3 units.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 25 after 3 <span class=\"tx-TraitAction\">Ranged Attack hits</span>."
+  },
+  {
+   "n": "Thunderlunge",
+   "id": "3521905124427048254",
+   "ic": "stormpiercer",
+   "c": 300,
+   "res": "StatFocus",
+   "rc": 100,
+   "h": 1,
+   "rl": 17
+  },
+  {
+   "n": "Skyshatter",
+   "id": "899606120306906533",
+   "ic": "lightningslam",
+   "c": 400,
+   "res": "StatFocus",
+   "rc": 150,
+   "rl": 21,
+   "type": "Spell",
+   "arch": "Ranged / Aimed",
+   "d": "Charge, then throw a spear where you aim. It pierces every enemy in its path for up to <span class=\"tx-TraitLightning\">360% Lightning damage</span> at full charge.<br>After you use a <span class=\"tx-TraitAction\">Spell</span> with a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> of 100 or more, it deals up to <span class=\"tx-TraitLightning\">450% Lightning damage</span> instead."
+  }
+ ]
+}
