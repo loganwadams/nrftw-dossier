@@ -3189,8 +3189,9 @@ body.cls-detail #clsDetail{display:block}
 #clsDetail .cd-tab{position:relative;padding:20px 0 18px;border:0;background:none;color:#cbccce;font:400 26px/1 "MarcellusSC","Marcellus",serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #clsDetail .cd-tab:focus-visible{outline:1px solid rgba(255,255,255,.4);outline-offset:-4px}
 #clsDetail .cd-tl{position:relative;display:inline-block}
-#clsDetail .cd-tab::after{content:"";position:absolute;left:50%;bottom:6px;width:182px;height:4px;margin-left:-91px;background:url(img/tr-tab-line.webp) center/100% 100% no-repeat;opacity:0}
-#clsDetail .cd-tab:hover::after,#clsDetail .cd-tab.on::after{opacity:1}
+#clsDetail .cd-tab::after{content:"";position:absolute;left:50%;bottom:6px;width:182px;height:4px;margin-left:-91px;background:#f1e6bc;-webkit-mask:url(img/tr-tab-line.webp) center/100% 100% no-repeat;mask:url(img/tr-tab-line.webp) center/100% 100% no-repeat;opacity:0}
+#clsDetail .cd-tab:hover::after{opacity:.68}
+#clsDetail .cd-tab.on::after{opacity:.95}
 #clsDetail .cd-tab.on{color:#f1e6bc}
 #clsDetail .cd-tab.on .cd-tl::before,#clsDetail .cd-tab.on .cd-tl::after{content:"";position:absolute;top:50%;width:52px;height:20px;margin-top:-10px;background:url(img/tr-tab-orn.webp) center/100% 100% no-repeat}
 #clsDetail .cd-tab.on .cd-tl::before{right:100%;margin-right:10px}
