@@ -3190,7 +3190,6 @@ body.cls-detail #clsDetail{display:block}
 #clsDetail .cd-sec h2 img{height:40px;width:auto;filter:brightness(1.7) drop-shadow(0 1px 3px #000)}
 #clsDetail .cd-sec h2 b{font-weight:400;opacity:.85}
 #clsDetail .cd-sec p{margin:0;color:#fff;opacity:.75;font-size:15px}
-#clsDetail .tr-note{margin:0 0 18px;font-size:13px;opacity:.6}
 #clsDetail .tr-tier{margin:0 0 6px}
 #clsDetail .tr-tier h3{margin:0 0 4px;padding:6px 0;color:#fff;font:400 20px/1 "MarcellusSC","Marcellus",serif;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.12)}
 #clsDetail .tr-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0 12px}
@@ -4769,14 +4768,14 @@ var sec=document.getElementById('factions'),box=document.getElementById('clsDeta
 var TITLE=' - Classes - Wicked Dossier \u00b7 No Rest for the Wicked';
 function slugNow(){var m=/^\/classes\/([^\/]+)\/?$/.exec(location.pathname);return m?decodeURIComponent(m[1]):null}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-var TRAITS={dragoon:{note:'Tiers, types and costs are from an in-game screenshot, not the game files. A cost is shown only where it was visible.',spear:'img/tr-spear-dragoon.webp',tiers:[
+var TRAITS={dragoon:{spear:'img/tr-spear-dragoon.webp',tiers:[
 [['Spear\u2019s Reach','off',0,1],['Windstep','def',250],['Thunder Veil','utl',350],['Wind Shear','def',400]],
 [['Stormborne','off',0,0,1],['Failsafe Landing','def',0,0,1],['Tailwind','utl',0,0,1],['Aiming Discipline','off',0,0,1]],
 [['Feint and Counter','def',0,0,1],['Studied Kill','utl',0,0,1],['Death From Above','off',0,0,1],['Slipstream Reversal','utl',0,0,1]],
 [['Distance Discipline','asc',0,0,1],['Measured Thrust','asc',0,0,1],['Skybreaker','asc',0,0,1],['Slipstream Recovery','asc',0,0,1]]]}};
 var TYPE={off:'Offensive',def:'Defensive',utl:'Utility',asc:'Ascension'};
 function traitGrid(g){
-  var w=el('div','tr-wrap');w.appendChild(el('p','tr-note',g.note));
+  var w=el('div','tr-wrap');
   g.tiers.forEach(function(row,i){
     var t=el('div','tr-tier');t.appendChild(el('h3',null,'Tier '+(i+1)));var r=el('div','tr-row');
     row.forEach(function(x){
