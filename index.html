@@ -3213,7 +3213,7 @@ body.cls-detail #clsDetail{display:block}
 #clsDetail .tr-ic .tr-fr{inset:0;width:100%;height:100%}
 #clsDetail .tr-ic .tr-sp{width:77.9%;height:auto;left:11.4%;top:12.3%}
 #clsDetail .tr-ic .tr-rg{position:absolute;left:0;top:1.5%;width:100%;height:100%;background:#f1e6bc;-webkit-mask:url(img/tr-hover-ring.webp) center/100% 100% no-repeat;mask:url(img/tr-hover-ring.webp) center/100% 100% no-repeat;opacity:0;transition:opacity .35s ease;pointer-events:none}
-#clsDetail .tr-ic .tr-ar{left:78.8%;top:50%;width:32.5%;height:auto;transform:translateY(-50%);opacity:0;transition:opacity .2s ease;pointer-events:none}
+#clsDetail .tr-ic .tr-ar{position:absolute;left:78.8%;top:50%;width:32.5%;aspect-ratio:1;background:#cab884;-webkit-mask:url(img/tr-hover-arrow.webp) center/100% 100% no-repeat;mask:url(img/tr-hover-arrow.webp) center/100% 100% no-repeat;transform:translateY(-50%);opacity:0;transition:opacity .2s ease;pointer-events:none}
 #clsDetail .tr-it:hover .tr-rg{opacity:1;animation:trspin 75s linear infinite}
 @keyframes trspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#clsDetail .tr-it:hover .tr-rg{animation:none}}
@@ -4919,7 +4919,7 @@ function traitGrid(g){
   g.tiers.forEach(function(row,i){
     var t=el('div','tr-tier');t.appendChild(el('h3',null,'Tier '+(i+1)));var r=el('div','tr-row');
     row.forEach(function(x){
-      var it=el('div','tr-it'+(x[3]?' on':'')),ic=el('div','tr-ic'),rg=el('span','tr-rg'),ar=el('img','tr-ar'),f=el('img','tr-fr'),s=el('img','tr-sp');ar.src='img/tr-hover-arrow.webp';ar.alt='';
+      var it=el('div','tr-it'+(x[3]?' on':'')),ic=el('div','tr-ic'),rg=el('span','tr-rg'),ar=el('span','tr-ar'),f=el('img','tr-fr'),s=el('img','tr-sp');
       f.src='img/tr-'+x[1]+'.webp';f.alt='';s.src=g.spear;s.alt='';ic.appendChild(rg);ic.appendChild(f);ic.appendChild(s);ic.appendChild(ar);it.appendChild(ic);
       it.appendChild(el('div','tr-nm',x[0]));it.appendChild(el('div','tr-ty '+x[1],TYPE[x[1]]));
       if(x[2]){var co=el('div','tr-co',String(x[2])),si=el('img','tr-in');si.src='img/tr-insight.webp';si.alt='Insight';co.appendChild(si);it.appendChild(co)};
