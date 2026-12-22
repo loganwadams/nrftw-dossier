@@ -80,7 +80,8 @@
       "h": "2h",
       "type": "Skill",
       "arch": "Power Strike",
-      "v": 1
+      "v": 1,
+      "d": "Thump your chest, then strike for <span class=\"tx-TraitDamage\">200% damage</span>."
      }
     ]
    }
@@ -749,7 +750,8 @@
     "h": "1h",
     "type": "Skill",
     "arch": "Combo / Block Breaker",
-    "v": 1
+    "v": 1,
+    "d": "Cut 2 times in quick succession for <span class=\"tx-TraitDamage\">65% damage</span> each."
    },
    {
     "n": "Pirouette",
@@ -830,7 +832,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Block Breaker",
-      "v": 1
+      "v": 1,
+      "d": "Spin and strike enemies in your path 2 times for <span class=\"tx-TraitDamage\">200% damage</span> each."
      }
     ]
    }
@@ -967,7 +970,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Ranged",
-      "v": 1
+      "v": 1,
+      "d": "Throw your weapon for <span class=\"tx-TraitDamage\">150% damage</span>. It hits again on the way back."
      }
     ]
    }
@@ -1055,7 +1059,8 @@
       "h": "2h",
       "type": "Spell",
       "arch": "Power Strike / Block Breaker",
-      "v": 1
+      "v": 1,
+      "d": "Swing a rising uppercut for <span class=\"tx-TraitDamage\">300% damage</span>."
      }
     ]
    }
@@ -1337,7 +1342,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "Teleport",
-    "v": 1
+    "v": 1,
+    "d": "Vanish and reappear behind your target, then strike for <span class=\"tx-TraitDamage\">250% damage</span>."
    },
    {
     "n": "Bleed Knife",
@@ -1380,7 +1386,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Gap Closer",
-      "v": 1
+      "v": 1,
+      "d": "Dash forward and stab through enemies in your path for <span class=\"tx-TraitDamage\">400% damage</span>."
      }
     ]
    }
@@ -1397,7 +1404,8 @@
     "rc": 25,
     "type": "Skill",
     "arch": "Power Strike",
-    "v": 1
+    "v": 1,
+    "d": "Somersault forward and smash down with your heel for <span class=\"tx-TraitDamage\">130% base damage</span>."
    },
    {
     "n": "Crescent Sweep",
@@ -1421,7 +1429,8 @@
     "rl": 11,
     "type": "Skill",
     "arch": "Gap Closer",
-    "v": 1
+    "v": 1,
+    "d": "Leap feet first at the enemy and kick for <span class=\"tx-TraitDamage\">250% base damage</span>."
    },
    {
     "n": "Dragonfly Kick",
@@ -1446,7 +1455,8 @@
     "rl": 17,
     "type": "Skill",
     "arch": "Knockdown",
-    "v": 1
+    "v": 1,
+    "d": "Spin around and kick backward for <span class=\"tx-TraitDamage\">300% base damage</span>."
    },
    {
     "n": "Closing Stride",
@@ -1470,7 +1480,8 @@
     "rl": 17,
     "type": "Spell",
     "arch": "Combo",
-    "v": 1
+    "v": 1,
+    "d": "Drive forward through 5 rapid strikes for <span class=\"tx-TraitDamage\">80% damage</span> each."
    },
    {
     "n": "Falling Sky",
@@ -1935,7 +1946,8 @@
       "h": "2h",
       "type": "Spell",
       "arch": "Power Strike",
-      "v": 1
+      "v": 1,
+      "d": "Strike in a heavy sweep for <span class=\"tx-TraitPlague\">170% Plague damage</span>."
      }
     ]
    }
@@ -2009,7 +2021,8 @@
       "rc": 100,
       "h": "1h",
       "type": "Spell",
-      "arch": "Combo"
+      "arch": "Combo",
+      "d": "Strike 6 times in quick succession for <span class=\"tx-TraitFire\">40% Fire damage</span> each."
      }
     ]
    }
@@ -2104,7 +2117,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "Combo",
-    "v": 1
+    "v": 1,
+    "d": "Spin in a whirlwind, hitting enemies around you 6 times for <span class=\"tx-TraitDamage\">75% damage</span> each."
    },
    {
     "n": "Bleed Knife",
@@ -2147,7 +2161,8 @@
       "h": "dual",
       "type": "Spell",
       "arch": "Power Strike",
-      "v": 1
+      "v": 1,
+      "d": "Cross-slash with both daggers, hitting 2 times for <span class=\"tx-TraitBleed\">250% Bleed damage</span> each."
      }
     ]
    }
@@ -2370,7 +2385,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Combo",
-      "v": 1
+      "v": 1,
+      "d": "Swing 6 times in quick succession for <span class=\"tx-TraitDamage\">80% damage</span> each."
      }
     ]
    }
@@ -2466,7 +2482,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Knockdown",
-      "v": 1
+      "v": 1,
+      "d": "Thrust your weapon forward for <span class=\"tx-TraitDamage\">200% damage</span>, knocking the enemy down."
      }
     ]
    }
