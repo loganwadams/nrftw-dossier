@@ -37,7 +37,7 @@
   try{ if(window.opener&&window.name==='wdAuth'){ document.documentElement.classList.add('auth-popup'); document.addEventListener('DOMContentLoaded',function(){ var n=document.createElement('div'); n.className='auth-popup-note'; n.textContent='Finishing sign-in\u2026'; document.body.appendChild(n); }); } }catch(e){}
   document.addEventListener('click',function(e){
     if(!document.querySelector('base')) return;
-    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
+    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a||a.classList.contains('totop')) return;
     e.preventDefault(); var hid=a.getAttribute('href').slice(1); try{ hid=decodeURIComponent(hid); }catch(x){}
     if(hid && window.__pgGoto && window.__pgGoto(hid)) return;
     location.hash=a.getAttribute('href');
