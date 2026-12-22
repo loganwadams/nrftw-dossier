@@ -3180,6 +3180,8 @@ body.cls-detail #clsDetail{display:block}
 #clsDetail .cd-hero::before{content:"";position:absolute;inset:0;background:var(--img) right 6% bottom/auto 118% no-repeat}
 #clsDetail .cd-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.25) 55%,rgba(0,0,0,0)),linear-gradient(rgba(0,0,0,0) 55%,rgba(0,0,0,.6))}
 #clsDetail .cd-hero>*{position:relative;z-index:1}
+@media (min-width:761px){html body #clsDetail .cd-hero{width:100vw;margin-left:calc(50% - 50vw);padding-left:82px;padding-right:82px;box-shadow:none}body.cls-detail{overflow-x:clip}}
+@media (max-width:760px){html body #clsDetail .cd-hero{width:100vw;margin-left:calc(50% - 50vw);box-shadow:none}body.cls-detail{overflow-x:clip}}
 #clsDetail .cd-fac{margin:0 0 4px;color:#fff;font-family:"MarcellusSC","Marcellus",serif;font-size:15px;letter-spacing:.14em;opacity:.8;text-shadow:0 1px 3px #000}
 #clsDetail h1{margin:0 0 12px;color:#fff;font:400 44px/1.1 "MarcellusSC","Marcellus",serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 6px #000}
 #clsDetail .cd-desc{max-width:620px;margin:0 0 16px;color:#fff;font-size:17px;line-height:1.55;text-shadow:0 1px 4px #000}
