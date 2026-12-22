@@ -3202,6 +3202,8 @@ body.cls-detail #clsDetail{display:block}
 #clsDetail .tr-ty{margin-top:6px;font:400 15px/1 "MarcellusSC","Marcellus",serif;letter-spacing:.04em;text-transform:uppercase}
 #clsDetail .tr-ty.off{color:#e8847f}#clsDetail .tr-ty.def{color:#aebdf0}#clsDetail .tr-ty.utl{color:#98d6a4}#clsDetail .tr-ty.asc{color:#e0d585}
 #clsDetail .tr-co{margin-top:8px;color:#fff;font:400 17px/1 "MarcellusSC","Marcellus",serif;letter-spacing:.04em}
+#clsDetail .tr-co{display:flex;align-items:center;justify-content:center;gap:6px}
+#clsDetail .tr-co .tr-in{height:28px;width:auto;display:block}
 #clsDetail .tr-co.lk{opacity:.55;font-size:15px;text-transform:uppercase}
 @media (max-width:760px){#clsDetail .tr-row{grid-template-columns:repeat(2,1fr)}}
 #factions .cls-tile .cls-kw{position:relative;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;container-type:inline-size}
@@ -4782,7 +4784,7 @@ function traitGrid(g){
       var it=el('div','tr-it'+(x[3]?' on':'')),ic=el('div','tr-ic'),f=el('img','tr-fr'),s=el('img','tr-sp');
       f.src='img/tr-'+x[1]+'.webp';f.alt='';s.src=g.spear;s.alt='';ic.appendChild(f);ic.appendChild(s);it.appendChild(ic);
       it.appendChild(el('div','tr-nm',x[0]));it.appendChild(el('div','tr-ty '+x[1],TYPE[x[1]]));
-      if(x[4])it.appendChild(el('div','tr-co lk','Locked'));else if(x[2])it.appendChild(el('div','tr-co',x[2]+' \u2726'));
+      if(x[4])it.appendChild(el('div','tr-co lk','Locked'));else if(x[2]){var co=el('div','tr-co',String(x[2])),si=el('img','tr-in');si.src='img/tr-insight.webp';si.alt='Insight';co.appendChild(si);it.appendChild(co)};
       r.appendChild(it);
     });
     t.appendChild(r);w.appendChild(t);
