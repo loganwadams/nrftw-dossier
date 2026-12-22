@@ -489,12 +489,12 @@ header.masthead form.search{display:none!important}
 <!-- TOTOP:css --><style>
 .totop{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;justify-content:center;align-items:center;width:44px;height:44px;color:var(--gold-dim);background:none;border:none;box-shadow:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:color .15s,opacity .25s,visibility .25s,transform .25s}
 .totop.show{opacity:1;visibility:visible;transform:translateY(0)}
-.totop svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+.totop .tt-ar{display:block;width:15px;height:24px;background:currentColor;-webkit-mask:url(img/totop-arrow.webp) center/contain no-repeat;mask:url(img/totop-arrow.webp) center/contain no-repeat;transform:rotate(-90deg);filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
 .totop:hover,.totop:focus-visible{color:var(--gold);transform:translateY(-3px)}
 /* the Cerim Builder pages re-point the gold variables to grey; keep this button the same warm gold as every other page */
 body.on-cerim .totop{color:#876a33}
 body.on-cerim .totop:hover,body.on-cerim .totop:focus-visible{color:#c8a04a}
-@media (max-width:600px){.totop{right:14px;bottom:14px;width:40px;height:40px}.totop svg{width:23px;height:23px}}
+@media (max-width:600px){.totop{right:14px;bottom:14px;width:40px;height:40px}.totop .tt-ar{width:14px;height:22px}}
 </style><!-- /TOTOP:css -->
 <!-- IP:css --><style>
 /* Item detail page: the Trove's floating item card, re-shown full-page instead of floating -
@@ -3870,6 +3870,7 @@ body.on-archive:not(.ar-preview) footer .legal-short a{color:var(--gold);text-de
 /* category pages: a Trove category opened from an Archive or Armory card shows alone, under its own title */
 #catalog .cv-back,.sect-back{display:inline-block;margin:0 0 14px;font-family:var(--display);font-size:15px;letter-spacing:.06em;color:var(--gold);text-decoration:none;text-shadow:0 1px 2px #000}
 #catalog .cv-back:hover,.sect-back:hover{color:var(--bone)}
+.bk-ar{display:inline-block;width:.82em;height:.97em;margin-right:.5em;vertical-align:-.13em;background:currentColor;-webkit-mask:url(img/bk-arrow.webp) center/contain no-repeat;mask:url(img/bk-arrow.webp) center/contain no-repeat;filter:drop-shadow(0 1px 2px #000)}
 body.cat-view #catalog .m-cats>*:not(.cv-on){display:none!important}
 body.cat-view #catalog .m-cats>.m-cat-head.cv-solo{display:none!important}
 body.cat-view #catalog .m-cat-collapse{display:none!important}
@@ -10042,7 +10043,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
 <!-- /SRC-TOGGLE -->
 
 <!-- TOTOP -->
-<a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14l7-7 7 7"/></svg></a>
+<a class="totop" href="#top" aria-label="Back to top"><span class="tt-ar" aria-hidden="true"></span></a>
 <script>
 (function(){
   var totop=document.querySelector('a.totop');
@@ -12794,5 +12795,25 @@ lock(true); var n=0,t=setInterval(function(){ if(window.__cbAcct&&window.__cbAcc
   r.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.qs-b'); if(!b) return;
     r.querySelectorAll('.qs-b.on,.qs-p.on').forEach(function(x){ x.classList.remove('on'); });
     b.classList.add('on'); var p=document.getElementById('quest-'+b.getAttribute('data-q')); if(p) p.classList.add('on'); });
+})();
+
+/* back links: swap the typed arrow for the game's arrow, tinted to the link colour */
+(function(){
+  var sel='.sect-back,.cv-back',busy=false;
+  function fix(){
+    busy=false;
+    var n=document.querySelectorAll(sel);
+    for(var i=0;i<n.length;i++){
+      var e=n[i],t=e.firstChild;
+      if(t&&t.nodeType===3&&/^\s*\u2190\s*/.test(t.data)){
+        t.data=t.data.replace(/^\s*\u2190\s*/,'');
+        var s=document.createElement('span');s.className='bk-ar';s.setAttribute('aria-hidden','true');
+        e.insertBefore(s,e.firstChild);
+      }
+    }
+  }
+  function sched(){if(!busy){busy=true;requestAnimationFrame(fix)}}
+  new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+  fix();
 })();
 </script></body></html>
