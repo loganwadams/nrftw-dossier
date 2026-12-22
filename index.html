@@ -1431,7 +1431,7 @@ body.cb-shared #cbShTop>.cb-sh-hero,body.cb-shared #cbShTop>.cb-panel{background
 .tt.r-plagued:not(.tt-ex) .vein{inset:-22px -30px auto -30px;height:auto;aspect-ratio:873/427;background:url(img/card/rl-pl-vein.webp) center top/100% 100% no-repeat;opacity:1;filter:brightness(1.25);pointer-events:none}
 .tt{background:#0f1318!important;box-shadow:0 18px 50px rgba(0,0,0,.6)!important}
 .tt .shade{background:none!important}
-.tt.r-magical .lay.bg{filter:brightness(1.3) saturate(1.1)}
+.tt.r-magical .lay.bg{filter:brightness(1.7) saturate(1.1)}
 .wd-card .wd-gems .wd-slot:not(.empty){display:flex;align-items:center;gap:8px}
 .wd-gem-ic{display:block;flex:0 0 28px;width:28px;height:28px;background:url(img/items-sheet.webp) no-repeat;background-size:896px auto}
 .wd-gem-fx{min-width:0}
@@ -3167,7 +3167,7 @@ a:hover{color:#dcb561}
 #factions .cls-tile .cls-info{display:flex;flex-direction:column;position:relative}
 #factions .cls-ct{position:absolute;bottom:5px;right:0;z-index:2;display:flex;gap:10px;align-items:flex-start}
 #factions .cls-ct span{display:flex;flex-direction:column;align-items:center;gap:5px;font-family:"MarcellusSC","Marcellus",serif;font-size:15px;line-height:1;color:#fff;text-shadow:0 1px 2px #000}
-#factions .cls-ct img{display:block;height:46px;width:auto;filter:brightness(1.3) contrast(1.1) drop-shadow(0 1px 3px #000)}
+#factions .cls-ct img{display:block;height:46px;width:auto;filter:brightness(1.7) contrast(1.1) drop-shadow(0 1px 3px #000)}
 #factions .cls-tile .cls-info .cls-kw{order:-1;margin-bottom:12px}
 #factions .cls-tile .cls-info p{grid-column:auto;margin:0;font-size:14px;line-height:1.5;color:#fff;text-shadow:0 1px 4px #000}
 /* Class pages: /classes/<name> */
@@ -3185,9 +3185,21 @@ body.cls-detail #clsDetail{display:block}
 #clsDetail .cd-desc{max-width:620px;margin:0 0 16px;color:#fff;font-size:17px;line-height:1.55;text-shadow:0 1px 4px #000}
 #clsDetail .cd-kw{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 #clsDetail .cd-kw li{padding:6px 26px 6px 12px;background:url(img/kw-stripe.webp) left center/100% 100% no-repeat;color:#fff;font-family:"MarcellusSC","Marcellus",serif;font-size:14px;letter-spacing:.05em;text-shadow:0 1px 2px #000}
-#clsDetail .cd-sec{margin:34px 0 0;padding:22px 26px 24px;background:rgba(255,255,255,.03);box-shadow:0 0 0 1px rgba(255,255,255,.07)}
+#clsDetail .cd-tabs{display:grid;grid-template-columns:repeat(3,1fr);margin:30px 0 0}
+#clsDetail .cd-tab{position:relative;padding:20px 0 18px;border:0;background:none;color:#cbccce;font:400 26px/1 "MarcellusSC","Marcellus",serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#clsDetail .cd-tab:focus-visible{outline:1px solid rgba(255,255,255,.4);outline-offset:-4px}
+#clsDetail .cd-tl{position:relative;display:inline-block}
+#clsDetail .cd-tab::after{content:"";position:absolute;left:50%;bottom:6px;width:182px;height:4px;margin-left:-91px;background:url(img/tr-tab-line.webp) center/100% 100% no-repeat;opacity:0}
+#clsDetail .cd-tab:hover::after,#clsDetail .cd-tab.on::after{opacity:1}
+#clsDetail .cd-tab.on{color:#f1e6bc}
+#clsDetail .cd-tab.on .cd-tl::before,#clsDetail .cd-tab.on .cd-tl::after{content:"";position:absolute;top:50%;width:52px;height:20px;margin-top:-10px;background:url(img/tr-tab-orn.webp) center/100% 100% no-repeat}
+#clsDetail .cd-tab.on .cd-tl::before{right:100%;margin-right:10px}
+#clsDetail .cd-tab.on .cd-tl::after{left:100%;margin-left:10px;transform:scaleX(-1)}
+#clsDetail .cd-sec[hidden]{display:none}
+@media (max-width:760px){#clsDetail .cd-tab{font-size:19px}#clsDetail .cd-tab::after{width:120px;margin-left:-60px}#clsDetail .cd-tab.on .cd-tl::before,#clsDetail .cd-tab.on .cd-tl::after{width:34px;height:13px;margin-top:-6px}}
+#clsDetail .cd-sec{margin:6px 0 0;padding:22px 26px 24px;background:rgba(255,255,255,.03);box-shadow:0 0 0 1px rgba(255,255,255,.07)}
 #clsDetail .cd-sec h2{display:flex;align-items:center;gap:14px;margin:0 0 10px;color:#fff;font:400 24px/1 "MarcellusSC","Marcellus",serif;letter-spacing:.08em;text-transform:uppercase}
-#clsDetail .cd-sec h2 img{height:40px;width:auto;filter:brightness(1.3) drop-shadow(0 1px 3px #000)}
+#clsDetail .cd-sec h2 img{height:40px;width:auto;filter:brightness(1.7) drop-shadow(0 1px 3px #000)}
 #clsDetail .cd-sec h2 b{font-weight:400;opacity:.85}
 #clsDetail .cd-sec p{margin:0;color:#fff;opacity:.75;font-size:15px}
 #clsDetail .tr-tier{margin:0 0 6px}
@@ -4916,17 +4928,19 @@ function render(card){
   var fn=fac&&fac.querySelector('.fac-name');if(fn)hero.appendChild(el('div','cd-fac',fn.textContent));
   hero.appendChild(el('h1',null,name));
   box.appendChild(hero);
-  var ct=card.querySelectorAll('.cls-ct span');
-  [['Traits','img/ct-traits.webp',ct[0]],['Runes','img/ct-runes.webp',ct[1]],['Gear',null,null]].forEach(function(d){
-    var sc=el('section','cd-sec'),h=el('h2');
-    if(d[1]){var im=el('img');im.src=d[1];im.alt='';h.appendChild(im)}
-    h.appendChild(document.createTextNode(d[0]));
-    if(d[2])h.appendChild(el('b',null,'\u00b7 '+d[2].textContent.trim()));
-    sc.appendChild(h);
-    var tg=d[0]==='Traits'&&TRAITS[card.id.slice(6)];
+  var tabs=el('div','cd-tabs');tabs.setAttribute('role','tablist');var secs=[];
+  ['Traits','Runes','Gear'].forEach(function(d,k){
+    var sc=el('section','cd-sec'),tg=d==='Traits'&&TRAITS[card.id.slice(6)];
     if(tg)sc.appendChild(traitGrid(tg));else sc.appendChild(el('p',null,'Details coming soon.'));
-    box.appendChild(sc);
+    secs.push(sc);
+    var b=el('button','cd-tab'),lb=el('span','cd-tl',d);b.type='button';b.setAttribute('role','tab');b.appendChild(lb);
+    b.addEventListener('click',function(){pick(k)});tabs.appendChild(b);
   });
+  function pick(k){
+    [].forEach.call(tabs.children,function(b,m){var on=m===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1});
+    secs.forEach(function(sc,m){sc.hidden=m!==k});
+  }
+  box.appendChild(tabs);secs.forEach(function(sc){box.appendChild(sc)});pick(0);
   document.title=name+TITLE;
   var cn=document.querySelector('link[rel="canonical"]');if(cn)cn.href='https://wickeddossier.com/classes/'+card.id.slice(6);
 }
