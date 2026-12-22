@@ -2237,7 +2237,8 @@
     "rc": 25,
     "type": "Skill",
     "arch": "Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Throw your spear at the target for <span class=\"tx-TraitDamage\">130% damage</span>."
    },
    {
     "n": "Skyward",
@@ -2295,7 +2296,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Power Strike",
-      "v": 1
+      "v": 1,
+      "d": "Spin your weapon in a whirlwind, hitting enemies around you 2 times for <span class=\"tx-TraitDamage\">250% damage</span> each."
      }
     ]
    }
