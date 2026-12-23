@@ -2798,6 +2798,12 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-trait-glyph{width:46px;height:auto;opacity:.95;pointer-events:none}
 .cb-trait-nm{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;font:400 11px/1.1 "Marcellus",var(--display);letter-spacing:.04em;color:#d8d2c0;pointer-events:none}
 .cb-trait-group{margin-bottom:20px}
+.cb-stat-sec h4{margin:16px 0 6px;font:400 15px/1 "Marcellus SC","Marcellus",var(--display);letter-spacing:.12em;text-transform:uppercase;color:#d8d2c0}
+.cb-stat-sec:first-child h4{margin-top:4px}
+.cb-stat-row{display:flex;justify-content:space-between;gap:12px;padding:5px 2px;border-bottom:1px solid rgba(143,143,143,.18);font:400 14px/1.2 "Marcellus",var(--display);color:#d8d2c0}
+.cb-stat-row b{font-weight:400;color:#f0ead8}
+.cb-stat-row.na,.cb-stat-row.na b{color:#6f6c63}
+.cb-stat-note{margin:14px 0 0;font:400 12px/1.4 "Marcellus",var(--display);color:#8f8f8f}
 .cb-trait-hint{text-align:center;margin-top:6px;font:400 12px/1.2 "Marcellus",var(--display);letter-spacing:.06em;color:#8f8f8f}
 #cerim-builder .cb-panel.cb-class-wide{display:none}
 .cb-trait-pop{position:fixed;z-index:9999;min-width:200px;max-height:320px;overflow:auto;background:#0b0c0e;border:1px solid rgba(143,143,143,.35);padding:6px 0}
@@ -5837,8 +5843,9 @@ ui();
 
       </div>
       <div class="cb-panel cb-stats-col">
-        <h3>Build Stats<span class="cb-profile-warn-chip" id="cbProfileWarnChip" hidden>&#9888; Mismatch</span></h3>
-        <div class="attrs" id="cbProfileBars"></div>
+        <h3>Stats<span class="cb-profile-warn-chip" id="cbProfileWarnChip" hidden>&#9888; Mismatch</span></h3>
+        <div class="cb-statgrid" id="cbStatGrid"></div>
+        <div class="attrs" id="cbProfileBars" hidden></div>
         <p class="note" id="cbProfileNote"></p>
       </div>
     </div>
@@ -7539,7 +7546,40 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       out.cls=LOAD_CLASSES.filter(function(c){ return out.ratio<c.max; })[0];
       return out;
     }
+    // Stats screen (Vitals / Offense / Defense / Utility), laid out like the game's. Only numbers the game data supports are shown; a dash means not modelled yet.
+    function renderStats(){
+      var g=document.getElementById('cbStatGrid'); if(!g||!window.CBEngine) return;
+      var cs=computeCharStats(), lv=+document.getElementById('cbLevel').value, hs=CBEngine.heroStats(lv);
+      var wid=bindingIds('weapon')[0], witem=wid&&cards[equipped[wid]], wm=wid&&itemMeta[wid]||{};
+      var atk=null, poise=null, cost=null, gain=null;
+      if(witem){
+        try{
+          var d=cardNum(witem,'StatDamage'), wl=+wm.level||+witem.lv||1;
+          if(d!=null) atk=Math.round(CBEngine.scaleWeapon(d,+witem.lv||1,wl)*hs.power);
+          poise=cardNum(witem,'PoiseDamage');
+          var st=WDCARD.facts(witem).stats; cost=parseFloat(st['Stamina:Cost']); gain=parseFloat(st['Focus:Gain']!=null?st['Focus:Gain']:st['Focus']);
+          if(isNaN(cost)) cost=null; if(isNaN(gain)) gain=null;
+        }catch(x){}
+      }
+      var runes=0, rtot=0;
+      if(wid&&wm.runes){ rtot=wm.runes.length; wm.runes.forEach(function(r){ if(r) runes++; }); }
+      var R=function(v,u){ return v==null||isNaN(v)?'\u2014':(Math.round(v*10)/10)+(u||''); };
+      var res=function(k){ return R(cs.res[k]||0,'%'); };
+      var sec=[
+        ['Vitals',[['Health',R(cs.health)],['Health Regen','\u2014'],['Healing Efficiency','\u2014'],['Lifesteal','\u2014'],['Retribution','\u2014'],['Barrier Gain','\u2014'],
+          ['Focus',R(cs.focus)],['Innate Focus','\u2014'],['Focus Gain on Attack',R(gain)],['Focus Gain on Block','\u2014'],['Focus Gain on Parry','\u2014'],
+          ['Stamina',R(cs.stamina)],['Stamina Regen','\u2014'],['Attack Cost',R(cost)],['Parry Cost','\u2014']]],
+        ['Offense',[['Power',R(Math.round(hs.power*100))],(witem?['Weapon',witem.n+' \u00b7 Runes '+runes+'/'+rtot]:null),['Attack Speed','\u2014'],['Attack Damage',R(atk)],['Poise Damage',R(poise)],['Stagger Damage','\u2014'],['Backstab Damage','\u2014'],
+          ['Critical Chance',R(hs.critChance*100,'%')],['Critical Damage',R(hs.critDamage*100,'%')],['Lightning Bonus','\u2014'],['Physical Bonus','\u2014']]],
+        ['Defense',[['Armor',R(cs.armor)],['Poise Defense','\u2014'],['Stagger Resistance','\u2014'],['Fire Resistance Bonus',res('fire')],['Ice Resistance Bonus',res('cold')],['Lightning Resistance Bonus',res('lightning')],['Plague Resistance Bonus',res('plague')]]],
+        ['Utility',[['Movement Speed','\u2014'],['Experience Gain Bonus','\u2014'],['Parry Window Bonus','\u2014'],['Dodge Window Bonus','\u2014']]]
+      ];
+      g.innerHTML=sec.map(function(s2){
+        return '<div class="cb-stat-sec"><h4>'+s2[0]+'</h4>'+s2[1].filter(Boolean).map(function(r){ return '<div class="cb-stat-row'+(r[1]==='\u2014'?' na':'')+'"><span>'+r[0]+'</span><b>'+dmgEsc(r[1])+'</b></div>'; }).join('')+'</div>';
+      }).join('')+'<p class="cb-stat-note">A dash means that number isn\u2019t calculated yet. Health, Power, Attack Damage and Critical stats are worked out from your level and weapon. Stamina and Focus show base values; bonuses from Cerim Cores and gear are not included yet.</p>';
+    }
     function renderProfile(){
+      try{ renderStats(); }catch(x){}
       var wrap=document.getElementById('cbProfileBars');
       if(!wrap) return;
       var result={mismatch:null,warnGroups:[]};

@@ -43,6 +43,11 @@
     return 10 * typeMult * (1 + curve(WEAPON_GROWTH, itemLevel));
   }
 
+  /* A weapon's listed damage is for its card level; at another level it scales by the same growth curve */
+  function scaleWeapon(base, fromLevel, toLevel) {
+    return base * (1 + curve(WEAPON_GROWTH, toLevel)) / (1 + curve(WEAPON_GROWTH, fromLevel));
+  }
+
   /* Armor piece: slot multiplier x material multiplier x (60 + 20 x item level) */
   function armorValue(slot, material, itemLevel) {
     return ARMOR_TYPE[slot] * ARMOR_MATERIAL[material] * (60 + 20 * itemLevel);
@@ -65,7 +70,7 @@
   /* Enemy armor, only for checking against in-game numbers: the training dummy takes 72.5% */
   var DUMMY_TAKEN = 0.725;
 
-  var api = { curve: curve, heroStats: heroStats, weaponDamage: weaponDamage,
+  var api = { curve: curve, heroStats: heroStats, weaponDamage: weaponDamage, scaleWeapon: scaleWeapon,
               armorValue: armorValue, hit: hit, DUMMY_TAKEN: DUMMY_TAKEN };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.CBEngine = api;
