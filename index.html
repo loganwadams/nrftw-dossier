@@ -3924,9 +3924,9 @@ body.on-archive:not(.ar-preview) footer .legal-short a{color:var(--gold);text-de
 body.cat-view #catalog .m-cats>*:not(.cv-on){display:none!important}
 body.cat-view #catalog .m-cats>.m-cat-head.cv-solo{display:none!important}
 body.cat-view #catalog .m-cat-collapse{display:none!important}
-.ar-grid.ch-grid{grid-template-columns:repeat(3,min(440px,30vw,calc((100vh - 248px)*2/3)));grid-template-columns:repeat(3,min(440px,30vw,calc((100svh - 248px)*2/3)));gap:28px;justify-content:center}
+.ar-grid.ch-grid{grid-template-columns:repeat(2,min(440px,46vw,calc((100vh - 248px)*2/3)));grid-template-columns:repeat(2,min(440px,46vw,calc((100svh - 248px)*2/3)));gap:28px;justify-content:center}
 .ar-grid.ch-grid .ar-card{min-height:0;aspect-ratio:2/3}
-@media (max-height:520px) and (orientation:landscape){.ar-grid.ch-grid{grid-template-columns:repeat(3,min(30vw,calc((100svh - 232px)*3/2)));gap:12px}#cerim-hub{padding-top:12px;padding-bottom:12px}#cerim-hub .ch-grid{margin-top:0}.ch-grid .ar-card{aspect-ratio:3/2!important}.ch-grid .ar-card h3{font-size:14px}}
+@media (max-height:520px) and (orientation:landscape){.ar-grid.ch-grid{grid-template-columns:repeat(2,min(46vw,calc((100svh - 232px)*3/2)));gap:16px}#cerim-hub{padding-top:12px;padding-bottom:12px}#cerim-hub .ch-grid{margin-top:0}.ch-grid .ar-card{aspect-ratio:3/2!important}.ch-grid .ar-card h3{font-size:14px}}
 .ch-grid .ar-card>.ch-uc{position:absolute;left:0;right:0;bottom:22px;display:flex;align-items:center;gap:10px;padding:0 14px;color:#c8a04a;text-shadow:0 0 6px #000,0 0 12px #000,0 0 18px #000;pointer-events:none}
 .ch-uc b{font:400 11px/1.5 var(--display,'Marcellus',serif);letter-spacing:.16em;text-transform:uppercase;text-align:center;white-space:nowrap;font-weight:400}
 .ch-uc i{flex:1;height:8px;background:#c8a04a;-webkit-mask:url(img/tr-tab-line.webp) center/100% 100% no-repeat;mask:url(img/tr-tab-line.webp) center/100% 100% no-repeat;filter:drop-shadow(0 0 4px #000) drop-shadow(0 0 8px #000)}
@@ -3937,12 +3937,10 @@ html:not(.wd-own) #community-builds::after,html:not(.wd-own) #cerim-builder::aft
 body.on-cerim .sect-back.cb-hub-back{color:#c8a04a}body.on-cerim .sect-back.cb-hub-back:hover{color:var(--bone)}
 html:not(.wd-own):has(#community-builds.pg-on),html:not(.wd-own):has(#cerim-builder.pg-on),html:not(.wd-own):has(#community-builds.pg-on) body,html:not(.wd-own):has(#cerim-builder.pg-on) body{overflow:hidden!important;height:100svh;overscroll-behavior:none}
 #cerim-hub.pg-on{padding:0 0 22px;display:flex;flex-direction:column;justify-content:center;flex:1 1 auto}
-@media (max-width:760px){.ar-grid.ch-grid{grid-template-columns:minmax(0,1fr);gap:12px}.ar-grid.ch-grid .ar-card{aspect-ratio:2/1}.ch-grid .ar-card h3{font-size:14px;letter-spacing:.12em;padding:0 8px!important}}
+@media (max-width:760px){.ar-grid.ch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ch-grid .ar-card h3{font-size:14px;letter-spacing:.12em;padding:0 8px!important}}
 .ch-grid .ar-card[href="#cerim-builder"]{background:#050506 url(img/cerim-builder-card.webp) center/cover no-repeat}
 .ch-grid .ar-card[href="#community-builds"] h3,.ch-grid .ar-card[href="#cerim-builder"] h3{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 16px}
 .ch-grid .ar-card[href="#community-builds"]{background:#050506 url(img/community-builds-card.webp) center/cover no-repeat}
-.ch-grid .ar-card[href="#cerim-cores"]{background:#050506 url(img/cerim-cores-card.webp) center/cover no-repeat}
-.ch-grid .ar-card[href="#cerim-cores"] h3{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 16px}
 @media (min-width:761px){html body #cerim-cores{width:calc(100vw - 96px);max-width:none;margin-left:calc(50% - 50vw + 48px)}}
 #cerim-cores>.sect-head h2{color:#fff!important}
 body.on-cerim #cerim-cores a{text-decoration:none}
@@ -3966,22 +3964,6 @@ body.on-cerim #cerim-cores a{text-decoration:none}
 .cc-si{width:18px;height:18px;vertical-align:-4px;margin-right:4px;object-fit:contain}
 .cc-kw{color:#fff;border-bottom:1px dotted #fff}
 .cc-kwc .cc-meta{margin:8px 0 0}.cc-kwc .cc-meta a{color:#d8d4c6;border-bottom:1px solid rgba(255,255,255,.3)}
-.ccb-row{display:flex;align-items:center;gap:12px;margin:0 0 12px;font:400 12px/1 Marcellus,var(--display);letter-spacing:.1em;color:#e9e4d6}
-.ccb-row input{flex:1;min-width:0;accent-color:#c8a04a}.ccb-row span{min-width:28px;text-align:right;font-size:20px}
-.ccb-slots{display:flex;flex-wrap:wrap;gap:8px}
-.ccb-slot{width:52px;height:52px;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(0,0,0,.5);color:#d8d4c6;font:400 22px/1 Marcellus,var(--display);cursor:pointer;position:relative}
-.ccb-slot img{width:100%;height:100%;display:block}
-.ccb-slot.locked{border-style:dashed;font-size:11px;color:#a9a597;cursor:default}
-.ccb-slot.warn{border:2px solid #fff}
-.ccb-slot:disabled{cursor:default}
-.ccb-cap{margin:10px 0;font:400 14px/1.5 Marcellus,var(--display);color:#f1ede2}.ccb-cap em{display:block;font-style:normal;color:#ff6b6b}
-.ccb-list{list-style:none;margin:0;padding:0}
-.ccb-list li{margin:0 0 8px}.ccb-list strong{font:400 14px/1.4 Marcellus,var(--display);color:#fff}
-.ccb-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:360px;overflow:auto;margin-top:12px;padding:8px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.7)}
-.ccb-pick[hidden]{display:none}
-.ccb-pick button{display:flex;align-items:center;gap:8px;text-align:left;padding:6px;background:none;border:1px solid rgba(255,255,255,.1);color:#f1ede2;font:400 13px/1.3 Marcellus,var(--display);cursor:pointer}
-.ccb-pick button img{width:34px;height:34px;flex:none}.ccb-pick small{display:block;font-size:11px;color:#a9a597}
-.ccb-pick button:disabled{opacity:.4;cursor:default}
 .ar-card[href="#pool-gems"]{background:url(img/archive-infusions.webp) 28% 48%/210% auto no-repeat}
 .ar-card[href="#enchantments"]{background:url(img/archive-enchantments.webp) 80% 50%/160% auto no-repeat}
 .ar-card[href="#armory"]{background:url(img/archive-armory.webp) center/cover no-repeat}
@@ -4138,6 +4120,9 @@ body.on-vend:not(.vend-view) #vendors>.sect-head,body.on-vend:not(.vend-view) fo
   body .pgbar .pg-num{display:none}
   @media (max-width:1500px){body .pgbar-item>button,body .pgbar-row>button{font-size:14px;padding:8px 8px}}
   @media (max-width:1320px){body .pgbar-item>button,body .pgbar-row>button{font-size:13px;padding:8px 5px}}
+  @media (max-width:1420px){body .pgbar-item>button,body .pgbar-row>button{font-size:13px;letter-spacing:.02em;padding:8px 4px}}
+  @media (max-width:1280px){body .pgbar-item>button,body .pgbar-row>button{font-size:12px;letter-spacing:0;padding:8px 3px}}
+  @media (max-width:1179px){html body .pgbar{height:auto;flex-wrap:wrap;justify-content:center;row-gap:2px;padding-top:6px;padding-bottom:6px}}
   body .pgbar-right .nav-acct>button,body .pgbar-right .nav-provs>button.nav-connect{font:400 15px/1.2 var(--display);letter-spacing:.05em;text-transform:none;padding:8px 12px}
   body .pgbar .hm-rail{display:block;position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none}
   body .pgbar .hm-dot{position:absolute;left:0;top:calc(50% - 3.5px);width:7px;height:7px;opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .25s;pointer-events:none}
@@ -5535,11 +5520,9 @@ ui();
     <div class="ar-grid ch-grid">
       <a class="ar-card" href="#cerim-builder" aria-label="Cerim Builder"><h3>Build Your Own</h3><span class="ch-uc"><i></i><b>Under Construction<br>Coming Soon</b><i></i></span><span class="ar-go">Open</span></a>
       <a class="ar-card" href="#community-builds"><h3>Community Builds</h3><span class="ch-uc"><i></i><b>Under Construction<br>Coming Soon</b><i></i></span><span class="ar-go">Open</span></a>
-      <a class="ar-card" href="#cerim-cores"><h3>Cerim Cores</h3><span class="ar-go">Open</span></a>
     </div>
   </section>
   <section id="cerim-cores">
-    <a class="sect-back cb-hub-back" href="#cerim-hub">&larr; Cerim Builds</a>
     <div class="sect-head"><h2>Cerim Cores</h2></div>
     <div class="cc-rules">
       <div class="cc-tiers"><table><thead><tr><th scope="row">Level</th><th scope="col">Start</th><th scope="col">5</th><th scope="col">10</th><th scope="col">15</th><th scope="col">20</th><th scope="col">25</th><th scope="col">30</th><th scope="col">35</th><th scope="col">40</th><th scope="col">45</th><th scope="col">50</th><th scope="col">54</th></tr></thead><tbody><tr><th scope="row">Slots</th><td>3</td><td>3</td><td>4</td><td>4</td><td>5</td><td>5</td><td>6</td><td>6</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><th scope="row">Capacity</th><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr></tbody></table></div>
@@ -5741,14 +5724,6 @@ ui();
           <h3>Utility Runes</h3>
           <p class="cb-hold-hint">Tap a slot to add a rune. Press and hold a rune to change or remove it.</p>
           <div class="cb-row"><div class="cb-row-icon is-rune" title="Utility Rune"><img src="img/rune-type-utility.webp" alt="" loading="lazy" decoding="async"></div><div class="cb-cells" id="cbRuneCells"></div></div>
-        </div>
-        <div class="cb-panel cb-gp">
-          <h3>Cerim Cores</h3>
-          <div class="ccb-row"><label for="cbCoreLv">Core Level</label><input type="range" id="cbCoreLv" min="0" max="54" value="0"><span id="cbCoreLvVal">0</span></div>
-          <div class="ccb-slots" id="ccbSlots"></div>
-          <p class="ccb-cap" id="ccbCap"></p>
-          <ul class="ccb-list" id="ccbList"></ul>
-          <div class="ccb-pick" id="ccbPick" hidden></div>
         </div>
       </div>
       <div class="cb-panel cb-stats-col">
@@ -7356,7 +7331,6 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           }
         });
       });
-      ccApply(out);
       out.loadBonus=out.loadBonus||0;
       var sp=out.statPct||{};
       ['health','stamina','focus','armor'].forEach(function(k){ if(sp[k]) out[k]=Math.round(out[k]*(1+sp[k]/100)); });
@@ -8249,8 +8223,6 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       selectedClass=null;
       document.querySelectorAll('.cb-class-opt.on').forEach(function(b){ b.classList.remove('on'); });
       
-      ccState={l:0,c:[]}; document.getElementById('ccbPick').hidden=true; ccRender();
-
       // character: level + attributes
       var levelEl=document.getElementById('cbLevel');
       levelEl.value=15;
@@ -8316,10 +8288,9 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       });
       var out={v:1,lv:+document.getElementById('cbLevel').value,a:a,e:Object.assign({},equipped),m:m};
       if(CB_CREDIT) out.cr=CB_CREDIT;
-      if(ccState.l||ccState.c.length) out.k={l:ccState.l,c:ccState.c.slice()};
       return out;
     }
-    function isDefaultBuild(b){ return !Object.keys(b.e).length && !Object.keys(b.a).length && !b.k && b.lv===15; }
+    function isDefaultBuild(b){ return !Object.keys(b.e).length && !Object.keys(b.a).length && b.lv===15; }
     function encodeBuild(b){
       var j=JSON.stringify(b);
       return btoa(unescape(encodeURIComponent(j))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -8366,7 +8337,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           clampUniqLv(id); normalizeItemMeta(cur); reconcileOwn(id);
           var lb=slotEls[id].el.querySelector('.cb-slot-lv'); if(lb) lb.textContent=cur.level;
         });
-        ccState=ccClean(o.k); ccRender(); renderManifest(); refreshPoints();
+        renderManifest(); refreshPoints();
       } finally { cbRestoring=false; }
     }
     function showCreditNote(){
@@ -8380,7 +8351,6 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var box=document.getElementById('cbSharedList'), lay=document.getElementById('cbShLayout'); if(!box) return;
       var ids=Object.keys(equipped).filter(function(id){ return cards&&cards[equipped[id]]&&slotEls[id]; }).sort(slotOrder);
       var html='<div class="cb-sh-head">Loadout</div>';
-      if(ccState.c.length) html+='<p class="note">Cerim Cores (level '+ccState.l+')</p><ul class="ccb-list">'+ccListHtml()+'</ul>';
       if(!ids.length) html+='<p class="note">No gear equipped in this build.</p>';
       html+='<div class="cb-sh-grid">';
       ids.forEach(function(id){
@@ -9916,72 +9886,6 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       dl.innerHTML=FACET_SUGGESTIONS.map(function(f){ return '<option value="'+f+'">'; }).join('');
       document.body.appendChild(dl);
     })();
-    // ---- Cerim Cores ------------------------------------------------------------------------
-    var CC_CORES=[{"id":"acuity","n":"Acuity Core","l":0,"c":1,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatMaxFocus.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Focus<\/b> increased by 25"],"fx":[["Max Focus",25,0]]},{"id":"enduring","n":"Enduring Core","l":0,"c":1,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatMaxStamina.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Stamina<\/b> increased by 10"],"fx":[["Max Stamina",10,0]]},{"id":"vital","n":"Vital Core","l":0,"c":1,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatMaxHealth.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Health<\/b> increased by 10%"],"fx":[["Max Health",10,1]]},{"id":"enlightened","n":"Enlightened Core","l":1,"c":1,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatMaxFocus.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Innate Focus<\/b> increased by 20%"],"fx":[["Innate Focus",20,1]]},{"id":"feather","n":"Feather Core","l":1,"c":1,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatWeight.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Weight<\/b> reduced by 10"],"fx":[["Weight",-10,0]]},{"id":"sated","n":"Sated Core","l":1,"c":1,"p":1,"b":"","t":["Gain <a class=\"cc-kw\" href=\"#ck-sated\">Sated<\/a> on Consuming Food"],"fx":[]},{"id":"soldiers","n":"Soldier's Core","l":4,"c":2,"p":0,"b":"Warrick's Plague Ichor","t":["Gain <a class=\"cc-kw\" href=\"#ck-strength\">Strength<\/a> after dropping to Low Health"],"fx":[]},{"id":"balanced","n":"Balanced Core","l":5,"c":2,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatMaxHealth.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Health<\/b> increased by 5%","<img class=\"cc-si\" src=\"img/stat/StatMaxFocus.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Focus<\/b> increased by 15","<img class=\"cc-si\" src=\"img/stat/StatMaxStamina.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Stamina<\/b> increased by 5"],"fx":[["Max Health",5,1],["Max Focus",15,0],["Max Stamina",5,0]]},{"id":"bloodthirsty","n":"Bloodthirsty Core","l":5,"c":2,"p":1,"b":"","t":["Gain <a class=\"cc-kw\" href=\"#ck-sated\">Sated<\/a> on Kill"],"fx":[]},{"id":"mending","n":"Mending Core","l":5,"c":1,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatHealthRegen.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Health Regeneration<\/b> increased by 75%"],"fx":[["Health Regeneration",75,1]]},{"id":"radiant","n":"Radiant Core","l":5,"c":1,"p":1,"b":"","t":["Provides a Light Source"],"fx":[]},{"id":"scholar","n":"Scholar Core","l":5,"c":1,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatExperience.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Experience Gain<\/b> increased by 10%"],"fx":[["Experience Gain",10,1]]},{"id":"tireless","n":"Tireless Core","l":5,"c":1,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatStaminaRegen.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Stamina Recovery<\/b> increased by 10%"],"fx":[["Stamina Recovery",10,1]]},{"id":"lucent","n":"Lucent Core","l":10,"c":2,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatMaxFocus.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Focus<\/b> increased by 50","<img class=\"cc-si\" src=\"img/stat/StatMaxStamina.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Stamina Cap<\/b> reduced by 10%"],"fx":[["Max Focus",50,0],["Max Stamina Cap",-10,1]]},{"id":"raging","n":"Raging Core","l":10,"c":2,"p":1,"b":"","t":["Gain <a class=\"cc-kw\" href=\"#ck-strength\">Strength<\/a> at the beginning of Combat"],"fx":[]},{"id":"restorative","n":"Restorative Core","l":10,"c":1,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatHealing.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Healing<\/b> increased by 10%"],"fx":[["Healing",10,1]]},{"id":"steady-breath","n":"Steady Breath Core","l":10,"c":2,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatStamina.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Stamina Cost<\/b> reduced by 10%"],"fx":[["Stamina Cost",-10,1]]},{"id":"swirling","n":"Swirling Core","l":10,"c":2,"p":1,"b":"","t":["Gain <a class=\"cc-kw\" href=\"#ck-intelligence\">Intelligence<\/a> on Kill"],"fx":[]},{"id":"vigorous","n":"Vigorous Core","l":10,"c":2,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatMaxHealth.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Health<\/b> increased by 20%","<img class=\"cc-si\" src=\"img/stat/StatMaxFocus.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Focus Cap<\/b> reduced by 25%"],"fx":[["Max Health",20,1],["Max Focus Cap",-25,1]]},{"id":"brigands","n":"Brigand's Core","l":14,"c":2,"p":0,"b":"Darak's Plague Ichor","t":["<img class=\"cc-si\" src=\"img/stat/StatStaggerDamage.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Stagger Damage<\/b> increased by 15%","<img class=\"cc-si\" src=\"img/stat/StatRetaliation.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Retaliation Damage<\/b> increased by 20%"],"fx":[["Stagger Damage",15,1],["Retaliation Damage",20,1]]},{"id":"hangmans","n":"Hangman's Core","l":14,"c":2,"p":0,"b":"Riven Twins' Plague Ichor","t":["<img class=\"cc-si\" src=\"img/stat/StatMaxHealth.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Health<\/b> increased by 20%","Lose 5 <img class=\"cc-si\" src=\"img/stat/StatStamina.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Stamina<\/b> on Damage Taken"],"fx":[["Max Health",20,1]]},{"id":"clear-mind","n":"Clear Mind Core","l":15,"c":2,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatFocusGain.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Focus Cost<\/b> reduced by 5%"],"fx":[["Focus Cost",-5,1]]},{"id":"ferocious","n":"Ferocious Core","l":15,"c":2,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatStamina.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Attack Stamina Cost<\/b> reduced by 15%"],"fx":[["Attack Stamina Cost",-15,1]]},{"id":"rejuvenating","n":"Rejuvenating Core","l":15,"c":3,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatMaxHealth.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Health<\/b> increased by 10%","<img class=\"cc-si\" src=\"img/stat/StatHealthRegen.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Health Regeneration<\/b> increased by 150% at Low Health"],"fx":[["Max Health",10,1]]},{"id":"stable","n":"Stable Core","l":15,"c":2,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatPoiseDefense.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Poise Defense<\/b> increased by 50%"],"fx":[["Poise Defense",50,1]]},{"id":"tempered","n":"Tempered Core","l":15,"c":2,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatMaxHealth.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Health<\/b> increased by 10%","<img class=\"cc-si\" src=\"img/stat/StatElementalDamageTaken.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Affliction Resistance<\/b> increased by 15%"],"fx":[["Max Health",10,1],["Affliction Resistance",15,1]]},{"id":"ward","n":"Ward Core","l":15,"c":2,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatElementalDamageTaken.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Elemental Resistance<\/b> increased by 10%"],"fx":[["Elemental Resistance",10,1]]},{"id":"brawler","n":"Brawler Core","l":20,"c":3,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatMaxStamina.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Stamina<\/b> increased by 20"],"fx":[["Max Stamina",20,0]]},{"id":"channeler","n":"Channeler Core","l":20,"c":3,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatMaxFocus.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Focus<\/b> increased by 50"],"fx":[["Max Focus",50,0]]},{"id":"deep-vessel","n":"Deep Vessel Core","l":20,"c":3,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatMaxHealth.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Health<\/b> increased by 15%","<b>Hunger Limit<\/b> increased by 1"],"fx":[["Max Health",15,1],["Hunger Limit",1,0]]},{"id":"glass","n":"Glass Core","l":20,"c":3,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatFocusGain.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Focus Cost<\/b> reduced by 10%","<img class=\"cc-si\" src=\"img/stat/StatDamageTaken.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Damage Resistance<\/b> reduced by 10%"],"fx":[["Focus Cost",-10,1],["Damage Resistance",-10,1]]},{"id":"iron","n":"Iron Core","l":20,"c":3,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatArmor.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Armor<\/b> increased by 20%"],"fx":[["Armor",20,1]]},{"id":"devourers","n":"Devourer's Core","l":24,"c":3,"p":0,"b":"The Huntress's Plague Ichor","t":["Gain <a class=\"cc-kw\" href=\"#ck-strength\">Strength<\/a> on Consuming Food","<b>Hunger Limit<\/b> increased by 2"],"fx":[["Hunger Limit",2,0]]},{"id":"menders","n":"Mender's Core","l":24,"c":3,"p":0,"b":"The Caretaker's Plague Ichor","t":["<img class=\"cc-si\" src=\"img/stat/StatLightningDamage.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Lightning Damage<\/b> increased by 10%"],"fx":[["Lightning Damage",10,1]]},{"id":"hoarder","n":"Hoarder Core","l":25,"c":3,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatWeight.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Weight<\/b> reduced by 20"],"fx":[["Weight",-20,0]]},{"id":"lifebloom","n":"Lifebloom Core","l":25,"c":3,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatHealthRegen.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Health Regeneration<\/b> increased by 50%","<img class=\"cc-si\" src=\"img/stat/StatHealing.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Healing<\/b> increased by 20%"],"fx":[["Health Regeneration",50,1],["Healing",20,1]]},{"id":"overchannel","n":"Overchannel Core","l":25,"c":3,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatFocusGain.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Focus Gain<\/b> increased by 20%","<img class=\"cc-si\" src=\"img/stat/StatMaxFocus.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Focus Cap<\/b> reduced by 25%"],"fx":[["Focus Gain",20,1],["Max Focus Cap",-25,1]]},{"id":"pilgrim","n":"Pilgrim Core","l":25,"c":3,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatMaxHealth.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Health<\/b> increased by 25%","<img class=\"cc-si\" src=\"img/stat/StatHealing.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Healing<\/b> reduced by 20%"],"fx":[["Max Health",25,1],["Healing",-20,1]]},{"id":"rallying","n":"Rallying Core","l":25,"c":2,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatEnchantmentPower.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>1-cost Cores Power<\/b> increased by 75%"],"fx":[["1-cost Cores Power",75,1]]},{"id":"unity","n":"Unity Core","l":25,"c":6,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatPower.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Power<\/b> increased by 20%","Core Cost reduced by 1 for every 1-cost Core"],"fx":[["Power",20,1]]},{"id":"swarms","n":"Swarm's Core","l":29,"c":3,"p":0,"b":"The Winged Brood's Plague Ichor","t":["Gain <a class=\"cc-kw\" href=\"#ck-dexterity\">Dexterity<\/a> on Damage Taken"],"fx":[]},{"id":"battle-trance","n":"Battle Trance Core","l":30,"c":3,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatStaminaRegen.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Stamina Recovery<\/b> increased by 30%","<img class=\"cc-si\" src=\"img/stat/StatMaxStamina.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Stamina Cap<\/b> reduced by 15%"],"fx":[["Stamina Recovery",30,1],["Max Stamina Cap",-15,1]]},{"id":"bloodstar","n":"Bloodstar Core","l":30,"c":4,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatRetaliation.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Retaliation Damage<\/b> increased by 50%"],"fx":[["Retaliation Damage",50,1]]},{"id":"feral","n":"Feral Core","l":30,"c":3,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatAttackSpeed.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Attack Speed<\/b> increased by 5%"],"fx":[["Attack Speed",5,1]]},{"id":"mindflow","n":"Mindflow Core","l":30,"c":3,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatMaxFocus.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Focus<\/b> increased by 25","<img class=\"cc-si\" src=\"img/stat/StatMaxFocus.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Innate Focus<\/b> increased by 20%"],"fx":[["Max Focus",25,0],["Innate Focus",20,1]]},{"id":"oracle","n":"Oracle Core","l":30,"c":3,"p":1,"b":"","t":["<img class=\"cc-si\" src=\"img/stat/StatMaxStamina.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Stamina<\/b> increased by 30","<img class=\"cc-si\" src=\"img/stat/StatMaxHealth.webp\" alt=\"\" loading=\"lazy\" decoding=\"async\"><b>Max Health Cap<\/b> reduced by 20%"],"fx":[["Max Stamina",30,0],["Max Health Cap",-20,1]]}], CC_TIERS=[[0,3,3],[5,3,4],[10,4,5],[15,4,6],[20,5,7],[25,5,8],[30,6,9],[35,6,10],[40,7,11],[45,7,12],[50,7,13],[54,7,14]];
-    var CC_BY={}; CC_CORES.forEach(function(c){ CC_BY[c.id]=c; });
-    var ccState={l:0,c:[]};
-    function ccTier(){ var t=CC_TIERS[0]; CC_TIERS.forEach(function(x){ if(ccState.l>=x[0]) t=x; }); return {slots:t[1],cap:t[2]}; }
-    function ccCost(id){ var c=CC_BY[id]; if(id!=='unity') return c.c; var ones=ccState.c.filter(function(x){ return x!==id&&CC_BY[x].c===1; }).length; return Math.max(0,c.c-ones); }
-    function ccClean(o){
-      var l=Math.max(0,Math.min(54,Math.round(+(o&&o.l)||0))), ids=[];
-      ((o&&o.c)||[]).forEach(function(id){ if(CC_BY.hasOwnProperty(id)&&ids.indexOf(id)<0&&ids.length<7) ids.push(id); });
-      return {l:l,c:ids};
-    }
-    function ccIcon(id){ return '<img src="img/core/'+id+'.webp" alt="" loading="lazy" decoding="async">'; }
-    function ccListHtml(){
-      return ccState.c.map(function(id){ var c=CC_BY[id]; return '<li><strong>'+c.n+'</strong>'+c.t.map(function(t){ return '<p class="cc-fx">'+t+'</p>'; }).join('')+'</li>'; }).join('');
-    }
-    function ccRender(){
-      var box=document.getElementById('ccbSlots'); if(!box) return;
-      var t=ccTier(), used=0, h='', i;
-      for(i=0;i<7;i++){
-        var id=ccState.c[i];
-        if(id){ var c=CC_BY[id], bad=c.l>ccState.l||i>=t.slots; used+=ccCost(id); h+='<button type="button" class="ccb-slot'+(bad?' warn':'')+'" data-rm="'+i+'" aria-label="Remove '+c.n+'" title="'+c.n+(bad?' (not unlocked at this level)':'')+'"'+(CB_SHARED?' disabled':'')+'>'+ccIcon(id)+'</button>'; }
-        else if(i<t.slots) h+='<button type="button" class="ccb-slot" data-add="1" aria-label="Add a core"'+(CB_SHARED?' disabled':'')+'>+</button>';
-        else h+='<span class="ccb-slot locked" style="display:grid;place-items:center">Locked</span>';
-      }
-      box.innerHTML=h;
-      var over=Math.max(0,used-t.cap);
-      var early=ccState.c.filter(function(id){ return CC_BY[id].l>ccState.l; }).map(function(id){ return CC_BY[id].n+' needs level '+CC_BY[id].l; });
-      document.getElementById('ccbCap').innerHTML='Capacity '+used+' / '+t.cap+(over?'<em>Overloaded by '+over+': '+(over*10)+'% more damage taken</em>':'')+(early.length?'<em>'+early.join(', ')+'</em>':'');
-      document.getElementById('ccbList').innerHTML=ccListHtml();
-      var lv=document.getElementById('cbCoreLv'); lv.value=ccState.l; lv.disabled=CB_SHARED; document.getElementById('cbCoreLvVal').textContent=ccState.l;
-    }
-    function ccPicker(open){
-      var p=document.getElementById('ccbPick'); p.hidden=!open; if(!open) return;
-      p.innerHTML=CC_CORES.map(function(c){ var off=c.l>ccState.l||ccState.c.indexOf(c.id)>-1; return '<button type="button" data-id="'+c.id+'"'+(off?' disabled':'')+'>'+ccIcon(c.id)+'<span>'+c.n+'<small>'+(c.l>ccState.l?'Level '+c.l:'Capacity '+c.c)+(c.b?' &middot; Boss':'')+'</small></span></button>'; }).join('');
-    }
-    function ccChanged(){ ccRender(); if(!document.getElementById('ccbPick').hidden) ccPicker(true); renderProfile(); saveBuildSoon(); }
-    // Plain, unconditional core bonuses move the build stats; everything else is listed under the slots
-    function ccApply(out){
-      var flat={health:0,stamina:0,focus:0};
-      ccState.c.forEach(function(id){
-        CC_BY[id].fx.forEach(function(x){
-          var name=x[0], v=x[1], pct=x[2], m;
-          if((m=/^Max (Health|Stamina|Focus)$/.exec(name))){ var k=m[1].toLowerCase(); if(pct){ out.statPct=out.statPct||{}; out.statPct[k]=(out.statPct[k]||0)+v; } else flat[k]+=v; }
-          else if(name==='Armor'&&pct){ out.statPct=out.statPct||{}; out.statPct.armor=(out.statPct.armor||0)+v; }
-          else if(name==='Weight'&&!pct){ out.weight=Math.max(0,out.weight+v); }
-          else if(name==='Elemental Resistance'){ ['fire','cold','lightning','plague'].forEach(function(e){ out.res[e]=(out.res[e]||0)+v; }); }
-          else if(/^(Healing|Stamina Recovery|Stamina Cost|Focus Cost|Focus Gain|Attack Stamina Cost|Poise Defense|Stagger Resistance|Experience Gain)$/.test(name)){ out.other=out.other||{}; var key=name+(pct?'':' (flat)'); out.other[key]=(out.other[key]||0)+v; }
-        });
-      });
-      out.health+=flat.health; out.stamina+=flat.stamina; out.focus+=flat.focus;
-    }
-    (function ccWire(){
-      var lv=document.getElementById('cbCoreLv'); if(!lv) return;
-      lv.addEventListener('input',function(){ ccState.l=+lv.value; ccChanged(); });
-      document.getElementById('ccbSlots').addEventListener('click',function(e){
-        var b=e.target.closest('button'); if(!b||CB_SHARED) return;
-        if(b.dataset.add){ ccPicker(document.getElementById('ccbPick').hidden); return; }
-        ccState.c.splice(+b.dataset.rm,1); ccChanged();
-      });
-      document.getElementById('ccbPick').addEventListener('click',function(e){
-        var b=e.target.closest('button[data-id]'); if(!b||b.disabled) return;
-        if(ccState.c.length<ccTier().slots) ccState.c.push(b.dataset.id);
-        ccPicker(false); ccChanged();
-      });
-      ccRender();
-    })();
     buildClassGrid();
     buildRows2();
     buildRunes();
@@ -10618,7 +10522,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     {id:'videos',       num:'08', label:'Media', group:'vid', target:'videos', tag:['videos'], cls:'pg-videos', aria:'Media'},
     {id:'forum', num:'', label:'Forum', group:'forum', target:'forum', tag:['forum'], cls:'pg-videos', aria:'Forum', hidden:true},
     {id:'cerim-hub', num:'09', label:'Cerim Builds', group:'cerimhub', target:'cerim-hub', tag:['cerim-hub'], aria:'Cerim Builds'},
-    {id:'cerim-cores', num:'', label:'Cerim Cores', group:'cores', target:'cerim-cores', tag:['cerim-cores'], aria:'Cerim Cores', hidden:true},
+    {id:'cerim-cores', num:'', label:'Cerim Cores', group:'cores', target:'cerim-cores', tag:['cerim-cores'], aria:'Cerim Cores'},
     {id:'community-builds', num:'', label:'Community Builds', group:'builds', target:'community-builds', tag:['community-builds'], aria:'Community Builds', hidden:true},
     {id:'cerim-builder', num:'', label:'Cerim Builder', group:'cerim', target:'cerim-builder', tag:['cerim-builder'], aria:'Cerim Builder', hidden:true},
     {id:'edit-profile', num:'', label:'Edit Profile', group:'profile', target:'edit-profile', tag:['edit-profile'], hidden:true},
@@ -10668,7 +10572,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // read as "Infusions" in the title (not the generic "Gear"), and viewing either one by its
   // dropdown link or a direct #hash should still light up the Gear tab as the active button.
   CHAP_TITLE['gear']='Archive'; CHAP_TITLE['systems']='Classes';
-  var CHAP_NAV_ALIAS={infusions:'gear',enchantments:'gear',catalog:'gear',recipes:'gear',armory:'gear','item-page':'gear',systems:'factions','community-builds':'cerim-hub','cerim-builder':'cerim-hub','cerim-cores':'cerim-hub'};
+  var CHAP_NAV_ALIAS={infusions:'gear',enchantments:'gear',catalog:'gear',recipes:'gear',armory:'gear','item-page':'gear',systems:'factions','community-builds':'cerim-hub','cerim-builder':'cerim-hub'};
   function syncNavTg(){ if(!navTg) return; var m=document.body.classList.contains('nav-min'); navTg.setAttribute('aria-label',m?'Show menu':'Hide menu'); navTg.setAttribute('aria-expanded',m?'false':'true'); }
   function show(group,chap){ current=group; currentChap=chap;
     document.querySelectorAll('[data-page]').forEach(function(el){ el.classList.toggle('pg-on', el.getAttribute('data-page')===group); }); var wasMap=document.body.classList.contains('on-map'), isMap=group==='map'; if(isMap&&!wasMap){ window.scrollTo(0,0) } document.body.classList.toggle('on-map',isMap); syncNavTg(); document.body.classList.toggle('on-home',group==='home'); document.body.classList.toggle('on-archive',group==='archive'); document.body.classList.toggle('on-media',group==='vid'); document.body.classList.toggle('on-cerim',group==='cerim'||group==='builds'||group==='cerimhub'||group==='cores'); document.body.classList.toggle('on-builds',group==='builds'); document.body.classList.toggle('on-armory',group==='armory'||group==='quests'); document.body.classList.toggle('on-vend',group==='vend'); document.body.classList.toggle('on-arch',['archive','vend','gear','enchant','cat','recipes','armory','quests','itempage'].indexOf(group)>-1); document.body.classList.toggle('on-profile',group==='profile'); document.body.classList.toggle('on-bounties',group==='bounties'); if(group==='archive'&&!document.body.classList.contains('ar-preview')) window.scrollTo(0,0);
@@ -10836,7 +10740,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         var mo=new MutationObserver(mark); mo.observe(b,{attributes:true,attributeFilter:['aria-current']}); mark();
       })();
     }
-    if(c.id==='cerim-hub'){   // "New" tag on Cerim Builds for three weeks from the Cerim Cores launch (2026-12-22)
+    if(c.id==='cerim-cores'){   // "New" tag on Cerim Cores for three weeks from launch (2026-12-22)
       if((Date.now()-Date.parse('2026-12-22T00:00:00'))/864e5<=21){ var ctag=document.createElement('span'); ctag.className='pg-new'; ctag.textContent='new'; b.appendChild(ctag); }
     }
     if(c.id==='factions'){   // "New" tag on Classes for three weeks from launch (2026-12-21), whether or not the page has been opened
