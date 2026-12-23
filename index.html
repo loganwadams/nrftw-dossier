@@ -12533,7 +12533,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       var bp=(el.style.backgroundPosition||'').split(',')[0].match(/-?\d+(?:\.\d+)?/g); if(!bp||bp.length<2) return;
       var col=Math.round(-bp[0]/CELL), row=Math.round(-bp[1]/CELL); if(col<0||row<0) return;
       var b=box(col,row); el.setAttribute('data-nrm','1'); if(!b) return;
-      var k=Math.min(1.7,FIT/Math.max(b.w,b.h)), cx=b.x+b.w/2, cy=b.y+b.h/2;
+      var gm=(el.parentNode.getAttribute('data-k')||'').indexOf('/item/gem/')===0, k=Math.min(gm?2.3:1.7,(gm?55:FIT)/Math.max(b.w,b.h)), cx=b.x+b.w/2, cy=b.y+b.h/2;
       el.style.transform='translate('+(-(cx-CELL/2)*k).toFixed(2)+'px,'+(-(cy-CELL/2)*k).toFixed(2)+'px) scale('+k.toFixed(3)+')';
     });
   }
