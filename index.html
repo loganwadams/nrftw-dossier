@@ -4825,7 +4825,10 @@ body #cerim-builder .cb-wrap>.cb-col-char{grid-column:1/3!important;grid-row:1!i
 body #cerim-builder .cb-wrap>.cb-col-equip{grid-column:3!important;grid-row:1!important}
 body #cerim-builder .cb-wrap>.cb-stats-col{grid-column:1/-1!important;grid-row:2!important}
 #cerim-builder #cbLoadout{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:48px;width:auto;max-width:none;align-items:start}
-#cerim-builder #cbLoadout .cb-loadout-h{margin-top:10px}
+#cerim-builder #cbLoadout .cb-loadout-h{margin-top:0;height:36px;display:flex;align-items:center;justify-content:center}
+#cerim-builder .cb-gm .cb-level-row{height:36px;margin-bottom:14px}
+#cerim-builder .cb-panel.cb-gp>h3{height:36px;display:flex;align-items:center;margin-bottom:14px}
+#cerim-builder .cb-panel.cb-gm{padding-top:8px!important}
 }
 @media (min-width:1101px){
 #cerim-builder .cb-wrap{grid-template-columns:minmax(300px,.8fr) 1.1fr 1.1fr;align-items:start}
@@ -5875,13 +5878,12 @@ ui();
         <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="gmGold" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.93 0 0 0 0  0 0.87 0 0 0  0 0 0.5 0 0  0 0 0 1 0"/></filter></svg>
         <div class="cb-panel cb-gm">
           <h3>Character</h3>
-          <div class="cb-level-row"><label>Level</label><input type="range" id="cbLevel" min="1" max="60" value="15"><span id="cbLevelVal">15</span></div>
           <div hidden id="cbRuneStub"><div class="cb-cells" id="cbRuneCells"></div></div>
           <div hidden id="cbAttrStub"><div class="cb-points" id="cbPoints">Attribute Points &nbsp;<strong id="cbPtsLeft">42</strong><span class="cb-pts-sep">&nbsp;/&nbsp;</span><span id="cbPtsTotal">42</span></div>
           <div class="cb-attr-list" id="cbAttrs"></div></div>
         <div class="cb-loadout" id="cbLoadout">
           
-          <div class="cb-lo-runes"><div class="cb-bind-row" data-cat="weapon"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
+          <div class="cb-lo-runes"><div class="cb-level-row"><label>Level</label><input type="range" id="cbLevel" min="1" max="60" value="15"><span id="cbLevelVal">15</span></div><div class="cb-bind-row" data-cat="weapon"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
           <div class="cb-bind-row" data-cat="offhand"><span class="cb-bind-name">Off hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
           <div class="cb-bind-row cb-core-row"><span class="cb-bind-name">Cerim cores</span><div class="cb-bind-slots cb-core-slots" id="cbCoreSlots"></div></div><div class="cb-core-cap" id="cbCoreCap"></div></div><div class="cb-lo-traits"><div class="cb-loadout-h">Traits</div>
           <div class="cb-trait-hint" id="cbTraitHint">Equip a weapon to see its traits.</div>
