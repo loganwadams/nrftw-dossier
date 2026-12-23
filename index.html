@@ -2805,12 +2805,11 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-stat-col h4{margin:0 0 12px;font:400 18px/1 "Marcellus SC","Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#f0ece0}
 .cb-stat-col h4.cb-stat-h2{margin-top:34px}
 .cb-stat-grp{margin-bottom:16px}
-.cb-stat-row{display:flex;align-items:center;gap:10px;padding:0 14px 14px 10px;height:42px;padding-bottom:14px;box-sizing:border-box;margin-bottom:0;background:url(img/cb-stat-div.webp) 0 100%/100% 14px no-repeat;font:400 14px/1.2 "Marcellus",var(--display);color:#e6e2d6}
-.cb-stat-grp{border-top:0;background:url(img/cb-stat-div.webp) 0 0/100% 14px no-repeat;padding-top:12px}
+.cb-stat-row{display:flex;align-items:center;gap:12px;padding:0 16px 0 12px;height:30px;margin-bottom:9px;box-sizing:border-box;background:url(img/cb-stat-bar.webp) 0 0/100% 100% no-repeat;font:400 15px/1.2 "Marcellus",var(--display);color:#bdb9ae}
 .cb-stat-row span{flex:1}
 .cb-stat-row b{font-weight:400;color:#fff}
 .cb-stat-row.na b{color:#a9a597}
-.cb-stat-ic{width:18px;height:18px;flex:none;object-fit:contain}
+.cb-stat-ic{width:24px;height:24px;flex:none;object-fit:contain}
 .cb-stat-wh{position:relative;min-height:62px;margin:12px 0 8px}
 .cb-stat-wn{font:400 14px/1.2 "Marcellus SC","Marcellus",var(--display);letter-spacing:.08em;text-transform:uppercase;color:#d8d2c0}
 .cb-stat-wr{margin-top:4px;font:400 13px/1.2 "Marcellus",var(--display);color:#a9a597}
@@ -7566,17 +7565,17 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var D='\u2014';
       var oid=bindingIds('offhand')[0], oitem=oid&&cards[equipped[oid]], om=oid&&itemMeta[oid]||{};
       var oruns=0, otot=0; if(oid&&om.runes){ otot=om.runes.length; om.runes.forEach(function(r){ if(r) oruns++; }); }
-      var ico=function(n){ return '<img class="cb-stat-ic" src="img/stat/'+n+'.webp" alt="" width="18" height="18">'; };
+      var ico=function(n){ return '<img class="cb-stat-ic" src="img/stat/'+n+'.webp" alt="" width="24" height="24">'; };
       var row=function(i,l,v){ return '<div class="cb-stat-row'+(v===D?' na':'')+'">'+ico(i)+'<span>'+l+'</span><b>'+dmgEsc(String(v))+'</b></div>'; };
       var grp=function(rows){ return '<div class="cb-stat-grp">'+rows.join('')+'</div>'; };
       var wimg=function(it){ return it&&it.p?'<span class="cb-stat-wimg" style="background-position:-'+(it.p[0]*48)+'px -'+(it.p[1]*48)+'px"></span>':''; };
       var head=function(it,n,t){ return '<div class="cb-stat-wh">'+(it?'<div class="cb-stat-wn">'+dmgEsc(it.n)+'</div><div class="cb-stat-wr">Runes '+n+'/'+t+'</div>'+wimg(it):'')+'</div>'; };
-      var vit=grp([row('StatHealth','Health',R(cs.health)),row('StatHealthRegen','Health Regen',D),row('StatHealing','Healing Efficiency',D),row('StatLifesteal','Lifesteal',D),row('StatRetaliation','Retribution',D),row('StatBarrier','Barrier Gain',D)])
-        +grp([row('StatMaxFocus','Focus',R(cs.focus)),row('StatFocusRegen','Innate Focus',D),row('StatFocusGain','Focus Gain on Attack',R(gain)),row('StatFocusGain','Focus Gain on Block',D),row('StatFocusGain','Focus Gain on Parry',D)])
+      var vit=grp([row('StatHealth','Health',R(cs.health)),row('StatHealthRegen','Health Regen',D),row('StatMaxHealth','Healing Efficiency',D),row('StatLifesteal','Lifesteal',D),row('StatMaxHealth','Retribution',D),row('StatBarrier','Barrier Gain',D)])
+        +grp([row('StatFocus','Focus',R(cs.focus)),row('StatFocusRegen','Innate Focus',D),row('StatFocusGain','Focus Gain on Attack',R(gain)),row('StatFocusGain','Focus Gain on Block',D),row('StatFocusGain','Focus Gain on Parry',D)])
         +grp([row('StatMaxStamina','Stamina',R(cs.stamina)),row('StatStaminaRegen','Stamina Regen',D),row('StatStamina','Attack Cost',R(cost)),row('StatStamina','Parry Cost',D)]);
       var off=row('StatPower','Power',R(Math.round(hs.power*100)))+head(witem,runes,rtot)
-        +grp([row('StatAttackSpeed','Attack Speed',D),row('StatDamage','Attack Damage',R(atk)),row('PoiseDamage','Poise Damage',R(poise)),row('StatStaggerDamage','Stagger Damage',D),row('IconSkull','Backstab Damage',D),row('StatCritical','Critical Chance',R(hs.critChance*100,'%')),row('StatCritical','Critical Damage',R(hs.critDamage*100,'%')),row('StatLightningDamage','Lightning Bonus',D),row('StatPhysicalDamage','Physical Bonus',D)]);
-      var offh=head(oitem,oruns,otot)+(oitem?grp([row('StatBlockStrength','Block Poise',D)]):'');
+        +grp([row('StatMovementSpeed','Attack Speed',D),row('StatDamage','Attack Damage',R(atk)),row('PoiseDamage','Poise Damage',R(poise)),row('StatStaggerDamage','Stagger Damage',D),row('IconSkull','Backstab Damage',D),row('StatCritical','Critical Chance',R(hs.critChance*100,'%')),row('StatCritical','Critical Damage',R(hs.critDamage*100,'%')),row('StatLightningDamage','Lightning Bonus',D),row('StatPhysicalDamage','Physical Bonus',D)]);
+      var offh=head(oitem,oruns,otot)+(oitem?grp([row('StatPoiseonBlock','Block Poise',D)]):'');
       var def=grp([row('StatArmor','Armor',R(cs.armor)),row('StatPoiseDefense','Poise Defense',D),row('StatStaggerResistance','Stagger Resistance',D),row('StatFireArmor','Fire Resistance Bonus',res('fire')),row('StatColdArmor','Ice Resistance Bonus',res('cold')),row('StatLightningArmor','Lightning Resistance Bonus',res('lightning')),row('StatPlagueArmor','Plague Resistance Bonus',res('plague'))]);
       var utl=grp([row('StatMovementSpeed','Movement Speed',D),row('StatExperience','Experience Gain Bonus',D),row('StatParry','Parry Window Bonus',D),row('StatDodge','Dodge Window Bonus',D)]);
       g.innerHTML='<div class="cb-stat-col"><h4>Vitals</h4>'+vit+'</div><div class="cb-stat-col"><h4>Offense</h4>'+off+'</div><div class="cb-stat-col"><h4 class="cb-stat-h-empty">&nbsp;</h4>'+offh+'</div><div class="cb-stat-col"><h4>Defense</h4>'+def+'<h4 class="cb-stat-h2">Utility</h4>'+utl+'</div>'
