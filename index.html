@@ -2775,6 +2775,32 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-points strong{font-family:var(--display);color:var(--gold);font-weight:400;font-size:15px}
 .cb-points.cb-pts-zero strong{color:var(--rust)}
 #cbLoadout{width:max-content;max-width:100%}
+.cb-core-row{align-items:flex-start}
+.cb-core-row .cb-bind-name{padding-top:20px}
+.cb-core-slots{flex-wrap:wrap;width:278px;gap:10px}
+.cb-core-slot{position:relative;width:62px;height:62px;display:grid;place-items:center;cursor:pointer;background:none;border:0;padding:0;color:#8f8a7d}
+.cb-core-slot .cb-core-plus{width:52px;height:52px;box-sizing:border-box;border-radius:50%;border:1px dashed rgba(122,158,186,.45);display:grid;place-items:center;font:400 22px/1 "Marcellus",var(--display);background:#06070a}
+.cb-core-slot:hover .cb-core-plus,.cb-core-slot:focus-visible .cb-core-plus{border-color:#d8cfae;color:#f1ede2}
+#cerim-builder .cb-core-slot .cc-ic{width:52px;height:52px}
+.cb-core-slot .cb-core-c{position:absolute;right:2px;bottom:0;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#14110d;border:1px solid #d8cfae;color:#fff;font:400 11px/1 "Marcellus",var(--display)}
+.cb-core-slot:hover .cc-rg,.cb-core-slot:focus-visible .cc-rg{opacity:1}
+.cb-core-cap{margin:2px 0 0 98px;font:400 13px/1.3 "Marcellus",var(--display);letter-spacing:.06em;color:#a9a597}
+.cb-core-cap b{color:#f1ede2;font-weight:400}
+.cb-core-cap.over,.cb-core-cap.over b{color:#f15e4b}
+.cb-core-card{max-width:560px}
+#cbCoreList{display:flex;flex-direction:column;gap:6px;max-height:62vh;overflow:auto;padding-right:6px}
+.cb-core-opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);color:#d8d2c0;cursor:pointer;font:400 15px/1.3 "Marcellus",var(--display)}
+.cb-core-opt:hover,.cb-core-opt:focus-visible{background:rgba(255,255,255,.07);border-color:rgba(216,207,174,.5)}
+.cb-core-opt .cc-ic{flex:none;width:52px;height:52px}
+.cb-core-opt .cb-core-t{flex:1;min-width:0}
+.cb-core-opt .cb-core-n{display:block;color:#fff;text-transform:uppercase;letter-spacing:.04em;font-size:14px}
+.cb-core-opt .cb-core-e{display:block;margin-top:2px;color:#bdb9ae}
+.cb-core-opt .cb-core-e p{margin:0}
+.cb-core-opt .cb-core-e b{color:#fff;font-weight:400}
+.cb-core-opt .cb-core-e .cc-si{width:1.1em;height:1.1em}
+.cb-core-opt .cb-core-k{flex:none;font-size:13px;color:#a9a597;white-space:nowrap}
+.cb-core-none{margin-bottom:6px;color:#f15e4b;border-color:rgba(241,94,75,.35)}
+body.cb-shared .cb-core-slot{pointer-events:none}
 .cb-bind-row{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
 .cb-bind-name{width:84px;font:400 13px/1.2 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#a9a597}
 .cb-bind-slots{display:flex;gap:10px}
@@ -5857,7 +5883,7 @@ ui();
           
           <div class="cb-lo-runes"><div class="cb-bind-row" data-cat="weapon"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
           <div class="cb-bind-row" data-cat="offhand"><span class="cb-bind-name">Off hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
-          </div><div class="cb-lo-traits"><div class="cb-loadout-h">Traits</div>
+          <div class="cb-bind-row cb-core-row"><span class="cb-bind-name">Cerim cores</span><div class="cb-bind-slots cb-core-slots" id="cbCoreSlots"></div></div><div class="cb-core-cap" id="cbCoreCap"></div></div><div class="cb-lo-traits"><div class="cb-loadout-h">Traits</div>
           <div class="cb-trait-hint" id="cbTraitHint">Equip a weapon to see its traits.</div>
           <div class="cb-trait-group"><span class="cb-trait-label t-off">Offensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Offensive" data-i="0" style="--f:url(img/cb-trait-offensive.webp)"></div><div class="cb-trait-slot" data-type="Offensive" data-i="1" style="--f:url(img/cb-trait-offensive.webp)"></div></div></div>
           <div class="cb-trait-group"><span class="cb-trait-label t-def">Defensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Defensive" data-i="0" style="--f:url(img/cb-trait-defensive.webp)"></div><div class="cb-trait-slot" data-type="Defensive" data-i="1" style="--f:url(img/cb-trait-defensive.webp)"></div></div></div>
@@ -5885,7 +5911,8 @@ ui();
 
     <div class="cb-sh-layout" id="cbShLayout" hidden><div class="cb-shared-list" id="cbSharedList"></div><aside class="cb-sh-side" id="cbShSide"></aside></div>
 
-    <div class="cb-modal" id="cbModal" hidden role="dialog" aria-modal="true" aria-labelledby="cbModalT"><div class="cb-modal-card"><button type="button" class="cb-modal-x" id="cbModalX" aria-label="Close">&times;</button><h3 id="cbModalT"></h3><div id="cbModalB"></div></div></div>
+    <div class="cb-modal" id="cbModal" hidden role="dialog" aria-modal="true" aria-labelledby="cbModalT"><div class="cb-modal-card"><button type="button" class="cb-modal-x" id="cbModalX" aria-label="Close">&times;</button><h3 id="cbModalT"></h3><div id="cbModalB"></div></div>
+    <div class="cb-modal" id="cbCoreModal" hidden role="dialog" aria-modal="true" aria-labelledby="cbCoreModalT"><div class="cb-modal-card cb-core-card"><button type="button" class="cb-modal-x" id="cbCoreModalX" aria-label="Close">&times;</button><h3 id="cbCoreModalT">Cerim Cores</h3><div id="cbCoreList"></div></div></div></div>
 
     <div id="cbManifest" hidden></div><!-- the old manifest list; kept as an inert hook for the editing code -->
 
@@ -8198,7 +8225,75 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       meta.el.classList.remove('filled'); meta.el.classList.remove('cb-slot-uniq'); meta.el.classList.remove('cb-slot-plag'); meta.el.classList.remove('cb-slot-mag');
       meta.el.innerHTML='<span class="cb-slot-plus">+</span>';
     }
+    var CORES=null, coreSel=[], coreTiers=null, coreAt=-1;
+    function loadCores(){
+      if(CORES) return CORES; CORES=[];
+      var sec=document.getElementById('cerim-cores'); if(!sec) return CORES;
+      Array.prototype.forEach.call(sec.querySelectorAll('.cc-it:not(.cc-lock)'),function(it){
+        var art=it.querySelector('.cc-art'), nm=it.querySelector('.cc-nm'), cs=it.querySelector('.cc-cost'), d=it.querySelector('.cc-d'); if(!art||!nm||!cs||!d) return;
+        var ef=d.cloneNode(true); Array.prototype.forEach.call(ef.querySelectorAll('.cc-pt,.cc-pl,.cc-meta'),function(x){ x.parentNode.removeChild(x); });
+        CORES.push({id:it.id.replace(/^core-/,''),name:nm.textContent,cost:+cs.textContent||0,src:art.getAttribute('src'),st:art.getAttribute('style')||'',fx:ef.innerHTML});
+      });
+      return CORES;
+    }
+    function coreById(id){ var l=loadCores(); for(var i=0;i<l.length;i++) if(l[i].id===id) return l[i]; return null; }
+    function coreTierRow(){
+      if(coreTiers) return coreTiers; coreTiers={s:[],c:[]};
+      var t=document.querySelector('#cerim-cores .cc-tiers table'); if(!t) return coreTiers;
+      var rows=t.querySelectorAll('tbody tr'); if(rows.length<2) return coreTiers;
+      coreTiers.s=Array.prototype.map.call(rows[0].querySelectorAll('td'),function(x){ return +x.textContent; });
+      coreTiers.c=Array.prototype.map.call(rows[1].querySelectorAll('td'),function(x){ return +x.textContent; });
+      return coreTiers;
+    }
+    function coreLimits(lv){
+      var T=coreTierRow(), th=[1,5,10,15,20,25,30,35,40,45,50,54], k=0;
+      for(var i=0;i<th.length;i++) if(lv>=th[i]) k=i;
+      return {slots:T.s[k]||0,cap:T.c[k]||0};
+    }
+    function coreIcon(c){ return '<span class="cc-ic"><span class="cc-rg"></span><img class="cc-art" style="'+c.st+'" src="'+c.src+'" alt="" width="104" height="104"></span>'; }
+    function renderCores(){
+      var box=document.getElementById('cbCoreSlots'); if(!box) return;
+      var lv=+document.getElementById('cbLevel').value, L=coreLimits(lv);
+      if(coreSel.length>L.slots) coreSel.length=L.slots;
+      var h='';
+      for(var i=0;i<L.slots;i++){
+        var c=coreSel[i]?coreById(coreSel[i]):null;
+        h+= c ? '<button type="button" class="cb-core-slot" data-i="'+i+'" aria-label="'+c.name+', change">'+coreIcon(c)+'<span class="cb-core-c">'+c.cost+'</span></button>'
+              : '<button type="button" class="cb-core-slot" data-i="'+i+'" aria-label="Add a Cerim Core"><span class="cb-core-plus">+</span></button>';
+      }
+      box.innerHTML=h;
+      var used=0; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) used+=c.cost; });
+      var cp=document.getElementById('cbCoreCap'), over=used-L.cap;
+      cp.className='cb-core-cap'+(over>0?' over':'');
+      cp.innerHTML='Capacity <b>'+used+'</b> / '+L.cap+(over>0?' &mdash; over by '+over+': +'+(over*10)+'% damage taken':'');
+    }
+    function openCorePick(i){
+      coreAt=i; var l=loadCores(), h='';
+      if(coreSel[i]) h+='<button type="button" class="cb-core-opt cb-core-none" data-id="">Remove this core</button>';
+      l.forEach(function(c){ h+='<button type="button" class="cb-core-opt" data-id="'+c.id+'">'+coreIcon(c)+'<span class="cb-core-t"><span class="cb-core-n">'+c.name+'</span><span class="cb-core-e">'+c.fx+'</span></span><span class="cb-core-k">Capacity '+c.cost+'</span></button>'; });
+      document.getElementById('cbCoreList').innerHTML=h; document.getElementById('cbCoreModal').hidden=false;
+    }
+    (function(){
+      var md=document.getElementById('cbCoreModal'); if(!md) return;
+      if(md.parentNode!==document.body) document.body.appendChild(md);
+      function close(){ md.hidden=true; }
+      document.getElementById('cbCoreModalX').addEventListener('click',close);
+      md.addEventListener('click',function(e){ if(e.target===md) close(); });
+      document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!md.hidden) close(); });
+      document.getElementById('cbCoreList').addEventListener('click',function(e){
+        var b=e.target.closest&&e.target.closest('.cb-core-opt'); if(!b) return;
+        var id=b.getAttribute('data-id'); if(id) coreSel[coreAt]=id; else coreSel[coreAt]=''; 
+        while(coreSel.length&&!coreSel[coreSel.length-1]) coreSel.pop();
+        close(); renderCores();
+      });
+      document.getElementById('cbCoreSlots').addEventListener('click',function(e){
+        var b=e.target.closest&&e.target.closest('.cb-core-slot'); if(b) openCorePick(+b.getAttribute('data-i'));
+      });
+      document.getElementById('cbLevel').addEventListener('input',renderCores);
+      renderCores();
+    })();
     function resetBuild(){
+      coreSel=[]; renderCores();
       // equipment + utility rune slots
       Object.keys(equipped).forEach(function(id){ setSlotEmpty(id); });
       renderManifest();
@@ -8271,10 +8366,11 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         if(v.exalts&&v.exalts.some(function(n){ return n>0; })){ m[id].xa=v.exalts.slice(0,5); m[id].xb=v.exBase||{}; }
       });
       var out={v:1,lv:+document.getElementById('cbLevel').value,a:a,e:Object.assign({},equipped),m:m};
+      var ks=coreSel.slice(); while(ks.length&&!ks[ks.length-1]) ks.pop(); if(ks.length) out.k=ks;
       if(CB_CREDIT) out.cr=CB_CREDIT;
       return out;
     }
-    function isDefaultBuild(b){ return !Object.keys(b.e).length && !Object.keys(b.a).length && b.lv===15; }
+    function isDefaultBuild(b){ return !Object.keys(b.e).length && !Object.keys(b.a).length && b.lv===15 && !(b.k&&b.k.length); }
     function encodeBuild(b){
       var j=JSON.stringify(b);
       return btoa(unescape(encodeURIComponent(j))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -8322,6 +8418,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           var lb=slotEls[id].el.querySelector('.cb-slot-lv'); if(lb) lb.textContent=cur.level;
         });
         renderManifest(); refreshPoints();
+        coreSel=(o.k||[]).map(function(id){ return coreById(id)?id:''; }); renderCores();
       } finally { cbRestoring=false; }
     }
     function showCreditNote(){
