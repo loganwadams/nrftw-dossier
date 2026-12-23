@@ -58,19 +58,6 @@
     "w": "",
     "r": [
      {
-      "n": "Crushing Slam",
-      "id": "1924769126166654810",
-      "ic": "crushingslam",
-      "c": 100,
-      "res": "StatFocus",
-      "rc": 100,
-      "h": "2h",
-      "type": "Spell",
-      "arch": "Gap Closer",
-      "d": "Leap forward and bring your weapon down with monumental force, slamming into the ground to crush enemies beneath its impact.",
-      "v": 1
-     },
-     {
       "n": "Shock Slamdown",
       "id": "4440250371993900561",
       "ic": "shockslamdown",
@@ -1518,6 +1505,18 @@
     "v": 1
    },
    {
+    "n": "Spectre",
+    "id": "3603178977604993781",
+    "ic": "spectre",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 5,
+    "type": "Spell",
+    "arch": "Buff",
+    "d": "Become <span class=\"tx-Heavy\">Cloaked</span> until you use it again or run out of <span class=\"tx-TraitStat\">Focus</span>, losing <span class=\"tx-TraitLoss\">5</span> <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span> every second.",
+    "v": 1
+   },
+   {
     "n": "Throw Knife",
     "id": "1948348564290254801",
     "ic": "throwknife",
@@ -1877,6 +1876,8 @@
     "id": "4322152334977271072",
     "ic": "moondust",
     "c": 500,
+    "res": "StatHealth",
+    "rc": "10%",
     "rl": 17,
     "type": "Skill",
     "arch": "Buff",
@@ -2329,6 +2330,8 @@
     "id": "2062459898919163335",
     "ic": "balancesmash",
     "c": 200,
+    "res": "StatHealth",
+    "rc": "20%",
     "h": "2h",
     "type": "Skill",
     "arch": "Combo / Gap Closer",
@@ -2681,6 +2684,8 @@
     "id": "3168771005010327303",
     "ic": "critbackstabtemp",
     "c": 300,
+    "res": "StatHealth",
+    "rc": "15%",
     "h": "2h",
     "type": "Skill",
     "arch": "Buff",
