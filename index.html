@@ -8250,7 +8250,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     function coreLimits(lv){
       var T=coreTierRow(), th=[1,5,10,15,20,25,30,35,40,45,50,54], k=0;
       for(var i=0;i<th.length;i++) if(lv>=th[i]) k=i;
-      return {slots:T.s[k]||0,cap:T.c[k]||0};
+      return {slots:T.c[k]||0,cap:T.c[k]||0};
     }
     function coreIcon(c){ return '<span class="cc-ic"><span class="cc-rg"></span><img class="cc-art" style="'+c.st+'" src="'+c.src+'" alt="" width="104" height="104"></span>'; }
     function renderCores(){
