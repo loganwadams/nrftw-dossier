@@ -352,8 +352,8 @@
 .tt:has(.wd-gemfx) .wd-card{padding-bottom:0}
 .tt:has(.wd-gemfx) .wd-kv.wd-sell{padding:calc(var(--g)*5px) calc(var(--g)*15px) calc(var(--g)*18px) calc(var(--g)*14.5px);align-items:center}
 .tt:has(.wd-gemfx) .wd-sell .wd-k{font-size:calc(var(--g)*17.2px);min-width:calc(var(--g)*131px)}
-.tt:has(.wd-gemfx) .wd-sell .wd-v{font-size:calc(var(--g)*26.3px);line-height:calc(var(--g)*26px)}
-.tt:has(.wd-gemfx) .wd-sell .wd-v .wd-ic{margin-left:calc(var(--g)*.5px);transform:scale(calc(1.43*var(--g)));transform-origin:left center}
+.tt:has(.wd-gemfx) .wd-sell .wd-v{font-size:calc(var(--g)*18.3px);line-height:calc(var(--g)*26px)}
+.tt:has(.wd-gemfx) .wd-sell .wd-v .wd-ic{margin-left:calc(var(--g)*.5px);transform:scale(calc(1.05*var(--g)));transform-origin:left center}
 .tt.r-standard:has(.wd-gemfx) .lay.bg{background:url(img/card/gem-plate.webp) 0 0/100% 100% no-repeat}
 .tt.r-standard:has(.wd-gemfx) .lay.top,.tt.r-standard:has(.wd-gemfx) .lay.vein,.tt.r-standard:has(.wd-gemfx) .lay.shade{display:none}
 .wd-gg-fx .wd-ic[data-ic="StatMaxFocus"]{--gx:-0px;--gy:-128px;transform:scale(1.18)}
