@@ -2791,6 +2791,10 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-trait-glyph{width:46px;height:auto;opacity:.95;pointer-events:none}
 .cb-trait-nm{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;font:400 11px/1.1 "Marcellus",var(--display);letter-spacing:.04em;color:#d8d2c0;pointer-events:none}
 .cb-trait-group{margin-bottom:20px}
+.cb-class-row{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.cb-class-row label{width:84px;font:400 13px/1.2 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#a9a597}
+.cb-class-row select{flex:1;background:#0b0c0e;color:#e8e2d0;border:1px solid rgba(143,143,143,.35);padding:8px 10px;font:400 14px "Marcellus",var(--display)}
+#cerim-builder .cb-panel.cb-class-wide{display:none}
 .cb-trait-pop{position:fixed;z-index:9999;min-width:200px;max-height:320px;overflow:auto;background:#0b0c0e;border:1px solid rgba(143,143,143,.35);padding:6px 0}
 .cb-trait-pop-h{padding:6px 14px;font:400 12px/1 "Marcellus SC","Marcellus",var(--display);letter-spacing:.12em;text-transform:uppercase;color:#8f8f8f}
 .cb-trait-opt{padding:8px 14px;cursor:pointer;font:400 14px/1.2 "Marcellus",var(--display);color:#e8e2d0}
@@ -5807,6 +5811,7 @@ ui();
           <div hidden id="cbAttrStub"><div class="cb-points" id="cbPoints">Attribute Points &nbsp;<strong id="cbPtsLeft">42</strong><span class="cb-pts-sep">&nbsp;/&nbsp;</span><span id="cbPtsTotal">42</span></div>
           <div class="cb-attr-list" id="cbAttrs"></div></div>
         <div class="cb-loadout" id="cbLoadout">
+          <div class="cb-class-row"><label for="cbClassSel">Class</label><select id="cbClassSel"><option value="">Choose a class</option></select></div>
           
           <div class="cb-bind-row" data-cat="weapon"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
           <div class="cb-bind-row" data-cat="offhand"><span class="cb-bind-name">Off hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
@@ -6916,27 +6921,32 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         if(window.openCfg) window.openCfg(sl.dataset.id);
       });
     })();
-    // Trait slots: pick from the class's traits (Dragoon is the only class with trait data so far).
-    var CB_TRAITS=null, traitSel={};
-    function traitList(type){ return CB_TRAITS?CB_TRAITS.traits.filter(function(t){ return t.type===type; }):[]; }
+    // Trait slots: pick from the class's traits (each class has its own trait list).
+    var CB_CLASSES=null, CB_CLASS='', traitSel={};
+    function traitList(type){ var c=CB_CLASSES&&CB_CLASSES[CB_CLASS]; return c?c.traits.filter(function(t){ return t.type===type; }):[]; }
     function renderTraitSlots(){
       var box=document.getElementById('cbLoadout'); if(!box) return;
       box.querySelectorAll('.cb-trait-slot').forEach(function(el){
         var k=el.dataset.type+el.dataset.i, nm=traitSel[k];
         el.classList.toggle('on',!!nm); el.title=nm||'';
-        el.innerHTML=nm?'<img class="cb-trait-glyph" src="img/cb-class-dragoon.webp" alt=""><span class="cb-trait-nm">'+dmgEsc(nm)+'</span>':'';
+        el.innerHTML=nm?'<img class="cb-trait-glyph" src="img/cb-class-'+CB_CLASS+'.webp" alt=""><span class="cb-trait-nm">'+dmgEsc(nm)+'</span>':'';
       });
     }
     window.cbSelectedTraits=function(){ return Object.keys(traitSel).map(function(k){ return traitSel[k]; }).filter(Boolean); };
     (function(){
       var box=document.getElementById('cbLoadout'); if(!box) return;
-      fetch('data/class-traits.json').then(function(r){ return r.json(); }).then(function(j){ CB_TRAITS=j.dragoon; }).catch(function(){});
+      var sel=document.getElementById('cbClassSel');
+      fetch('data/class-traits.json').then(function(r){ return r.json(); }).then(function(j){
+        CB_CLASSES=j;
+        Object.keys(j).sort(function(a,b){ return j[a].name<j[b].name?-1:1; }).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=j[k].name; sel.appendChild(o); });
+      }).catch(function(){});
+      sel.addEventListener('change',function(){ CB_CLASS=sel.value; traitSel={}; renderTraitSlots(); });
       var pop=document.createElement('div'); pop.id='cbTraitPop'; pop.className='cb-trait-pop'; pop.hidden=true; document.body.appendChild(pop);
       var curEl=null;
       function close(){ pop.hidden=true; curEl=null; }
       box.addEventListener('click',function(e){
         var sl=e.target.closest('.cb-trait-slot'); if(!sl||document.body.classList.contains('cb-shared')) return;
-        e.stopPropagation(); curEl=sl;
+        e.stopPropagation(); if(!CB_CLASS) return; curEl=sl;
         var type=sl.dataset.type, key=type+sl.dataset.i, taken={};
         Object.keys(traitSel).forEach(function(k){ if(k!==key&&traitSel[k]) taken[traitSel[k]]=1; });
         var rows=traitList(type).filter(function(t){ return !taken[t.name]; });
