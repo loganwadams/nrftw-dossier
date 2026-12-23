@@ -2764,61 +2764,11 @@
     "ic": "throwaxe",
     "c": 100,
     "res": "StatFocus",
-    "rc": 50,
+    "rc": 100,
     "h": "dual",
     "type": "Spell",
     "arch": "Ranged",
     "d": "Throw a fan of 3 knives for <span class=\"tx-TraitDamage\">80% damage</span> each. Fully charged, throw them straight at your target for <span class=\"tx-TraitBleed\">120% Bleed damage</span> each instead.",
-    "v": 1
-   },
-   {
-    "n": "Laceration Knife",
-    "id": "2136218774016874281",
-    "ic": "throwknife",
-    "c": 100,
-    "res": "StatStamina",
-    "rc": 25,
-    "type": "Skill",
-    "arch": "Ranged",
-    "d": "Hurl a blade that marks the target with a lingering wound. While marked, your basic attacks tear the incision further, causing Bleed to build up significantly faster with every strike."
-   },
-   {
-    "n": "Dirty Caltrops",
-    "id": "1374935933159308133",
-    "ic": "dronetrap",
-    "c": 300,
-    "res": "StatFocus",
-    "rc": 50,
-    "h": "1h",
-    "rl": 17,
-    "type": "Spell",
-    "arch": "Area Denial / Debuff",
-    "d": "Scatter jagged, poisoned spikes across the ground. Enemies walking over them are hindered by Slow and infected with Plague."
-   },
-   {
-    "n": "Manic Fury",
-    "id": "1286775352673061028",
-    "ic": "roguemesser",
-    "c": 100,
-    "res": "StatFocus",
-    "rc": 20,
-    "h": "dual",
-    "rl": 21,
-    "type": "Spell",
-    "arch": "Combo",
-    "v": 1
-   },
-   {
-    "n": "Coiled Strike",
-    "id": "3315381712989223103",
-    "ic": "roguecoiledstriketemp",
-    "c": 200,
-    "res": "StatFocus",
-    "rc": 100,
-    "h": "dual",
-    "rl": 17,
-    "type": "Spell",
-    "arch": "Gap Closer / Aimed",
     "v": 1
    },
    {
@@ -2833,20 +2783,6 @@
     "type": "Spell",
     "arch": "Power Strike",
     "v": 1
-   },
-   {
-    "n": "Tornado Spin",
-    "id": "4427128079373407389",
-    "ic": "tornadospin",
-    "c": 500,
-    "res": "StatFocus",
-    "rc": 100,
-    "h": "dual",
-    "rl": 21,
-    "type": "Spell",
-    "arch": "Combo",
-    "v": 1,
-    "d": "Spin in a whirlwind, hitting enemies around you 6 times for <span class=\"tx-TraitDamage\">75% damage</span> each."
    },
    {
     "n": "Bleed Knife",
@@ -2873,6 +2809,33 @@
     "arch": "Ranged",
     "d": "Throw a knife for <span class=\"tx-TraitPlague\">100% Plague damage</span>, or charge to deal <span class=\"tx-TraitPlague\">200% Plague damage</span>. Against targets at full Health, deals <span class=\"tx-TraitDamage\">50% bonus damage</span> and inflicts extra <span class=\"tx-TraitPlague\">Plague</span> buildup.",
     "v": 1
+   },
+   {
+    "n": "Coiled Strike",
+    "id": "3315381712989223103",
+    "ic": "roguecoiledstriketemp",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "dual",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Gap Closer / Aimed",
+    "v": 1
+   },
+   {
+    "n": "Tornado Spin",
+    "id": "4427128079373407389",
+    "ic": "tornadospin",
+    "c": 500,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "dual",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Combo",
+    "v": 1,
+    "d": "Spin in a whirlwind, hitting enemies around you 6 times for <span class=\"tx-TraitDamage\">75% damage</span> each."
    }
   ],
   "m": [
