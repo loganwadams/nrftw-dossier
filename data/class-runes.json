@@ -27,19 +27,6 @@
     "v": 1
    },
    {
-    "n": "Second Thunder",
-    "id": "2310271851764363951",
-    "ic": "berserkslam",
-    "c": 300,
-    "res": "StatFocus",
-    "rc": 50,
-    "h": "2h",
-    "rl": 21,
-    "type": "Spell",
-    "arch": "Exploit",
-    "v": 1
-   },
-   {
     "n": "Scatter the Storm",
     "id": "4048663683184813505",
     "ic": "crushinguppercut",
@@ -155,22 +142,17 @@
     "v": 1
    },
    {
-    "n": "Final Judgment",
-    "id": "3877664342207185025",
-    "ic": "crushingtriple",
-    "c": 400,
-    "rl": 17
-   },
-   {
-    "n": "Radiant Blast",
-    "id": "3814541772524176915",
-    "ic": "tremorslam",
-    "c": 500,
+    "n": "Living Effigy",
+    "id": "1291248017928032417",
+    "ic": "heal",
+    "c": 0,
     "res": "StatFocus",
     "rc": 50,
     "rl": 17,
     "type": "Spell",
-    "arch": "AoE / Exploit"
+    "arch": "Buff / Exploit",
+    "d": "Restores 5% of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>.<br>Every <span class=\"tx-TraitFire\">Burning</span> enemy within 8 units sends you a fire dart that restores another 10%, or 30% if the enemy is a boss.",
+    "v": 1
    },
    {
     "n": "Hammer of the Born God",
@@ -183,19 +165,6 @@
     "type": "Spell",
     "arch": "AoE / Ranged / Aimed",
     "d": "Hold to aim, then call a hammer down from the sky onto the chosen spot for <span class=\"tx-TraitDamage\">550% damage</span> to enemies around the impact. Counts as a <span class=\"tx-TraitAction\">Charged Attack</span>.",
-    "v": 1
-   },
-   {
-    "n": "Living Effigy",
-    "id": "1291248017928032417",
-    "ic": "heal",
-    "c": 0,
-    "res": "StatFocus",
-    "rc": 50,
-    "rl": 17,
-    "type": "Spell",
-    "arch": "Buff / Exploit",
-    "d": "Restores 5% of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>.<br>Every <span class=\"tx-TraitFire\">Burning</span> enemy within 8 units sends you a fire dart that restores another 10%, or 30% if the enemy is a boss.",
     "v": 1
    }
   ],
@@ -284,6 +253,17 @@
     "v": 1
    },
    {
+    "n": "Cold Enchantment",
+    "id": "4157409531145223832",
+    "ic": "coldenchantment",
+    "c": 250,
+    "res": "StatFocus",
+    "rc": 50,
+    "type": "Spell",
+    "arch": "Buff",
+    "v": 1
+   },
+   {
     "n": "Ice Sweep",
     "id": "3057106512406850156",
     "ic": "icesweep",
@@ -323,71 +303,6 @@
     "arch": "Ranged",
     "d": "Hold for up to 4 seconds to channel a beam of ice that rapidly hits every enemy in its path for <span class=\"tx-TraitIce\">45% Ice damage</span> per hit.<br>Holding it costs <span class=\"tx-TraitLoss\">25</span> <span class=\"tx-TraitStat\">Focus</span> <span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span> every second. Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 0 after you use a <span class=\"tx-TraitAction\">Spell</span> with a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> of 100 or more.",
     "v": 1
-   },
-   {
-    "n": "Frost Needles",
-    "id": "894185318593530313",
-    "ic": "frostneedles",
-    "c": 300,
-    "res": "StatFocus",
-    "rc": 100,
-    "h": "spell",
-    "rl": 11,
-    "type": "Spell",
-    "arch": "Combo / Ranged",
-    "d": "Create <span class=\"tx-SimpleNumber\">4</span> ice needles that strike the enemy for <span class=\"tx-DamageInstance\">130%</span> <span class=\"tx-Ice\">Ice</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatColdDamage.webp\" alt=\"\"></span>  each, then throw a final shard for <span class=\"tx-DamageInstance\">85%</span>."
-   },
-   {
-    "n": "Cold Enchantment",
-    "id": "4157409531145223832",
-    "ic": "coldenchantment",
-    "c": 250,
-    "res": "StatFocus",
-    "rc": 50,
-    "type": "Spell",
-    "arch": "Buff",
-    "v": 1
-   },
-   {
-    "n": "Frost Stream",
-    "id": "3298831141081402660",
-    "ic": "froststream",
-    "c": 400,
-    "res": "StatFocus",
-    "rc": 5,
-    "h": "spell",
-    "rl": 17,
-    "type": "Spell",
-    "arch": "Ranged",
-    "d": "Hold to channel a stream of frost that rapidly hits every enemy in its path for <span class=\"tx-DamageInstance\">50%</span> <span class=\"tx-Ice\">Ice</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatColdDamage.webp\" alt=\"\"></span>  per hit."
-   },
-   {
-    "n": "Winter Reclaims",
-    "id": "2939323926458072383",
-    "ic": "froststream",
-    "c": 100,
-    "arch": "AoE",
-    "d": "Recall fallen <span class=\"tx-Heavy\">Ice Shards</span> back to yourself. <span class=\"tx-Heavy\">Ice Shards</span> deal <span class=\"tx-Physical\">Physical</span> damage and can therefore <span class=\"tx-TraitTerm\">Shatter</span> <span class=\"tx-Ice\">Frozen</span> enemies."
-   },
-   {
-    "n": "Cold Resistance",
-    "id": "1686901208604993696",
-    "ic": "coldresistance",
-    "c": 200,
-    "res": "StatFocus",
-    "rc": 50,
-    "rl": 11,
-    "type": "Spell",
-    "arch": "Buff",
-    "d": "Fortify yourself against cold-based attacks, reducing ice damage and increasing your resilience to freezing effects."
-   },
-   {
-    "n": "Shatterpoint",
-    "id": "3831057791501490100",
-    "ic": "froststream",
-    "c": 100,
-    "arch": "Exploit / Ranged",
-    "d": "Your Ice Shards hurtle toward your target, dealing physical damage."
    }
   ],
   "m": [
@@ -490,6 +405,17 @@
     "v": 1
    },
    {
+    "n": "Electric Enchantment",
+    "id": "588068954941947977",
+    "ic": "electricenchantment",
+    "c": 250,
+    "res": "StatFocus",
+    "rc": 50,
+    "type": "Spell",
+    "arch": "Buff",
+    "v": 1
+   },
+   {
     "n": "Lightning Sweep",
     "id": "952168859783191292",
     "ic": "lightningsweep",
@@ -528,55 +454,6 @@
     "type": "Spell",
     "arch": "AoE / Ranged / Aimed",
     "v": 1
-   },
-   {
-    "n": "Lightning Storm",
-    "id": "2077687046274609429",
-    "ic": "lightningstorm",
-    "c": 300,
-    "res": "StatFocus",
-    "rc": 100,
-    "h": "spell",
-    "rl": 11,
-    "type": "Spell",
-    "arch": "Combo / Ranged",
-    "d": "Create <span class=\"tx-SimpleNumber\">5</span> lightning orbs that strike the enemy for <span class=\"tx-DamageInstance\">120%</span> <span class=\"tx-Lightning\">Lightning</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatLightningDamage.webp\" alt=\"\"></span>  each."
-   },
-   {
-    "n": "Electric Enchantment",
-    "id": "588068954941947977",
-    "ic": "electricenchantment",
-    "c": 250,
-    "res": "StatFocus",
-    "rc": 50,
-    "type": "Spell",
-    "arch": "Buff",
-    "v": 1
-   },
-   {
-    "n": "Shock Nova",
-    "id": "4403339014050416345",
-    "ic": "shocknova",
-    "c": 400,
-    "res": "StatFocus",
-    "rc": 100,
-    "h": "spell",
-    "rl": 17,
-    "type": "Spell",
-    "arch": "AoE",
-    "d": "Create a burst of lightning around you. Charge it to hit a larger radius for up to <span class=\"tx-DamageInstance\">800%</span> <span class=\"tx-Lightning\">Lightning</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatLightningDamage.webp\" alt=\"\"></span>."
-   },
-   {
-    "n": "Electric Resistance",
-    "id": "2216413228396767658",
-    "ic": "electricresistance",
-    "c": 200,
-    "res": "StatFocus",
-    "rc": 50,
-    "rl": 11,
-    "type": "Spell",
-    "arch": "Buff",
-    "d": "Enhance your defenses against lightning-based attacks, reducing lightning damage and preventing shock status."
    }
   ],
   "m": [
@@ -929,6 +806,17 @@
     "d": "Cut 2 times in quick succession for <span class=\"tx-TraitDamage\">65% damage</span> each."
    },
    {
+    "n": "Living Rampart",
+    "id": "4438847146502021167",
+    "ic": "pulseofhealth",
+    "c": 600,
+    "res": "StatFocus",
+    "rc": 75,
+    "type": "Spell",
+    "arch": "Buff",
+    "v": 1
+   },
+   {
     "n": "Pirouette",
     "id": "2024447680321647295",
     "ic": "slashingpirouette",
@@ -979,17 +867,6 @@
     "rl": 21,
     "type": "Spell",
     "arch": "Combo",
-    "v": 1
-   },
-   {
-    "n": "Living Rampart",
-    "id": "4438847146502021167",
-    "ic": "pulseofhealth",
-    "c": 600,
-    "res": "StatFocus",
-    "rc": 75,
-    "type": "Spell",
-    "arch": "Buff",
     "v": 1
    }
   ],
@@ -1090,32 +967,6 @@
     "v": 1
    },
    {
-    "n": "Glacier Charge",
-    "id": "4451664409241896488",
-    "ic": "frostdash",
-    "c": 400,
-    "res": "StatFocus",
-    "rc": 25,
-    "h": "1h",
-    "type": "Spell",
-    "arch": "Gap Closer",
-    "v": 1
-   },
-   {
-    "n": "Frost Strike",
-    "id": "2415255149500599384",
-    "ic": "froststrike",
-    "c": 500,
-    "res": "StatStamina",
-    "rc": 40,
-    "h": "1h",
-    "rl": 17,
-    "type": "Skill",
-    "arch": "Buff",
-    "d": "Imbue your weapon with frost power, delivering a chilling strike that freezes foes in their tracks.",
-    "v": 1
-   },
-   {
     "n": "Rimebreaker",
     "id": "2987075792803510959",
     "ic": "glacialspike",
@@ -1127,31 +978,6 @@
     "type": "Spell",
     "arch": "Exploit",
     "v": 1
-   },
-   {
-    "n": "Cold Snap",
-    "id": "359544804104548616",
-    "ic": "frostblade",
-    "c": 700,
-    "res": "StatStamina",
-    "rc": 15,
-    "h": "1h",
-    "rl": 21,
-    "type": "Skill",
-    "arch": "Exploit",
-    "v": 1
-   },
-   {
-    "n": "Fimbulwinter",
-    "id": "2649374540448007811",
-    "ic": "coldenchantment",
-    "c": 800,
-    "res": "StatFocus",
-    "rc": 40,
-    "h": "1h",
-    "rl": 21,
-    "type": "Spell",
-    "arch": "Buff"
    },
    {
     "n": "Hailstorm",
@@ -1239,19 +1065,6 @@
     "v": 1
    },
    {
-    "n": "Advance",
-    "id": "949125725433442718",
-    "ic": "damagesurge",
-    "c": 200,
-    "res": "StatStamina",
-    "rc": 30,
-    "h": "2h",
-    "rl": 17,
-    "type": "Skill",
-    "arch": "Power Strike",
-    "v": 1
-   },
-   {
     "n": "Sundering Thrust",
     "id": "2990702952662371224",
     "ic": "breakerthrust",
@@ -1262,6 +1075,19 @@
     "rl": 11,
     "type": "Spell",
     "arch": "Debuff",
+    "v": 1
+   },
+   {
+    "n": "Advance",
+    "id": "949125725433442718",
+    "ic": "damagesurge",
+    "c": 200,
+    "res": "StatStamina",
+    "rc": 30,
+    "h": "2h",
+    "rl": 17,
+    "type": "Skill",
+    "arch": "Power Strike",
     "v": 1
    },
    {
@@ -1378,6 +1204,17 @@
     "v": 1
    },
    {
+    "n": "Plague Enchantment",
+    "id": "930723931439290273",
+    "ic": "plagueenchantment",
+    "c": 250,
+    "res": "StatFocus",
+    "rc": 50,
+    "type": "Spell",
+    "arch": "Buff",
+    "v": 1
+   },
+   {
     "n": "Plague Sweep",
     "id": "3221282116880159311",
     "ic": "plaguesweep",
@@ -1414,17 +1251,6 @@
     "rl": 21,
     "type": "Spell",
     "arch": "AoE / Ranged",
-    "v": 1
-   },
-   {
-    "n": "Plague Enchantment",
-    "id": "930723931439290273",
-    "ic": "plagueenchantment",
-    "c": 250,
-    "res": "StatFocus",
-    "rc": 50,
-    "type": "Spell",
-    "arch": "Buff",
     "v": 1
    }
   ],
@@ -1692,19 +1518,6 @@
     "v": 1
    },
    {
-    "n": "Smoke Bomb",
-    "id": "4501399253351590041",
-    "ic": "smokebomb",
-    "c": 300,
-    "res": "StatFocus",
-    "rc": 50,
-    "rl": 17,
-    "type": "Spell",
-    "arch": "Buff / Utility",
-    "d": "Throw down a cloud of smoke for 10 seconds that grants <span class=\"tx-Heavy\">Cloaked</span> to you and allies within 3 units. While you stand in the smoke, no enemy counts as seeing you.",
-    "v": 1
-   },
-   {
     "n": "Throw Knife",
     "id": "1948348564290254801",
     "ic": "throwknife",
@@ -1716,20 +1529,6 @@
     "arch": "Ranged",
     "d": "Throw a knife at your target.",
     "v": 1
-   },
-   {
-    "n": "Umbral Strike",
-    "id": "744077238790708544",
-    "ic": "advancingflurry",
-    "c": 400,
-    "res": "StatFocus",
-    "rc": 50,
-    "h": "1h",
-    "rl": 21,
-    "type": "Spell",
-    "arch": "Teleport",
-    "v": 1,
-    "d": "Vanish and reappear behind your target, then strike for <span class=\"tx-TraitDamage\">250% damage</span>."
    },
    {
     "n": "Bleed Knife",
@@ -1756,6 +1555,33 @@
     "arch": "Ranged",
     "d": "Throw a knife for <span class=\"tx-TraitPlague\">100% Plague damage</span>, or charge to deal <span class=\"tx-TraitPlague\">200% Plague damage</span>. Against targets at full Health, deals <span class=\"tx-TraitDamage\">50% bonus damage</span> and inflicts extra <span class=\"tx-TraitPlague\">Plague</span> buildup.",
     "v": 1
+   },
+   {
+    "n": "Smoke Bomb",
+    "id": "4501399253351590041",
+    "ic": "smokebomb",
+    "c": 300,
+    "res": "StatFocus",
+    "rc": 50,
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Buff / Utility",
+    "d": "Throw down a cloud of smoke for 10 seconds that grants <span class=\"tx-Heavy\">Cloaked</span> to you and allies within 3 units. While you stand in the smoke, no enemy counts as seeing you.",
+    "v": 1
+   },
+   {
+    "n": "Umbral Strike",
+    "id": "744077238790708544",
+    "ic": "advancingflurry",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "1h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Teleport",
+    "v": 1,
+    "d": "Vanish and reappear behind your target, then strike for <span class=\"tx-TraitDamage\">250% damage</span>."
    }
   ],
   "m": [
@@ -1883,17 +1709,6 @@
     "d": "Spin around and kick backward for <span class=\"tx-TraitDamage\">300% base damage</span>."
    },
    {
-    "n": "Closing Stride",
-    "id": "1828985160540986397",
-    "ic": "drivebreak",
-    "c": 700,
-    "res": "StatStamina",
-    "rc": 50,
-    "type": "Skill",
-    "arch": "Gap Closer",
-    "d": "Swiftly dash toward a target to close the distance, dealing minor damage upon arrival."
-   },
-   {
     "n": "Thousand Fists",
     "id": "1161247997283090996",
     "ic": "breakrush",
@@ -1919,19 +1734,6 @@
     "type": "Spell",
     "arch": "AoE",
     "v": 1
-   },
-   {
-    "n": "Storm of Blows",
-    "id": "442837260252710904",
-    "ic": "breakrush",
-    "c": 1000,
-    "res": "StatFocus",
-    "rc": 150,
-    "h": "dual",
-    "rl": 17,
-    "type": "Spell",
-    "arch": "AoE / Combo",
-    "d": "Unleash <span class=\"tx-SimpleNumber\">14</span> rapid punches for <span class=\"tx-DamageInstance\">50%</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatDamage.webp\" alt=\"\"></span>  each, then lunge back in for <span class=\"tx-DamageInstance\">200%</span> and hammer the ground, sending a shockwave forward for <span class=\"tx-DamageInstance\">300%</span>.<br>After you use a <span class=\"tx-SimpleNumber\">100</span> Focus <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitTerm\">Spell</span></span>, its cost drops to <span class=\"tx-SimpleNumber\">100</span> Focus <span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span>."
    }
   ],
   "m": [
@@ -2035,6 +1837,42 @@
     "v": 1
    },
    {
+    "n": "Pocket Thunder",
+    "id": "2454878433917692614",
+    "ic": "lightningpocketbomb",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 25,
+    "rl": 11,
+    "type": "Spell",
+    "arch": "AoE / Ranged / Aimed",
+    "v": 1
+   },
+   {
+    "n": "Pocket Inferno",
+    "id": "3713468209294902074",
+    "ic": "firepocketbomb",
+    "c": 300,
+    "res": "StatFocus",
+    "rc": 50,
+    "rl": 11,
+    "type": "Spell",
+    "arch": "AoE / Ranged / Aimed",
+    "v": 1
+   },
+   {
+    "n": "Pocket Winter",
+    "id": "249068735846807125",
+    "ic": "frostpocketbomb",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 50,
+    "rl": 11,
+    "type": "Spell",
+    "arch": "AoE / Ranged / Aimed",
+    "v": 1
+   },
+   {
     "n": "Moon Dust",
     "id": "4322152334977271072",
     "ic": "moondust",
@@ -2069,30 +1907,6 @@
     "type": "Spell",
     "arch": "AoE / Ranged / Aimed",
     "v": 1
-   },
-   {
-    "n": "Last Call",
-    "id": "109143202340601354",
-    "ic": "slashingflurry",
-    "c": 800,
-    "res": "StatStamina",
-    "rc": 30,
-    "h": "1h",
-    "rl": 17,
-    "type": "Skill",
-    "arch": "Combo / Exploit"
-   },
-   {
-    "n": "Snake Oil",
-    "id": "117474659625103979",
-    "ic": "bladeoil",
-    "c": 900,
-    "res": "StatStamina",
-    "rc": 30,
-    "rl": 11,
-    "type": "Skill",
-    "arch": "Buff",
-    "d": "Drink to gain a random <span class=\"tx-Fire\">Fire</span>, <span class=\"tx-Ice\">Ice</span>, <span class=\"tx-Lightning\">Lightning</span> or <span class=\"tx-Plague\">Plague</span> Infusion for <span class=\"tx-SimpleNumber\">30</span> seconds."
    }
   ],
   "m": [
@@ -2182,6 +1996,17 @@
     "v": 1
    },
    {
+    "n": "Heat Enchantment",
+    "id": "4367213926817392495",
+    "ic": "heatenchantment",
+    "c": 250,
+    "res": "StatFocus",
+    "rc": 50,
+    "type": "Spell",
+    "arch": "Buff",
+    "v": 1
+   },
+   {
     "n": "Flame Sweep",
     "id": "1497911873068787420",
     "ic": "flamesweep",
@@ -2220,41 +2045,6 @@
     "type": "Spell",
     "arch": "AoE / Ranged / Aimed",
     "v": 1
-   },
-   {
-    "n": "Heat Enchantment",
-    "id": "4367213926817392495",
-    "ic": "heatenchantment",
-    "c": 250,
-    "res": "StatFocus",
-    "rc": 50,
-    "type": "Spell",
-    "arch": "Buff",
-    "v": 1
-   },
-   {
-    "n": "Fire Walk",
-    "id": "4049357951288253475",
-    "ic": "firewalk",
-    "c": 400,
-    "res": "StatFocus",
-    "rc": 150,
-    "h": "spell",
-    "rl": 17,
-    "type": "Spell",
-    "arch": "Area Denial"
-   },
-   {
-    "n": "Heat Resistance",
-    "id": "274893645292724916",
-    "ic": "heatresistance",
-    "c": 200,
-    "res": "StatFocus",
-    "rc": 50,
-    "rl": 11,
-    "type": "Spell",
-    "arch": "Buff",
-    "d": "Gain resistance to heat-based attacks, reducing fire damage and improving your survival against fiery blows."
    }
   ],
   "m": [
@@ -2545,6 +2335,18 @@
     "v": 1
    },
    {
+    "n": "Berserker Mode",
+    "id": "2720466462656990317",
+    "ic": "berserkstrike",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 40,
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Buff",
+    "v": 1
+   },
+   {
     "n": "Ram Through",
     "id": "1568289164401703333",
     "ic": "balancesmash",
@@ -2558,18 +2360,6 @@
     "v": 1
    },
    {
-    "n": "Berserker Mode",
-    "id": "2720466462656990317",
-    "ic": "berserkstrike",
-    "c": 200,
-    "res": "StatFocus",
-    "rc": 40,
-    "rl": 11,
-    "type": "Spell",
-    "arch": "Buff",
-    "v": 1
-   },
-   {
     "n": "Wrathful Scream",
     "id": "1415387129209133585",
     "ic": "scream",
@@ -2580,18 +2370,6 @@
     "type": "Spell",
     "arch": "AoE / Buff",
     "v": 1
-   },
-   {
-    "n": "Giant's Hurl",
-    "id": "3985437537916759759",
-    "ic": "throwaxe",
-    "c": 200,
-    "res": "StatFocus",
-    "rc": 70,
-    "h": "2h",
-    "rl": 17,
-    "type": "Spell",
-    "arch": "Ranged / Aimed"
    }
   ],
   "m": [
@@ -3257,6 +3035,18 @@
     "v": 1
    },
    {
+    "n": "Resonance",
+    "id": "681850525448718140",
+    "ic": "heal",
+    "c": 900,
+    "res": "StatFocus",
+    "rc": 50,
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Buff / Aura",
+    "v": 1
+   },
+   {
     "n": "Heal Aura",
     "id": "2252989086070227011",
     "ic": "healaura",
@@ -3267,42 +3057,6 @@
     "type": "Spell",
     "arch": "Buff",
     "d": "Channel to heal you and allies within 5 units for 12.5% of their <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span> every second, up to 75% over a full channel.",
-    "v": 1
-   },
-   {
-    "n": "Seed of Healing",
-    "id": "4125452878547010524",
-    "ic": "heal",
-    "c": 600,
-    "res": "StatStamina",
-    "rc": 40,
-    "rl": 11,
-    "type": "Skill",
-    "arch": "Buff / Aimed",
-    "d": "Create a seed at the target location that lasts <span class=\"tx-SimpleNumber\">60</span> seconds. After <span class=\"tx-SimpleNumber\">5</span> seconds, the first ally to touch it, including you, heals <span class=\"tx-SimpleNumber\">25%</span> of their maximum Health <span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span>  and gains <span class=\"tx-SimpleNumber\">+25%</span> Movement Speed <span class=\"tr-si\"><img src=\"img/stat/StatMovementSpeed.webp\" alt=\"\"></span>  for <span class=\"tx-SimpleNumber\">5</span> seconds.<br>Maximum <span class=\"tx-SimpleNumber\">3</span> at once. A new seed replaces the oldest."
-   },
-   {
-    "n": "Censer Arc",
-    "id": "3857200040131538065",
-    "ic": "spin",
-    "c": 700,
-    "res": "StatStamina",
-    "rc": 20,
-    "h": "1h",
-    "rl": 11,
-    "type": "Skill",
-    "arch": "AoE / Combo / Exploit"
-   },
-   {
-    "n": "Resonance",
-    "id": "681850525448718140",
-    "ic": "heal",
-    "c": 900,
-    "res": "StatFocus",
-    "rc": 50,
-    "rl": 17,
-    "type": "Spell",
-    "arch": "Buff / Aura",
     "v": 1
    }
   ],
@@ -3417,30 +3171,6 @@
     "type": "Spell",
     "arch": "AoE",
     "v": 1
-   },
-   {
-    "n": "Earthsplitter",
-    "id": "502707259098492889",
-    "ic": "tremorslam",
-    "c": 500,
-    "res": "StatFocus",
-    "rc": 100,
-    "h": "2h",
-    "rl": 21,
-    "type": "Spell",
-    "arch": "AoE / Exploit",
-    "d": "Slam the ground and send out a shockwave that hits all enemies in a small radius for <span class=\"tx-DamageInstance\">260%</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatDamage.webp\" alt=\"\"></span>, <span class=\"tx-DamageInstance\">360%</span> against <span class=\"tx-TraitTerm\">Staggered</span> enemies. While swinging, gain <span class=\"tx-TraitTerm\">Strong Power Armor</span>."
-   },
-   {
-    "n": "Whirling Fury",
-    "id": "3633437870397874898",
-    "ic": "whirlwind",
-    "c": 600,
-    "res": "StatFocus",
-    "rc": 75,
-    "h": "2h",
-    "type": "Spell",
-    "arch": "AoE / Combo"
    }
   ],
   "m": [
