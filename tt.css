@@ -302,3 +302,21 @@
 
 .wd-gg-armors{display:block;width:26px;height:26px;background:url(img/gem-armors.png) center/26px 26px no-repeat}
 .wd-gg-weapons{display:block;width:26px;height:26px;background:url(img/gem-weapons.png) center/contain no-repeat}
+
+/* colors sampled from the game's item tooltip */
+.tt .wd-desc,.wd-card .wd-desc{color:#ccd0d3}
+.tt .wd-gkw,.wd-card .wd-gkw{color:#f2e6bd}
+.tt .wd-gg-h,.wd-card .wd-gg-h{color:#cfd5d7}
+.tt .wd-gg-fx,.wd-card .wd-gg-fx{color:#6a8c9e}
+.tt .wd-gg-fx .wd-kw,.wd-card .wd-gg-fx .wd-kw{color:#658ea6}
+.tt .wd-gg-fx .wd-num,.wd-card .wd-gg-fx .wd-num{color:#5b9968}
+.tt .wd-gg-fx .wd-school.lightning,.wd-card .wd-gg-fx .wd-school.lightning{color:#d0c000}
+.tt .wd-gg-fx .wd-school.plague,.wd-card .wd-gg-fx .wd-school.plague{color:#9060f0}
+.tt .wd-gg-fx .wd-school.ice,.wd-card .wd-gg-fx .wd-school.ice{color:#80c0f0}
+.tt .wd-gg-fx .wd-school.fire,.wd-card .wd-gg-fx .wd-school.fire{color:#f09000}
+.tt .wd-gg-fx .wd-school.physical,.wd-card .wd-gg-fx .wd-school.physical{color:#e0e0e0}
+.tt .wd-gg-fx .wd-school.bleed,.wd-card .wd-gg-fx .wd-school.bleed{color:#f07070}
+.tt .wd-info .wd-kv .wd-k,.wd-card .wd-info .wd-kv .wd-k{color:#a4a9ac}
+.tt .wd-info .wd-kv .wd-v,.wd-card .wd-info .wd-kv .wd-v{color:#cfd4d8}
+.tt .wd-info .wd-sell .wd-k{min-width:136px}
+.tt .wd-info .wd-sell .wd-v{flex:0 0 auto}
