@@ -320,3 +320,8 @@
 .tt .wd-info .wd-kv .wd-v,.wd-card .wd-info .wd-kv .wd-v{color:#cfd4d8}
 .tt .wd-info .wd-sell .wd-k{min-width:136px}
 .tt .wd-info .wd-sell .wd-v{flex:0 0 auto}
+
+/* standard card backdrop matched to the game's tooltip */
+.tt.r-standard .lay.bg{background-color:transparent;background-blend-mode:normal;filter:none;background-image:linear-gradient(rgba(6,18,25,.94),rgba(6,18,25,.94)),url(img/card/rl-std-bg.webp)}
+.tt.r-standard .lay.top{background-color:transparent;background-blend-mode:normal;filter:none;opacity:1;background-image:radial-gradient(ellipse 260px 40px at 78px 38px,rgba(23,62,78,.95),rgba(23,62,78,0) 100%),linear-gradient(rgba(6,18,25,.94),rgba(6,18,25,.94)),url(img/card/rl-std-top.webp);background-size:100% 100%,100% 100%,100% auto;background-position:0 0,0 0,top}
+.tt.r-standard .lay.shade{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 9%)}
