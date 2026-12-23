@@ -2806,7 +2806,9 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-stat-col h4{margin:0 0 12px;font:400 18px/1 "Marcellus SC","Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#f0ece0}
 .cb-stat-col h4.cb-stat-h2{margin-top:34px}
 .cb-stat-grp{margin-bottom:16px}
-.cb-stat-row{display:flex;align-items:center;gap:12px;padding:0;height:32px;margin-bottom:9px;box-sizing:border-box;border-style:solid;border-color:transparent;border-width:3px 14px;border-image:url(img/cb-stat-row.webp) 9 70 10 70 fill/3px 14px 3px 14px/0 stretch;background:rgba(4,6,10,.82);font:400 15px/1.2 "Marcellus",var(--display);color:#bdb9ae}
+.cb-stat-row{position:relative;display:flex;align-items:center;gap:12px;padding:0 16px 0 12px;height:32px;margin-bottom:9px;box-sizing:border-box;background:rgba(0,0,0,.541);font:400 15px/1.2 "Marcellus",var(--display);color:#bdb9ae}
+.cb-stat-row:before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:url(img/cb-stat-row.webp) 0 0/100% 100% no-repeat;opacity:.353;pointer-events:none}
+.cb-stat-row>*{position:relative}
 .cb-stat-row span{flex:1}
 .cb-stat-row b{font-weight:400;color:#fff}
 .cb-stat-row.na b{color:#a9a597}
