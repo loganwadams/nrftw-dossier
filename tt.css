@@ -334,25 +334,26 @@
 .tt:has(.wd-gg) .tt-head{grid-template-columns:1fr;padding:38px 18px 32px}.tt:has(.wd-gg) .tt-name{font-size:28px}
 .tt.tt-rune:has(.wd-gg):after{display:none!important}
 /* gem cards: layout and backdrop matched to the in-game gem tooltip */
-.tt:has(.wd-gg) .tt-head{padding:39px 15px 0 14.2px!important;height:106px;box-sizing:border-box;position:relative}
-.tt:has(.wd-gg) .tt-head:after{content:"";position:absolute;left:15px;right:15px;bottom:-1px;height:1.5px;background:rgba(205,218,226,.2)}
-.tt:has(.wd-gg) .tt-name{font-size:27px;line-height:31px;margin:0}
-.tt:has(.wd-gg) .wd-hr{height:1.5px;margin:0 15px;background:rgba(205,218,226,.2);filter:none}
-.tt:has(.wd-gg) .wd-desc{font-size:17.8px;line-height:23px;padding:2px 13.7px 13px}
-.tt:has(.wd-gg) .wd-gemfx{padding:0 14px 0 14px}
-.tt:has(.wd-gg) .wd-gg{grid-template-columns:32px 1fr;column-gap:11.5px;margin:6px 0 11px}
-.tt:has(.wd-gg) .wd-gg-ic{padding:0;margin-top:-1px}
-.tt:has(.wd-gg) .wd-gg-armors,.tt:has(.wd-gg) .wd-gg-weapons{width:32px;height:32px;background-size:contain}
-.tt:has(.wd-gg) .wd-gg-h{font-size:20px;line-height:24px}
-.tt:has(.wd-gg) .wd-gg-fx{font-size:18.3px;line-height:24px;margin:1px 0 0 -3.4px;word-spacing:1.2px}
-.tt:has(.wd-gg) .wd-gg-fx .wd-num{font-size:18.3px}
-.tt:has(.wd-gg) .wd-gg-fx .wd-ic.inl{margin-right:-2.4px}
+.tt{--g:.81}.tt.ip-tt{--g:1}
+.tt:has(.wd-gg) .tt-head{padding:calc(var(--g)*39px) calc(var(--g)*15px) 0 calc(var(--g)*14.2px)!important;height:calc(var(--g)*106px);box-sizing:border-box;position:relative}
+.tt:has(.wd-gg) .tt-head:after{content:"";position:absolute;left:calc(var(--g)*15px);right:calc(var(--g)*15px);bottom:calc(var(--g)*-1px);height:calc(var(--g)*1.5px);background:rgba(205,218,226,.2)}
+.tt:has(.wd-gg) .tt-name{font-size:calc(var(--g)*27px);line-height:calc(var(--g)*31px);margin:0}
+.tt:has(.wd-gg) .wd-hr{height:calc(var(--g)*1.5px);margin:0 calc(var(--g)*15px);background:rgba(205,218,226,.2);filter:none}
+.tt:has(.wd-gg) .wd-desc{font-size:calc(var(--g)*17.8px);line-height:calc(var(--g)*23px);padding:calc(var(--g)*2px) calc(var(--g)*13.7px) calc(var(--g)*13px)}
+.tt:has(.wd-gg) .wd-gemfx{padding:0 calc(var(--g)*14px) 0 calc(var(--g)*14px)}
+.tt:has(.wd-gg) .wd-gg{grid-template-columns:calc(var(--g)*32px) 1fr;column-gap:calc(var(--g)*11.5px);margin:calc(var(--g)*6px) 0 calc(var(--g)*11px)}
+.tt:has(.wd-gg) .wd-gg-ic{padding:0;margin-top:calc(var(--g)*-1px)}
+.tt:has(.wd-gg) .wd-gg-armors,.tt:has(.wd-gg) .wd-gg-weapons{width:calc(var(--g)*32px);height:calc(var(--g)*32px);background-size:contain}
+.tt:has(.wd-gg) .wd-gg-h{font-size:calc(var(--g)*20px);line-height:calc(var(--g)*24px)}
+.tt:has(.wd-gg) .wd-gg-fx{font-size:calc(var(--g)*18.3px);line-height:calc(var(--g)*24px);margin:calc(var(--g)*1px) 0 0 calc(var(--g)*-3.4px);word-spacing:calc(var(--g)*1.2px)}
+.tt:has(.wd-gg) .wd-gg-fx .wd-num{font-size:calc(var(--g)*18.3px)}
+.tt:has(.wd-gg) .wd-gg-fx .wd-ic.inl{margin-right:calc(var(--g)*-2.4px)}
 .tt:has(.wd-gg) .wd-info{padding:0}
 .tt:has(.wd-gg) .wd-card{padding-bottom:0}
-.tt:has(.wd-gg) .wd-kv.wd-sell{padding:5px 15px 18px 14.5px;align-items:center}
-.tt:has(.wd-gg) .wd-sell .wd-k{font-size:17.2px;min-width:131px}
-.tt:has(.wd-gg) .wd-sell .wd-v{font-size:26.3px;line-height:26px}
-.tt:has(.wd-gg) .wd-sell .wd-v .wd-ic{margin-left:.5px;transform:scale(1.43);transform-origin:left center}
+.tt:has(.wd-gg) .wd-kv.wd-sell{padding:calc(var(--g)*5px) calc(var(--g)*15px) calc(var(--g)*18px) calc(var(--g)*14.5px);align-items:center}
+.tt:has(.wd-gg) .wd-sell .wd-k{font-size:calc(var(--g)*17.2px);min-width:calc(var(--g)*131px)}
+.tt:has(.wd-gg) .wd-sell .wd-v{font-size:calc(var(--g)*26.3px);line-height:calc(var(--g)*26px)}
+.tt:has(.wd-gg) .wd-sell .wd-v .wd-ic{margin-left:calc(var(--g)*.5px);transform:scale(calc(1.43*var(--g)));transform-origin:left center}
 .tt.r-standard:has(.wd-gg) .lay.bg{background:url(img/card/gem-plate.webp) 0 0/100% 100% no-repeat}
 .tt.r-standard:has(.wd-gg) .lay.top,.tt.r-standard:has(.wd-gg) .lay.vein,.tt.r-standard:has(.wd-gg) .lay.shade{display:none}
 .wd-gg-fx .wd-ic[data-ic="StatMaxFocus"]{--gx:-0px;--gy:-128px;transform:scale(1.18)}
