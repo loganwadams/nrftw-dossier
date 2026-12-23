@@ -2771,6 +2771,17 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-points{font-family:var(--data);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--w2,#7c7265);margin-bottom:16px}
 .cb-points strong{font-family:var(--display);color:var(--gold);font-weight:400;font-size:15px}
 .cb-points.cb-pts-zero strong{color:var(--rust)}
+.cb-bind-row{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.cb-bind-name{width:84px;font:400 13px/1.2 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#a9a597}
+.cb-bind-slots{display:flex;gap:10px}
+.cb-bind-slot{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cb-bind-slot i{display:block;width:52px;height:52px;border-radius:14px;background:rgba(0,0,0,.4);border:1px solid rgba(143,143,143,.28)}
+.cb-bind-slot span{font:400 11px/1 "Marcellus",var(--display);letter-spacing:.08em;color:#8f8f8f;white-space:nowrap}
+.cb-trait-group{margin-top:16px;text-align:center}
+.cb-trait-label{display:inline-block;font:400 13px/1 "Marcellus SC","Marcellus",var(--display);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.cb-trait-label.t-off{color:#c98a82}.cb-trait-label.t-def{color:#a9b4c7}.cb-trait-label.t-util{color:#b8c79a}.cb-trait-label.t-asc{color:#c8b06a}
+.cb-trait-pair{display:flex;justify-content:center;gap:14px}
+.cb-trait-slot{width:84px;height:84px;background:var(--f) center/contain no-repeat}
 .cb-attr-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(var(--edge-rgb,51,39,29),.6)}
 .cb-attr-row:last-child{border-bottom:none}
 .cb-attr-dot{width:8px;height:8px;border-radius:50%;flex:none;box-shadow:0 0 6px currentColor}
@@ -5773,9 +5784,9 @@ ui();
         <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="gmGold" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.93 0 0 0 0  0 0.87 0 0 0  0 0 0.5 0 0  0 0 0 1 0"/></filter></svg>
         <div class="cb-panel cb-gm">
           <h3>Character</h3>
-          <div class="cb-level-row"><label>Level</label><input type="range" id="cbLevel" min="1" max="30" value="15"><span id="cbLevelVal">15</span></div>
-          <div class="cb-points" id="cbPoints">Attribute Points &nbsp;<strong id="cbPtsLeft">42</strong><span class="cb-pts-sep">&nbsp;/&nbsp;</span><span id="cbPtsTotal">42</span></div>
-          <div class="cb-attr-list" id="cbAttrs"></div>
+          <div class="cb-level-row"><label>Level</label><input type="range" id="cbLevel" min="1" max="60" value="15"><span id="cbLevelVal">15</span></div>
+          <div hidden id="cbAttrStub"><div class="cb-points" id="cbPoints">Attribute Points &nbsp;<strong id="cbPtsLeft">42</strong><span class="cb-pts-sep">&nbsp;/&nbsp;</span><span id="cbPtsTotal">42</span></div>
+          <div class="cb-attr-list" id="cbAttrs"></div></div>
         </div>
       </div>
 
@@ -5789,6 +5800,16 @@ ui();
           <h3>Utility Runes</h3>
           <p class="cb-hold-hint">Tap a slot to add a rune. Press and hold a rune to change or remove it.</p>
           <div class="cb-row"><div class="cb-row-icon is-rune" title="Utility Rune"><img src="img/rune-type-utility.webp" alt="" loading="lazy" decoding="async"></div><div class="cb-cells" id="cbRuneCells"></div></div>
+        </div>
+
+        <div class="cb-panel cb-gp cb-loadout" id="cbLoadout">
+          <h3>Weapon Bindings</h3>
+          <div class="cb-bind-row"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i><span>RB + X</span></div><div class="cb-bind-slot"><i></i><span>RB + Y</span></div><div class="cb-bind-slot"><i></i><span>RB + B</span></div><div class="cb-bind-slot"><i></i><span>RB + A</span></div></div></div>
+          <div class="cb-bind-row"><span class="cb-bind-name">Off hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i><span>LB + X</span></div><div class="cb-bind-slot"><i></i><span>LB + Y</span></div></div></div>
+          <h3>Traits</h3>
+          <div class="cb-trait-group"><span class="cb-trait-label t-off">Offensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" style="--f:url(img/cb-trait-offensive.webp)"></div><div class="cb-trait-slot" style="--f:url(img/cb-trait-offensive.webp)"></div></div></div>
+          <div class="cb-trait-group"><span class="cb-trait-label t-def">Defensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" style="--f:url(img/cb-trait-defensive.webp)"></div><div class="cb-trait-slot" style="--f:url(img/cb-trait-defensive.webp)"></div></div></div>
+          <div class="cb-trait-group"><span class="cb-trait-label t-util">Utility</span> <span class="cb-trait-label t-asc">/ Ascension</span><div class="cb-trait-pair"><div class="cb-trait-slot" style="--f:url(img/cb-trait-utility.webp)"></div><div class="cb-trait-slot" style="--f:url(img/cb-trait-ascension.webp)"></div></div></div>
         </div>
       </div>
       <div class="cb-panel cb-stats-col">
@@ -5869,7 +5890,8 @@ ui();
       <div class="cb-picker-body" id="cbPickerBody"></div>
     </div>
   </section>
-  <script>
+  <script src="data/cb-engine.js"></script>
+<script>
   (function(){
     // All 24 classes — same roster and art as the Classes section.
     var CLASSES=[
@@ -7354,9 +7376,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     }
     function computeCharStats(){
       var a=attrVals, out={armor:0,armorParts:[],weight:0,loadPct:0,res:{},resNote:false};
-      out.health=Math.round(csCurve(CS_HEALTH,a.health));
-      out.stamina=Math.round(csCurve(CS_STAMINA,a.stamina));
-      out.focus=Math.round(csCurve(CS_FOCUS,a.focus));
+      var hsLv=+document.getElementById('cbLevel').value, hs=window.CBEngine?CBEngine.heroStats(hsLv):null;
+      out.health=hs?Math.round(hs.health):Math.round(csCurve(CS_HEALTH,a.health));
+      out.stamina=hs?Math.round(hs.stamina):Math.round(csCurve(CS_STAMINA,a.stamina));
+      out.focus=hs?Math.round(hs.focus):Math.round(csCurve(CS_FOCUS,a.focus));
       var lvlDefault=+document.getElementById('cbLevel').value;
       Object.keys(equipped).forEach(function(id){
         var item=cards&&cards[equipped[id]]; var meta=slotEls[id]; if(!item||!meta) return;
@@ -8386,7 +8409,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       try{
         Object.keys(equipped).forEach(function(id){ setSlotEmpty(id); });
         var lvEl=document.getElementById('cbLevel');
-        lvEl.value=Math.max(1,Math.min(30,+o.lv||15));
+        lvEl.value=Math.max(1,Math.min(60,+o.lv||15));
         document.getElementById('cbLevelVal').textContent=lvEl.value;
         ATTRS.forEach(function(x){
           var v=Math.max(10,Math.min(99,+(o.a&&o.a[x.id])||10));
