@@ -2778,6 +2778,12 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-loadout-h{margin-top:18px;text-align:center;font:400 14px/1 "Marcellus SC","Marcellus",var(--display);letter-spacing:.14em;text-transform:uppercase;color:#d8d2c0}
 .cb-bind-slot i{display:block;width:62px;height:67px;background:url(img/cb-rune-slot.webp) center/contain no-repeat}
 .cb-bind-slot[data-id]{cursor:pointer}
+.cb-bind-slot{position:relative}
+.cb-bind-slot i{z-index:0}
+.cb-bind-slot .cb-slot-edit{top:34px}
+.cb-bind-slot:hover .cb-slot-edit,.cb-bind-slot:focus-within .cb-slot-edit{opacity:1;background:rgba(10,8,6,.95)}
+.cb-bind-slot:hover .cb-slot-clear,.cb-bind-slot .cb-slot-clear:focus-visible{opacity:1}
+.cb-bind-slot .cb-slot-clear{top:-4px;right:-4px}
 .cb-bind-slot i{position:relative}
 .cb-bind-slot i .m-ic{display:block;width:48px;height:48px;background-image:url(img/items-sheet.webp);background-color:transparent;position:absolute;left:50%;top:50%;margin:-24px 0 0 -24px;transform:scale(1.3)}
 .cb-bind-slot.filled i,.cb-bind-slot.filled:hover i{background-image:none}
@@ -6904,7 +6910,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         for(var i=0;i<n;i++){
           var nm=m&&m.runes&&m.runes[i], g=nm&&idx[String(nm).toLowerCase()];
           var ic=(g&&g.p)?'<span class="m-ic" style="background-position:-'+(g.p[0]*48)+'px -'+(g.p[1]*48)+'px"></span>':'';
-          h+='<div class="cb-bind-slot'+(ic?' filled':'')+'"'+(id?' data-id="'+id+'"':'')+(g?' title="'+dmgEsc(g.n)+'"':'')+'><i>'+ic+'</i></div>';
+          h+='<div class="cb-bind-slot'+(ic?' filled':'')+'"'+(id?' data-id="'+id+'"':'')+(g?' title="'+dmgEsc(g.n)+'"':'')+'><i>'+ic+'</i>'+(ic?'<span class="cb-slot-edit">Edit</span><button type="button" class="cb-slot-clear" aria-label="Remove" data-ri="'+i+'">&times;</button>':'')+'</div>';
         }
         row.querySelector('.cb-bind-slots').innerHTML=h;
       });
@@ -6913,6 +6919,12 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var box=document.getElementById('cbLoadout'); if(!box) return;
       box.addEventListener('click',function(e){
         var sl=e.target.closest('.cb-bind-slot[data-id]'); if(!sl||document.body.classList.contains('cb-shared')) return;
+        var x=e.target.closest('.cb-slot-clear');
+        if(x){
+          e.stopPropagation();
+          var m=itemMeta[sl.dataset.id]; if(m&&m.runes){ m.runes[+x.dataset.ri]=''; renderManifest(); }
+          return;
+        }
         if(window.openCfg) window.openCfg(sl.dataset.id);
       });
     })();
