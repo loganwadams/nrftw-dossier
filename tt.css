@@ -286,3 +286,15 @@
 .tt-rn .rn-type{gap:0}
 .tt-rn .rn-wi{display:inline-block;flex:none;height:1.35em;width:1.32em;margin-right:.56em;background:url(img/rune-type-weapon.webp) center/contain no-repeat}
 .tt-rn .rn-wi.rn-ui{height:1.48em;width:1.27em;margin-right:.64em;background-image:url(img/rune-type-utility.webp)}
+
+/* gem effects grouped like the game: icon, group header, then one coloured effect line */
+.wd-gg{display:grid;grid-template-columns:26px 1fr;column-gap:10px;align-items:start;margin:6px 0 2px}
+.wd-gg-ic{padding-top:1px}
+.wd-gg-h{color:#c2c9cd;font-variant:small-caps;font-size:16px;line-height:1.2}
+.wd-gg-fx{display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px;margin-top:2px;color:#6588a0;font-size:15px}
+.tt .wd-gg-fx .wd-kw,.wd-gg-fx .wd-kw{color:#6a95b0;font-weight:700}
+.tt .wd-gg-fx .wd-num,.wd-card .wd-gg-fx .wd-num,.wd-gg-fx .wd-num{color:#70a07c;font-weight:400}
+.wd-gkw{color:#ddd9c4}
+.wd-desc{color:#bdc3c7}
+.wd-info .wd-kv .wd-k{color:#99a1a7;font-size:15px}
+.wd-info .wd-kv .wd-v{color:#c7ced3;font-size:17px}

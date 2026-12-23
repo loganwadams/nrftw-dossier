@@ -128,6 +128,7 @@
       else if('r' in p){ out.push('<span class="wd-rng">(<b class="wd-num">'+esc(p.r[0])+'</b>–<b class="wd-num">'+esc(p.r[1])+'</b>)</span>'); }
       else if('ic' in p){ lastIc=String(p.ic).replace(/^fi-/,''); out.push(icon(p.ic,inl)); }
       else if('sc' in p){ out.push('<span class="wd-school '+esc(p.sc)+'">'+esc(p.t)+'</span>'); }
+      else if('kw' in p){ out.push('<span class="wd-gkw">'+esc(p.kw)+'</span>'); }
       else if('b' in p){ out.push('<strong class="wd-kw">'+esc(p.b)+'</strong>'); }
       else if('link' in p){ out.push(linkHtml(p.link)); }
       else if('gic' in p){ out.push('<span class="wd-gem-ic" style="background-position:'+(-p.gic[0]*28)+'px '+(-p.gic[1]*28)+'px"></span>'); }
@@ -159,11 +160,13 @@
       case 'kv': return kvHtml(b,adj);
       case 'craft': return '<div class="wd-craft"><div class="wd-craft-h"><span>Crafting Requirements</span>'+(b.crafts?'<span>Crafts '+esc(b.crafts)+'</span>':'')+'</div>'+b.ing.map(function(g){ return '<div class="wd-craft-r"><span class="wd-li-ic'+(g.p?'':' none')+'"'+(g.p?' style="background-position:'+(-g.p[0]*18)+'px '+(-g.p[1]*18)+'px"':'')+'></span><span class="wd-craft-n">'+esc(g.name)+'</span><span class="wd-craft-c">'+esc(g.n)+'</span></div>'; }).join('')+'</div>';
       case 'research': return '<div class="wd-research"><span class="wd-research-k">Research</span>'+'<span class="wd-li-ic wd-rp" style="width:24px;height:24px;flex-basis:24px;background-size:768px auto;background-position:-264px -336px"></span><b class="wd-num">'+esc(b.n)+'</b></div>';
-      case 'desc': return '<div class="wd-desc">'+parts(b.parts,adj,true)+'</div>';
+      case 'desc': return '<div class="wd-desc">'+parts(b.parts.map(function(q){ return ('t' in q&&Object.keys(q).length===1&&(q.t==='weapons'||q.t==='armor'))?{kw:q.t}:q; }),adj,true)+'</div>';
       case 'runes': return '<div class="wd-slots wd-runes">'+b.slots.map(function(s){ return s?('<div class="wd-slot">'+(s.key?linkHtml(s):'<span class="wd-li-ic none"></span><span class="wd-li-name">'+esc(s.name)+'</span>')+'</div>'):'<div class="wd-slot empty"><span class="wd-dot"></span>Empty</div>'; }).join('')+'</div>';
       case 'gems': return '<div class="wd-slots wd-gems">'+b.items.map(function(it){ return 'empty' in it?('<div class="wd-slot empty"><span class="wd-dot"></span>Empty'+(it.empty>1?' × '+it.empty:'')+'</div>'):('<div class="wd-slot">'+parts(it.parts,adj)+'</div>'); }).join('')+'</div>';
       case 'ench': return '<div class="wd-ench">'+(b.title?'<div class="wd-h">'+esc(b.title)+'</div>':'')+b.items.map(function(e){ return '<div class="wd-en kind-'+esc(e.kind||'standard')+'"'+(e.group!=null?' data-group="'+e.group+'"':'')+'>'+parts(e.parts,adj,true)+'</div>'; }).join('')+'</div>';
-      case 'gemfx': return '<div class="wd-gemfx">'+b.items.map(function(g){ return '<div class="wd-gf"><span class="wd-gf-slot">'+(g.ic?icon(g.ic):'')+esc(g.slot==='Body'?'Torso':g.slot)+'</span><span class="wd-gf-fx'+(g.parts.length?'':' none')+'">'+(g.parts.length?parts(g.parts,adj,true):'–')+'</span></div>'; }).join('')+'</div>';
+      case 'gemfx': var gg=[], idx={}, AR={Body:1,Helmets:1,Pants:1,Gloves:1};
+        b.items.forEach(function(g){ if(!g.parts.length) return; var cat=AR[g.slot]?'Armors':g.slot, k=cat+'|'+pText(g.parts); if(!(k in idx)){ idx[k]=gg.length; gg.push({parts:g.parts,cat:cat,ic:g.ic}); } });
+        return '<div class="wd-gemfx">'+gg.map(function(g){ return '<div class="wd-gg"><span class="wd-gg-ic">'+(g.ic?icon(g.ic):'')+'</span><div class="wd-gg-b"><div class="wd-gg-h">'+esc(g.cat)+'</div><div class="wd-gg-fx">'+parts(g.parts,adj,true)+'</div></div></div>'; }).join('')+'</div>';
       case 'set': return '<div class="wd-set">'+b.items.map(function(g){ return '<div class="wd-set-pc">'+(g.ic?icon(g.ic):'')+(g.parts.length?parts(g.parts,adj):'<span class="wd-muted">–</span>')+'</div>'; }).join('')+'</div>';
       case 'info': var rows=b.rows.filter(function(r){ return !/^Source/i.test(r.label); }); return rows.length?'<div class="wd-info">'+rows.map(function(r){ return '<div class="wd-kv"><span class="wd-k">'+esc(r.label)+'</span><span class="wd-v">'+parts(r.parts,adj)+'</span></div>'; }).join('')+'</div>':'';
       case 'attack': return '<div class="wd-kv wd-attack"><span class="wd-k">'+esc(b.label)+'</span><span class="wd-v">'+b.attacks.map(function(a){ return '<div class="wd-atk"><div class="wd-atk-main"><div class="wd-atk-school">'+parts(a.school,adj)+'</div><div class="wd-atk-mods">'+parts(a.mods,adj)+'</div>'+(a.extra||[]).map(function(e){ return '<div class="wd-atk-x">'+parts(e,adj)+'</div>'; }).join('')+'</div>'+(a.mult?'<span class="wd-atk-mult">'+esc(a.mult)+'</span>':'')+'</div>'; }).join('')+'</span></div>';
