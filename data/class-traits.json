@@ -1,0 +1,87 @@
+{
+ "dragoon": {
+  "name": "Dragoon",
+  "traits": [
+   {
+    "name": "Spear's Reach",
+    "type": "Offensive",
+    "id": "dragoonTraitSpearsReach"
+   },
+   {
+    "name": "Windstep",
+    "type": "Defensive",
+    "id": "dragoonTraitWindstep"
+   },
+   {
+    "name": "Thunder Veil",
+    "type": "Utility",
+    "id": "dragoonTraitThunderVeil"
+   },
+   {
+    "name": "Wind Shear",
+    "type": "Defensive",
+    "id": "dragoonTraitWindShear"
+   },
+   {
+    "name": "Stormborne",
+    "type": "Offensive",
+    "id": "dragoonTraitStormborne"
+   },
+   {
+    "name": "Failsafe Landing",
+    "type": "Defensive",
+    "id": "dragoonTraitFailsafeLanding"
+   },
+   {
+    "name": "Tailwind",
+    "type": "Utility",
+    "id": "dragoonTraitTailwind"
+   },
+   {
+    "name": "Aiming Discipline",
+    "type": "Offensive",
+    "id": "dragoonTraitAimingDiscipline"
+   },
+   {
+    "name": "Feint and Counter",
+    "type": "Defensive",
+    "id": "dragoonTraitFeintAndCounter"
+   },
+   {
+    "name": "Studied Kill",
+    "type": "Utility",
+    "id": "dragoonTraitStudiedKill"
+   },
+   {
+    "name": "Death From Above",
+    "type": "Offensive",
+    "id": "dragoonTraitDeathFromAbove"
+   },
+   {
+    "name": "Slipstream Reversal",
+    "type": "Utility",
+    "id": "dragoonTraitSlipstreamReversal"
+   },
+   {
+    "name": "Distance Discipline",
+    "type": "Ascension",
+    "id": "dragoonTraitDistanceDiscipline"
+   },
+   {
+    "name": "Measured Thrust",
+    "type": "Ascension",
+    "id": "dragoonTraitMeasuredThrust"
+   },
+   {
+    "name": "Skybreaker",
+    "type": "Ascension",
+    "id": "dragoonTraitSkybreaker"
+   },
+   {
+    "name": "Slipstream Recovery",
+    "type": "Ascension",
+    "id": "dragoonTraitSlipstreamRecovery"
+   }
+  ]
+ }
+}
