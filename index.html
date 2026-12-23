@@ -2784,6 +2784,10 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-trait-label.t-off{color:#c98a82}.cb-trait-label.t-def{color:#a9b4c7}.cb-trait-label.t-util{color:#b8c79a}.cb-trait-label.t-asc{color:#c8b06a}
 .cb-trait-pair{display:flex;justify-content:center;gap:14px}
 .cb-trait-slot{width:84px;height:84px;background:var(--f) center/contain no-repeat}
+.cb-trait-util{display:flex;align-items:center;justify-content:center}
+.cb-trait-util .cb-cells{display:flex}
+#cerim-builder .cb-trait-util .cb-slot{width:48px;height:48px;border:0;background:transparent}
+.cb-trait-util .cb-slot-plus{opacity:.35}
 .cb-attr-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(var(--edge-rgb,51,39,29),.6)}
 .cb-attr-row:last-child{border-bottom:none}
 .cb-attr-dot{width:8px;height:8px;border-radius:50%;flex:none;box-shadow:0 0 6px currentColor}
@@ -5796,7 +5800,7 @@ ui();
           <div class="cb-loadout-h">Traits</div>
           <div class="cb-trait-group"><span class="cb-trait-label t-off">Offensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" style="--f:url(img/cb-trait-offensive.webp)"></div><div class="cb-trait-slot" style="--f:url(img/cb-trait-offensive.webp)"></div></div></div>
           <div class="cb-trait-group"><span class="cb-trait-label t-def">Defensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" style="--f:url(img/cb-trait-defensive.webp)"></div><div class="cb-trait-slot" style="--f:url(img/cb-trait-defensive.webp)"></div></div></div>
-          <div class="cb-trait-group"><span class="cb-trait-label t-util">Utility</span> <span class="cb-trait-label t-asc">/ Ascension</span><div class="cb-trait-pair"><div class="cb-trait-slot" style="--f:url(img/cb-trait-utility.webp)"></div><div class="cb-trait-slot" style="--f:url(img/cb-trait-ascension.webp)"></div></div></div>
+          <div class="cb-trait-group"><span class="cb-trait-label t-util">Utility</span> <span class="cb-trait-label t-asc">/ Ascension</span><div class="cb-trait-pair"><div class="cb-trait-slot cb-trait-util" style="--f:url(img/cb-trait-utility.webp)"><div class="cb-cells" id="cbRuneCells"></div></div><div class="cb-trait-slot" style="--f:url(img/cb-trait-ascension.webp)"></div></div></div>
         </div>
         </div>
       </div>
@@ -5810,7 +5814,6 @@ ui();
         <div class="cb-panel cb-gp">
           <h3>Utility Runes</h3>
           <p class="cb-hold-hint">Tap a slot to add a rune. Press and hold a rune to change or remove it.</p>
-          <div class="cb-row"><div class="cb-row-icon is-rune" title="Utility Rune"><img src="img/rune-type-utility.webp" alt="" loading="lazy" decoding="async"></div><div class="cb-cells" id="cbRuneCells"></div></div>
         </div>
 
       </div>
@@ -6198,7 +6201,7 @@ ui();
 
     function buildRunes(){
       var wrap=document.getElementById('cbRuneCells');
-      for(var i=0;i<4;i++){
+      for(var i=0;i<1;i++){
         var id='u'+i;
         var slot=document.createElement('div');
         slot.className='cb-slot cb-slot-sm';
