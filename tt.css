@@ -358,3 +358,4 @@
 .tt.r-standard:has(.wd-gemfx) .lay.top,.tt.r-standard:has(.wd-gemfx) .lay.vein,.tt.r-standard:has(.wd-gemfx) .lay.shade{display:none}
 .wd-gg-fx .wd-ic[data-ic="StatMaxFocus"]{--gx:-0px;--gy:-128px;transform:scale(1.18)}
 .tt .wd-gemfx:empty{display:none}
+#catalog .m-card[data-k^="/item/gem/"]:not(.rd-full):not(#_),#arResults .m-card[data-k^="/item/gem/"]:not(.rd-full):not(#_){background-image:url(img/card/gem-plate.webp)!important;background-size:cover!important;background-position:center!important;background-color:#050f14!important}
