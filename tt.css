@@ -329,3 +329,7 @@
 /* gems show no level in the game tooltip */
 .tt:has(.wd-gg) .tt-lv{display:none}
 .m-card[data-k^="/item/gem/"] .m-card-lv{display:none!important}
+/* gem tooltip in the game: title only, no art, no type line */
+.tt:has(.wd-gg) .tt-ic,.tt:has(.wd-gg) .tt-type{display:none}
+.tt:has(.wd-gg) .tt-head{grid-template-columns:1fr;padding:38px 18px 32px}.tt:has(.wd-gg) .tt-name{font-size:28px}
+.tt.tt-rune:has(.wd-gg):after{display:none!important}
