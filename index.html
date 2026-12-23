@@ -4794,6 +4794,14 @@ body.cb-shared #cbShTop #cbProfileBars.cb-gmstats{display:block!important;grid-t
 body.cb-shared #cbShTop #cbProfileBars.cb-gmstats .gm-cols{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
 body.cb-shared #cbShTop .cb-stats-col #cbProfileNote{display:none}
 @media (min-width:1101px){
+body #cerim-builder .cb-wrap{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:40px!important}
+body #cerim-builder .cb-wrap>.cb-col-char{grid-column:1/3!important;grid-row:1!important}
+body #cerim-builder .cb-wrap>.cb-col-equip{grid-column:3!important;grid-row:1!important}
+body #cerim-builder .cb-wrap>.cb-stats-col{grid-column:1/-1!important;grid-row:2!important}
+#cerim-builder #cbLoadout{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:48px;width:auto;max-width:none;align-items:start}
+#cerim-builder #cbLoadout .cb-loadout-h{margin-top:10px}
+}
+@media (min-width:1101px){
 #cerim-builder .cb-wrap{grid-template-columns:minmax(300px,.8fr) 1.1fr 1.1fr;align-items:start}
 #cerim-builder .cb-wrap>.cb-col-char{grid-column:1;grid-row:1/3}
 #cerim-builder .cb-wrap>.cb-stats-col{grid-column:2/4;grid-row:1}
@@ -5847,13 +5855,13 @@ ui();
           <div class="cb-attr-list" id="cbAttrs"></div></div>
         <div class="cb-loadout" id="cbLoadout">
           
-          <div class="cb-bind-row" data-cat="weapon"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
+          <div class="cb-lo-runes"><div class="cb-bind-row" data-cat="weapon"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
           <div class="cb-bind-row" data-cat="offhand"><span class="cb-bind-name">Off hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
-          <div class="cb-loadout-h">Traits</div>
+          </div><div class="cb-lo-traits"><div class="cb-loadout-h">Traits</div>
           <div class="cb-trait-hint" id="cbTraitHint">Equip a weapon to see its traits.</div>
           <div class="cb-trait-group"><span class="cb-trait-label t-off">Offensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Offensive" data-i="0" style="--f:url(img/cb-trait-offensive.webp)"></div><div class="cb-trait-slot" data-type="Offensive" data-i="1" style="--f:url(img/cb-trait-offensive.webp)"></div></div></div>
           <div class="cb-trait-group"><span class="cb-trait-label t-def">Defensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Defensive" data-i="0" style="--f:url(img/cb-trait-defensive.webp)"></div><div class="cb-trait-slot" data-type="Defensive" data-i="1" style="--f:url(img/cb-trait-defensive.webp)"></div></div></div>
-          <div class="cb-trait-group"><span class="cb-trait-label t-util">Utility</span> <span class="cb-trait-label t-asc">/ Ascension</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Utility" data-i="0" style="--f:url(img/cb-trait-utility.webp)"></div><div class="cb-trait-slot" data-type="Ascension" data-i="0" style="--f:url(img/cb-trait-ascension.webp)"></div></div></div>
+          <div class="cb-trait-group"><span class="cb-trait-label t-util">Utility</span> <span class="cb-trait-label t-asc">/ Ascension</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Utility" data-i="0" style="--f:url(img/cb-trait-utility.webp)"></div><div class="cb-trait-slot" data-type="Ascension" data-i="0" style="--f:url(img/cb-trait-ascension.webp)"></div></div></div></div>
         </div>
         </div>
       </div>
