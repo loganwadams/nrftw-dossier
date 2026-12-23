@@ -322,9 +322,10 @@
 .tt .wd-info .wd-sell .wd-v{flex:0 0 auto}
 
 /* standard card backdrop built like the game's tooltip: whole panel art stretched to the card, torn dark overlay at 44% */
-.tt.r-standard .lay.bg{background:#050f14 url(img/card/rl-std-bg-g.webp) 0 0/100% 100% no-repeat;filter:none}
+.tt.r-standard .lay.bg{background:#050f14 url(img/card/rl-std-bg-g.webp) 50% 50%/calc(100% + 17px) calc(100% + 22px) no-repeat;filter:none}
 .tt.r-standard .lay.top{display:none}
 .tt.r-standard .lay.vein{display:block;background:linear-gradient(180deg,rgba(60,140,170,.5) 0,rgba(60,140,170,.5) 1px,rgba(0,0,0,0) 1px),linear-gradient(180deg,rgba(0,0,0,.92),rgba(0,0,0,0) 16%);opacity:1;filter:none;mask:none;-webkit-mask:none}
-.tt.r-standard .lay.shade{background:none;border-image:url(img/card/rl-dark.png) 30 78 32 78 fill/15px 4px 16px 4px;opacity:.44;inset:0}
+.tt.r-standard .lay.shade{background:none;border-image:url(img/card/rl-dark.png) 30 78 32 78 fill/15px 39px 16px 39px;opacity:.44;inset:-8px -39px 0 -39px}
 /* gems show no level in the game tooltip */
 .tt:has(.wd-gg) .tt-lv{display:none}
+.m-card[data-k^="/item/gem/"] .m-card-lv{display:none!important}
