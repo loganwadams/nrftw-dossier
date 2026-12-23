@@ -2776,15 +2776,17 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-points.cb-pts-zero strong{color:var(--rust)}
 #cbLoadout{width:max-content;max-width:100%}
 .cb-core-row{align-items:flex-start}
-.cb-core-row .cb-bind-name{padding-top:20px}
-.cb-core-slots{flex-wrap:wrap;width:278px;gap:10px}
-.cb-core-slot{position:relative;width:62px;height:62px;display:grid;place-items:center;cursor:pointer;background:none;border:0;padding:0;color:#8f8a7d}
-.cb-core-slot .cb-core-plus{width:56px;height:56px;border-radius:50%;font-size:0;color:transparent;background:url(img/cb-core-slot.webp) center/100% 100% no-repeat,radial-gradient(closest-side,#06070a 88%,transparent 90%);opacity:.8;transition:opacity .15s,filter .15s}
+.cb-core-row .cb-bind-name{padding-top:34px}
+.cb-core-slots{flex-direction:column;gap:6px;--cs:56px}
+.cb-core-bar{display:flex;gap:8px;padding:16px 30px;background:url(img/cb-core-bar.webp) center/100% 100% no-repeat}
+@media (max-width:620px){.cb-core-slots{--cs:38px}.cb-core-bar{gap:4px;padding:10px 14px}#cerim-builder .cb-core-slot .cc-ic,.cb-core-slot .cb-core-plus{width:34px;height:34px}.cb-core-cap{margin-left:0}}
+.cb-core-slot{position:relative;width:var(--cs);height:var(--cs);flex:none;display:grid;place-items:center;cursor:pointer;background:none;border:0;padding:0;color:#8f8a7d}
+.cb-core-slot .cb-core-plus{width:52px;height:52px;border-radius:50%;font-size:0;color:transparent;background:url(img/cb-core-slot.webp) center/100% 100% no-repeat,radial-gradient(closest-side,#06070a 88%,transparent 90%);opacity:.8;transition:opacity .15s,filter .15s}
 .cb-core-slot:hover .cb-core-plus,.cb-core-slot:focus-visible .cb-core-plus{opacity:1;filter:brightness(1.5)}
 #cerim-builder .cb-core-slot .cc-ic{width:52px;height:52px}
 .cb-core-slot .cb-core-c{position:absolute;right:2px;bottom:0;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#14110d;border:1px solid #d8cfae;color:#fff;font:400 11px/1 "Marcellus",var(--display)}
 .cb-core-slot:hover .cc-rg,.cb-core-slot:focus-visible .cc-rg{opacity:1}
-.cb-core-cap{margin:2px 0 0 98px;font:400 13px/1.3 "Marcellus",var(--display);letter-spacing:.06em;color:#a9a597}
+.cb-core-cap{margin:2px 0 0 128px;font:400 13px/1.3 "Marcellus",var(--display);letter-spacing:.06em;color:#a9a597}
 .cb-core-cap b{color:#f1ede2;font-weight:400}
 .cb-core-cap.over,.cb-core-cap.over b{color:#f15e4b}
 .cb-core-card{max-width:560px}
@@ -8260,9 +8262,11 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var h='';
       for(var i=0;i<L.slots;i++){
         var c=coreSel[i]?coreById(coreSel[i]):null;
+        if(i%7===0) h+=(i?'</div>':'')+'<div class="cb-core-bar">';
         h+= c ? '<button type="button" class="cb-core-slot" data-i="'+i+'" aria-label="'+c.name+', change">'+coreIcon(c)+'<span class="cb-core-c">'+c.cost+'</span></button>'
               : '<button type="button" class="cb-core-slot" data-i="'+i+'" aria-label="Add a Cerim Core"><span class="cb-core-plus">+</span></button>';
       }
+      if(L.slots) h+='</div>';
       box.innerHTML=h;
       var used=0; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) used+=c.cost; });
       var cp=document.getElementById('cbCoreCap'), over=used-L.cap;
