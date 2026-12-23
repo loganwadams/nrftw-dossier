@@ -3927,6 +3927,11 @@ body.cat-view #catalog .m-cat-collapse{display:none!important}
 .ar-grid.ch-grid{grid-template-columns:repeat(2,min(440px,46vw,calc((100vh - 248px)*2/3)));grid-template-columns:repeat(2,min(440px,46vw,calc((100svh - 248px)*2/3)));gap:28px;justify-content:center}
 .ar-grid.ch-grid .ar-card{min-height:0;aspect-ratio:2/3}
 @media (max-height:520px) and (orientation:landscape){.ar-grid.ch-grid{grid-template-columns:repeat(2,min(46vw,calc((100svh - 232px)*3/2)));gap:16px}#cerim-hub{padding-top:12px;padding-bottom:12px}#cerim-hub .ch-grid{margin-top:0}.ch-grid .ar-card{aspect-ratio:3/2!important}.ch-grid .ar-card h3{font-size:14px}}
+.ch-grid .ar-card>.ch-uc{position:absolute;left:0;right:0;bottom:22px;display:flex;align-items:center;gap:10px;padding:0 14px;color:#c8a04a;text-shadow:0 0 6px #000,0 0 12px #000,0 0 18px #000;pointer-events:none}
+.ch-uc b{font:400 11px/1.5 var(--display,'Marcellus',serif);letter-spacing:.16em;text-transform:uppercase;text-align:center;white-space:nowrap;font-weight:400}
+.ch-uc i{flex:1;height:8px;background:#c8a04a;-webkit-mask:url(img/tr-tab-line.webp) center/100% 100% no-repeat;mask:url(img/tr-tab-line.webp) center/100% 100% no-repeat;filter:drop-shadow(0 0 4px #000) drop-shadow(0 0 8px #000)}
+@media (max-width:760px){.ch-uc{gap:6px;padding:0 8px;bottom:14px}.ch-uc b{font-size:8px;letter-spacing:.1em}}
+@media (max-height:520px) and (orientation:landscape){.ch-uc{bottom:10px}.ch-uc b{font-size:9px}}
 #cerim-hub.pg-on{padding:0 0 22px;display:flex;flex-direction:column;justify-content:center;flex:1 1 auto}
 @media (max-width:760px){.ar-grid.ch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ch-grid .ar-card h3{font-size:14px;letter-spacing:.12em;padding:0 8px!important}}
 .ch-grid .ar-card[href="#cerim-builder"]{background:#050506 url(img/cerim-builder-card.webp) center/cover no-repeat}
@@ -5483,8 +5488,8 @@ ui();
 <!-- COMMUNITY BUILDS -->
   <section id="cerim-hub">
     <div class="ar-grid ch-grid">
-      <a class="ar-card" href="#cerim-builder" aria-label="Cerim Builder"><h3>Build Your Own</h3><span class="ar-go">Open</span></a>
-      <a class="ar-card" href="#community-builds"><h3>Community Builds</h3><span class="ar-go">Open</span></a>
+      <a class="ar-card" href="#cerim-builder" aria-label="Cerim Builder"><h3>Build Your Own</h3><span class="ch-uc"><i></i><b>Under Construction<br>Coming Soon</b><i></i></span><span class="ar-go">Open</span></a>
+      <a class="ar-card" href="#community-builds"><h3>Community Builds</h3><span class="ch-uc"><i></i><b>Under Construction<br>Coming Soon</b><i></i></span><span class="ar-go">Open</span></a>
     </div>
   </section>
   <section id="community-builds">
