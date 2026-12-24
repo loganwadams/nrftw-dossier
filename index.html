@@ -2838,6 +2838,10 @@ body.cb-shared .cb-core-slot{pointer-events:none}
 .cb-trait-slot{position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .cb-core-slot .cb-core-plus{position:relative}
 .cb-trait-slot:not(.on):after,.cb-bind-slot:not(.filled) i:after,.cb-core-slot .cb-core-plus:after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;pointer-events:none;background:linear-gradient(#8a8a8a,#8a8a8a) center/100% 2px no-repeat,linear-gradient(#8a8a8a,#8a8a8a) center/2px 100% no-repeat;transition:filter .15s}
+.cb-trait-slot[data-type="Offensive"]:after{translate:1px -3px}
+.cb-trait-slot[data-type="Defensive"]:after{translate:4px -5px}
+.cb-trait-slot[data-type="Utility"]:after{translate:1px -1px}
+.cb-trait-slot[data-type="Ascension"]:after{translate:1px -3px}
 .cb-trait-slot:not(.on):hover:after,.cb-bind-slot:not(.filled):hover i:after{filter:brightness(1.6)}
 body.cb-shared .cb-trait-slot:after,body.cb-shared .cb-bind-slot i:after,body.cb-shared .cb-core-plus:after{display:none}
 .cb-trait-glyph{width:46px;height:auto;opacity:.95;pointer-events:none}
