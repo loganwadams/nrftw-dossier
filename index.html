@@ -2828,14 +2828,8 @@ body.cb-shared .cb-core-slot{pointer-events:none}
 .cb-bind-row{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
 .cb-class-val{font:400 16px/1.2 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#f1ede2}
 .cb-class-val.none{font-size:13px;text-transform:none;letter-spacing:.04em;color:#8f8f8f}
-.cb-class-art{display:none}
-@media (min-width:1101px){
-#cerim-builder .cb-wrap{position:relative}
-.cb-class-art:not([hidden]){display:block;position:absolute;z-index:0;pointer-events:none;line-height:0}
-.cb-class-art img{display:block;height:300px;width:auto;max-width:none;mask-image:linear-gradient(180deg,#000 72%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent)}
-#cerim-builder #cbLoadout>.cb-lo-traits{position:relative;z-index:1}
-}
-body.cb-shared .cb-class-art{display:none!important}
+.cb-class-val{display:flex;align-items:center;gap:.5em}
+.cb-class-ic{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:#06070a no-repeat;background-size:384% auto;box-shadow:0 0 0 1px rgba(233,228,214,.4)}
 .cb-bind-name{width:84px;font:400 13px/1.2 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#a9a597}
 .cb-bind-slots{display:flex;gap:10px}
 .cb-bind-slot{display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -7044,18 +7038,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Trait slots: pick from the class's traits (each class has its own trait list).
     var CB_CLASSES=null, CB_CLASS='', traitSel={}, traitCls={}, WEAPON_CLASS={};
     function traitGroups(type){ if(!CB_CLASSES) return []; var ks=Object.keys(CB_CLASSES).sort(function(a,b){ return a===CB_CLASS?-1:b===CB_CLASS?1:(CB_CLASSES[a].name<CB_CLASSES[b].name?-1:1); }); return ks.map(function(k){ return {k:k,name:CB_CLASSES[k].name,rows:CB_CLASSES[k].traits.filter(function(t){ return t.type===type; })}; }); }
-    var CLASS_ART={"archer":[505,-11,-14],"assassin":[479,-9,-24],"barbarian":[467,-15,-5],"berserker":[495,-16,-16],"brute":[470,-14,-13],"cleric":[489,-17,-14],"crusader":[505,-14,-22],"cutthroat":[500,-9,-16],"dragoon":[516,-14,-22],"fencer":[476,-15,-13],"frostMage":[494,-9,-18],"guardian":[509,-18,-14],"harbinger":[498,-6,-20],"knight":[493,-8,-10],"marauder":[485,-7,-8],"monk":[483,-9,-12],"paladin":[470,-7,-8],"plaguebearer":[495,-7,-14],"pyromancer":[495,-5,-13],"rogue":[465,-8,-9],"sentinel":[483,-7,-13],"stormbringer":[519,-7,-6],"warlord":[509,-9,-11],"wraith":[503,-10,-6]};
-    function placeClassArt(){
-      var ca=document.getElementById('cbClassArt'), w=document.querySelector('#cerim-builder .cb-wrap'); if(!ca||!w||ca.hidden||!CB_CLASS) return;
-      var cp=CLASS_ART[CB_CLASS]||[300,12,-6], wr=w.getBoundingClientRect(); if(!wr.width) return;
-      var st=w.querySelector('.cb-stats-col'), mb=document.getElementById('cbMegaBox');
-      var sr=st&&st.offsetParent?st.getBoundingClientRect():null, br=mb&&mb.classList.contains('on')?mb.getBoundingClientRect():null;
-      var edgeR=br?br.right:(sr?sr.right:wr.right), edgeB=sr?sr.top:wr.bottom;
-      ca.querySelector('img').style.height=cp[0]+'px';
-      ca.style.right=Math.round(wr.right-edgeR+cp[1])+'px'; ca.style.bottom=Math.round(wr.bottom-edgeB+cp[2])+'px';
-    }
-    window.addEventListener('resize',placeClassArt);
-    try{ new ResizeObserver(placeClassArt).observe(document.querySelector('#cerim-builder .cb-wrap')); }catch(x){}
+    var CLASS_HEAD={"archer":"55.4% 16.4%","assassin":"55.4% 4.9%","barbarian":"66.2% 17.2%","berserker":"66.2% 5.3%","brute":"70.3% 20.6%","cleric":"66.2% 16.0%","crusader":"94.6% 20.7%","cutthroat":"59.5% 23.8%","dragoon":"44.6% 13.3%","fencer":"60.8% 17.5%","frostMage":"63.5% 16.8%","guardian":"44.6% 15.1%","harbinger":"33.8% 32.4%","knight":"41.9% 20.1%","marauder":"58.1% 13.4%","monk":"24.3% 1.3%","paladin":"83.8% 23.3%","plaguebearer":"36.5% 32.3%","pyromancer":"63.5% 24.6%","rogue":"52.7% 25.7%","sentinel":"62.2% 23.8%","stormbringer":"71.6% 30.0%","warlord":"77.0% 19.8%","wraith":"50.0% 18.2%"};
     function refreshClass(){
       var ck='';
       ['weapon'].forEach(function(cat){
@@ -7067,10 +7050,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var h=document.getElementById('cbTraitHint');
       if(h){ h.textContent=''; h.hidden=true; }
       var cv=document.getElementById('cbClassVal');
-      if(cv){ var hasW=bindingIds('weapon').length>0; cv.className='cb-class-val'+(CB_CLASS?'':' none'); cv.textContent=CB_CLASS?CB_CLASSES[CB_CLASS].name:(hasW?'None':'Set by your main-hand weapon'); }
-      var wrapEl=document.querySelector('#cerim-builder .cb-wrap'), ca=document.getElementById('cbClassArt');
-      if(wrapEl&&!ca){ ca=document.createElement('div'); ca.id='cbClassArt'; ca.className='cb-class-art'; ca.hidden=true; ca.innerHTML='<img alt="">'; wrapEl.appendChild(ca); }
-      if(ca){ if(CB_CLASS){ var cf='img/class-'+CB_CLASS.replace(/[A-Z]/g,function(m){ return '-'+m.toLowerCase(); })+'.webp', ci=ca.querySelector('img'); if(ci.getAttribute('src')!==cf) ci.setAttribute('src',cf); ca.hidden=false; placeClassArt(); setTimeout(placeClassArt,60); setTimeout(placeClassArt,400); } else ca.hidden=true; }
+      if(cv){ var hasW=bindingIds('weapon').length>0; cv.className='cb-class-val'+(CB_CLASS?'':' none'); if(CB_CLASS){ cv.innerHTML='<i class="cb-class-ic" style="background-image:url(img/class-'+CB_CLASS.replace(/[A-Z]/g,function(m){ return '-'+m.toLowerCase(); })+'.webp);background-position:'+(CLASS_HEAD[CB_CLASS]||'50% 20%')+'"></i>'+dmgEsc(CB_CLASSES[CB_CLASS].name); } else cv.textContent=hasW?'None':'Set by your main-hand weapon'; }
       renderTraitSlots();
     }
     function renderTraitSlots(){
