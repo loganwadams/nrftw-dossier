@@ -409,3 +409,6 @@
 .rn-desc b.rn-dmg{color:#d6b677}
 .rn-compat .rn-cti{width:30px;height:30px;vertical-align:-9px;margin:0 6px 0 2px}
 .rn-desc .rn-sep{height:6px;margin:-4px 0 12px;background:url(img/card/c-separator.webp) center/100% 100% no-repeat;opacity:.65}
+/* rune cards share the pipe card backdrop */
+.tt:has(.rn-head) .lay.bg{background:url(img/card/pipe-plate.webp) 0 0/100% 100% no-repeat!important}
+.tt:has(.rn-head) .lay.top,.tt:has(.rn-head) .lay.vein,.tt:has(.rn-head) .lay.shade{display:none!important}
