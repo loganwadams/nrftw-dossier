@@ -9987,7 +9987,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       pickerOpenPanel=null;
       // jump back to the item's slot in the Equipment section (instantly, so it is in place behind the details window)
       try{ var tgt=(slotEls[pickedId]&&slotEls[pickedId].el)||document.getElementById('cbRows'); if(tgt) tgt.scrollIntoView({block:'center',inline:'nearest'}); }catch(err){}
-      if(itemMeta[pickedId]) openCfg(pickedId);
+      if(itemMeta[pickedId] && !(slotEls[pickedId]&&slotEls[pickedId].cat==='offhand')) openCfg(pickedId);
     });
 
     function onSlotsClick(e){
