@@ -441,3 +441,22 @@
 .tt:has(.wd-buff) .wd-card>.wd-row:nth-child(9) .wd-ic~.wd-ic{left:calc(var(--u)*188)}.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(9) .wd-num{left:calc(var(--u)*218)}
 .tt:has(.wd-buff) .wd-kv.wd-sell{padding:0 0 0 calc(var(--u)*23.4);height:calc(var(--u)*53)}
 .tt:has(.wd-buff) .wd-card>.wd-row:nth-child(2){gap:calc(var(--u)*3.5);padding-right:calc(var(--u)*8)}
+/* sell value row: one layout for every card (label, number and coin on one centre line); rune cards use the pipe card spec */
+.tt:has(.rn-head){--u:calc(var(--g,1)*.855px)}
+.tt .rn-sell{height:calc(var(--u)*53);padding:0;display:flex;align-items:center}
+.tt .rn-sell .wd-card,.tt .rn-sell .wd-info{padding:0;margin:0;background:none;width:100%}
+.tt .rn-sell .wd-kv.wd-sell{padding:0 0 0 calc(var(--u)*23.4);height:calc(var(--u)*53);box-sizing:border-box;align-items:center;flex-wrap:nowrap}
+.tt .rn-sell .wd-sell .wd-k{font-family:var(--body);font-variant:normal;text-transform:uppercase;letter-spacing:0;font-size:calc(var(--u)*21.6);min-width:calc(var(--u)*157);color:#cbcdcf}
+.tt .rn-sell .wd-sell .wd-v{flex:0 0 auto;font-size:calc(var(--u)*24.5);color:#cbcdcf}
+.tt .rn-sell .wd-sell .wd-v,.tt .rn-sell .wd-sell .wd-v *{color:#cbcdcf}
+.tt .rn-sell .wd-sell .wd-v .wd-ic{margin-left:calc(var(--u)*12);transform:scale(calc(var(--g,1)*1.12));transform-origin:left center}
+.tt .rn-sell:before{top:calc(var(--g,1)*-3.4px)}
+/* sell value coin: drawn 1px high inside its box, nudged so it sits on the same centre line as the label and number */
+.tt .wd-sell .wd-v .wd-ic,.tt .rn-sell .wd-sell .wd-v .wd-ic{position:relative;top:calc(var(--g,1)*1.2px)}
+/* rune type line ("Weapon Rune") sized and placed like the pipe type line; pipe type line takes the rune type colour */
+.tt:has(.rn-head) .rn-row{margin-top:0;align-items:flex-start}
+.tt:has(.rn-head) .rn-type{height:calc(var(--u)*23);font-size:calc(var(--u)*22.2);line-height:calc(var(--u)*23)}
+.tt:has(.rn-head) .rn-cost{margin-top:6px}
+.tt:has(.wd-buff) .tt-type{color:#d9d6cf}
+.tt:has(.rn-head) .rn-wi{height:1.15em;width:1.12em;margin-right:.5em}
+.tt:has(.rn-head) .rn-wi.rn-ui{height:1.2em;width:1.03em;margin-right:.55em}
