@@ -336,9 +336,9 @@
 /* gem cards: layout and backdrop matched to the in-game gem tooltip */
 .tt{--g:.81}.tt.ip-tt{--g:1}
 .tt:has(.wd-gemfx) .tt-head{padding:calc(var(--g)*39px) calc(var(--g)*15px) 0 calc(var(--g)*14.2px)!important;height:calc(var(--g)*106px);box-sizing:border-box;position:relative}
-.tt:has(.wd-gemfx) .tt-head:after{content:"";position:absolute;left:calc(var(--g)*15px);right:calc(var(--g)*15px);bottom:calc(var(--g)*-1px);height:calc(var(--g)*1.5px);background:rgba(205,218,226,.2)}
+.tt:has(.wd-gemfx) .tt-head:after{content:"";position:absolute;left:calc(var(--g)*15px);right:calc(var(--g)*15px);bottom:calc(var(--g)*-1.6px);height:calc(var(--g)*5.5px);background:url(img/card/c-separator.webp) center/100% 100% no-repeat;opacity:.6}
 .tt:has(.wd-gemfx) .tt-name{font-size:calc(var(--g)*27px);line-height:calc(var(--g)*31px);margin:0}
-.tt:has(.wd-gemfx) .wd-hr{height:calc(var(--g)*1.5px);margin:0 calc(var(--g)*15px);background:rgba(205,218,226,.2);filter:none}
+.tt:has(.wd-gemfx) .wd-hr{height:calc(var(--g)*5.5px);margin:calc(var(--g)*-3.4px) calc(var(--g)*15px) calc(var(--g)*-.6px);background:url(img/card/c-separator.webp) center/100% 100% no-repeat;filter:none;opacity:.6}
 .tt:has(.wd-gemfx) .wd-desc{font-size:calc(var(--g)*17.8px);line-height:calc(var(--g)*23px);padding:calc(var(--g)*2px) calc(var(--g)*13.7px) calc(var(--g)*13px)}
 .tt:has(.wd-gemfx) .wd-gemfx{padding:0 calc(var(--g)*14px) 0 calc(var(--g)*14px)}
 .tt:has(.wd-gemfx) .wd-gg{grid-template-columns:calc(var(--g)*32px) 1fr;column-gap:calc(var(--g)*11.5px);margin:calc(var(--g)*6px) 0 calc(var(--g)*11px)}
@@ -375,13 +375,13 @@
 .tt:has(.wd-buff) .tt-type{font-size:calc(var(--u)*19);line-height:calc(var(--u)*20);color:#87878a;margin:0}
 .tt:has(.wd-buff) .wd-card{padding:0}
 .tt:has(.wd-buff) .wd-card>.wd-row{padding:0 0 0 calc(var(--u)*77);display:flex;align-items:center}
-.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(1){height:calc(var(--u)*23);margin-top:calc(var(--u)*-10)}
+.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(1){height:calc(var(--u)*24);margin-top:calc(var(--u)*1);padding-left:calc(var(--u)*13.5);position:relative}
 .tt:has(.wd-buff) .wd-card>.wd-row:nth-child(1) .wd-sc{font-size:calc(var(--u)*19.9);line-height:calc(var(--u)*20)}
-.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(1):after{content:"";position:absolute}
-.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(2){padding-left:calc(var(--u)*13.5);padding-top:calc(var(--u)*51);padding-bottom:calc(var(--u)*6.7);min-height:calc(var(--u)*79.7);box-sizing:border-box;flex-wrap:wrap;row-gap:calc(var(--u)*4);background:linear-gradient(rgba(205,218,226,.26),rgba(205,218,226,.26)) calc(var(--u)*13) calc(var(--u)*1)/calc(100% - var(--u)*30) calc(var(--u)*1.7) no-repeat}
+.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(1):after{content:"";position:absolute;left:calc(var(--u)*13);right:calc(var(--u)*17);top:calc(var(--u)*25);height:calc(var(--u)*6.5);background:url(img/card/c-separator.webp) center/100% 100% no-repeat;opacity:.65}
+.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(2){padding-left:calc(var(--u)*13.5);padding-top:calc(var(--u)*47);padding-bottom:calc(var(--u)*6.7);min-height:calc(var(--u)*75.7);box-sizing:border-box;flex-wrap:wrap;row-gap:calc(var(--u)*4)}
 .tt:has(.wd-buff) .wd-card>.wd-row:nth-child(2) .wd-sc,.tt:has(.wd-buff) .wd-buff{font-size:calc(var(--u)*21.7);line-height:calc(var(--u)*22)}
 .tt:has(.wd-buff) .wd-card>.wd-row{gap:calc(var(--u)*5.5)}.tt:has(.wd-buff) .wd-card>.wd-row .wd-ic{transform:scale(calc(var(--g)*.95));margin:0 calc(var(--u)*-3)}
-.tt:has(.wd-buff) .wd-hr{height:calc(var(--u)*1.7);margin:0 calc(var(--u)*17) 0 calc(var(--u)*13);background:rgba(205,218,226,.26);filter:none}
+.tt:has(.wd-buff) .wd-hr{height:calc(var(--u)*6.5);margin:calc(var(--u)*-4) calc(var(--u)*17) calc(var(--u)*-.8) calc(var(--u)*13);background:url(img/card/c-separator.webp) center/100% 100% no-repeat;filter:none;opacity:.65}
 .tt:has(.wd-buff) .wd-h{font-family:"MarcellusSC","Marcellus",serif;font-size:calc(var(--u)*22.5);line-height:calc(var(--u)*24);color:#87878a;padding:calc(var(--u)*3) 0 0 calc(var(--u)*13);text-transform:none;letter-spacing:.02em}
 .tt:has(.wd-buff) .wd-h:after{content:"0/1";margin-left:calc(var(--u)*14)}
 .tt:has(.wd-buff) .wd-slots{display:block;padding:calc(var(--u)*8) 0 calc(var(--u)*12.5) calc(var(--u)*22)}
