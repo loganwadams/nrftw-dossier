@@ -2840,6 +2840,11 @@ body.cb-shared .cb-core-slot{pointer-events:none}
 .cb-rune-tip{position:fixed;z-index:10050;width:min(440px,calc(100vw - 24px));pointer-events:none}
 .cb-rune-tip>.rn-under.ip-craft{margin:0;grid-row:auto;box-shadow:0 10px 30px rgba(0,0,0,.7);background-color:#0d0d0f}
 .cb-rune-tip h3 small{margin-left:10px;font-size:13px;color:#b9b9bb;letter-spacing:.04em}
+.cb-rune-tip .rn-etx{padding:0 4px;font-size:15px;line-height:1.45;color:#e4e0d8}
+.cb-rune-tip .rn-etx p{margin:0 0 10px}
+.cb-rune-tip .rn-etx p:last-child{margin:0}
+.cb-rune-tip .rn-etx b{font-weight:400;color:#d6b677}
+.cb-rune-tip .rn-etx-r{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(185,160,105,.28)}
 .m-card .m-rune-art{background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;background-color:transparent!important;border:0!important;box-shadow:none!important}
 .cb-class-val.none{font-size:13px;text-transform:none;letter-spacing:.04em;color:#8f8f8f}
 .cb-bind-name{width:84px;font:400 13px/1.2 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#a9a597}
@@ -6280,7 +6285,7 @@ ui();
     function loadCards(){
       if(cards) return Promise.resolve(cards);
       if(cardsLoading) return cardsLoading;
-      cardsLoading=fetch('data/cards.json?v=1225j').then(function(r){return r.json()}).then(function(j){
+      cardsLoading=fetch('data/cards.json?v=1225k').then(function(r){return r.json()}).then(function(j){
         cards=j; window.__cardsRef=j;
         allItems=Object.keys(j).map(function(k){
           var v=j[k], parts=k.split('/');
@@ -9957,9 +9962,9 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       function hide(){ if(tip) tip.hidden=true; cur=null; }
       function show(el){
         var g=runeIndex()[String(el.getAttribute('data-rune')||'').toLowerCase()], c=g&&cards&&cards[g.k]; if(!c||!window.__runeMore){ hide(); return; }
-        var m=window.__runeMore(c); if(!m){ hide(); return; }
+        var m=window.__runeMore(c), tx=window.__runeText?window.__runeText(c):''; if(!m&&!tx){ hide(); return; }
         if(!tip){ tip=document.createElement('div'); tip.className='cb-rune-tip'; tip.id='cbRuneTip'; tip.hidden=true; document.body.appendChild(tip); }
-        tip.innerHTML='<div class="rn-under ip-craft"><h3>Effects<small>'+dmgEsc(c.n)+'</small></h3>'+m.replace(/<(div|span)[^>]*>\s*Effects:?\s*<\/\1>/i,'')+'</div>';
+        tip.innerHTML='<div class="rn-under ip-craft"><h3>Effects<small>'+dmgEsc(c.n)+'</small></h3>'+(tx?'<div class="rn-etx'+(m?' rn-etx-r':'')+'">'+tx+'</div>':'')+m.replace(/<(div|span)[^>]*>\s*Effects:?\s*<\/\1>/i,'')+'</div>';
         tip.hidden=false;
         var r=el.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight, x=r.left, y=r.bottom+8;
         if(x+tw>window.innerWidth-12) x=window.innerWidth-12-tw; if(x<12) x=12;
@@ -10563,7 +10568,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
 (function(){
   var cards=null, loading=null, tip=null, timer=null, cur=null;
   function load(){ if(cards) return Promise.resolve(cards); if(loading) return loading;
-    loading=fetch('data/cards.json?v=1225j').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
+    loading=fetch('data/cards.json?v=1225k').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
   // Exposed so the Trove's own item-detail page (ITEMPAGE block, below) can reuse the same
   // lazily-loaded item database instead of fetching data/cards.json a second time.
   window.__ttLoad=load;
@@ -10610,6 +10615,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   window.__QUICK_HI=["arcanescrollsofeld", "awakeningember", "bladeoil", "cerimsscrollofinsight", "chargedessenceember", "chronicleofthehighkings", "codexofthecouncil", "codexoftimelesstruths", "corruptingember", "essenceember", "fallenember", "flamescaleoil", "frostscaleoil", "gloamseed", "largeexperiencepotion", "largerepairpowder", "largevialofdefense", "largevialoffocus", "largevialofstamina", "mediumexperiencepotion", "mediumrepairpowder", "mediumvialofdefense", "mediumvialoffocus", "mediumvialofstamina", "plaguescaleoil", "purifyingbrew", "radiantember", "sagesscrollofwisdom", "sealedroyalmissive", "smallexperiencepotion", "smallrepairpowder", "smallvialofdefense", "smallvialoffocus", "smallvialofstamina", "sparkscaleoil", "sublimeember", "tabletofancestralchronicles", "triadofwisdomscrolls", "voidember"];
   window.__runeCard=function(c){ return runeCardHtml(c,false); };
   window.__runeCardFull=function(c){ return runeCardHtml(c,true); };
+  window.__runeText=function(c){ var d=null; (c.s||[]).forEach(function(b){ if(b.k==='desc'&&!d) d=b; }); if(!d) return ''; var E=WDCARD.esc, tx=[]; d.parts.forEach(function(p){ tx.push(p.br?'\n':('b' in p?'\u0001'+p.b+'\u0002':(p.t||''))); }); var ps=tx.join(' ').replace(/ ?\n ?/g,'\n').replace(/\u0002 ([,.;:!?])/g,'\u0002$1').split('\n').filter(Boolean); if(/^Slot this Rune into /.test(ps[0]||'')) ps.shift(); return ps.map(function(p){ return '<p>'+E(p).replace(/\u0001/g,'<b>').replace(/\u0002/g,'</b>')+'</p>'; }).join(''); };
   window.__runeMore=function(c){ var h=runeCardHtml(c,true), i=h.indexOf('<div class="rn-more">'); if(i<0) return ''; var j=h.indexOf('<div class="rn-sell">'); return h.slice(i,j<0?h.length:j); };
   function render(k,x,y,full){ load().then(function(db){ var c=db[k]; if(!c||cur!==k) return;
       // the Cerim Builder can show an equipped item at the level and rarity chosen for it
@@ -11159,7 +11165,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       var HIA=window.__artFor(c); if(HIA){ wmCls=' tt-rune tt-rune-hi tt-qhi'; wmSty=' style="--rx:'+(-c.p[0]*300)+'px;--ry:'+(-c.p[1]*300)+'px;--ra:url('+HIA+')"'; }
       var qk=(c.n||'').toLowerCase().replace(/[^a-z0-9]/g,''); if(wmSty&&(c.t==='Potion'||c.t==='Weapon Oil'||c.t==='Ember'||c.t==='Readable')&&window.__QUICK_HI&&window.__QUICK_HI.indexOf(qk)>-1){ wmCls+=' tt-rune-hi tt-qhi'; wmSty=wmSty.slice(0,-1)+';--ra:url(img/quick/'+qk+'.webp?v=2)"'; }
       if(c.t==='Rune'&&c.p&&!c.ex&&window.__runeCardFull){
-        body.innerHTML='<div class="tt ip-tt tt-rn'+wmCls+' r-'+(c.r||'standard')+'"'+wmSty+'>'+window.__runeCard(c)+'</div>'+((c.v||c.arch)?'<div class="ip-rvid'+(c.v?'':' ip-rnv')+'">'+(c.v?'<video muted loop autoplay playsinline src="video/rune/'+key.split('/').pop()+'.webm"></video>':'')+(c.arch?'<div class="ip-rarch"><b>Archetype:</b><span>'+c.arch+'</span></div>':'')+'</div>':'')+(function(){ var m=window.__runeMore?window.__runeMore(c):''; return m?'<div class="rn-under ip-craft"><h3>Effects</h3>'+m.replace(/<(div|span)[^>]*>\s*Effects:?\s*<\/\1>/i,'')+'</div>':''; })()+'<div id="ipMats"></div>';
+        body.innerHTML='<div class="tt ip-tt tt-rn'+wmCls+' r-'+(c.r||'standard')+'"'+wmSty+'>'+window.__runeCard(c)+'</div>'+((c.v||c.arch)?'<div class="ip-rvid'+(c.v?'':' ip-rnv')+'">'+(c.v?'<video muted loop autoplay playsinline src="video/rune/'+key.split('/').pop()+'.webm"></video>':'')+(c.arch?'<div class="ip-rarch"><b>Archetype:</b><span>'+c.arch+'</span></div>':'')+'</div>':'')+'<div id="ipMats"></div>';
         if(h2) ipHeadSet(h2,c);
         document.title=(c.n?c.n+' - ':'')+BASE_TITLE;
         return;
@@ -11505,7 +11511,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     return o; }
   function loadCards(cb){ if(cb){ if(cardText) cb(); else cardWaiters.push(cb); }
     if(cardText||cardsLoading) return; cardsLoading=true;
-    fetch('data/cards.json?v=1225j').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1225k').then(function(r){ return r.json(); }).then(function(j){
       cardText={}; cardNorm={}; info={}; typeWords={};
       Object.keys(j).forEach(function(k){ var c=j[k]; cardText[k]=WDCARD.text(c); cardNorm[k]=norm(cardText[k]); try{ info[k]=parseInfo(k,c); }catch(e){}
         (norm(c.t).split(/[\s-]+/)).forEach(function(w){ if(w.length>2) typeWords[w]=1; }); });
@@ -12224,7 +12230,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     el.style.backgroundColor='transparent';
   }
   function sweep(root){ var n=(root.querySelectorAll?root.querySelectorAll('.m-ic:not([data-slot])'):[]); for(var i=0;i<n.length;i++) paint(n[i]); if(root.matches&&root.matches('.m-ic')) paint(root); }
-  fetch('data/cards.json?v=1225j').then(function(r){return r.json()}).then(function(j){
+  fetch('data/cards.json?v=1225k').then(function(r){return r.json()}).then(function(j){
     C=j; sweep(document);
     new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(nd){ if(nd.nodeType===1) sweep(nd); }); }); }).observe(document.body,{childList:true,subtree:true});
   }).catch(function(){});
@@ -12268,7 +12274,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   var AB={Strength:'STR',Dexterity:'DEX',Intelligence:'INT',Faith:'FAI'};
   function run(){
     var cards=document.querySelectorAll('#catalog .m-card[data-k]'); if(!cards.length||!window.WDCARD) return;
-    fetch('data/cards.json?v=1225j').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1225k').then(function(r){ return r.json(); }).then(function(j){
       cards.forEach(function(el){
         if(el.querySelector('.m-card-req')) return;
         var c=j[el.getAttribute('data-k')]; if(!c) return;
