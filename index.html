@@ -2775,7 +2775,7 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-points strong{font-family:var(--display);color:var(--gold);font-weight:400;font-size:15px}
 .cb-points.cb-pts-zero strong{color:var(--rust)}
 #cbLoadout{width:max-content;max-width:100%}
-.cb-core-row{align-items:flex-start}
+#cerim-builder .cb-bind-row.cb-core-row{align-items:flex-start}
 .cb-core-row .cb-bind-name{padding-top:22px}
 .cb-core-slots{flex-direction:column;gap:26px;--cs:62px}
 .cb-core-bar{display:flex;gap:10px;padding:6px 0}
@@ -2794,20 +2794,36 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-core-slot:hover .cc-rg,.cb-core-slot:focus-visible .cc-rg{opacity:1}
 .cb-core-cap{margin:22px 0 0 98px;font:400 13px/1.3 "Marcellus",var(--display);letter-spacing:.06em;color:#a9a597}
 .cb-core-cap b{color:#f1ede2;font-weight:400}
+.cb-core-fx{margin:16px 0 0 98px;max-width:320px;display:flex;flex-direction:column;gap:14px;font:400 15px/1.19 Arcon,Marcellus,sans-serif;color:#fff;-webkit-text-stroke:.011em}
+.cb-core-fxn{display:block;margin-bottom:4px;font:400 16px/1.1 "MarcellusSC","Marcellus",serif;text-transform:uppercase;color:#dee3dc;-webkit-text-stroke:0}
+.cb-core-fx p{margin:0 0 .35em}
+.cb-core-fx p:last-child{margin-bottom:0}
+.cb-core-fx b{color:inherit;font-weight:400;letter-spacing:.035em;-webkit-text-stroke:.028em currentColor}
+.cb-core-fx b.cc-kw{color:#af9060}
+.cb-core-fx b.cc-boss-t{color:#c8a04a}
+.cb-core-fx .cc-si{width:1.2em;height:1.2em}
+@media (max-width:620px){.cb-core-fx{margin-left:0}}
 .cb-core-cap.over,.cb-core-cap.over b{color:#f15e4b}
 .cb-core-card{max-width:560px}
-#cbCoreList{display:flex;flex-direction:column;gap:6px;max-height:62vh;overflow:auto;padding-right:6px}
-.cb-core-opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);color:#d8d2c0;cursor:pointer;font:400 15px/1.3 "Marcellus",var(--display)}
-.cb-core-opt:hover,.cb-core-opt:focus-visible{background:rgba(255,255,255,.07);border-color:rgba(216,207,174,.5)}
+#cbCoreList{display:flex;flex-direction:column;gap:8px;max-height:62vh;overflow:auto;padding-right:6px}
+.cb-core-opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:10px 12px;background:url(img/ui-border.webp) 50% 0/100% 2px no-repeat,url(img/ui-border.webp) 50% 100%/100% 2px no-repeat,url(img/ui-border-v.webp) 0 50%/2px 100% no-repeat,url(img/ui-border-v.webp) 100% 50%/2px 100% no-repeat,rgba(255,255,255,.03);border:0;color:#d8d2c0;cursor:pointer;font:400 15px/1.3 "Marcellus",var(--display)}
+.cb-core-opt:hover,.cb-core-opt:focus-visible{background:url(img/ui-border.webp) 50% 0/100% 2px no-repeat,url(img/ui-border.webp) 50% 100%/100% 2px no-repeat,url(img/ui-border-v.webp) 0 50%/2px 100% no-repeat,url(img/ui-border-v.webp) 100% 50%/2px 100% no-repeat,rgba(255,255,255,.09);outline:0}
 .cb-core-opt .cc-ic{flex:none;width:52px;height:52px}
 .cb-core-opt .cb-core-t{flex:1;min-width:0}
-.cb-core-opt .cb-core-n{display:block;color:#fff;text-transform:uppercase;letter-spacing:.04em;font-size:14px}
-.cb-core-opt .cb-core-e{display:block;margin-top:2px;color:#bdb9ae}
-.cb-core-opt .cb-core-e p{margin:0}
-.cb-core-opt .cb-core-e b{color:#fff;font-weight:400}
-.cb-core-opt .cb-core-e .cc-si{width:1.1em;height:1.1em}
-.cb-core-opt .cb-core-k{flex:none;font-size:13px;color:#a9a597;white-space:nowrap}
-.cb-core-none{margin-bottom:6px;color:#f15e4b;border-color:rgba(241,94,75,.35)}
+.cb-core-warn{display:block;margin:.35em 0 0;font:400 15px/1.19 Arcon,Marcellus,sans-serif;letter-spacing:0;text-transform:none;color:#f15e4b;-webkit-text-stroke:.011em}
+.cb-core-fx .cb-core-warn{margin:0 0 .35em}
+.cb-core-opt.locked{background-color:rgba(241,94,75,.08)}
+.cb-core-opt .cb-core-n{display:block;font:400 16px/1.1 "MarcellusSC","Marcellus",serif;text-transform:uppercase;color:#dee3dc}
+.cb-core-opt .cb-core-e{display:block;margin-top:5px;font:400 15px/1.19 Arcon,Marcellus,sans-serif;color:#fff;-webkit-text-stroke:.011em}
+.cb-core-opt .cb-core-e p{margin:0 0 .35em;color:inherit;font-size:inherit;line-height:inherit}
+.cb-core-opt .cb-core-e p:last-child{margin-bottom:0}
+.cb-core-opt .cb-core-e b{color:inherit;font-weight:400;letter-spacing:.035em;-webkit-text-stroke:.028em currentColor}
+.cb-core-opt .cb-core-e b.cc-kw{color:#af9060}
+.cb-core-opt .cb-core-e b.cc-boss-t{color:#c8a04a}
+.cb-core-opt .cb-core-e p.cc-rl{color:#f15e4b}
+.cb-core-opt .cb-core-e .cc-si{width:1.2em;height:1.2em}
+.cb-core-opt .cb-core-k{flex:none;font:400 15px/1.19 Arcon,Marcellus,sans-serif;color:#fff;white-space:nowrap}
+.cb-core-none{margin-bottom:6px;color:#f15e4b}
 body.cb-shared .cb-core-slot{pointer-events:none}
 .cb-bind-row{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
 .cb-bind-name{width:84px;font:400 13px/1.2 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#a9a597}
@@ -2838,7 +2854,14 @@ body.cb-shared .cb-core-slot{pointer-events:none}
 .cb-trait-slot{position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .cb-core-slot .cb-core-plus{position:relative}
 .cb-trait-slot:not(.on):after,.cb-bind-slot:not(.filled) i:after,.cb-core-slot .cb-core-plus:after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;pointer-events:none;background:linear-gradient(#8a8a8a,#8a8a8a) center/100% 2px no-repeat,linear-gradient(#8a8a8a,#8a8a8a) center/2px 100% no-repeat;transition:filter .15s}
-.cb-trait-slot:not(.on):hover:after,.cb-bind-slot:not(.filled):hover i:after{filter:brightness(1.6)}
+.cb-trait-slot[data-type="Offensive"]:after{translate:1px -3px}
+.cb-trait-slot[data-type="Defensive"]:after{translate:4px -5px}
+.cb-trait-slot[data-type="Utility"]:after{translate:1px -1px}
+.cb-trait-slot[data-type="Ascension"]:after{translate:1px -3px}
+.cb-bind-slot:not(.filled):hover i:after{filter:brightness(1.6)}
+.cb-trait-slot{transition:filter .15s}
+.cb-trait-slot:hover,.cb-trait-slot:focus-visible{filter:brightness(1.6)}
+body.cb-shared .cb-trait-slot:hover{filter:none}
 body.cb-shared .cb-trait-slot:after,body.cb-shared .cb-bind-slot i:after,body.cb-shared .cb-core-plus:after{display:none}
 .cb-trait-glyph{width:46px;height:auto;opacity:.95;pointer-events:none}
 .cb-trait-nm{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;font:400 11px/1.1 "Marcellus",var(--display);letter-spacing:.04em;color:#d8d2c0;pointer-events:none}
@@ -2869,8 +2892,9 @@ body.cb-shared .cb-trait-slot:after,body.cb-shared .cb-bind-slot i:after,body.cb
 @media (min-width:1101px){body #cerim-builder .cb-wrap{grid-template-columns:minmax(300px,1fr) minmax(300px,1fr)!important}}
 .cb-trait-hint{text-align:center;margin-top:6px;font:400 12px/1.2 "Marcellus",var(--display);letter-spacing:.06em;color:#8f8f8f}
 #cerim-builder .cb-panel.cb-class-wide{display:none}
-.cb-trait-pop{position:fixed;z-index:9999;min-width:200px;max-height:320px;overflow:auto;background:#0b0c0e;border:1px solid rgba(143,143,143,.35);padding:6px 0}
+.cb-trait-pop{position:fixed;z-index:9999;min-width:220px;max-height:min(60vh,460px);overflow:auto;background:#0b0c0e;border:1px solid rgba(143,143,143,.35);padding:6px 0}
 .cb-trait-pop-h{padding:6px 14px;font:400 12px/1 "Marcellus SC","Marcellus",var(--display);letter-spacing:.12em;text-transform:uppercase;color:#8f8f8f}
+.cb-trait-pop-c{padding:10px 14px 4px;font:400 12px/1 "Marcellus SC","Marcellus",var(--display);letter-spacing:.1em;text-transform:uppercase;color:#c8b06a;border-top:1px solid rgba(143,143,143,.2);margin-top:4px}
 .cb-trait-opt{padding:8px 14px;cursor:pointer;font:400 14px/1.2 "Marcellus",var(--display);color:#e8e2d0}
 .cb-trait-opt:hover{background:rgba(255,255,255,.08)}
 .cb-trait-clear{color:#8f8f8f}
@@ -4840,7 +4864,9 @@ body #cerim-builder .cb-wrap>.cb-stats-col{grid-column:1/-1!important;grid-row:2
 #cerim-builder #cbLoadout{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:48px;width:auto;max-width:none;align-items:start}
 #cerim-builder #cbLoadout .cb-loadout-h{margin-top:0;height:36px;display:flex;align-items:center;justify-content:center}
 #cerim-builder .cb-gm .cb-level-row{height:36px;margin-bottom:14px}
-#cerim-builder .cb-panel.cb-gp>h3{height:36px;display:flex;align-items:center;margin-bottom:14px}
+#cerim-builder .cb-panel.cb-gp>h3{height:36px;box-sizing:border-box;padding:0!important;border:0!important;display:flex;align-items:center;margin-bottom:14px}
+@media (min-width:761px){#cerim-builder .cb-panel.cb-gp{display:grid;grid-template-columns:max-content;justify-content:start}#cerim-builder .cb-panel.cb-gp>h3{justify-content:center}}
+#cerim-builder #cbLoadout .cb-loadout-h{font:400 14px/1 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#e9e4d6;box-sizing:border-box;padding:0}
 #cerim-builder .cb-panel.cb-gm{padding-top:8px!important}
 }
 @media (min-width:1101px){
@@ -4852,6 +4878,9 @@ body #cerim-builder .cb-wrap>.cb-stats-col{grid-column:1/-1!important;grid-row:2
 /* shared build view: box starts below the back link; hero and loadout get side padding */
 body.cb-shared #cbShTop{padding:34px 48px 0!important;margin-top:61px;box-sizing:border-box}
 body:not(.cb-shared) #cerim-builder .cb-reset-wrap{margin-top:63px!important}
+#cerim-builder>.sect-head{align-items:center;flex-wrap:wrap}
+html body #cerim-builder>.sect-head .cb-reset-wrap{margin:0 0 0 auto!important;padding:0!important;flex:none}
+body:not(.cb-shared) #cerim-builder .cb-wrap{margin-top:60px}
 body.cb-shared #cbShLayout{padding:0 48px!important;box-sizing:border-box}
 body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
 </style>
@@ -5868,10 +5897,9 @@ ui();
     <a class="sect-back cb-hub-back" href="#cerim-hub">&larr; Cerim Builds</a>
     <!-- Remove this badge once the planner is fully built out - it's a placeholder marker, not a
          permanent part of the page header. -->
-    <div class="sect-head"><h2>Cerim Builder</h2><span class="coming-soon-badge">Early Preview</span></div>
+    <div class="sect-head"><h2>Cerim Builder</h2><span class="coming-soon-badge">Early Preview</span><div class="cb-reset-wrap"><span id="cbAcct" class="cb-acct"><span id="cbAcctIn2" hidden><button type="button" class="cb-tool primary" id="cbAcctSave" title="Save Build" aria-label="Save Build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>Save Build</button></span></span><button type="button" class="cb-tool share" id="cbShareBuild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy Build Link</button><button type="button" class="cb-tool ghost" id="cbResetBuild" title="Reset Build" aria-label="Reset Build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset Build</button><span class="cb-acct-hint" id="cbAcctHint"><button type="button" class="cb-acct-link" id="cbAcctHintIn">Login to save</button><button type="button" class="cb-acct-link" id="cbAcctPriv" hidden>Privacy</button></span><span class="cb-share-msg" id="cbShareMsg" role="status" aria-live="polite"></span></div></div>
     <p class="standfirst">An interactive planner for building out a character &mdash; weapon, armor, infusions and rings, assembled on screen as you choose them, pulled from the same item data as the Archive.</p>
 
-    <div class="cb-reset-wrap"><span id="cbAcct" class="cb-acct"><span id="cbAcctIn2" hidden><button type="button" class="cb-tool primary" id="cbAcctSave" title="Save Build" aria-label="Save Build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>Save Build</button></span></span><button type="button" class="cb-tool share" id="cbShareBuild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy Build Link</button><button type="button" class="cb-tool ghost" id="cbResetBuild" title="Reset Build" aria-label="Reset Build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset Build</button><span class="cb-acct-hint" id="cbAcctHint"><button type="button" class="cb-acct-link" id="cbAcctHintIn">Login to save</button><button type="button" class="cb-acct-link" id="cbAcctPriv" hidden>Privacy</button></span><span class="cb-share-msg" id="cbShareMsg" role="status" aria-live="polite"></span></div>
 
     <div class="cb-sh-hero" id="cbSharedBar" hidden></div>
 
@@ -5896,10 +5924,10 @@ ui();
           <div class="cb-attr-list" id="cbAttrs"></div></div>
         <div class="cb-loadout" id="cbLoadout">
           
-          <div class="cb-lo-runes"><div class="cb-level-row"><label>Level</label><input type="range" id="cbLevel" min="1" max="60" value="15"><span id="cbLevelVal">15</span></div><div class="cb-bind-row" data-cat="weapon"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
+          <div class="cb-lo-runes"><div class="cb-level-row"><label>Level</label><input type="range" id="cbLevel" min="1" max="30" value="15"><span id="cbLevelVal">15</span></div><div class="cb-bind-row" data-cat="weapon"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
           <div class="cb-bind-row" data-cat="offhand"><span class="cb-bind-name">Off hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
-          <div class="cb-bind-row cb-core-row"><span class="cb-bind-name">Cerim cores</span><div class="cb-bind-slots cb-core-slots" id="cbCoreSlots"></div></div><div class="cb-core-cap" id="cbCoreCap"></div></div><div class="cb-lo-traits"><div class="cb-loadout-h">Traits</div>
-          <div class="cb-trait-hint" id="cbTraitHint">Equip a weapon to see its traits.</div>
+          <div class="cb-bind-row cb-core-row"><span class="cb-bind-name">Cerim cores</span><div class="cb-bind-slots cb-core-slots" id="cbCoreSlots"></div></div><div class="cb-core-cap" id="cbCoreCap"></div><div class="cb-core-fx" id="cbCoreFx"></div></div><div class="cb-lo-traits"><div class="cb-loadout-h">Traits</div>
+          <div class="cb-trait-hint" id="cbTraitHint" hidden></div>
           <div class="cb-trait-group"><span class="cb-trait-label t-off">Offensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Offensive" data-i="0" style="--f:url(img/cb-trait-offensive.webp)"></div><div class="cb-trait-slot" data-type="Offensive" data-i="1" style="--f:url(img/cb-trait-offensive.webp)"></div></div></div>
           <div class="cb-trait-group"><span class="cb-trait-label t-def">Defensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Defensive" data-i="0" style="--f:url(img/cb-trait-defensive.webp)"></div><div class="cb-trait-slot" data-type="Defensive" data-i="1" style="--f:url(img/cb-trait-defensive.webp)"></div></div></div>
           <div class="cb-trait-group"><span class="cb-trait-label t-util">Utility</span> <span class="cb-trait-label t-asc">/ Ascension</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Utility" data-i="0" style="--f:url(img/cb-trait-utility.webp)"></div><div class="cb-trait-slot" data-type="Ascension" data-i="0" style="--f:url(img/cb-trait-ascension.webp)"></div></div></div></div>
@@ -6226,7 +6254,7 @@ ui();
     function slotFilter(item,cat){
       switch(cat){
         case 'weapon': return item.cat==='weapon';
-        case 'offhand': return item.cat==='shield' || (item.cat==='weapon' && /^(One-Handed|Dual Wielding)/.test(item.t||''));
+        case 'offhand': return item.cat==='shield' || item.cat==='quiver';
         case 'helm': return item.cat==='armour' && /Helmet$/.test(item.t||'');
         case 'chest': return item.cat==='armour' && /Body$/.test(item.t||'');
         case 'legs': return item.cat==='armour' && /Pants$/.test(item.t||'');
@@ -6993,8 +7021,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       });
     })();
     // Trait slots: pick from the class's traits (each class has its own trait list).
-    var CB_CLASSES=null, CB_CLASS='', traitSel={}, WEAPON_CLASS={};
-    function traitList(type){ var c=CB_CLASSES&&CB_CLASSES[CB_CLASS]; return c?c.traits.filter(function(t){ return t.type===type; }):[]; }
+    var CB_CLASSES=null, CB_CLASS='', traitSel={}, traitCls={}, WEAPON_CLASS={};
+    function traitGroups(type){ if(!CB_CLASSES) return []; var ks=Object.keys(CB_CLASSES).sort(function(a,b){ return a===CB_CLASS?-1:b===CB_CLASS?1:(CB_CLASSES[a].name<CB_CLASSES[b].name?-1:1); }); return ks.map(function(k){ return {k:k,name:CB_CLASSES[k].name,rows:CB_CLASSES[k].traits.filter(function(t){ return t.type===type; })}; }); }
     function refreshClass(){
       var ck='';
       ['weapon','offhand'].forEach(function(cat){
@@ -7002,9 +7030,9 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         bindingIds(cat).forEach(function(id){ if(ck) return; var w=WEAPON_CLASS[String(equipped[id]).split('/').pop()]; if(w) ck=w; });
       });
       var key=ck&&CB_CLASSES?Object.keys(CB_CLASSES).filter(function(k){ return k.toLowerCase()===ck; })[0]||'':'';
-      if(key!==CB_CLASS){ CB_CLASS=key; traitSel={}; }
+      CB_CLASS=key;
       var h=document.getElementById('cbTraitHint');
-      if(h) h.textContent=CB_CLASS?CB_CLASSES[CB_CLASS].name+' traits':'Equip a weapon to see its traits.';
+      if(h){ h.textContent=''; h.hidden=true; }
       renderTraitSlots();
     }
     function renderTraitSlots(){
@@ -7012,7 +7040,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       box.querySelectorAll('.cb-trait-slot').forEach(function(el){
         var k=el.dataset.type+el.dataset.i, nm=traitSel[k];
         el.classList.toggle('on',!!nm); el.title=nm||'';
-        el.innerHTML=nm?'<img class="cb-trait-glyph" src="img/cb-class-'+CB_CLASS+'.webp" alt=""><span class="cb-trait-nm">'+dmgEsc(nm)+'</span>':'';
+        el.innerHTML=nm?'<img class="cb-trait-glyph" src="img/cb-class-'+(traitCls[k]||CB_CLASS)+'.webp" alt=""><span class="cb-trait-nm">'+dmgEsc(nm)+'</span>':'';
       });
     }
     window.cbSelectedTraits=function(){ return Object.keys(traitSel).map(function(k){ return traitSel[k]; }).filter(Boolean); };
@@ -7028,18 +7056,18 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       function close(){ pop.hidden=true; curEl=null; }
       box.addEventListener('click',function(e){
         var sl=e.target.closest('.cb-trait-slot'); if(!sl||document.body.classList.contains('cb-shared')) return;
-        e.stopPropagation(); if(!CB_CLASS) return; curEl=sl;
+        e.stopPropagation(); if(!CB_CLASSES) return; curEl=sl;
         var type=sl.dataset.type, key=type+sl.dataset.i, taken={};
         Object.keys(traitSel).forEach(function(k){ if(k!==key&&traitSel[k]) taken[traitSel[k]]=1; });
-        var rows=traitList(type).filter(function(t){ return !taken[t.name]; });
-        pop.innerHTML='<div class="cb-trait-pop-h">'+type+' trait</div>'+(rows.length?rows.map(function(t){ return '<div class="cb-trait-opt" data-n="'+dmgEsc(t.name)+'">'+dmgEsc(t.name)+'</div>'; }).join(''):'<div class="cb-trait-none">No traits loaded.</div>')+(traitSel[key]?'<div class="cb-trait-opt cb-trait-clear" data-n="">Clear</div>':'');
+        var body=traitGroups(type).map(function(g){ var rows=g.rows.filter(function(t){ return !taken[t.name]; }); return rows.length?'<div class="cb-trait-pop-c">'+dmgEsc(g.name)+'</div>'+rows.map(function(t){ return '<div class="cb-trait-opt" data-c="'+g.k+'" data-n="'+dmgEsc(t.name)+'">'+dmgEsc(t.name)+'</div>'; }).join(''):''; }).join('');
+        pop.innerHTML='<div class="cb-trait-pop-h">'+type+' trait</div>'+(traitSel[key]?'<div class="cb-trait-opt cb-trait-clear" data-n="">Clear</div>':'')+(body||'<div class="cb-trait-none">No traits loaded.</div>');
         var r=sl.getBoundingClientRect(); pop.hidden=false;
         pop.style.left=Math.max(8,Math.min(r.left,window.innerWidth-pop.offsetWidth-8))+'px';
         pop.style.top=Math.min(r.bottom+4,window.innerHeight-pop.offsetHeight-8)+'px';
       });
       pop.addEventListener('click',function(e){
         var o=e.target.closest('.cb-trait-opt'); if(!o||!curEl) return;
-        var key=curEl.dataset.type+curEl.dataset.i; if(o.dataset.n) traitSel[key]=o.dataset.n; else delete traitSel[key];
+        var key=curEl.dataset.type+curEl.dataset.i; if(o.dataset.n){ traitSel[key]=o.dataset.n; traitCls[key]=o.dataset.c||''; } else { delete traitSel[key]; delete traitCls[key]; }
         close(); renderTraitSlots(); try{ renderProfile(); }catch(x){}
       });
       document.addEventListener('click',function(e){ if(!pop.hidden&&!pop.contains(e.target)) close(); });
@@ -8247,8 +8275,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var sec=document.getElementById('cerim-cores'); if(!sec) return CORES;
       Array.prototype.forEach.call(sec.querySelectorAll('.cc-it:not(.cc-lock)'),function(it){
         var art=it.querySelector('.cc-art'), nm=it.querySelector('.cc-nm'), cs=it.querySelector('.cc-cost'), d=it.querySelector('.cc-d'); if(!art||!nm||!cs||!d) return;
-        var ef=d.cloneNode(true); Array.prototype.forEach.call(ef.querySelectorAll('.cc-pt,.cc-pl,.cc-meta'),function(x){ x.parentNode.removeChild(x); });
-        CORES.push({id:it.id.replace(/^core-/,''),name:nm.textContent,cost:+cs.textContent||0,src:art.getAttribute('src'),st:art.getAttribute('style')||'',fx:ef.innerHTML});
+        var rl=d.querySelector('.cc-rl'), rq=rl?(+(/(\d+)/.exec(rl.textContent)||[0,0])[1]||0):0; var ef=d.cloneNode(true); Array.prototype.forEach.call(ef.querySelectorAll('.cc-pt,.cc-pl,.cc-meta,.cc-rl'),function(x){ x.parentNode.removeChild(x); });
+        CORES.push({id:it.id.replace(/^core-/,''),name:nm.textContent,cost:+cs.textContent||0,src:art.getAttribute('src'),st:art.getAttribute('style')||'',fx:ef.innerHTML,req:rq});
       });
       return CORES;
     }
@@ -8264,8 +8292,9 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     function coreLimits(lv){
       var T=coreTierRow(), th=[1,5,10,15,20,25,30,35,40,45,50,54], k=0;
       for(var i=0;i<th.length;i++) if(lv>=th[i]) k=i;
-      return {slots:T.c[k]||0,cap:T.c[k]||0};
+      return {slots:T.s[k]||0,cap:T.c[k]||0};
     }
+    function coreCost(c){ if(c.id!=='unity') return c.cost; var n=0; coreSel.forEach(function(id){ var o=id&&coreById(id); if(o&&o.cost===1) n++; }); return Math.max(0,c.cost-n); }
     function coreIcon(c){ return '<span class="cc-ic"><span class="cc-rg"></span><img class="cc-art" style="'+c.st+'" src="'+c.src+'" alt="" width="104" height="104"></span>'; }
     function renderCores(){
       var box=document.getElementById('cbCoreSlots'); if(!box) return;
@@ -8273,15 +8302,17 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       if(coreSel.length>L.slots) coreSel.length=L.slots;
       var h='', cum=0;
       for(var i=0;i<L.slots;i++){
-        var c=coreSel[i]?coreById(coreSel[i]):null; if(c) cum+=c.cost;
-        if(i%5===0) h+=(i?'</div>':'')+'<div class="cb-core-bar">';
-        h+= c ? '<div class="cb-core-slot filled'+(cum>L.cap?' over':'')+'" data-i="'+i+'" role="button" tabindex="0" aria-label="'+c.name+', edit">'+coreIcon(c)+'<span class="cb-core-c">'+c.cost+'</span><span class="cb-slot-edit">Edit</span><button type="button" class="cb-slot-clear" aria-label="Remove '+c.name+'">&times;</button></div>'
+        var c=coreSel[i]?coreById(coreSel[i]):null; if(c) cum+=coreCost(c);
+        if(i%4===0) h+=(i?'</div>':'')+'<div class="cb-core-bar">';
+        h+= c ? '<div class="cb-core-slot filled'+(cum>L.cap?' over':'')+'" data-i="'+i+'" role="button" tabindex="0" aria-label="'+c.name+', edit">'+coreIcon(c)+'<span class="cb-core-c">'+coreCost(c)+'</span><span class="cb-slot-edit">Edit</span><button type="button" class="cb-slot-clear" aria-label="Remove '+c.name+'">&times;</button></div>'
               : '<button type="button" class="cb-core-slot" data-i="'+i+'" aria-label="Add a Cerim Core"><span class="cb-core-plus">+</span></button>';
       }
       if(L.slots) h+='</div>';
       box.innerHTML=h;
-      var used=0; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) used+=c.cost; });
+      var used=0; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) used+=coreCost(c); });
       var cp=document.getElementById('cbCoreCap'), over=used-L.cap;
+      var fx=document.getElementById('cbCoreFx');
+      if(fx){ var fh=''; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) fh+='<div class="cb-core-fxi"><span class="cb-core-fxn">'+c.name+'</span>'+(c.req>lv?'<span class="cb-core-warn">Requires level '+c.req+'</span>':'')+c.fx.replace(/<p class="cc-rl">[\s\S]*?<\/p>/g,'')+'</div>'; }); fx.innerHTML=fh; fx.hidden=!fh; }
       cp.className='cb-core-cap'+(over>0?' over':'');
       cp.innerHTML='Capacity <b>'+used+'</b> / '+L.cap+(over>0?' &mdash; over by '+over+': +'+(over*10)+'% damage taken':'');
     }
@@ -8300,7 +8331,9 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!md.hidden) close(); });
       document.getElementById('cbCoreList').addEventListener('click',function(e){
         var b=e.target.closest&&e.target.closest('.cb-core-opt'); if(!b) return;
-        var id=b.getAttribute('data-id'); if(id) coreSel[coreAt]=id; else coreSel[coreAt]=''; 
+        var id=b.getAttribute('data-id'); var pc=id&&coreById(id), lvNow=+document.getElementById('cbLevel').value;
+        if(pc&&pc.req>lvNow){ var w=b.querySelector('.cb-core-warn'); if(!w){ w=document.createElement('span'); w.className='cb-core-warn'; b.querySelector('.cb-core-t').appendChild(w); } w.textContent='Requires level '+pc.req+'. Your build is level '+lvNow+'.'; b.classList.add('locked'); return; }
+        if(id) coreSel[coreAt]=id; else coreSel[coreAt]=''; 
         while(coreSel.length&&!coreSel[coreSel.length-1]) coreSel.pop();
         close(); renderCores();
       });
@@ -8319,6 +8352,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     })();
     function resetBuild(){
       coreSel=[]; renderCores();
+      try{ traitSel={}; traitCls={}; renderTraitSlots(); }catch(x){}
       // equipment + utility rune slots
       Object.keys(equipped).forEach(function(id){ setSlotEmpty(id); });
       renderManifest();
@@ -8426,7 +8460,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       try{
         Object.keys(equipped).forEach(function(id){ setSlotEmpty(id); });
         var lvEl=document.getElementById('cbLevel');
-        lvEl.value=Math.max(1,Math.min(60,+o.lv||15));
+        lvEl.value=Math.max(1,Math.min(30,+o.lv||15));
         document.getElementById('cbLevelVal').textContent=lvEl.value;
         ATTRS.forEach(function(x){
           var v=Math.max(10,Math.min(99,+(o.a&&o.a[x.id])||10));
@@ -12537,7 +12571,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     var root=document.getElementById('cerim-builder'); if(!root) return;
     var box=document.getElementById('cbMegaBox'); if(!box){ box=document.createElement('div'); box.id='cbMegaBox'; root.insertBefore(box,root.firstChild); }
     function place(){
-      var top=root.querySelector('.cb-reset-wrap'), dmg=document.getElementById('cbDmg'), rep=document.getElementById('cbReport');
+      var top=root.querySelector('.cb-wrap'), dmg=document.getElementById('cbDmg'), rep=document.getElementById('cbReport');
       if(!top||!dmg||dmg.hidden||!rep||rep.hidden||!root.offsetParent||!dmg.offsetHeight){ box.classList.remove('on'); return; }
       var r=root.getBoundingClientRect(), t=top.getBoundingClientRect(), d=dmg.getBoundingClientRect(), p=rep.getBoundingClientRect();
       var padX=44, padT=34, padB=34;
