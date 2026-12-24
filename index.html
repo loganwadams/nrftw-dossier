@@ -239,7 +239,7 @@
   window.wdTorso=function(t){ return String(t==null?'':t).replace(/\bBody$/,'Torso'); };
   window.WDCARD={html:cardHtml,text:cardText,facts:cardFacts,icon:icon,src:srcChip,SRC:SRC,ABBR:ABBR,esc:esc};
 })();
-</script><link rel="stylesheet" href="tt.css?v=1224i"><!-- TT:css -->
+</script><link rel="stylesheet" href="tt.css?v=1224j"><!-- TT:css -->
 <!-- PG:css --><style>
 /* Until the router (end of the file) has picked the page, keep everything below the masthead
    out of sight - otherwise a fresh load paints Home first and the real page replaces it a
@@ -6280,7 +6280,7 @@ ui();
     function loadCards(){
       if(cards) return Promise.resolve(cards);
       if(cardsLoading) return cardsLoading;
-      cardsLoading=fetch('data/cards.json?v=1224t').then(function(r){return r.json()}).then(function(j){
+      cardsLoading=fetch('data/cards.json?v=1224u').then(function(r){return r.json()}).then(function(j){
         cards=j; window.__cardsRef=j;
         allItems=Object.keys(j).map(function(k){
           var v=j[k], parts=k.split('/');
@@ -10563,7 +10563,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
 (function(){
   var cards=null, loading=null, tip=null, timer=null, cur=null;
   function load(){ if(cards) return Promise.resolve(cards); if(loading) return loading;
-    loading=fetch('data/cards.json?v=1224r').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
+    loading=fetch('data/cards.json?v=1224u').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
   // Exposed so the Trove's own item-detail page (ITEMPAGE block, below) can reuse the same
   // lazily-loaded item database instead of fetching data/cards.json a second time.
   window.__ttLoad=load;
@@ -10576,27 +10576,30 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // Rune cards: laid out like the in-game card (name, rune type + cost, description, sell value).
   // A click opens the same card with the written-out effects underneath.
   function runeCardHtml(c,full){
-    var E=WDCARD.esc, blocks=c.s||[], desc=null, cost=null, sell=null, rest=[];
+    var E=WDCARD.esc, blocks=c.s||[], desc=null, cost=null, sell=null, comp=null, catg=null, rest=[];
     blocks.forEach(function(b){
       if(b.k==='desc'&&!desc) desc=b;
       else if(b.k==='kv'&&b.label==='Cost') cost=b;
       else if(b.k==='kv'&&b.label==='Type') {}
+      else if(b.k==='kv'&&b.label==='Compatibility') comp=b;
+      else if(b.k==='kv'&&b.label==='Category') catg=b;
       else if(b.k==='info'){ b.rows.forEach(function(r){ if(/^Sell/i.test(r.label)) sell=r; }); }
       else if(b.k!=='hr') rest.push(b);
     });
     rest=rest.filter(function(b){ return !(b.k==='kv'&&b.label==='Applies To'&&b.parts&&b.parts.length===1&&/^[–-]$/.test(b.parts[0].t||'')); });
     if(rest.length===1&&rest[0].k==='kv'&&rest[0].label==='Effects'&&rest[0].list){ rest=rest[0].list.map(function(l){ return {k:'row',parts:l}; }); }
-    var tx=[]; (desc?desc.parts:[]).forEach(function(p){ tx.push(p.br?'\n':(p.t||'')); });
+    var tx=[]; (desc?desc.parts:[]).forEach(function(p){ tx.push(p.br?'\n':('b' in p?'\u0001'+p.b+'\u0002':(p.t||''))); });
     var full0=tx.join(' ').replace(/ ?\n ?/g,'\n'); var parts=full0.split('\n');
     var m=/^Slot this Rune into (?:an? )?(.*?) to gain the (.*?) ((?:Rune )?(?:Technique|Spell|Attack|Skill|Ability))\.?$/.exec(parts[0]||'');
     var utility=m?/Utility/.test(m[1]):/Utility/.test(full0), kind=utility?'Utility':'Weapon';
     var first=m?'Slot this Rune into '+(/^(?!One)[AEIO]/.test(m[1])&&!/s$/.test(m[1])?'an ':/s$/.test(m[1])?'':'a ')+'<b>'+E(m[1])+'</b> to gain the <b>'+E(m[2])+'</b> '+E(m[3])+'.':E(parts[0]||'');
-    var body=parts.slice(1).filter(Boolean).map(function(p){ return '<p>'+E(p)+'</p>'; }).join('');
+    var body=parts.slice(1).filter(Boolean).map(function(p){ return '<p>'+E(p).replace(/\u0001/g,'<b class="rn-dmg">').replace(/\u0002/g,'</b>')+'</p>'; }).join('');
     var sword='<span class="rn-wi"></span>';
     var fist='<span class="rn-wi rn-ui"></span>';
     var costHtml=cost?'<div class="rn-cost"><span class="rn-dia">'+WDCARD.html({s:[{k:'row',parts:cost.parts.filter(function(p){return 'ic' in p;})}]})+'</span><span class="rn-cl">Cost</span><b>'+E((cost.parts.filter(function(p){return 't' in p;})[0]||{}).t||'')+'</b></div>':'';
     var h='<button type="button" class="tt-close" aria-label="Close">&times;</button><div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div>';
     h+='<div class="rn-head"><div class="rn-name">'+E(c.n)+'</div><div class="rn-row"><span class="rn-type">'+(utility?fist:sword)+kind+' Rune</span>'+costHtml+'</div></div>';
+    if(comp||catg){ h+='<div class="rn-compat">'+(comp?'<p><span>Compatibility:</span> <b>'+E((comp.parts[0]||{}).t||'')+'</b></p>':'')+(catg?'<p class="rn-catg">'+E((catg.parts[0]||{}).t||'')+'</p>':'')+'</div>'; }
     h+='<div class="rn-desc"><p>'+first+'</p>'+body+'</div>';
     if(full&&rest.length){ h+='<div class="rn-more">'+WDCARD.html({s:rest.reduce(function(o,b,i){ if(i) o.push({k:'hr',full:false}); o.push(b); return o; },[])})+'</div>'; }
     if(sell){ h+='<div class="rn-sell"><span>Sell Value</span>'+WDCARD.html({s:[{k:'row',parts:sell.parts}]})+'</div>'; }
@@ -11502,7 +11505,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     return o; }
   function loadCards(cb){ if(cb){ if(cardText) cb(); else cardWaiters.push(cb); }
     if(cardText||cardsLoading) return; cardsLoading=true;
-    fetch('data/cards.json?v=1224r').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1224u').then(function(r){ return r.json(); }).then(function(j){
       cardText={}; cardNorm={}; info={}; typeWords={};
       Object.keys(j).forEach(function(k){ var c=j[k]; cardText[k]=WDCARD.text(c); cardNorm[k]=norm(cardText[k]); try{ info[k]=parseInfo(k,c); }catch(e){}
         (norm(c.t).split(/[\s-]+/)).forEach(function(w){ if(w.length>2) typeWords[w]=1; }); });
@@ -12221,7 +12224,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     el.style.backgroundColor='transparent';
   }
   function sweep(root){ var n=(root.querySelectorAll?root.querySelectorAll('.m-ic:not([data-slot])'):[]); for(var i=0;i<n.length;i++) paint(n[i]); if(root.matches&&root.matches('.m-ic')) paint(root); }
-  fetch('data/cards.json?v=1224r').then(function(r){return r.json()}).then(function(j){
+  fetch('data/cards.json?v=1224u').then(function(r){return r.json()}).then(function(j){
     C=j; sweep(document);
     new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(nd){ if(nd.nodeType===1) sweep(nd); }); }); }).observe(document.body,{childList:true,subtree:true});
   }).catch(function(){});
@@ -12265,7 +12268,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   var AB={Strength:'STR',Dexterity:'DEX',Intelligence:'INT',Faith:'FAI'};
   function run(){
     var cards=document.querySelectorAll('#catalog .m-card[data-k]'); if(!cards.length||!window.WDCARD) return;
-    fetch('data/cards.json?v=1224r').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1224u').then(function(r){ return r.json(); }).then(function(j){
       cards.forEach(function(el){
         if(el.querySelector('.m-card-req')) return;
         var c=j[el.getAttribute('data-k')]; if(!c) return;
