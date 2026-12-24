@@ -4878,7 +4878,9 @@ body #cerim-builder .cb-wrap>.cb-stats-col{grid-column:1/-1!important;grid-row:2
 /* shared build view: box starts below the back link; hero and loadout get side padding */
 body.cb-shared #cbShTop{padding:34px 48px 0!important;margin-top:61px;box-sizing:border-box}
 body:not(.cb-shared) #cerim-builder .cb-reset-wrap{margin-top:63px!important}
-@media (min-width:1300px){body:not(.cb-shared) #cerim-builder .cb-reset-wrap{position:relative;z-index:3;pointer-events:none}body:not(.cb-shared) #cerim-builder .cb-reset-wrap>*{pointer-events:auto}body:not(.cb-shared) #cerim-builder .cb-wrap{margin-top:-70px}}
+#cerim-builder>.sect-head{align-items:center;flex-wrap:wrap}
+html body #cerim-builder>.sect-head .cb-reset-wrap{margin:0 0 0 auto!important;padding:0!important;flex:none}
+body:not(.cb-shared) #cerim-builder .cb-wrap{margin-top:60px}
 body.cb-shared #cbShLayout{padding:0 48px!important;box-sizing:border-box}
 body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
 </style>
@@ -5895,10 +5897,9 @@ ui();
     <a class="sect-back cb-hub-back" href="#cerim-hub">&larr; Cerim Builds</a>
     <!-- Remove this badge once the planner is fully built out - it's a placeholder marker, not a
          permanent part of the page header. -->
-    <div class="sect-head"><h2>Cerim Builder</h2><span class="coming-soon-badge">Early Preview</span></div>
+    <div class="sect-head"><h2>Cerim Builder</h2><span class="coming-soon-badge">Early Preview</span><div class="cb-reset-wrap"><span id="cbAcct" class="cb-acct"><span id="cbAcctIn2" hidden><button type="button" class="cb-tool primary" id="cbAcctSave" title="Save Build" aria-label="Save Build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>Save Build</button></span></span><button type="button" class="cb-tool share" id="cbShareBuild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy Build Link</button><button type="button" class="cb-tool ghost" id="cbResetBuild" title="Reset Build" aria-label="Reset Build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset Build</button><span class="cb-acct-hint" id="cbAcctHint"><button type="button" class="cb-acct-link" id="cbAcctHintIn">Login to save</button><button type="button" class="cb-acct-link" id="cbAcctPriv" hidden>Privacy</button></span><span class="cb-share-msg" id="cbShareMsg" role="status" aria-live="polite"></span></div></div>
     <p class="standfirst">An interactive planner for building out a character &mdash; weapon, armor, infusions and rings, assembled on screen as you choose them, pulled from the same item data as the Archive.</p>
 
-    <div class="cb-reset-wrap"><span id="cbAcct" class="cb-acct"><span id="cbAcctIn2" hidden><button type="button" class="cb-tool primary" id="cbAcctSave" title="Save Build" aria-label="Save Build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>Save Build</button></span></span><button type="button" class="cb-tool share" id="cbShareBuild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy Build Link</button><button type="button" class="cb-tool ghost" id="cbResetBuild" title="Reset Build" aria-label="Reset Build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reset Build</button><span class="cb-acct-hint" id="cbAcctHint"><button type="button" class="cb-acct-link" id="cbAcctHintIn">Login to save</button><button type="button" class="cb-acct-link" id="cbAcctPriv" hidden>Privacy</button></span><span class="cb-share-msg" id="cbShareMsg" role="status" aria-live="polite"></span></div>
 
     <div class="cb-sh-hero" id="cbSharedBar" hidden></div>
 
@@ -12570,7 +12571,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     var root=document.getElementById('cerim-builder'); if(!root) return;
     var box=document.getElementById('cbMegaBox'); if(!box){ box=document.createElement('div'); box.id='cbMegaBox'; root.insertBefore(box,root.firstChild); }
     function place(){
-      var top=root.querySelector('.cb-reset-wrap'), dmg=document.getElementById('cbDmg'), rep=document.getElementById('cbReport');
+      var top=root.querySelector('.cb-wrap'), dmg=document.getElementById('cbDmg'), rep=document.getElementById('cbReport');
       if(!top||!dmg||dmg.hidden||!rep||rep.hidden||!root.offsetParent||!dmg.offsetHeight){ box.classList.remove('on'); return; }
       var r=root.getBoundingClientRect(), t=top.getBoundingClientRect(), d=dmg.getBoundingClientRect(), p=rep.getBoundingClientRect();
       var padX=44, padT=34, padB=34;
