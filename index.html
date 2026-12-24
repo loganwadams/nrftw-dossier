@@ -239,7 +239,7 @@
   window.wdTorso=function(t){ return String(t==null?'':t).replace(/\bBody$/,'Torso'); };
   window.WDCARD={html:cardHtml,text:cardText,facts:cardFacts,icon:icon,src:srcChip,SRC:SRC,ABBR:ABBR,esc:esc};
 })();
-</script><link rel="stylesheet" href="tt.css?v=1224t"><!-- TT:css -->
+</script><link rel="stylesheet" href="tt.css?v=1224u"><!-- TT:css -->
 <!-- PG:css --><style>
 /* Until the router (end of the file) has picked the page, keep everything below the masthead
    out of sight - otherwise a fresh load paints Home first and the real page replaces it a
@@ -10589,7 +10589,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     rest=rest.filter(function(b){ return !(b.k==='kv'&&b.label==='Applies To'&&b.parts&&b.parts.length===1&&/^[–-]$/.test(b.parts[0].t||'')); });
     if(rest.length===1&&rest[0].k==='kv'&&rest[0].label==='Effects'&&rest[0].list){ rest=rest[0].list.map(function(l){ return {k:'row',parts:l}; }); }
     var tx=[]; (desc?desc.parts:[]).forEach(function(p){ tx.push(p.br?'\n':('b' in p?'\u0001'+p.b+'\u0002':(p.t||''))); });
-    var full0=tx.join(' ').replace(/ ?\n ?/g,'\n'); var parts=full0.split('\n');
+    var full0=tx.join(' ').replace(/ ?\n ?/g,'\n').replace(/\u0002 ([,.;:!?])/g,'\u0002$1'); var parts=full0.split('\n');
     var m=/^Slot this Rune into (?:an? )?(.*?) to gain the (.*?) ((?:Rune )?(?:Technique|Spell|Attack|Skill|Ability))\.?$/.exec(parts[0]||'');
     var utility=m?/Utility/.test(m[1]):/Utility/.test(full0), kind=utility?'Utility':'Weapon';
     var first=m?'Slot this Rune into '+(/^(?!One)[AEIO]/.test(m[1])&&!/s$/.test(m[1])?'an ':/s$/.test(m[1])?'':'a ')+'<b>'+E(m[1])+'</b> to gain the <b>'+E(m[2])+'</b> '+E(m[3])+'.':E(parts[0]||'');

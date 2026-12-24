@@ -428,3 +428,16 @@
 .tt .rn-sell>span,.rn-sell>span,.tt .rn-sell .wd-row,.rn-sell .wd-row,.rn-sell .wd-row *{color:#e4e0d8}
 .tt:has(.wd-buff) .wd-card>.wd-row:nth-child(2){padding-top:calc(var(--u)*17);padding-bottom:calc(var(--u)*9);min-height:0}
 .tt .rn-name,.rn-name{font-family:var(--display);color:#fff}
+/* pipe cards: section spacing matched to the rune cards */
+.tt:has(.wd-buff) .tt-head{padding:calc(var(--u)*21) calc(var(--u)*23.4) 0 calc(var(--u)*23.4)!important;height:auto}
+.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(1){height:auto;margin-top:calc(var(--u)*3);padding:0 0 calc(var(--u)*14) calc(var(--u)*23.4)}
+.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(1):after{left:calc(var(--u)*23.4);right:calc(var(--u)*23.4);top:auto;bottom:calc(var(--u)*-1)}
+.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(2){padding:calc(var(--u)*13) 0 calc(var(--u)*14) calc(var(--u)*23.4)}
+.tt:has(.wd-buff) .wd-hr{margin:calc(var(--u)*-4) calc(var(--u)*23.4) 0}
+.tt:has(.wd-buff) .wd-h{padding:calc(var(--u)*12) 0 0 calc(var(--u)*23.4)}
+.tt:has(.wd-buff) .wd-slots{padding:calc(var(--u)*6) 0 calc(var(--u)*14) calc(var(--u)*31)}
+.tt:has(.wd-buff) .wd-desc{padding:calc(var(--u)*13) calc(var(--u)*23.4) calc(var(--u)*15) calc(var(--u)*23.4)}
+.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(9){padding:0 0 0 calc(var(--u)*23.4);height:calc(var(--u)*50)}
+.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(9) .wd-ic~.wd-ic{left:calc(var(--u)*188)}.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(9) .wd-num{left:calc(var(--u)*218)}
+.tt:has(.wd-buff) .wd-kv.wd-sell{padding:0 0 0 calc(var(--u)*23.4);height:calc(var(--u)*53)}
+.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(2){gap:calc(var(--u)*3.5);padding-right:calc(var(--u)*8)}
