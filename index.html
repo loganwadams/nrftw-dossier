@@ -6251,10 +6251,11 @@ ui();
       return '<span class="'+(cls||'m-ic')+'" style="background-position:-'+(p[0]*48)+'px -'+(p[1]*48)+'px"></span>';
     }
 
+    var OFFHAND_WEAPON=/^\/item\/weapon\/light\//;
     function slotFilter(item,cat){
       switch(cat){
-        case 'weapon': return item.cat==='weapon';
-        case 'offhand': return item.cat==='shield' || item.cat==='quiver';
+        case 'weapon': return item.cat==='weapon' && !OFFHAND_WEAPON.test(item.k);
+        case 'offhand': return item.cat==='shield' || item.cat==='quiver' || OFFHAND_WEAPON.test(item.k);
         case 'helm': return item.cat==='armour' && /Helmet$/.test(item.t||'');
         case 'chest': return item.cat==='armour' && /Body$/.test(item.t||'');
         case 'legs': return item.cat==='armour' && /Pants$/.test(item.t||'');
