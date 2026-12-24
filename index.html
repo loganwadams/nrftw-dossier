@@ -2829,6 +2829,7 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 body.cb-shared .cb-core-slot{pointer-events:none}
 .cb-bind-row{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
 .cb-class-val{font:400 16px/1.2 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#f1ede2}
+.m-card .m-rune-art{background:center/contain no-repeat!important;background-color:transparent!important;border:0!important;box-shadow:none!important}
 .cb-class-val.none{font-size:13px;text-transform:none;letter-spacing:.04em;color:#8f8f8f}
 .cb-bind-name{width:84px;font:400 13px/1.2 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#a9a597}
 .cb-bind-slots{display:flex;gap:10px}
@@ -6975,9 +6976,6 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       html+=detailFieldRow('Rarity','<select class="cb-detail-rarity" data-id="'+id+'"'+(uniqOk&&m.rarity==='unique'?' disabled title="Unique items are always Unique"':'')+'>'+rarityOpts+'</select>');
       html+=detailFieldRow('Creation Level (1&ndash;16)','<input type="number" inputmode="numeric" pattern="[0-9]*" class="cb-detail-creation" data-id="'+id+'" min="'+uniqFloor(id)+'" max="16" value="'+Math.min(m.creation||m.level,m.level)+'"><small class="cb-detail-hint cb-rule">Upgrade level can\u2019t be lower than creation level, so raising creation raises upgrade too.</small>');
       html+=detailFieldRow('Upgrade Level (1&ndash;16)','<input type="number" inputmode="numeric" pattern="[0-9]*" class="cb-detail-level" data-id="'+id+'" min="'+uniqFloor(id)+'" max="16" value="'+m.level+'">');
-      if(WEAPON_DETAIL_CATS.indexOf(meta.cat)>-1&&m.runes.length){
-        html+=detailFieldRow('Weapon Runes ('+m.runes.length+')','<span class="cb-detail-slots">'+detailSlotInputs(id,'runes',m.runes,'Rune')+'</span>');
-      }
       html+=detailFieldRow('Facet','<span class="cb-clrw"><input type="text" class="cb-detail-facet" data-id="'+id+'" data-pool="'+enchPoolFor(id)+'" autocomplete="off" value="'+(m.facet||'').replace(/"/g,'&quot;')+'" placeholder="None"><button type="button" class="cb-clr" tabindex="-1" aria-label="Clear" title="Clear">&times;</button></span>');
       html+=detailFieldRow('Gems ('+m.gems.length+')','<span class="cb-detail-slots">'+detailSlotInputs(id,'gems',m.gems,'Gem')+'</span><small class="cb-detail-hint cb-rule">'+gemRuleText(m.rarity)+'</small><span class="cb-gemfx-box">'+gemEffectLines(id,m)+'</span>');
       html+=m.enchants.length
@@ -7037,7 +7035,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           var nm=m&&m.runes&&m.runes[i], g=nm&&idx[String(nm).toLowerCase()];
           var art=g&&RUNE_ART[String(g.n||nm).toLowerCase()]; if(g&&!art){ var sq=String(g.n||nm).toLowerCase().replace(/[^a-z0-9]/g,''); if(RUNE_FILES[sq]) art=sq; }
           var ic=art?'<span class="m-ic m-art" style="background-image:url(img/runeart/'+art+'.webp)"></span>':((g&&g.p)?'<span class="m-ic" style="background-position:-'+(g.p[0]*48)+'px -'+(g.p[1]*48)+'px"></span>':'');
-          h+='<div class="cb-bind-slot'+(ic?' filled':'')+'"'+(id?' data-id="'+id+'"':'')+(g?' title="'+dmgEsc(g.n)+'"':'')+'><i>'+ic+'</i>'+(ic?'<span class="cb-slot-edit">Edit</span><button type="button" class="cb-slot-clear" aria-label="Remove" data-ri="'+i+'">&times;</button>':'')+'</div>';
+          h+='<div class="cb-bind-slot'+(ic?' filled':'')+'"'+(id?' data-id="'+id+'" data-ri="'+i+'"':'')+(g?' title="'+dmgEsc(g.n)+'"':'')+'><i>'+ic+'</i>'+(ic?'<span class="cb-slot-edit">Edit</span><button type="button" class="cb-slot-clear" aria-label="Remove" data-ri="'+i+'">&times;</button>':'')+'</div>';
         }
         row.querySelector('.cb-bind-slots').innerHTML=h;
       });
@@ -7052,7 +7050,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           var m=itemMeta[sl.dataset.id]; if(m&&m.runes){ m.runes[+x.dataset.ri]=''; renderManifest(); }
           return;
         }
-        if(window.openCfg) window.openCfg(sl.dataset.id);
+        if(sl.dataset.ri!=null&&typeof openRunePicker==='function') openRunePicker(sl.dataset.id,+sl.dataset.ri);
       });
     })();
     // Trait slots: pick from the class's traits (each class has its own trait list).
@@ -9921,7 +9919,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     var CB_WANTS_AUTOFOCUS=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
     function openPicker(id){
       var meta=slotEls[id]; if(!meta) return;
-      pickerOpenFor=id; pickerTab='';
+      pickerOpenFor=id; pickerTab=''; pickerRune=null;
       pickerOpenPanel=meta.el.closest('.cb-panel');
       var picker=document.getElementById('cbPicker');
       document.getElementById('cbPickerTitle').textContent='Choose '+(CAT_META[meta.cat]?CAT_META[meta.cat].title:'Item')+(meta.ord>1?' ('+meta.ord+')':'');
@@ -9940,7 +9938,37 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     function closePicker(){
       document.getElementById('cbPicker').hidden=true;
       document.body.classList.remove('cb-picker-locked');
-      pickerOpenFor=null;
+      pickerOpenFor=null; pickerRune=null;
+    }
+    var pickerRune=null;
+    function runeIcon(g){
+      var art=RUNE_ART[String(g.n).toLowerCase()]; if(!art){ var sq=String(g.n).toLowerCase().replace(/[^a-z0-9]/g,''); if(RUNE_FILES[sq]) art=sq; }
+      return art?'<span class="m-ic m-rune-art" style="background-image:url(img/runeart/'+art+'.webp)"></span>':icHtml(g.p);
+    }
+    function renderRunePicker(q){
+      var body=document.getElementById('cbPickerBody'); body.innerHTML=''; if(!pickerRune) return;
+      var pool=compatibleRunes(pickerRune.id); q=(q||'').toLowerCase();
+      if(q) pool=pool.filter(function(g){ return g.n.toLowerCase().indexOf(q)>-1; });
+      if(!pool.length){ body.innerHTML='<p class="cb-picker-empty">No runes match.</p>'; return; }
+      var grid=document.createElement('div'); grid.className='m-cards';
+      pool.forEach(function(g){
+        var card=document.createElement('span'); card.className='m-card'; card.tabIndex=0; card.dataset.rune=g.n; if(g.desc) card.title=g.desc;
+        card.innerHTML=runeIcon(g)+'<span class="m-card-name">'+dmgEsc(g.n)+'</span>';
+        grid.appendChild(card);
+      });
+      body.appendChild(grid);
+    }
+    function openRunePicker(id,i){
+      var m=itemMeta[id]; if(!m||!m.runes||i>=m.runes.length) return;
+      pickerOpenFor=null; pickerRune={id:id,i:i}; pickerTab='';
+      var picker=document.getElementById('cbPicker');
+      document.getElementById('cbPickerTitle').textContent='Choose Rune ('+(i+1)+')';
+      document.getElementById('cbPickerSearch').value='';
+      picker.hidden=false;
+      renderRunePicker('');
+      if(CB_IS_MOBILE_PICKER.matches) document.body.classList.add('cb-picker-locked');
+      else picker.scrollIntoView({block:'nearest',behavior:'smooth'});
+      if(CB_WANTS_AUTOFOCUS) document.getElementById('cbPickerSearch').focus();
     }
     function renderPicker(cat,q){
       var body=document.getElementById('cbPickerBody');
@@ -9992,11 +10020,20 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       pickerTab=t.dataset.g; renderPicker(slotEls[pickerOpenFor].cat,document.getElementById('cbPickerSearch').value);
     });
     document.getElementById('cbPickerSearch').addEventListener('input',function(){
+      if(pickerRune){ renderRunePicker(this.value); return; }
       if(!pickerOpenFor) return;
       renderPicker(slotEls[pickerOpenFor].cat,this.value);
     });
     document.getElementById('cbPickerClose').addEventListener('click',closePicker);
     document.getElementById('cbPickerBody').addEventListener('click',function(e){
+      var rc=e.target.closest('.m-card[data-rune]');
+      if(rc&&pickerRune){
+        e.preventDefault(); e.stopPropagation();
+        var pr=pickerRune, pm=itemMeta[pr.id]; if(pm&&pm.runes) pm.runes[pr.i]=rc.dataset.rune;
+        closePicker(); renderManifest();
+        try{ document.getElementById('cbLoadout').scrollIntoView({block:'center',inline:'nearest'}); }catch(err){}
+        return;
+      }
       var card=e.target.closest('.m-card[data-k]'); if(!card||!pickerOpenFor) return;
       e.preventDefault(); e.stopPropagation();
       var pickedId=pickerOpenFor;
