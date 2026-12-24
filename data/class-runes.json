@@ -1,0 +1,3239 @@
+{
+ "crusader": {
+  "c": [
+   {
+    "n": "Thunderfall",
+    "id": "1578561733803731411",
+    "ic": "crushingslam",
+    "c": 100,
+    "res": "StatFocus",
+    "rc": 25,
+    "h": "2h",
+    "type": "Spell",
+    "arch": "Gap Closer / Buff",
+    "v": 1
+   },
+   {
+    "n": "Anvil Strike",
+    "id": "860239178771928400",
+    "ic": "doublecrush",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "2h",
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Power Strike",
+    "v": 1
+   },
+   {
+    "n": "Scatter the Storm",
+    "id": "4048663683184813505",
+    "ic": "crushinguppercut",
+    "c": 400,
+    "res": "StatStamina",
+    "rc": 30,
+    "h": "2h",
+    "rl": 21,
+    "type": "Skill",
+    "arch": "Exploit",
+    "v": 1
+   },
+   {
+    "n": "Stormsplitter",
+    "id": "1550102076691315910",
+    "ic": "tremorslam",
+    "c": 500,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "2h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "AoE",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Shock Slamdown",
+      "id": "4440250371993900561",
+      "ic": "shockslamdown",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "d": "Bounce forward and strike down from above for <span class=\"tx-TraitLightning\">200% Lightning damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Shock Swipe",
+      "id": "451630764776611034",
+      "ic": "shockswipe",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Ranged",
+      "d": "Sweep your weapon for <span class=\"tx-TraitLightning\">170% Lightning damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Lightning Crush",
+      "id": "1639397920700040220",
+      "ic": "lightningcrush",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "d": "Strike in a heavy sweep for <span class=\"tx-TraitLightning\">170% Lightning damage</span>.",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "paladin": {
+  "c": [
+   {
+    "n": "Fire Throw",
+    "id": "4487192392230842766",
+    "ic": "firethrow",
+    "c": 100,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "1h",
+    "type": "Spell",
+    "arch": "Ranged",
+    "v": 1
+   },
+   {
+    "n": "Trinity Barrage",
+    "id": "2027423489291795937",
+    "ic": "trinitybarrage",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "1h",
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Combo",
+    "d": "Wind up, then strike 3 times for <span class=\"tx-TraitDamage\">125% damage</span> each, or <span class=\"tx-TraitDamage\">200% damage</span> each when fully charged.<br>Each strike counts as a <span class=\"tx-TraitAction\">Basic Attack</span>. Fully charged, each is also a <span class=\"tx-TraitAction\">Charged Attack</span>, or a <span class=\"tx-TraitAction\">Perfect Charged Attack</span> on a timed release.",
+    "v": 1
+   },
+   {
+    "n": "Living Effigy",
+    "id": "1291248017928032417",
+    "ic": "heal",
+    "c": 0,
+    "res": "StatFocus",
+    "rc": 50,
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Buff / Exploit",
+    "d": "Restores 5% of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>.<br>Every <span class=\"tx-TraitFire\">Burning</span> enemy within 8 units sends you a fire dart that restores another 10%, or 30% if the enemy is a boss.",
+    "v": 1
+   },
+   {
+    "n": "Hammer of the Born God",
+    "id": "4043413713339342438",
+    "ic": "tremorslam",
+    "c": 600,
+    "res": "StatFocus",
+    "rc": 100,
+    "rl": 21,
+    "type": "Spell",
+    "arch": "AoE / Ranged / Aimed",
+    "d": "Hold to aim, then call a hammer down from the sky onto the chosen spot for <span class=\"tx-TraitDamage\">550% damage</span> to enemies around the impact. Counts as a <span class=\"tx-TraitAction\">Charged Attack</span>.",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Fire Dash",
+      "id": "282563936940270555",
+      "ic": "firedash",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Gap Closer",
+      "d": "Dash forward and strike for <span class=\"tx-TraitFire\">175% Fire damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Forge Strike",
+      "id": "2921754225577769476",
+      "ic": "chargestrike",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "v": 1
+     },
+     {
+      "n": "Whirlstep Strike",
+      "id": "2103212074874791279",
+      "ic": "whirlstepstrike",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "d": "Whirl and strike 2 times for <span class=\"tx-TraitDamage\">250% damage</span> each.",
+      "v": 1
+     },
+     {
+      "n": "Circular",
+      "id": "4307813597606695670",
+      "ic": "circular",
+      "c": 300,
+      "res": "StatStamina",
+      "rc": 50,
+      "h": "1h",
+      "type": "Skill",
+      "arch": "Combo",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "frost-mage": {
+  "c": [
+   {
+    "n": "Ice Dart",
+    "id": "1844487681635136662",
+    "ic": "icedart",
+    "c": 100,
+    "res": "StatStamina",
+    "rc": 25,
+    "h": "spell",
+    "type": "Skill",
+    "arch": "Basic / Ranged",
+    "v": 1
+   },
+   {
+    "n": "Cold Sling",
+    "id": "2280296064259634740",
+    "ic": "coldsling",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "spell",
+    "type": "Spell",
+    "arch": "Evasion / Ranged",
+    "v": 1
+   },
+   {
+    "n": "Cold Enchantment",
+    "id": "4157409531145223832",
+    "ic": "coldenchantment",
+    "c": 250,
+    "res": "StatFocus",
+    "rc": 50,
+    "type": "Spell",
+    "arch": "Buff",
+    "v": 1
+   },
+   {
+    "n": "Ice Sweep",
+    "id": "3057106512406850156",
+    "ic": "icesweep",
+    "c": 300,
+    "res": "StatStamina",
+    "rc": 30,
+    "h": "spell",
+    "rl": 11,
+    "type": "Skill",
+    "arch": "AoE / Basic",
+    "v": 1
+   },
+   {
+    "n": "Frigid Arc",
+    "id": "3377569243722489354",
+    "ic": "frigidarc",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "spell",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "AoE / Ranged",
+    "d": "Jump and sweep a beam of frost across the ground in front of you for up to <span class=\"tx-TraitIce\">800% Ice damage</span>.",
+    "v": 1
+   },
+   {
+    "n": "Ice Beam",
+    "id": "373851739612593248",
+    "ic": "froststream",
+    "c": 500,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "spell",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Ranged",
+    "d": "Hold for up to 4 seconds to channel a beam of ice that rapidly hits every enemy in its path for <span class=\"tx-TraitIce\">45% Ice damage</span> per hit.<br>Holding it costs <span class=\"tx-TraitLoss\">25</span> <span class=\"tx-TraitStat\">Focus</span> <span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span> every second. Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 0 after you use a <span class=\"tx-TraitAction\">Spell</span> with a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> of 100 or more.",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Frost Nova",
+      "id": "1054724863233781168",
+      "ic": "frostnova",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "AoE",
+      "d": "Create a burst of ice around you. Charge it to hit a larger radius for up to <span class=\"tx-DamageInstance\">800%</span> <span class=\"tx-Ice\">Ice</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatColdDamage.webp\" alt=\"\"></span>.",
+      "v": 1
+     },
+     {
+      "n": "Icebolt",
+      "id": "3649368061764522275",
+      "ic": "icebolt",
+      "c": 100,
+      "res": "StatStamina",
+      "rc": 25,
+      "h": "spell",
+      "type": "Skill",
+      "arch": "Basic",
+      "d": "Throw a ball of ice for <span class=\"tx-DamageInstance\">100%</span> <span class=\"tx-Ice\">Ice</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatColdDamage.webp\" alt=\"\"></span>. Charge it to deal up to <span class=\"tx-DamageInstance\">220%</span>. Counts as a <span class=\"tx-TraitTerm\">Charged Attack</span>.",
+      "v": 1
+     },
+     {
+      "n": "Homing Frost",
+      "id": "1019982021738449010",
+      "ic": "homingfrost",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Ranged",
+      "d": "Create <span class=\"tx-SimpleNumber\">10</span> ice darts around you. On release they home in on your target for <span class=\"tx-DamageInstance\">100%</span> <span class=\"tx-Ice\">Ice</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatColdDamage.webp\" alt=\"\"></span>  each. Charge them to deal up to <span class=\"tx-DamageInstance\">130%</span> each.",
+      "v": 1
+     },
+     {
+      "n": "Frost Step",
+      "id": "4274751935171471981",
+      "ic": "froststep",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Evasion",
+      "d": "Dodge, then release a stream of frost that rapidly hits every enemy in its path for <span class=\"tx-DamageInstance\">60%</span> <span class=\"tx-Ice\">Ice</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatColdDamage.webp\" alt=\"\"></span>  per hit.",
+      "v": 1
+     },
+     {
+      "n": "Frost Needles",
+      "id": "1490193915641213403",
+      "ic": "frostneedles",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Ranged",
+      "d": "Create <span class=\"tx-SimpleNumber\">4</span> ice needles that strike the enemy for <span class=\"tx-DamageInstance\">200%</span> <span class=\"tx-Ice\">Ice</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatColdDamage.webp\" alt=\"\"></span>  each, then throw a final shard for <span class=\"tx-DamageInstance\">130%</span>.",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "stormbringer": {
+  "c": [
+   {
+    "n": "Lightning Dart",
+    "id": "1744229567760965382",
+    "ic": "lightningdart",
+    "c": 100,
+    "res": "StatStamina",
+    "rc": 25,
+    "h": "spell",
+    "type": "Skill",
+    "arch": "Basic / Ranged",
+    "v": 1
+   },
+   {
+    "n": "Lightning Flash",
+    "id": "3773869260479113181",
+    "ic": "lightningflash",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "spell",
+    "type": "Spell",
+    "arch": "Ranged",
+    "v": 1
+   },
+   {
+    "n": "Electric Enchantment",
+    "id": "588068954941947977",
+    "ic": "electricenchantment",
+    "c": 250,
+    "res": "StatFocus",
+    "rc": 50,
+    "type": "Spell",
+    "arch": "Buff",
+    "v": 1
+   },
+   {
+    "n": "Lightning Sweep",
+    "id": "952168859783191292",
+    "ic": "lightningsweep",
+    "c": 300,
+    "res": "StatStamina",
+    "rc": 30,
+    "h": "spell",
+    "rl": 11,
+    "type": "Skill",
+    "arch": "AoE / Basic",
+    "v": 1
+   },
+   {
+    "n": "Spark",
+    "id": "609563647695230274",
+    "ic": "spark",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "spell",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Ranged",
+    "d": "Charge, then release 5 lightning bolts that curve toward enemies within 15 units for <span class=\"tx-TraitLightning\">120% Lightning damage</span> each, or <span class=\"tx-TraitLightning\">180% Lightning damage</span> each at full charge.",
+    "v": 1
+   },
+   {
+    "n": "Lightning Bolt",
+    "id": "841747763950254712",
+    "ic": "lightningbolt",
+    "c": 500,
+    "res": "StatFocus",
+    "rc": 150,
+    "h": "spell",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "AoE / Ranged / Aimed",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Chain Lightning",
+      "id": "2074319938338630530",
+      "ic": "chainlightning",
+      "c": 100,
+      "res": "StatStamina",
+      "rc": 25,
+      "h": "spell",
+      "type": "Skill",
+      "arch": "Basic",
+      "d": "Strike your target with a bolt of lightning for <span class=\"tx-DamageInstance\">100%</span> <span class=\"tx-Lightning\">Lightning</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatLightningDamage.webp\" alt=\"\"></span>. Charge it to deal up to <span class=\"tx-DamageInstance\">220%</span> and arc to <span class=\"tx-TraitCondition\">Nearby</span> enemies. Counts as a <span class=\"tx-TraitTerm\">Charged Attack</span>.",
+      "v": 1
+     },
+     {
+      "n": "Lightning Blast",
+      "id": "2950113389815706885",
+      "ic": "lightningblast",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "AoE",
+      "v": 1
+     },
+     {
+      "n": "Thunderstrike",
+      "id": "2187886175109117056",
+      "ic": "thunderstrike",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 150,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Super",
+      "v": 1
+     },
+     {
+      "n": "Lightning Storm",
+      "id": "2316423121768618750",
+      "ic": "lightningstorm",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Ranged",
+      "d": "Create <span class=\"tx-SimpleNumber\">5</span> lightning orbs that strike the enemy for <span class=\"tx-DamageInstance\">200%</span> <span class=\"tx-Lightning\">Lightning</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatLightningDamage.webp\" alt=\"\"></span>  each.",
+      "v": 1
+     },
+     {
+      "n": "Shock Nova",
+      "id": "3435652393484893420",
+      "ic": "shocknova",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "AoE",
+      "d": "Create a burst of lightning around you. Charge it to hit a larger radius for up to <span class=\"tx-DamageInstance\">800%</span> <span class=\"tx-Lightning\">Lightning</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatLightningDamage.webp\" alt=\"\"></span>.",
+      "v": 1
+     },
+     {
+      "n": "Lightning Leap",
+      "id": "4602480535412336098",
+      "ic": "lightningleap",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "AoE",
+      "v": 1
+     },
+     {
+      "n": "Lightning Barrage",
+      "id": "200644451955564175",
+      "ic": "lightningbarrage",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Combo",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "sentinel": {
+  "c": [
+   {
+    "n": "Warden's Sweep",
+    "id": "3930726490893423173",
+    "ic": "cycloneswipe",
+    "c": 100,
+    "res": "StatFocus",
+    "rc": 25,
+    "h": "2h",
+    "type": "Spell",
+    "arch": "Power Strike",
+    "v": 1
+   },
+   {
+    "n": "Ember Shade",
+    "id": "3858444900221570534",
+    "ic": "embershade",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "2h",
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Power Strike",
+    "v": 1
+   },
+   {
+    "n": "Blight Shade",
+    "id": "4294803906521291996",
+    "ic": "blightshade",
+    "c": 300,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "2h",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Combo",
+    "v": 1
+   },
+   {
+    "n": "Storm Shade",
+    "id": "2060578445426297328",
+    "ic": "stormshade",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "2h",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Combo",
+    "v": 1
+   },
+   {
+    "n": "Frost Shade",
+    "id": "3063491277188618969",
+    "ic": "frostshade",
+    "c": 500,
+    "res": "StatFocus",
+    "rc": 150,
+    "h": "2h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "AoE / Combo",
+    "v": 1
+   },
+   {
+    "n": "Citadel",
+    "id": "4270976486775248788",
+    "ic": "berserkslam",
+    "c": 600,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "2h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Buff",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Warden's Toll",
+      "id": "3361503441394843626",
+      "ic": "critbackstabtemp",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Ranged",
+      "d": "Swing your weapon from left to right in a powerful strike for <span class=\"tx-TraitDamage\">400% damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Spin Crush",
+      "id": "3878500112507168971",
+      "ic": "spincrush",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "v": 1
+     },
+     {
+      "n": "Multi Spin",
+      "id": "1574666801752383586",
+      "ic": "multispin",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Combo",
+      "d": "Spin 6 times, hitting enemies around you for <span class=\"tx-TraitDamage\">70% damage</span> each.",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "harbinger": {
+  "c": [
+   {
+    "n": "Reaper's Toss",
+    "id": "3648481749993234583",
+    "ic": "plaguedart",
+    "c": 100,
+    "res": "StatStamina",
+    "rc": 25,
+    "h": "2h",
+    "type": "Skill",
+    "arch": "Ranged",
+    "v": 1
+   },
+   {
+    "n": "Blood Harvest",
+    "id": "3162792219250775082",
+    "ic": "plaguecrush",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "2h",
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Power Strike",
+    "v": 1
+   },
+   {
+    "n": "Pestilent Recoil",
+    "id": "4284633383826039789",
+    "ic": "pestilentrecoil",
+    "c": 300,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "2h",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Combo / Evasion",
+    "v": 1
+   },
+   {
+    "n": "Grim Harvest",
+    "id": "3238766976919414384",
+    "ic": "dodgeslamdown",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "2h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "AoE / Gap Closer",
+    "v": 1
+   },
+   {
+    "n": "Festering Cleave",
+    "id": "1762096181749023699",
+    "ic": "frenziedcleave",
+    "c": 500,
+    "res": "StatFocus",
+    "rc": 150,
+    "h": "2h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Combo",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Reap",
+      "id": "3390279225550455836",
+      "ic": "reap",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Combo",
+      "v": 1
+     },
+     {
+      "n": "Plague Crush",
+      "id": "2080508781185032061",
+      "ic": "plaguecrush",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "d": "Strike in a heavy sweep for <span class=\"tx-TraitPlague\">170% Plague damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Plague Smash",
+      "id": "2998659553478647058",
+      "ic": "plaguesmash",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "d": "Roll over your weapon, then smash the ground for <span class=\"tx-TraitPlague\">300% Plague damage</span>.",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "guardian": {
+  "c": [
+   {
+    "n": "Twin Cut",
+    "id": "4020307691023117766",
+    "ic": "doubleslash",
+    "c": 100,
+    "res": "StatStamina",
+    "rc": 25,
+    "h": "1h",
+    "type": "Skill",
+    "arch": "Combo / Block Breaker",
+    "v": 1,
+    "d": "Cut 2 times in quick succession for <span class=\"tx-TraitDamage\">65% damage</span> each."
+   },
+   {
+    "n": "Living Rampart",
+    "id": "4438847146502021167",
+    "ic": "pulseofhealth",
+    "c": 600,
+    "res": "StatFocus",
+    "rc": 75,
+    "type": "Spell",
+    "arch": "Buff",
+    "v": 1
+   },
+   {
+    "n": "Pirouette",
+    "id": "2024447680321647295",
+    "ic": "slashingpirouette",
+    "c": 200,
+    "res": "StatStamina",
+    "rc": 35,
+    "h": "1h",
+    "rl": 11,
+    "type": "Skill",
+    "arch": "AoE / Combo",
+    "v": 1
+   },
+   {
+    "n": "Strike Down",
+    "id": "238026594097734271",
+    "ic": "slashingdash",
+    "c": 300,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "1h",
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Block Breaker",
+    "v": 1
+   },
+   {
+    "n": "Sunlance",
+    "id": "617457152102293923",
+    "ic": "slashingdash",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "1h",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Ranged",
+    "d": "Channel a beam from your sword's tip for <span class=\"tx-TraitDamage\">360% damage</span> in total.",
+    "v": 1
+   },
+   {
+    "n": "March of Blades",
+    "id": "122799495638253463",
+    "ic": "trinitybarrage",
+    "c": 500,
+    "res": "StatFocus",
+    "rc": 150,
+    "h": "1h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Combo",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Slashing Dash",
+      "id": "2388271367670244372",
+      "ic": "slashingdash",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Gap Closer",
+      "d": "Dash forward and slash through enemies in your path for <span class=\"tx-TraitDamage\">400% damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Brutal Reprise",
+      "id": "2363314447143686857",
+      "ic": "brutalreprise",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Combo",
+      "v": 1
+     },
+     {
+      "n": "Double Spin",
+      "id": "2308152468943957299",
+      "ic": "doublespin",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Knockdown",
+      "v": 1
+     },
+     {
+      "n": "Twin Cut",
+      "id": "3951695978734669148",
+      "ic": "doubleslash",
+      "c": 300,
+      "res": "StatStamina",
+      "rc": 50,
+      "h": "1h",
+      "type": "Skill",
+      "arch": "Block Breaker",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "marauder": {
+  "c": [
+   {
+    "n": "Throw",
+    "id": "3850201094560995765",
+    "ic": "throw",
+    "c": 100,
+    "res": "StatStamina",
+    "rc": 30,
+    "h": "1h",
+    "type": "Skill",
+    "arch": "Ranged",
+    "v": 1
+   },
+   {
+    "n": "Ice Throw",
+    "id": "603261971619763771",
+    "ic": "icethrow",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "1h",
+    "type": "Spell",
+    "arch": "Ranged",
+    "v": 1
+   },
+   {
+    "n": "Winter's Howl",
+    "id": "1216265613624828253",
+    "ic": "frostnova",
+    "c": 300,
+    "res": "StatStamina",
+    "rc": 60,
+    "rl": 11,
+    "type": "Skill",
+    "arch": "Buff",
+    "d": "Roar to create <span class=\"tx-Heavy\">Frozen Ground</span> around you for 12 seconds. You and allies inside it have <span class=\"tx-TraitStat\">Affliction Buildup</span> and <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocusGain.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Gain</span> increased by 25%.",
+    "v": 1
+   },
+   {
+    "n": "Rimebreaker",
+    "id": "2987075792803510959",
+    "ic": "glacialspike",
+    "c": 600,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "1h",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Exploit",
+    "v": 1
+   },
+   {
+    "n": "Hailstorm",
+    "id": "3142402397593466387",
+    "ic": "hail",
+    "c": 900,
+    "res": "StatFocus",
+    "rc": 150,
+    "h": "1h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Combo",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Glacier Charge",
+      "id": "4451664409241896488",
+      "ic": "frostdash",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 25,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Gap Closer",
+      "v": 1
+     },
+     {
+      "n": "Ice Whirl",
+      "id": "2864285922429248429",
+      "ic": "icewhirl",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 150,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Combo",
+      "v": 1
+     },
+     {
+      "n": "Frost Strike",
+      "id": "2415255149500599384",
+      "ic": "froststrike",
+      "c": 300,
+      "res": "StatStamina",
+      "rc": 40,
+      "h": "1h",
+      "type": "Skill",
+      "arch": "Buff",
+      "d": "Imbue your weapon with frost power, delivering a chilling strike that freezes foes in their tracks.",
+      "v": 1
+     },
+     {
+      "n": "Cold Snap",
+      "id": "359544804104548616",
+      "ic": "frostblade",
+      "c": 400,
+      "res": "StatStamina",
+      "rc": 15,
+      "h": "1h",
+      "type": "Skill",
+      "arch": "Exploit",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "knight": {
+  "c": [
+   {
+    "n": "Bastion Charge",
+    "id": "417256315229515133",
+    "ic": "wallbreaker",
+    "c": 100,
+    "res": "StatFocus",
+    "rc": 25,
+    "h": "2h",
+    "type": "Spell",
+    "arch": "Gap Closer / Buff",
+    "v": 1
+   },
+   {
+    "n": "Sundering Thrust",
+    "id": "2990702952662371224",
+    "ic": "breakerthrust",
+    "c": 300,
+    "res": "StatFocus",
+    "rc": 25,
+    "h": "2h",
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Debuff",
+    "v": 1
+   },
+   {
+    "n": "Advance",
+    "id": "949125725433442718",
+    "ic": "damagesurge",
+    "c": 200,
+    "res": "StatStamina",
+    "rc": 30,
+    "h": "2h",
+    "rl": 17,
+    "type": "Skill",
+    "arch": "Power Strike",
+    "v": 1
+   },
+   {
+    "n": "Earthbreaker",
+    "id": "4399356564046014411",
+    "ic": "fireslam",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "2h",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "AoE",
+    "d": "Slam the ground, sending out a shockwave for <span class=\"tx-TraitDamage\">230% damage</span> to enemies within 5 units. While slamming, gain <span class=\"tx-Heavy\">Power Armor</span>.",
+    "v": 1
+   },
+   {
+    "n": "No Quarter",
+    "id": "1306968773770129607",
+    "ic": "crushingquad",
+    "c": 500,
+    "res": "StatFocus",
+    "rc": 150,
+    "h": "2h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Combo",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Juggle Strike",
+      "id": "3726417958434299470",
+      "ic": "jugglestrike",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Power Strike / Block Breaker",
+      "d": "Swing a rising uppercut for <span class=\"tx-TraitDamage\">300% damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Fire Swipe",
+      "id": "4204779299360104716",
+      "ic": "fireswipe",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Ranged",
+      "d": "Sweep your weapon for <span class=\"tx-TraitFire\">170% Fire damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Fire Assault",
+      "id": "3389969944732232268",
+      "ic": "fireassault",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "d": "Dash to an enemy and strike for <span class=\"tx-TraitFire\">300% Fire damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Berserk Flurry",
+      "id": "3675049373013426272",
+      "ic": "berserkflurry",
+      "c": 400,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Combo",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "plaguebearer": {
+  "c": [
+   {
+    "n": "Plague Dart",
+    "id": "1794246662311831564",
+    "ic": "plaguedart",
+    "c": 100,
+    "res": "StatStamina",
+    "rc": 25,
+    "h": "spell",
+    "type": "Skill",
+    "arch": "Basic / Ranged",
+    "v": 1
+   },
+   {
+    "n": "Plague Smite",
+    "id": "713506448868580231",
+    "ic": "plaguesmite",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "spell",
+    "type": "Spell",
+    "arch": "AoE / Ranged",
+    "v": 1
+   },
+   {
+    "n": "Plague Enchantment",
+    "id": "930723931439290273",
+    "ic": "plagueenchantment",
+    "c": 250,
+    "res": "StatFocus",
+    "rc": 50,
+    "type": "Spell",
+    "arch": "Buff",
+    "v": 1
+   },
+   {
+    "n": "Plague Sweep",
+    "id": "3221282116880159311",
+    "ic": "plaguesweep",
+    "c": 300,
+    "res": "StatStamina",
+    "rc": 30,
+    "h": "spell",
+    "rl": 11,
+    "type": "Skill",
+    "arch": "AoE / Basic",
+    "v": 1
+   },
+   {
+    "n": "Plague Launch",
+    "id": "4589790316536288306",
+    "ic": "plaguelaunch",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "spell",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Evasion",
+    "v": 1
+   },
+   {
+    "n": "Plague Splatter",
+    "id": "1703814776255914275",
+    "ic": "plaguesplatter",
+    "c": 500,
+    "res": "StatFocus",
+    "rc": 150,
+    "h": "spell",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "AoE / Ranged",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Plague Nova",
+      "id": "1664670425809726081",
+      "ic": "plaguenova",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "AoE",
+      "d": "Create a burst of plague around you. Charge it to hit a larger radius for up to <span class=\"tx-DamageInstance\">800%</span> <span class=\"tx-Plague\">Plague</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatPlagueDamage.webp\" alt=\"\"></span>.",
+      "v": 1
+     },
+     {
+      "n": "Plague Breath",
+      "id": "2666546497694042576",
+      "ic": "plaguebreath",
+      "c": 100,
+      "res": "StatStamina",
+      "rc": 25,
+      "h": "spell",
+      "type": "Skill",
+      "arch": "Basic",
+      "d": "Throw a ball of plague for <span class=\"tx-DamageInstance\">100%</span> <span class=\"tx-Plague\">Plague</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatPlagueDamage.webp\" alt=\"\"></span>. Charge it to deal up to <span class=\"tx-DamageInstance\">220%</span>. Counts as a <span class=\"tx-TraitTerm\">Charged Attack</span>.",
+      "v": 1
+     },
+     {
+      "n": "Plague Column",
+      "id": "1737564386904892761",
+      "ic": "plaguecolumn",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "AoE",
+      "d": "Raise <span class=\"tx-SimpleNumber\">3</span> plague columns that fire at <span class=\"tx-TraitCondition\">Nearby</span> enemies for <span class=\"tx-DamageInstance\">80%</span> <span class=\"tx-Plague\">Plague</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatPlagueDamage.webp\" alt=\"\"></span>  per bolt.",
+      "v": 1
+     },
+     {
+      "n": "Plague Wave",
+      "id": "2455613907772917541",
+      "ic": "plaguewave",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Ranged",
+      "d": "Fire <span class=\"tx-SimpleNumber\">5</span> plague balls in a fan for <span class=\"tx-DamageInstance\">200%</span> <span class=\"tx-Plague\">Plague</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatPlagueDamage.webp\" alt=\"\"></span>  each. Charge them to deal up to <span class=\"tx-DamageInstance\">250%</span> each.",
+      "v": 1
+     },
+     {
+      "n": "Pestilence",
+      "id": "634668158925611751",
+      "ic": "pestilence",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 150,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Super",
+      "v": 1
+     },
+     {
+      "n": "Plague Barrage",
+      "id": "1878252786236610881",
+      "ic": "plaguebarrage",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Combo",
+      "v": 1
+     },
+     {
+      "n": "Plague Explosion",
+      "id": "2135718195121958454",
+      "ic": "plagueexplosion",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "AoE",
+      "d": "Create a plague growth that follows your target and explodes <span class=\"tx-SimpleNumber\">3</span> times for <span class=\"tx-DamageInstance\">340%</span> <span class=\"tx-Plague\">Plague</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatPlagueDamage.webp\" alt=\"\"></span>  to enemies around it.",
+      "v": 1
+     },
+     {
+      "n": "Plague Burst",
+      "id": "2421605026892017886",
+      "ic": "plagueburst",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Ranged",
+      "d": "Fire <span class=\"tx-SimpleNumber\">4</span> plague bolts that explode on hit for <span class=\"tx-DamageInstance\">230%</span> <span class=\"tx-Plague\">Plague</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatPlagueDamage.webp\" alt=\"\"></span>  each.",
+      "v": 1
+     },
+     {
+      "n": "Rotwheel",
+      "id": "3702709351022502030",
+      "ic": "rotwheel",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Area Denial",
+      "d": "Create a large wheel of plague that rolls forward for <span class=\"tx-DamageInstance\">400%</span> <span class=\"tx-Plague\">Plague</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatPlagueDamage.webp\" alt=\"\"></span>  to every enemy in its path.",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "fencer": {
+  "c": [
+   {
+    "n": "Sidestep",
+    "id": "197533685798755670",
+    "ic": "evasivepierce",
+    "c": 100,
+    "res": "StatStamina",
+    "rc": 25,
+    "h": "1h",
+    "type": "Skill",
+    "arch": "Evasion",
+    "v": 1
+   },
+   {
+    "n": "Stitch",
+    "id": "637402106943137920",
+    "ic": "twirldash",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 25,
+    "h": "1h",
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Debuff",
+    "v": 1
+   },
+   {
+    "n": "Lunge",
+    "id": "2047388950406312752",
+    "ic": "piercingdash",
+    "c": 300,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "1h",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Gap Closer / Debuff",
+    "v": 1
+   },
+   {
+    "n": "Unthread",
+    "id": "4470390526008070051",
+    "ic": "piercingflurry",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "1h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Combo / Exploit",
+    "v": 1
+   },
+   {
+    "n": "Grand Riposte",
+    "id": "189360038795635715",
+    "ic": "twirldash",
+    "c": 500,
+    "res": "StatFocus",
+    "rc": 150,
+    "h": "1h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Combo / Exploit",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Piercing Flurry",
+      "id": "3061021514271308809",
+      "ic": "piercingflurry",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Combo",
+      "v": 1
+     },
+     {
+      "n": "Shock Strike",
+      "id": "17845796907495789",
+      "ic": "shockstrike",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Combo",
+      "d": "Jump back while striking 2 times for <span class=\"tx-TraitLightning\">150% Lightning damage</span> each.",
+      "v": 1
+     },
+     {
+      "n": "Air Dodge",
+      "id": "3269044447633057371",
+      "ic": "airdodge",
+      "c": 300,
+      "res": "StatStamina",
+      "rc": 50,
+      "h": "1h",
+      "type": "Skill",
+      "arch": "Evasion",
+      "d": "Roll through the air to dodge, then stab forward for <span class=\"tx-TraitDamage\">200% damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Lightning Spin",
+      "id": "3473320420304048833",
+      "ic": "lightningspin",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Combo",
+      "d": "Spin, hitting enemies around you 2 times for <span class=\"tx-TraitLightning\">225% Lightning damage</span> each.",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "assassin": {
+  "c": [
+   {
+    "n": "Distraction",
+    "id": "2721209065030649841",
+    "ic": "distraction",
+    "c": 100,
+    "res": "StatFocus",
+    "rc": 10,
+    "type": "Spell",
+    "arch": "Utility / Ranged / Aimed",
+    "d": "Hold to aim, then toss a stone that makes a noise where it lands and draws enemies' attention.",
+    "v": 1
+   },
+   {
+    "n": "Spectre",
+    "id": "3603178977604993781",
+    "ic": "spectre",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 5,
+    "type": "Spell",
+    "arch": "Buff",
+    "d": "Become <span class=\"tx-Heavy\">Cloaked</span> until you use it again or run out of <span class=\"tx-TraitStat\">Focus</span>, losing <span class=\"tx-TraitLoss\">5</span> <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span> every second.",
+    "v": 1
+   },
+   {
+    "n": "Throw Knife",
+    "id": "1948348564290254801",
+    "ic": "throwknife",
+    "c": 100,
+    "res": "StatFocus",
+    "rc": 25,
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Ranged",
+    "d": "Throw a knife at your target.",
+    "v": 1
+   },
+   {
+    "n": "Bleed Knife",
+    "id": "1969856794491187791",
+    "ic": "throwknife",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 25,
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Ranged",
+    "d": "Throw a knife for <span class=\"tx-TraitBleed\">100% Bleed damage</span>, or charge to deal <span class=\"tx-TraitBleed\">200% Bleed damage</span>. Against targets at full Health, deals <span class=\"tx-TraitDamage\">50% bonus damage</span> and inflicts extra <span class=\"tx-TraitBleed\">Bleed</span> buildup.",
+    "v": 1
+   },
+   {
+    "n": "Plague Knife",
+    "id": "4015139209640229258",
+    "ic": "plaguethrow",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 25,
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Ranged",
+    "d": "Throw a knife for <span class=\"tx-TraitPlague\">100% Plague damage</span>, or charge to deal <span class=\"tx-TraitPlague\">200% Plague damage</span>. Against targets at full Health, deals <span class=\"tx-TraitDamage\">50% bonus damage</span> and inflicts extra <span class=\"tx-TraitPlague\">Plague</span> buildup.",
+    "v": 1
+   },
+   {
+    "n": "Smoke Bomb",
+    "id": "4501399253351590041",
+    "ic": "smokebomb",
+    "c": 300,
+    "res": "StatFocus",
+    "rc": 50,
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Buff / Utility",
+    "d": "Throw down a cloud of smoke for 10 seconds that grants <span class=\"tx-Heavy\">Cloaked</span> to you and allies within 3 units. While you stand in the smoke, no enemy counts as seeing you.",
+    "v": 1
+   },
+   {
+    "n": "Umbral Strike",
+    "id": "744077238790708544",
+    "ic": "advancingflurry",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "1h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Teleport",
+    "v": 1,
+    "d": "Vanish and reappear behind your target, then strike for <span class=\"tx-TraitDamage\">250% damage</span>."
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Piercing Dash",
+      "id": "4237850986028055582",
+      "ic": "piercingdash",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Gap Closer",
+      "d": "Dash forward and stab through enemies in your path for <span class=\"tx-TraitDamage\">400% damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Piercing Flurry",
+      "id": "3061021514271308809",
+      "ic": "piercingflurry",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Combo",
+      "v": 1
+     },
+     {
+      "n": "Fierce Dash",
+      "id": "3716769456665212619",
+      "ic": "fiercedash",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Gap Closer",
+      "d": "Throw yourself forward with ferocious speed, delivering a single stabbing blow that throws enemies back.",
+      "v": 1
+     },
+     {
+      "n": "Wild Rush",
+      "id": "4324691228874446864",
+      "ic": "wildrush",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Combo",
+      "d": "Charge forward, slashing 6 times for <span class=\"tx-TraitDamage\">130% damage</span> each.",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "monk": {
+  "c": [
+   {
+    "n": "Flip Kick",
+    "id": "1496794752253721987",
+    "ic": "frontflipkick",
+    "c": 100,
+    "res": "StatStamina",
+    "rc": 25,
+    "type": "Skill",
+    "arch": "Power Strike",
+    "v": 1,
+    "d": "Somersault forward and smash down with your heel for <span class=\"tx-TraitDamage\">130% base damage</span>."
+   },
+   {
+    "n": "Crescent Sweep",
+    "id": "845996656867224042",
+    "ic": "swipekick",
+    "c": 200,
+    "res": "StatStamina",
+    "rc": 30,
+    "rl": 11,
+    "type": "Skill",
+    "arch": "AoE",
+    "v": 1
+   },
+   {
+    "n": "Dropkick",
+    "id": "4108774201610135227",
+    "ic": "dropkick",
+    "c": 300,
+    "res": "StatStamina",
+    "rc": 30,
+    "rl": 11,
+    "type": "Skill",
+    "arch": "Gap Closer",
+    "v": 1,
+    "d": "Leap feet first at the enemy and kick for <span class=\"tx-TraitDamage\">250% base damage</span>."
+   },
+   {
+    "n": "Dragonfly Kick",
+    "id": "2767670064671275837",
+    "ic": "dragonflykick",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "dual",
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Combo",
+    "v": 1
+   },
+   {
+    "n": "Turnback Kick",
+    "id": "4514463477850100068",
+    "ic": "turnbackkick",
+    "c": 600,
+    "res": "StatStamina",
+    "rc": 50,
+    "rl": 17,
+    "type": "Skill",
+    "arch": "Knockdown",
+    "v": 1,
+    "d": "Spin around and kick backward for <span class=\"tx-TraitDamage\">300% base damage</span>."
+   },
+   {
+    "n": "Thousand Fists",
+    "id": "1161247997283090996",
+    "ic": "breakrush",
+    "c": 800,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "dual",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Combo",
+    "v": 1,
+    "d": "Drive forward through 5 rapid strikes for <span class=\"tx-TraitDamage\">80% damage</span> each."
+   },
+   {
+    "n": "Falling Sky",
+    "id": "3777623206447943035",
+    "ic": "skyfallsmash",
+    "c": 900,
+    "res": "StatFocus",
+    "rc": 150,
+    "h": "dual",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "AoE",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Spirit Burst",
+      "id": "3209590727690784563",
+      "ic": "spiritburst",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "dual",
+      "type": "Spell",
+      "arch": "Ranged",
+      "d": "Project a focused blast of inner energy from your fists, striking foes at range with pure force.",
+      "v": 1
+     },
+     {
+      "n": "Buster Rift",
+      "id": "14421685511696412",
+      "ic": "busterrift",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 125,
+      "h": "dual",
+      "type": "Spell",
+      "arch": "Ranged",
+      "d": "Deliver a ground-tearing punch that launches a tremor wave forward, then slide back and fire a second explosive strike.",
+      "v": 1
+     },
+     {
+      "n": "Tempest Kick",
+      "id": "4124272060944119733",
+      "ic": "tempestkick",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "dual",
+      "type": "Spell",
+      "arch": "Combo",
+      "d": "Launch into a spinning aerial assault, striking multiple times with a whirlwind of kicks.",
+      "v": 1
+     },
+     {
+      "n": "Tremor Wave",
+      "id": "616969157055433712",
+      "ic": "tremorwave",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "dual",
+      "type": "Spell",
+      "arch": "Ranged",
+      "d": "Punch the ground, sending a shockwave forward that hits enemies from below for <span class=\"tx-TraitDamage\">600% damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Cyclone Kick",
+      "id": "1707388295500007111",
+      "ic": "cyclonekick",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "dual",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "d": "Leap into the air and spin in a wide arc, delivering a sweeping kick that hits all nearby enemies.",
+      "v": 1
+     },
+     {
+      "n": "Recoil Strike",
+      "id": "1851837574400786201",
+      "ic": "recoilstrike",
+      "c": 400,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "dual",
+      "type": "Spell",
+      "arch": "Evasion",
+      "d": "Dash back to avoid danger, then rebound with a lunging uppercut that launches enemies into the air.",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "cutthroat": {
+  "c": [
+   {
+    "n": "Cheap Shot",
+    "id": "2690664284504376471",
+    "ic": "kickslash",
+    "c": 100,
+    "res": "StatStamina",
+    "rc": 30,
+    "h": "1h",
+    "type": "Skill",
+    "arch": "Power Strike",
+    "v": 1
+   },
+   {
+    "n": "Pocket Thunder",
+    "id": "2454878433917692614",
+    "ic": "lightningpocketbomb",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 25,
+    "rl": 11,
+    "type": "Spell",
+    "arch": "AoE / Ranged / Aimed",
+    "v": 1
+   },
+   {
+    "n": "Pocket Inferno",
+    "id": "3713468209294902074",
+    "ic": "firepocketbomb",
+    "c": 300,
+    "res": "StatFocus",
+    "rc": 50,
+    "rl": 11,
+    "type": "Spell",
+    "arch": "AoE / Ranged / Aimed",
+    "v": 1
+   },
+   {
+    "n": "Pocket Winter",
+    "id": "249068735846807125",
+    "ic": "frostpocketbomb",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 50,
+    "rl": 11,
+    "type": "Spell",
+    "arch": "AoE / Ranged / Aimed",
+    "v": 1
+   },
+   {
+    "n": "Moon Dust",
+    "id": "4322152334977271072",
+    "ic": "moondust",
+    "c": 500,
+    "res": "StatHealth",
+    "rc": "10%",
+    "rl": 17,
+    "type": "Skill",
+    "arch": "Buff",
+    "d": "For 10 seconds, <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatCritical.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Critical</span></span><span class=\"tx-TraitStat\"> Chance</span> is increased by 15% and <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatCritical.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Critical</span></span><span class=\"tx-TraitStat\"> Damage</span> by 30%, then you suffer <span class=\"tx-Heavy\">Withdrawal</span>. Usable again once it ends.<br>Counts as using a <span class=\"tx-TraitAction\">Food Item</span>.<br>Costs <span class=\"tx-TraitLoss\">10%</span> of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>.",
+    "v": 1
+   },
+   {
+    "n": "Bar Brawl",
+    "id": "3975230466087091039",
+    "ic": "tornadostrike",
+    "c": 600,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "1h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "AoE / Combo",
+    "v": 1
+   },
+   {
+    "n": "Smuggler's Satchel",
+    "id": "2988272442620023888",
+    "ic": "grabbag",
+    "c": 700,
+    "res": "StatFocus",
+    "rc": 150,
+    "rl": 21,
+    "type": "Spell",
+    "arch": "AoE / Ranged / Aimed",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Slashing Pirouette",
+      "id": "1860754212066836256",
+      "ic": "slashingpirouette",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "d": "Pirouette forward, slashing 2 times for <span class=\"tx-TraitDamage\">200% damage</span> each.",
+      "v": 1
+     },
+     {
+      "n": "Twirl Dash",
+      "id": "1756380779171026231",
+      "ic": "twirldash",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "d": "Dash forward while spinning, striking 5 times for <span class=\"tx-TraitDamage\">50% damage</span> each.",
+      "v": 1
+     },
+     {
+      "n": "Evasive Swing",
+      "id": "1510491183592993679",
+      "ic": "evasiveswing",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Evasion",
+      "d": "Step to the left and swing for <span class=\"tx-TraitDamage\">400% damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Leap",
+      "id": "4567976376074138840",
+      "ic": "leap",
+      "c": 300,
+      "res": "StatStamina",
+      "rc": 50,
+      "h": "1h",
+      "type": "Skill",
+      "arch": "Gap Closer",
+      "d": "Jump forward and crash down on your enemies for <span class=\"tx-TraitDamage\">200% damage</span>.",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "pyromancer": {
+  "c": [
+   {
+    "n": "Fire Dart",
+    "id": "2020814380009631565",
+    "ic": "firedart",
+    "c": 100,
+    "res": "StatStamina",
+    "rc": 25,
+    "h": "spell",
+    "type": "Skill",
+    "arch": "Basic / Ranged",
+    "v": 1
+   },
+   {
+    "n": "Fire Blast",
+    "id": "841674432296419895",
+    "ic": "fireblast",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "spell",
+    "type": "Spell",
+    "arch": "AoE",
+    "v": 1
+   },
+   {
+    "n": "Heat Enchantment",
+    "id": "4367213926817392495",
+    "ic": "heatenchantment",
+    "c": 250,
+    "res": "StatFocus",
+    "rc": 50,
+    "type": "Spell",
+    "arch": "Buff",
+    "v": 1
+   },
+   {
+    "n": "Flame Sweep",
+    "id": "1497911873068787420",
+    "ic": "flamesweep",
+    "c": 300,
+    "res": "StatStamina",
+    "rc": 30,
+    "h": "spell",
+    "rl": 11,
+    "type": "Skill",
+    "arch": "AoE / Basic",
+    "v": 1
+   },
+   {
+    "n": "Fire Burst",
+    "id": "3673059640333812788",
+    "ic": "fireburst",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "spell",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "AoE / Ranged",
+    "d": "Throw a ball of fire that hits and explodes for <span class=\"tx-TraitFire\">800% Fire damage</span> in total.",
+    "v": 1
+   },
+   {
+    "n": "Armageddon",
+    "id": "2704755258169778396",
+    "ic": "armageddon",
+    "c": 500,
+    "res": "StatFocus",
+    "rc": 150,
+    "h": "spell",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "AoE / Ranged / Aimed",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Fire Nova",
+      "id": "601475074917651680",
+      "ic": "firenova",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "AoE",
+      "d": "Create an explosion of fire around you. Charge it to hit a larger radius for up to <span class=\"tx-DamageInstance\">800%</span> <span class=\"tx-Fire\">Fire</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatFireDamage.webp\" alt=\"\"></span>.",
+      "v": 1
+     },
+     {
+      "n": "Fireball",
+      "id": "4512811323975887056",
+      "ic": "fireball",
+      "c": 100,
+      "res": "StatStamina",
+      "rc": 25,
+      "h": "spell",
+      "type": "Skill",
+      "arch": "Basic",
+      "d": "Throw a ball of fire for <span class=\"tx-DamageInstance\">100%</span> <span class=\"tx-Fire\">Fire</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatFireDamage.webp\" alt=\"\"></span>. Charge it to deal up to <span class=\"tx-DamageInstance\">220%</span>. Counts as a <span class=\"tx-TraitTerm\">Charged Attack</span>.",
+      "v": 1
+     },
+     {
+      "n": "Fire Wave",
+      "id": "794310646847301587",
+      "ic": "firewave",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Ranged",
+      "d": "Fire <span class=\"tx-SimpleNumber\">5</span> fireballs in a fan for <span class=\"tx-DamageInstance\">200%</span> <span class=\"tx-Fire\">Fire</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatFireDamage.webp\" alt=\"\"></span>  each. Charge them to deal up to <span class=\"tx-DamageInstance\">250%</span> each.",
+      "v": 1
+     },
+     {
+      "n": "Hellfire",
+      "id": "3940142870750105669",
+      "ic": "hellfire",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 150,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Super",
+      "v": 1
+     },
+     {
+      "n": "Converging Flame",
+      "id": "4444598686857872115",
+      "ic": "convergingflame",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Ranged",
+      "d": "Create <span class=\"tx-SimpleNumber\">6</span> fireballs in front of you. On release they curve inward and meet at a distance, each dealing <span class=\"tx-DamageInstance\">200%</span> <span class=\"tx-Fire\">Fire</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatFireDamage.webp\" alt=\"\"></span>. Charge them to deal up to <span class=\"tx-DamageInstance\">250%</span> each.",
+      "v": 1
+     },
+     {
+      "n": "Fire Wall",
+      "id": "562810352442823424",
+      "ic": "firewall",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Area Denial",
+      "v": 1
+     },
+     {
+      "n": "Spin Strike",
+      "id": "2547111481554953330",
+      "ic": "spinstrike",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Combo",
+      "v": 1
+     },
+     {
+      "n": "Inferno",
+      "id": "2671463997427338343",
+      "ic": "inferno",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 5,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Ranged",
+      "d": "Hold to channel a beam of fire that rapidly hits every enemy in its path for <span class=\"tx-DamageInstance\">50%</span> <span class=\"tx-Fire\">Fire</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatFireDamage.webp\" alt=\"\"></span>  per hit.",
+      "v": 1
+     },
+     {
+      "n": "Fire Walk",
+      "id": "3703645397189368459",
+      "ic": "firewalk",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 150,
+      "h": "spell",
+      "type": "Spell",
+      "arch": "Area Denial",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "archer": {
+  "c": [
+   {
+    "n": "Evasive Shot",
+    "id": "1009804417475989917",
+    "ic": "evasiveshot",
+    "c": 100,
+    "res": "StatStamina",
+    "rc": 25,
+    "type": "Skill",
+    "arch": "Evasion / Ranged",
+    "v": 1
+   },
+   {
+    "n": "Triple Shot",
+    "id": "930259356568578605",
+    "ic": "multishot",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 50,
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Combo / Ranged",
+    "v": 1
+   },
+   {
+    "n": "Breakstep",
+    "id": "4183214327940356219",
+    "ic": "breakstep",
+    "c": 300,
+    "res": "StatStamina",
+    "rc": 40,
+    "rl": 17,
+    "type": "Skill",
+    "arch": "Combo / Block Breaker / Ranged",
+    "v": 1
+   },
+   {
+    "n": "Heartseeker",
+    "id": "2728217480766122837",
+    "ic": "knockoutshot",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 100,
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Ranged",
+    "v": 1
+   },
+   {
+    "n": "Arrowstorm",
+    "id": "1336087992228556818",
+    "ic": "arrowstorm",
+    "c": 500,
+    "res": "StatFocus",
+    "rc": 150,
+    "rl": 21,
+    "type": "Spell",
+    "arch": "AoE / Ranged / Aimed",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Skyfall Shot",
+      "id": "443391528640002819",
+      "ic": "skyfallshot",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 100,
+      "type": "Spell",
+      "arch": "AoE",
+      "d": "Leap high into the air and drive an arrow straight down, unleashing a violent shockwave on impact that ripples outward from the point of impact.",
+      "v": 1
+     },
+     {
+      "n": "Flipkick Burst",
+      "id": "2763692554067775263",
+      "ic": "flipkickburst",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 125,
+      "type": "Spell",
+      "arch": "Knockdown",
+      "d": "Launch an upward kick to propel yourself into a tight backflip, loosing three rapid arrows mid-rotation to strike your foe as you slip out of reach.",
+      "v": 1
+     },
+     {
+      "n": "Retreating Trimshot",
+      "id": "138555972444505268",
+      "ic": "retreatingtrimshot",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "type": "Spell",
+      "arch": "Evasion",
+      "d": "Execute a swift backward somersault while loosing three arrows in rapid succession, maintaining pressure even as you evade danger.",
+      "v": 1
+     },
+     {
+      "n": "Multi Shot",
+      "id": "3094817568735432197",
+      "ic": "multishot",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "type": "Spell",
+      "arch": "Combo",
+      "d": "Unleash a rapid volley of arrows, striking several foes in a single, breath-taking display of archery prowess.",
+      "v": 1
+     },
+     {
+      "n": "Glideburst",
+      "id": "4456264942046730699",
+      "ic": "glideburst",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "type": "Spell",
+      "arch": "Gap Closer",
+      "d": "Glide forward in a low, controlled slide, loosing three rapid arrows mid-motion to pressure and punish foes in your path.",
+      "v": 1
+     },
+     {
+      "n": "Skyburst Volley",
+      "id": "392280132282628150",
+      "ic": "skyburstvolley",
+      "c": 400,
+      "res": "StatFocus",
+      "rc": 100,
+      "type": "Spell",
+      "arch": "Combo",
+      "d": "Leap into the air and loose five arrows in a brilliant bursting spread, raining destruction across all caught beneath your descent.",
+      "v": 1
+     },
+     {
+      "n": "Cone Shot",
+      "id": "1099963329955884554",
+      "ic": "coneshot",
+      "c": 400,
+      "res": "StatFocus",
+      "rc": 100,
+      "type": "Spell",
+      "arch": "Power Strike",
+      "d": "Unleash a concentrated burst of arrows in a narrow cone, overwhelming a single target or any in close proximity with a powerful volley.",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "berserker": {
+  "c": [
+   {
+    "n": "Headlong",
+    "id": "2062459898919163335",
+    "ic": "balancesmash",
+    "c": 200,
+    "res": "StatHealth",
+    "rc": "20%",
+    "h": "2h",
+    "type": "Skill",
+    "arch": "Combo / Gap Closer",
+    "v": 1
+   },
+   {
+    "n": "Berserker Mode",
+    "id": "2720466462656990317",
+    "ic": "berserkstrike",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 40,
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Buff",
+    "v": 1
+   },
+   {
+    "n": "Ram Through",
+    "id": "1568289164401703333",
+    "ic": "balancesmash",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 25,
+    "h": "2h",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Gap Closer",
+    "v": 1
+   },
+   {
+    "n": "Wrathful Scream",
+    "id": "1415387129209133585",
+    "ic": "scream",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 150,
+    "rl": 21,
+    "type": "Spell",
+    "arch": "AoE / Buff",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Dodge Slamdown",
+      "id": "4001092589228091029",
+      "ic": "dodgeslamdown",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "d": "Bounce forward and strike down from above for <span class=\"tx-TraitDamage\">200% damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Ice Swipe",
+      "id": "79309126860747911",
+      "ic": "iceswipe",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Ranged",
+      "d": "Sweep your weapon for <span class=\"tx-TraitIce\">170% Ice damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Ice Assault",
+      "id": "1363749746220562730",
+      "ic": "iceassault",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "d": "Dash to an enemy and strike for <span class=\"tx-TraitIce\">300% Ice damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Slashing Spin",
+      "id": "814650376550364149",
+      "ic": "slashingspin",
+      "c": 400,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "d": "Spin and slash for <span class=\"tx-TraitDamage\">350% damage</span>.",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "wraith": {
+  "c": [
+   {
+    "n": "Blink Strike",
+    "id": "4194533343828748505",
+    "ic": "blink",
+    "c": 100,
+    "res": "StatStamina",
+    "rc": 30,
+    "h": "1h",
+    "type": "Skill",
+    "arch": "Gap Closer / Teleport",
+    "v": 1
+   },
+   {
+    "n": "Shadow Double",
+    "id": "2780074053918989949",
+    "ic": "slashingflurry",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "1h",
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Combo / Aimed",
+    "d": "Aim to summon a shadow clone, then slash 6 times together with it for <span class=\"tx-TraitPlague\">200% Plague damage</span> in total. Only the clone's blade deals damage.",
+    "v": 1
+   },
+   {
+    "n": "Shadow Lunge",
+    "id": "2952102088339396057",
+    "ic": "slashingdash",
+    "c": 300,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "1h",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Gap Closer / Aimed",
+    "v": 1
+   },
+   {
+    "n": "Phantom Severance",
+    "id": "2241076369776551378",
+    "ic": "advancingflurry",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 150,
+    "h": "1h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Combo",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Slashing Dodge",
+      "id": "2196518769019081783",
+      "ic": "slashingdodge",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Power Strike / Evasion",
+      "d": "Step back, then lunge forward and slash for <span class=\"tx-TraitDamage\">400% damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Plague Swirl",
+      "id": "2215298957383522801",
+      "ic": "plagueswirl",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Combo",
+      "d": "Swirl your weapon, striking 2 times for <span class=\"tx-TraitPlague\">130% Plague damage</span> each.",
+      "v": 1
+     },
+     {
+      "n": "Plague Dash",
+      "id": "1107339288305693906",
+      "ic": "plaguedash",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Gap Closer",
+      "d": "Dash forward and strike for <span class=\"tx-TraitPlague\">400% Plague damage</span>.",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "rogue": {
+  "c": [
+   {
+    "n": "Knife Fan",
+    "id": "1027512353042901052",
+    "ic": "throwaxe",
+    "c": 100,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "dual",
+    "type": "Spell",
+    "arch": "Ranged",
+    "d": "Throw a fan of 3 knives for <span class=\"tx-TraitDamage\">80% damage</span> each. Fully charged, throw them straight at your target for <span class=\"tx-TraitBleed\">120% Bleed damage</span> each instead.",
+    "v": 1
+   },
+   {
+    "n": "Twin Fang",
+    "id": "2778896787386664347",
+    "ic": "doubletake",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "dual",
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Power Strike",
+    "v": 1
+   },
+   {
+    "n": "Bleed Knife",
+    "id": "1969856794491187791",
+    "ic": "throwknife",
+    "c": 100,
+    "res": "StatFocus",
+    "rc": 25,
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Ranged",
+    "d": "Throw a knife for <span class=\"tx-TraitBleed\">100% Bleed damage</span>, or charge to deal <span class=\"tx-TraitBleed\">200% Bleed damage</span>. Against targets at full Health, deals <span class=\"tx-TraitDamage\">50% bonus damage</span> and inflicts extra <span class=\"tx-TraitBleed\">Bleed</span> buildup.",
+    "v": 1
+   },
+   {
+    "n": "Plague Knife",
+    "id": "4015139209640229258",
+    "ic": "plaguethrow",
+    "c": 100,
+    "res": "StatFocus",
+    "rc": 25,
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Ranged",
+    "d": "Throw a knife for <span class=\"tx-TraitPlague\">100% Plague damage</span>, or charge to deal <span class=\"tx-TraitPlague\">200% Plague damage</span>. Against targets at full Health, deals <span class=\"tx-TraitDamage\">50% bonus damage</span> and inflicts extra <span class=\"tx-TraitPlague\">Plague</span> buildup.",
+    "v": 1
+   },
+   {
+    "n": "Coiled Strike",
+    "id": "3315381712989223103",
+    "ic": "roguecoiledstriketemp",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "dual",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Gap Closer / Aimed",
+    "v": 1
+   },
+   {
+    "n": "Tornado Spin",
+    "id": "4427128079373407389",
+    "ic": "tornadospin",
+    "c": 500,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "dual",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Combo",
+    "v": 1,
+    "d": "Spin in a whirlwind, hitting enemies around you 6 times for <span class=\"tx-TraitDamage\">75% damage</span> each."
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Dual Breaker",
+      "id": "3118406044295730004",
+      "ic": "dualbreaker",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "dual",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "d": "Cross-slash with both daggers, hitting 2 times for <span class=\"tx-TraitBleed\">250% Bleed damage</span> each.",
+      "v": 1
+     },
+     {
+      "n": "Dual Flurry",
+      "id": "2131101195751376953",
+      "ic": "dualflurry",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "dual",
+      "type": "Spell",
+      "arch": "Combo",
+      "d": "Stab 12 times in quick succession for <span class=\"tx-TraitDamage\">15% damage</span> each.",
+      "v": 1
+     },
+     {
+      "n": "Dual Slash",
+      "id": "843664983293995359",
+      "ic": "dualslash",
+      "c": 300,
+      "res": "StatStamina",
+      "rc": 50,
+      "h": "dual",
+      "type": "Skill",
+      "arch": "Power Strike",
+      "v": 1
+     },
+     {
+      "n": "Dagger Throw",
+      "id": "3250056540862283661",
+      "ic": "throwaxe",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "dual",
+      "type": "Spell",
+      "arch": "Ranged",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "warlord": {
+  "c": [
+   {
+    "n": "Bloodletting",
+    "id": "3168771005010327303",
+    "ic": "critbackstabtemp",
+    "c": 300,
+    "res": "StatHealth",
+    "rc": "15%",
+    "h": "2h",
+    "type": "Skill",
+    "arch": "Buff",
+    "v": 1
+   },
+   {
+    "n": "Butcher's Wheel",
+    "id": "2170104585152075470",
+    "ic": "plaguecrush",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "2h",
+    "rl": 11,
+    "type": "Spell",
+    "arch": "AoE / Exploit",
+    "v": 1
+   },
+   {
+    "n": "Cull",
+    "id": "1291455705933729905",
+    "ic": "knockdownswirl",
+    "c": 500,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "2h",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Combo / Exploit",
+    "v": 1
+   },
+   {
+    "n": "Massacre",
+    "id": "3694519533420570072",
+    "ic": "limitbreak",
+    "c": 600,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "2h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Combo",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Headsman",
+      "id": "3840481906105398556",
+      "ic": "doublecrush",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 75,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "v": 1
+     },
+     {
+      "n": "Raging Spiral",
+      "id": "3029836232358642539",
+      "ic": "ragingspiral",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 125,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Combo",
+      "d": "Spin forward 4 times, hitting enemies in your path for <span class=\"tx-TraitDamage\">150% damage</span> each.",
+      "v": 1
+     },
+     {
+      "n": "Crimson Arc",
+      "id": "1471615172237355139",
+      "ic": "critbackstabtemp",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "v": 1
+     },
+     {
+      "n": "Cleaver Rush",
+      "id": "2939696614820634911",
+      "ic": "doubleslash",
+      "c": 300,
+      "res": "StatStamina",
+      "rc": 35,
+      "h": "2h",
+      "type": "Skill",
+      "arch": "Gap Closer",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "dragoon": {
+  "c": [
+   {
+    "n": "Spear Throw",
+    "id": "3918430973488077293",
+    "ic": "piercingdash",
+    "c": 100,
+    "res": "StatStamina",
+    "rc": 25,
+    "type": "Skill",
+    "arch": "Ranged",
+    "v": 1,
+    "d": "Throw your spear at the target for <span class=\"tx-TraitDamage\">130% damage</span>."
+   },
+   {
+    "n": "Skyward",
+    "id": "905004433513745083",
+    "ic": "skyfallshot",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "1h",
+    "rl": 11,
+    "type": "Spell",
+    "arch": "AoE / Gap Closer / Evasion / Aimed",
+    "d": "Leap to where you aim and slam down for <span class=\"tx-TraitDamage\">250% base damage</span> to enemies within 3 units.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 25 after 3 <span class=\"tx-TraitAction\">Ranged Attack hits</span>.",
+    "v": 1
+   },
+   {
+    "n": "Thunderlunge",
+    "id": "3521905124427048254",
+    "ic": "stormpiercer",
+    "c": 300,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "1h",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Gap Closer",
+    "d": "Lunge and strike for <span class=\"tx-TraitLightning\">230% Lightning damage</span>.",
+    "v": 1
+   },
+   {
+    "n": "Skyshatter",
+    "id": "899606120306906533",
+    "ic": "lightningslam",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 150,
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Ranged / Aimed",
+    "d": "Charge, then throw a spear where you aim. It pierces every enemy in its path for up to <span class=\"tx-TraitLightning\">360% Lightning damage</span> at full charge.<br>After you use a <span class=\"tx-TraitAction\">Spell</span> with a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> of 100 or more, it deals up to <span class=\"tx-TraitLightning\">450% Lightning damage</span> instead.",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Twirl Spin",
+      "id": "3521637318283462458",
+      "ic": "twirlspin",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "d": "Spin your weapon in a whirlwind, hitting enemies around you 2 times for <span class=\"tx-TraitDamage\">250% damage</span> each.",
+      "v": 1
+     },
+     {
+      "n": "Lightning Dash",
+      "id": "489401182082572326",
+      "ic": "lightningdash",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Gap Closer",
+      "d": "Dash forward and strike for <span class=\"tx-TraitLightning\">400% Lightning damage</span>, knocking the enemy down.",
+      "v": 1
+     },
+     {
+      "n": "Lightning Whirl",
+      "id": "1473467590320876346",
+      "ic": "lightningwhirl",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 150,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Combo",
+      "v": 1
+     },
+     {
+      "n": "Lightning Slam",
+      "id": "607345046513636181",
+      "ic": "lightningslam",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Evasion",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "brute": {
+  "c": [
+   {
+    "n": "Nail Drop",
+    "id": "1383545600009622526",
+    "ic": "leap",
+    "c": 100,
+    "res": "StatFocus",
+    "rc": 25,
+    "h": "1h",
+    "type": "Spell",
+    "arch": "Gap Closer / Buff",
+    "v": 1
+   },
+   {
+    "n": "Barbed Edge",
+    "id": "3539506401023671961",
+    "ic": "thorns",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "1h",
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Buff",
+    "v": 1
+   },
+   {
+    "n": "Hunker",
+    "id": "3674932966116419352",
+    "ic": "poiseshield",
+    "c": 300,
+    "res": "StatFocus",
+    "rc": 50,
+    "rl": 17,
+    "type": "Spell",
+    "arch": "AoE / Buff",
+    "v": 1
+   },
+   {
+    "n": "Quill Storm",
+    "id": "1385819963802557593",
+    "ic": "fanofknives",
+    "c": 500,
+    "res": "StatFocus",
+    "rc": 75,
+    "h": "1h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Exploit / Ranged",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Spiked Reprise",
+      "id": "132524109749668337",
+      "ic": "brutalreprise",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Combo",
+      "v": 1
+     },
+     {
+      "n": "Crush",
+      "id": "3524997825263527493",
+      "ic": "crush",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "AoE",
+      "d": "Spin your weapon overhead and slam the ground for <span class=\"tx-TraitDamage\">300% damage</span> to enemies around you.",
+      "v": 1
+     },
+     {
+      "n": "Tornado Strike",
+      "id": "2596197552556439934",
+      "ic": "tornadostrike",
+      "c": 300,
+      "res": "StatStamina",
+      "rc": 50,
+      "h": "1h",
+      "type": "Skill",
+      "arch": "Combo",
+      "v": 1
+     },
+     {
+      "n": "Spin",
+      "id": "3820994722620289270",
+      "ic": "spin",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Block Breaker",
+      "d": "Spin and strike enemies in your path 2 times for <span class=\"tx-TraitDamage\">200% damage</span> each.",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "cleric": {
+  "c": [
+   {
+    "n": "Heal",
+    "id": "1333182968031559806",
+    "ic": "heal",
+    "c": 100,
+    "res": "StatFocus",
+    "rc": 50,
+    "type": "Spell",
+    "arch": "Buff",
+    "v": 1
+   },
+   {
+    "n": "Antiphon",
+    "id": "1561418070409222871",
+    "ic": "fiercedash",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 25,
+    "h": "1h",
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Gap Closer / Debuff",
+    "v": 1
+   },
+   {
+    "n": "Resonance",
+    "id": "681850525448718140",
+    "ic": "heal",
+    "c": 900,
+    "res": "StatFocus",
+    "rc": 50,
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Buff / Aura",
+    "v": 1
+   },
+   {
+    "n": "Heal Aura",
+    "id": "2252989086070227011",
+    "ic": "healaura",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 100,
+    "rl": 21,
+    "type": "Spell",
+    "arch": "Buff",
+    "d": "Channel to heal you and allies within 5 units for 12.5% of their <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span> every second, up to 75% over a full channel.",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Thrust",
+      "id": "4052539030505690582",
+      "ic": "thrust",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Knockdown",
+      "d": "Thrust your weapon forward for <span class=\"tx-TraitDamage\">200% damage</span>, knocking the enemy down.",
+      "v": 1
+     },
+     {
+      "n": "Jump Cut",
+      "id": "1277454977354197546",
+      "ic": "jumpcut",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Block Breaker / Evasion",
+      "d": "Leap into the air and slash down at enemies below for <span class=\"tx-TraitDamage\">400% damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Surge Slash",
+      "id": "65426943683162514",
+      "ic": "surgeslash",
+      "c": 300,
+      "res": "StatStamina",
+      "rc": 50,
+      "h": "1h",
+      "type": "Skill",
+      "arch": "Power Strike",
+      "d": "Spin into a strike for <span class=\"tx-TraitDamage\">200% damage</span>.",
+      "v": 1
+     },
+     {
+      "n": "Lightning Whirl",
+      "id": "1473467590320876346",
+      "ic": "lightningwhirl",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 150,
+      "h": "1h",
+      "type": "Spell",
+      "arch": "Combo",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "barbarian": {
+  "c": [
+   {
+    "n": "Primal Leap",
+    "id": "2470881758883872180",
+    "ic": "crushingslam",
+    "c": 100,
+    "res": "StatStamina",
+    "rc": 25,
+    "h": "2h",
+    "type": "Skill",
+    "arch": "Gap Closer",
+    "v": 1
+   },
+   {
+    "n": "Bonebreaker",
+    "id": "3246042454816275994",
+    "ic": "balancesmash",
+    "c": 200,
+    "res": "StatFocus",
+    "rc": 50,
+    "h": "2h",
+    "rl": 11,
+    "type": "Spell",
+    "arch": "Block Breaker",
+    "v": 1
+   },
+   {
+    "n": "Savage Reprisal",
+    "id": "2225499327538583463",
+    "ic": "crushingtriple",
+    "c": 300,
+    "res": "StatFocus",
+    "rc": 100,
+    "h": "2h",
+    "rl": 17,
+    "type": "Spell",
+    "arch": "Combo",
+    "v": 1
+   },
+   {
+    "n": "Aftershock",
+    "id": "2311084920831335545",
+    "ic": "groundslam",
+    "c": 400,
+    "res": "StatFocus",
+    "rc": 150,
+    "h": "2h",
+    "rl": 21,
+    "type": "Spell",
+    "arch": "AoE",
+    "v": 1
+   }
+  ],
+  "m": [
+   {
+    "w": "",
+    "r": [
+     {
+      "n": "Crushing Triple",
+      "id": "2626979379833238540",
+      "ic": "crushingtriple",
+      "c": 100,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Combo",
+      "v": 1
+     },
+     {
+      "n": "Spiral Crash",
+      "id": "3651878267677701264",
+      "ic": "spiralcrash",
+      "c": 200,
+      "res": "StatFocus",
+      "rc": 50,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Power Strike",
+      "d": "Step forward and spin, then strike for <span class=\"tx-TraitDamage\">200% damage</span>, knocking down enemies hit.",
+      "v": 1
+     },
+     {
+      "n": "Seismic Crush",
+      "id": "753408585776860336",
+      "ic": "seismiccrush",
+      "c": 300,
+      "res": "StatStamina",
+      "rc": 50,
+      "h": "2h",
+      "type": "Skill",
+      "arch": "AoE",
+      "v": 1
+     },
+     {
+      "n": "Hammer Flurry",
+      "id": "1009584307444582374",
+      "ic": "crushingquad",
+      "c": 300,
+      "res": "StatFocus",
+      "rc": 100,
+      "h": "2h",
+      "type": "Spell",
+      "arch": "Combo",
+      "d": "Strike 4 times for <span class=\"tx-TraitDamage\">110% damage</span> each.",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ }
+}

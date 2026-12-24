@@ -1,0 +1,2042 @@
+{
+ "crusader": {
+  "name": "Crusader",
+  "traits": [
+   {
+    "name": "Circuit Breaker",
+    "type": "Offensive",
+    "id": "crusaderTraitCircuitBreaker"
+   },
+   {
+    "name": "Break Their Will",
+    "type": "Defensive",
+    "id": "crusaderTraitBreakTheirWill"
+   },
+   {
+    "name": "Penitent's Breath",
+    "type": "Utility",
+    "id": "crusaderReworkTraitPenitentsBreath"
+   },
+   {
+    "name": "Divine Conduit",
+    "type": "Offensive",
+    "id": "crusaderReworkTraitDivineConduit"
+   },
+   {
+    "name": "Storm Infusion",
+    "type": "Utility",
+    "id": "crusaderReworkTraitStormInfusion"
+   },
+   {
+    "name": "Martyr's Answer",
+    "type": "Defensive",
+    "id": "crusaderReworkTraitMartyrsAnswer"
+   },
+   {
+    "name": "Judgement",
+    "type": "Utility",
+    "id": "crusaderReworkTraitJudgement"
+   },
+   {
+    "name": "Consecrated Ground",
+    "type": "Offensive",
+    "id": "crusaderTraitConsecratedGround"
+   },
+   {
+    "name": "Divine Endurance",
+    "type": "Utility",
+    "id": "crusaderTraitDivineEndurance"
+   },
+   {
+    "name": "Hallowed Ground",
+    "type": "Offensive",
+    "id": "crusaderTraitHallowedGround"
+   },
+   {
+    "name": "Purge the Wicked",
+    "type": "Utility",
+    "id": "crusaderReworkTraitPurgeTheWicked"
+   },
+   {
+    "name": "Herald of the Storm",
+    "type": "Offensive",
+    "id": "crusaderReworkTraitHeraldOfTheStorm"
+   },
+   {
+    "name": "Storm-Forged Harness",
+    "type": "Defensive",
+    "id": "crusaderReworkTraitStormForgedHarness"
+   },
+   {
+    "name": "Battle Hymn",
+    "type": "Ascension",
+    "id": "crusaderTraitBattleHymn"
+   },
+   {
+    "name": "Smiting Ground",
+    "type": "Ascension",
+    "id": "crusaderReworkTraitSmitingGround"
+   },
+   {
+    "name": "Living Lightning",
+    "type": "Ascension",
+    "id": "crusaderReworkTraitLivingLightning"
+   }
+  ]
+ },
+ "paladin": {
+  "name": "Paladin",
+  "traits": [
+   {
+    "name": "Rite of Embers",
+    "type": "Offensive",
+    "id": "paladinTraitRiteOfEmbers"
+   },
+   {
+    "name": "Tempering Blows",
+    "type": "Defensive",
+    "id": "paladinTraitTemperingBlows"
+   },
+   {
+    "name": "Forging Blows",
+    "type": "Offensive",
+    "id": "paladinTraitForgingBlows"
+   },
+   {
+    "name": "Ward of Embers",
+    "type": "Utility",
+    "id": "paladinTraitWardOfEmbers"
+   },
+   {
+    "name": "Counterweight",
+    "type": "Defensive",
+    "id": "paladinTraitCounterweight"
+   },
+   {
+    "name": "Stoke the Flames",
+    "type": "Offensive",
+    "id": "paladinTraitStokeTheFlames"
+   },
+   {
+    "name": "Mercy of Embers",
+    "type": "Defensive",
+    "id": "paladinTraitMercyOfEmbers"
+   },
+   {
+    "name": "Oath of Embers",
+    "type": "Utility",
+    "id": "paladinTraitOathOfEmbers"
+   },
+   {
+    "name": "Zealous Cadence",
+    "type": "Utility",
+    "id": "paladinTraitZealousCadence"
+   },
+   {
+    "name": "Incandescence",
+    "type": "Offensive",
+    "id": "paladinTraitIncandescence"
+   },
+   {
+    "name": "Afterglow",
+    "type": "Defensive",
+    "id": "paladinTraitAfterglow"
+   },
+   {
+    "name": "Zealous Grace",
+    "type": "Defensive",
+    "id": "paladinTraitZealousGrace"
+   },
+   {
+    "name": "Everglow",
+    "type": "Ascension",
+    "id": "paladinTraitEverglow"
+   },
+   {
+    "name": "Final Ember",
+    "type": "Ascension",
+    "id": "paladinTraitForgebrand"
+   },
+   {
+    "name": "Ascend to Grace",
+    "type": "Ascension",
+    "id": "paladinTraitAscendToGrace"
+   },
+   {
+    "name": "Hammerfall",
+    "type": "Ascension",
+    "id": "paladinTraitHammerfall"
+   }
+  ]
+ },
+ "frostMage": {
+  "name": "Frost Mage",
+  "traits": [
+   {
+    "name": "Shatter Into Pieces",
+    "type": "Offensive",
+    "id": "frostmageReworkTraitShatterIntoPieces"
+   },
+   {
+    "name": "Veil of Rime",
+    "type": "Defensive",
+    "id": "frostmageReworkTraitColdDistance"
+   },
+   {
+    "name": "Stillness",
+    "type": "Utility",
+    "id": "frostmageReworkTraitStillness"
+   },
+   {
+    "name": "Glacial Echo",
+    "type": "Offensive",
+    "id": "frostmageReworkTraitGlacialEcho"
+   },
+   {
+    "name": "Frost Trail",
+    "type": "Defensive",
+    "id": "frostmageReworkTraitFrostTrail"
+   },
+   {
+    "name": "Creeping Frost",
+    "type": "Offensive",
+    "id": "frostmageReworkTraitCreepingFrost"
+   },
+   {
+    "name": "Winter's Calm",
+    "type": "Defensive",
+    "id": "frostmageReworkTraitWintersCalm"
+   },
+   {
+    "name": "Cold Discipline",
+    "type": "Utility",
+    "id": "frostmageReworkTraitColdDiscipline"
+   },
+   {
+    "name": "No Rest in Winter",
+    "type": "Offensive",
+    "id": "frostmageReworkTraitNoRestInWinter"
+   },
+   {
+    "name": "Shardstorm",
+    "type": "Offensive",
+    "id": "frostmageReworkTraitShardstorm"
+   },
+   {
+    "name": "Glacier Hoard",
+    "type": "Utility",
+    "id": "frostmageReworkTraitGlacierHoard"
+   },
+   {
+    "name": "Heart of Winter",
+    "type": "Defensive",
+    "id": "frostmageReworkTraitHeartOfWinter"
+   },
+   {
+    "name": "Eternal Winter",
+    "type": "Defensive",
+    "id": "frostmageReworkTraitEternalWinter"
+   },
+   {
+    "name": "Rime Harvest",
+    "type": "Ascension",
+    "id": "frostmageReworkTraitRimeHarvest"
+   },
+   {
+    "name": "Frostburst",
+    "type": "Ascension",
+    "id": "frostmageReworkTraitFrostburst"
+   },
+   {
+    "name": "Thin Ice",
+    "type": "Ascension",
+    "id": "frostmageReworkTraitWalkingOnThinIce"
+   }
+  ]
+ },
+ "stormbringer": {
+  "name": "Stormbringer",
+  "traits": [
+   {
+    "name": "Conductor",
+    "type": "Offensive",
+    "id": "stormbringerTraitConductor"
+   },
+   {
+    "name": "Insulated",
+    "type": "Defensive",
+    "id": "stormbringerReworkTraitInsulated"
+   },
+   {
+    "name": "Live Wire",
+    "type": "Utility",
+    "id": "stormbringerReworkTraitLiveWire"
+   },
+   {
+    "name": "Arc Step",
+    "type": "Offensive",
+    "id": "stormbringerReworkTraitArcStep"
+   },
+   {
+    "name": "Thunderclap",
+    "type": "Offensive",
+    "id": "stormbringerReworkTraitThunderclap"
+   },
+   {
+    "name": "Grounding Rod",
+    "type": "Defensive",
+    "id": "stormbringerReworkTraitGroundingRod"
+   },
+   {
+    "name": "Capacitor",
+    "type": "Utility",
+    "id": "stormbringerReworkTraitCapacitor"
+   },
+   {
+    "name": "Razor Gale",
+    "type": "Utility",
+    "id": "stormbringerTraitRazorGale"
+   },
+   {
+    "name": "Flashpoint",
+    "type": "Offensive",
+    "id": "stormbringerReworkTraitFlashpoint"
+   },
+   {
+    "name": "Stormcrown",
+    "type": "Offensive",
+    "id": "stormbringerReworkTraitStormcrown"
+   },
+   {
+    "name": "Weathered Storm",
+    "type": "Utility",
+    "id": "stormbringerReworkTraitWeatheredStorm"
+   },
+   {
+    "name": "Calm Before the Storm",
+    "type": "Defensive",
+    "id": "stormbringerReworkTraitCalmBeforeTheStorm"
+   },
+   {
+    "name": "Tempest Conduit",
+    "type": "Ascension",
+    "id": "stormbringerTraitTempestConduit"
+   },
+   {
+    "name": "Eye of the Storm",
+    "type": "Ascension",
+    "id": "stormbringerTraitEyeOfTheStorm"
+   },
+   {
+    "name": "Stormcaller",
+    "type": "Ascension",
+    "id": "stormbringerTraitStormcaller"
+   },
+   {
+    "name": "Overclock",
+    "type": "Ascension",
+    "id": "stormbringerReworkTraitOverclock"
+   }
+  ]
+ },
+ "sentinel": {
+  "name": "Sentinel",
+  "traits": [
+   {
+    "name": "Warden's Reach",
+    "type": "Offensive",
+    "id": "sentinelTraitWardensReach"
+   },
+   {
+    "name": "Unbroken Watch",
+    "type": "Defensive",
+    "id": "sentinelTraitUnbrokenWatch"
+   },
+   {
+    "name": "Tireless Watch",
+    "type": "Utility",
+    "id": "sentinelTraitTirelessWatch"
+   },
+   {
+    "name": "Holdfast",
+    "type": "Offensive",
+    "id": "sentinelTraitBreakingPoint"
+   },
+   {
+    "name": "Trade Blows",
+    "type": "Defensive",
+    "id": "sentinelTraitTradeBlows"
+   },
+   {
+    "name": "Iron Burden",
+    "type": "Utility",
+    "id": "sentinelTraitIronBurden"
+   },
+   {
+    "name": "Standfast",
+    "type": "Defensive",
+    "id": "sentinelTraitStandfast"
+   },
+   {
+    "name": "Long Vigil",
+    "type": "Utility",
+    "id": "sentinelTraitLongVigil"
+   },
+   {
+    "name": "Oathspear",
+    "type": "Offensive",
+    "id": "sentinelTraitOathspear"
+   },
+   {
+    "name": "Spirit Reserve",
+    "type": "Offensive",
+    "id": "sentinelTraitSpiritReserve"
+   },
+   {
+    "name": "Wall of Iron",
+    "type": "Defensive",
+    "id": "sentinelTraitWallOfIron"
+   },
+   {
+    "name": "Unfelled",
+    "type": "Utility",
+    "id": "sentinelTraitUnfelled"
+   },
+   {
+    "name": "Hold the Line",
+    "type": "Offensive",
+    "id": "sentinelTraitHoldTheLine"
+   },
+   {
+    "name": "The Last Bastion",
+    "type": "Ascension",
+    "id": "sentinelTraitRampart"
+   },
+   {
+    "name": "Living Steel",
+    "type": "Ascension",
+    "id": "sentinelTraitLivingSteel"
+   },
+   {
+    "name": "Twin Spirit",
+    "type": "Ascension",
+    "id": "sentinelTraitTwinSpirit"
+   }
+  ]
+ },
+ "harbinger": {
+  "name": "Harbinger",
+  "traits": [
+   {
+    "name": "Putrescence",
+    "type": "Offensive",
+    "id": "harbingerTraitPutrescence"
+   },
+   {
+    "name": "Grave Debt",
+    "type": "Defensive",
+    "id": "harbingerTraitGraveDebt"
+   },
+   {
+    "name": "Last Rites",
+    "type": "Utility",
+    "id": "harbingerTraitLastRites"
+   },
+   {
+    "name": "Grave Thirst",
+    "type": "Defensive",
+    "id": "harbingerTraitGraveThirst"
+   },
+   {
+    "name": "Vigor Mortis",
+    "type": "Utility",
+    "id": "harbingerTraitVigorMortis"
+   },
+   {
+    "name": "Grave Hunger",
+    "type": "Offensive",
+    "id": "harbingerTraitGraveHunger"
+   },
+   {
+    "name": "Mortification",
+    "type": "Defensive",
+    "id": "harbingerTraitMortification"
+   },
+   {
+    "name": "Deathwatch",
+    "type": "Utility",
+    "id": "harbingerTraitDeathwatch"
+   },
+   {
+    "name": "Carrion Air",
+    "type": "Defensive",
+    "id": "harbingerTraitCarrionAir"
+   },
+   {
+    "name": "Festering",
+    "type": "Offensive",
+    "id": "harbingerTraitFestering"
+   },
+   {
+    "name": "Plague Wind",
+    "type": "Utility",
+    "id": "harbingerTraitPlagueWind"
+   },
+   {
+    "name": "Harrowing",
+    "type": "Defensive",
+    "id": "harbingerTraitHarrowing"
+   },
+   {
+    "name": "Reap What You Sow",
+    "type": "Offensive",
+    "id": "harbingerTraitReapWhatYouSow"
+   },
+   {
+    "name": "Reaper's Shroud",
+    "type": "Ascension",
+    "id": "harbingerTraitReapersShroud"
+   },
+   {
+    "name": "Feed It With My Own Flesh",
+    "type": "Ascension",
+    "id": "harbingerTraitFeedItWithMyOwnFlesh"
+   },
+   {
+    "name": "Wasting Plague",
+    "type": "Ascension",
+    "id": "harbingerTraitWastingPlague"
+   }
+  ]
+ },
+ "guardian": {
+  "name": "Guardian",
+  "traits": [
+   {
+    "name": "Steady Cadence",
+    "type": "Offensive",
+    "id": "guardianAegisTraitSteadyCadence"
+   },
+   {
+    "name": "Consecrated Mail",
+    "type": "Defensive",
+    "id": "guardianAegisTraitConsecratedMail"
+   },
+   {
+    "name": "Hallowed Guard",
+    "type": "Utility",
+    "id": "guardianAegisTraitBlessedSteel"
+   },
+   {
+    "name": "Suppress",
+    "type": "Offensive",
+    "id": "guardianAegisTraitRebuke"
+   },
+   {
+    "name": "Aegis Charge",
+    "type": "Defensive",
+    "id": "guardianAegisTraitAegisCharge"
+   },
+   {
+    "name": "Magnificent Sword",
+    "type": "Utility",
+    "id": "guardianAegisTraitMagnificentSword"
+   },
+   {
+    "name": "Answering Blow",
+    "type": "Offensive",
+    "id": "guardianAegisTraitAnsweringBlow"
+   },
+   {
+    "name": "Take the Weight",
+    "type": "Defensive",
+    "id": "guardianAegisTraitTakeTheWeight"
+   },
+   {
+    "name": "Smite the Fallen",
+    "type": "Offensive",
+    "id": "guardianAegisTraitSmiteTheFallen"
+   },
+   {
+    "name": "Holy Step",
+    "type": "Defensive",
+    "id": "guardianAegisTraitHolyStep"
+   },
+   {
+    "name": "Sworn Shield",
+    "type": "Defensive",
+    "id": "guardianAegisTraitSwornShield"
+   },
+   {
+    "name": "Guardian Angel",
+    "type": "Utility",
+    "id": "guardianAegisTraitGuardianAngel"
+   },
+   {
+    "name": "Shield Doctrine",
+    "type": "Defensive",
+    "id": "guardianAegisTraitShieldDoctrine"
+   },
+   {
+    "name": "Divine Repulse",
+    "type": "Ascension",
+    "id": "guardianAegisTraitFontOfGrace"
+   },
+   {
+    "name": "Divine Retribution",
+    "type": "Ascension",
+    "id": "guardianAegisTraitDivineRetribution"
+   },
+   {
+    "name": "Hallowed Bulwark",
+    "type": "Ascension",
+    "id": "guardianAegisTraitHallowedBulwark"
+   }
+  ]
+ },
+ "marauder": {
+  "name": "Marauder",
+  "traits": [
+   {
+    "name": "Glacial Charge",
+    "type": "Offensive",
+    "id": "marauderReworkTraitGlacialCharge"
+   },
+   {
+    "name": "Rimeskin",
+    "type": "Defensive",
+    "id": "marauderReworkTraitRimeskin"
+   },
+   {
+    "name": "Frost Rites",
+    "type": "Utility",
+    "id": "marauderReworkTraitFrostRites"
+   },
+   {
+    "name": "Rime Shell",
+    "type": "Defensive",
+    "id": "marauderReworkTraitRimeShell"
+   },
+   {
+    "name": "King",
+    "type": "Utility",
+    "id": "marauderReworkTraitKing"
+   },
+   {
+    "name": "Winter King",
+    "type": "Offensive",
+    "id": "marauderReworkTraitWinterKing"
+   },
+   {
+    "name": "Frozen Bulwark",
+    "type": "Defensive",
+    "id": "marauderReworkTraitFrozenBulwark"
+   },
+   {
+    "name": "Cold Blood",
+    "type": "Offensive",
+    "id": "marauderReworkTraitColdBlood"
+   },
+   {
+    "name": "Rime Crown",
+    "type": "Defensive",
+    "id": "marauderReworkTraitRimeCrown"
+   },
+   {
+    "name": "Frostforged",
+    "type": "Offensive",
+    "id": "marauderReworkTraitFrostforged"
+   },
+   {
+    "name": "Wolf of Winter",
+    "type": "Offensive",
+    "id": "marauderReworkTraitWolfOfWinter"
+   },
+   {
+    "name": "Avalanche",
+    "type": "Offensive",
+    "id": "marauderReworkTraitAvalanche"
+   },
+   {
+    "name": "Savage Winter",
+    "type": "Defensive",
+    "id": "marauderReworkTraitSavageWinter"
+   },
+   {
+    "name": "Shed Winter",
+    "type": "Ascension",
+    "id": "marauderReworkTraitShedWinter"
+   },
+   {
+    "name": "Glacial Heart",
+    "type": "Ascension",
+    "id": "marauderReworkTraitGlacialHeart"
+   },
+   {
+    "name": "Winter's Mantle",
+    "type": "Ascension",
+    "id": "marauderReworkTraitWintersMantle"
+   }
+  ]
+ },
+ "knight": {
+  "name": "Knight",
+  "traits": [
+   {
+    "name": "Long Edge",
+    "type": "Offensive",
+    "id": "knightTraitLongEdge"
+   },
+   {
+    "name": "Unbreakable",
+    "type": "Defensive",
+    "id": "knightTraitUnbreakable"
+   },
+   {
+    "name": "Second Wind",
+    "type": "Utility",
+    "id": "knightTraitSecondWind"
+   },
+   {
+    "name": "Pike Breaker",
+    "type": "Offensive",
+    "id": "knightTraitPikeBreaker"
+   },
+   {
+    "name": "Dig In",
+    "type": "Defensive",
+    "id": "knightTraitDigIn"
+   },
+   {
+    "name": "Answering Cut",
+    "type": "Offensive",
+    "id": "knightTraitAnsweringCut"
+   },
+   {
+    "name": "Heavy Plate",
+    "type": "Utility",
+    "id": "knightTraitHeavyPlate"
+   },
+   {
+    "name": "Crossguard",
+    "type": "Defensive",
+    "id": "knightTraitCrossguard"
+   },
+   {
+    "name": "Murder Stroke",
+    "type": "Offensive",
+    "id": "knightTraitMurderStroke"
+   },
+   {
+    "name": "Full Swing",
+    "type": "Defensive",
+    "id": "knightTraitFullSwing"
+   },
+   {
+    "name": "Groundbreaker",
+    "type": "Offensive",
+    "id": "knightTraitEarthshatter"
+   },
+   {
+    "name": "Iron Will",
+    "type": "Utility",
+    "id": "knightTraitIronWill"
+   },
+   {
+    "name": "Complete Harness",
+    "type": "Defensive",
+    "id": "knightTraitCompleteHarness"
+   },
+   {
+    "name": "Juggernaut",
+    "type": "Ascension",
+    "id": "knightTraitJuggernaut"
+   },
+   {
+    "name": "Rebuke",
+    "type": "Ascension",
+    "id": "knightTraitRebuke"
+   },
+   {
+    "name": "Colossus",
+    "type": "Ascension",
+    "id": "knightTraitColossus"
+   }
+  ]
+ },
+ "plaguebearer": {
+  "name": "Plaguebearer",
+  "traits": [
+   {
+    "name": "Incubation",
+    "type": "Offensive",
+    "id": "plaguebearerTraitIncubation"
+   },
+   {
+    "name": "Plague Mask",
+    "type": "Defensive",
+    "id": "plaguebearerTraitPlagueMask"
+   },
+   {
+    "name": "Open Vein",
+    "type": "Utility",
+    "id": "plaguebearerTraitLeechTonic"
+   },
+   {
+    "name": "Epidemic",
+    "type": "Offensive",
+    "id": "plaguebearerTraitEpidemic"
+   },
+   {
+    "name": "Quarantine",
+    "type": "Defensive",
+    "id": "plaguebearerTraitQuarantine"
+   },
+   {
+    "name": "Plague Kiss",
+    "type": "Utility",
+    "id": "plaguebearerTraitPlagueKiss"
+   },
+   {
+    "name": "Rabies",
+    "type": "Offensive",
+    "id": "plaguebearerTraitRabies"
+   },
+   {
+    "name": "Carrier",
+    "type": "Defensive",
+    "id": "plaguebearerTraitCarrier"
+   },
+   {
+    "name": "Devour",
+    "type": "Utility",
+    "id": "plaguebearerTraitDevour"
+   },
+   {
+    "name": "Feeding Time",
+    "type": "Offensive",
+    "id": "plaguebearerTraitFeedingTime"
+   },
+   {
+    "name": "Bad Blood",
+    "type": "Defensive",
+    "id": "plaguebearerTraitBadBlood"
+   },
+   {
+    "name": "Bloodletting",
+    "type": "Defensive",
+    "id": "plaguebearerTraitBloodletting"
+   },
+   {
+    "name": "Outbreak",
+    "type": "Ascension",
+    "id": "plaguebearerTraitOutbreak"
+   },
+   {
+    "name": "Rat King",
+    "type": "Ascension",
+    "id": "plaguebearerTraitRatKing"
+   },
+   {
+    "name": "It Festers",
+    "type": "Ascension",
+    "id": "plaguebearerTraitItFesters"
+   },
+   {
+    "name": "Patient Zero",
+    "type": "Ascension",
+    "id": "plaguebearerTraitPatientZero"
+   }
+  ]
+ },
+ "fencer": {
+  "name": "Fencer",
+  "traits": [
+   {
+    "name": "Probing Thrust",
+    "type": "Offensive",
+    "id": "fencerNeedleTraitProbingThrust"
+   },
+   {
+    "name": "Keen Eye",
+    "type": "Utility",
+    "id": "fencerNeedleTraitSteadyHand"
+   },
+   {
+    "name": "Light Footwork",
+    "type": "Defensive",
+    "id": "fencerNeedleTraitCaughtSteel"
+   },
+   {
+    "name": "Slip the Blade",
+    "type": "Defensive",
+    "id": "fencerNeedleTraitSlipTheBlade"
+   },
+   {
+    "name": "Measured Reply",
+    "type": "Defensive",
+    "id": "fencerNeedleTraitMeasuredReply"
+   },
+   {
+    "name": "Stop Hit",
+    "type": "Offensive",
+    "id": "fencerNeedleTraitStopHit"
+   },
+   {
+    "name": "Cutting Reply",
+    "type": "Utility",
+    "id": "fencerNeedleTraitRacingPulse"
+   },
+   {
+    "name": "Still Mind",
+    "type": "Defensive",
+    "id": "fencerNeedleTraitStillMind"
+   },
+   {
+    "name": "Answering Steel",
+    "type": "Offensive",
+    "id": "fencerNeedleTraitAnsweringSteel"
+   },
+   {
+    "name": "Unbroken Advance",
+    "type": "Offensive",
+    "id": "fencerNeedleTraitUnbrokenAdvance"
+   },
+   {
+    "name": "Razor's Edge",
+    "type": "Utility",
+    "id": "fencerNeedleTraitIronStance"
+   },
+   {
+    "name": "Time Thrust",
+    "type": "Defensive",
+    "id": "fencerNeedleTraitTimeThrust"
+   },
+   {
+    "name": "Through the Guard",
+    "type": "Ascension",
+    "id": "fencerNeedleTraitThroughTheGuard"
+   },
+   {
+    "name": "Runic Counter",
+    "type": "Ascension",
+    "id": "fencerNeedleTraitRunicCounter"
+   },
+   {
+    "name": "Mortal Point",
+    "type": "Ascension",
+    "id": "fencerNeedleTraitMortalPoint"
+   },
+   {
+    "name": "Unbroken Flow",
+    "type": "Ascension",
+    "id": "fencerNeedleTraitUnbrokenFlow"
+   }
+  ]
+ },
+ "assassin": {
+  "name": "Assassin",
+  "traits": [
+   {
+    "name": "Stakeout",
+    "type": "Utility",
+    "id": "assassinTraitStakeout"
+   },
+   {
+    "name": "Sentence",
+    "type": "Offensive",
+    "id": "assassinTraitSentence"
+   },
+   {
+    "name": "Vanish",
+    "type": "Defensive",
+    "id": "assassinTraitVanish"
+   },
+   {
+    "name": "Veiled Presence",
+    "type": "Defensive",
+    "id": "assassinTraitVeiledPresence"
+   },
+   {
+    "name": "Killing Intent",
+    "type": "Offensive",
+    "id": "assassinTraitKillingIntent"
+   },
+   {
+    "name": "Loophole",
+    "type": "Offensive",
+    "id": "assassinTraitFromTheDark"
+   },
+   {
+    "name": "Mistrial",
+    "type": "Defensive",
+    "id": "assassinTraitMistrial"
+   },
+   {
+    "name": "Echo",
+    "type": "Utility",
+    "id": "assassinTraitEcho"
+   },
+   {
+    "name": "Apparition",
+    "type": "Defensive",
+    "id": "assassinTraitReasonableDoubt"
+   },
+   {
+    "name": "Restitution",
+    "type": "Offensive",
+    "id": "assassinTraitDeathsTouch"
+   },
+   {
+    "name": "Death Warrant",
+    "type": "Utility",
+    "id": "assassinTraitSummaryExecution"
+   },
+   {
+    "name": "Intangible",
+    "type": "Defensive",
+    "id": "assassinTraitIntangible"
+   },
+   {
+    "name": "Ghost Story",
+    "type": "Ascension",
+    "id": "assassinTraitGhostStory"
+   },
+   {
+    "name": "Through the Veil",
+    "type": "Ascension",
+    "id": "assassinTraitThroughTheVeil"
+   },
+   {
+    "name": "Phantom Limb",
+    "type": "Ascension",
+    "id": "assassinTraitFinalHour"
+   },
+   {
+    "name": "Bad Omen",
+    "type": "Ascension",
+    "id": "assassinTraitNeverJustOne"
+   }
+  ]
+ },
+ "monk": {
+  "name": "Monk",
+  "traits": [
+   {
+    "name": "Way of the Fist",
+    "type": "Offensive",
+    "id": "monkComboTraitWayOfTheFist"
+   },
+   {
+    "name": "Second Breath",
+    "type": "Defensive",
+    "id": "monkComboTraitSecondBreath"
+   },
+   {
+    "name": "One-Two",
+    "type": "Offensive",
+    "id": "monkComboTraitOneTwo"
+   },
+   {
+    "name": "Unbroken Form",
+    "type": "Utility",
+    "id": "monkComboTraitUnbrokenForm"
+   },
+   {
+    "name": "Counterflow",
+    "type": "Defensive",
+    "id": "monkComboTraitCounterflow"
+   },
+   {
+    "name": "Cadence",
+    "type": "Offensive",
+    "id": "monkComboTraitCadence"
+   },
+   {
+    "name": "Rushing Water",
+    "type": "Utility",
+    "id": "monkComboTraitAfterglow"
+   },
+   {
+    "name": "Open Palm",
+    "type": "Defensive",
+    "id": "monkComboTraitOpenPalm"
+   },
+   {
+    "name": "Wind Walker",
+    "type": "Utility",
+    "id": "monkComboTraitFeatherweight"
+   },
+   {
+    "name": "Master of Forms",
+    "type": "Offensive",
+    "id": "monkComboTraitMasterOfForms"
+   },
+   {
+    "name": "Still Water",
+    "type": "Defensive",
+    "id": "monkComboTraitStillWater"
+   },
+   {
+    "name": "Unbroken Chain",
+    "type": "Utility",
+    "id": "monkComboTraitUnbrokenChain"
+   },
+   {
+    "name": "Hand of the Tiger",
+    "type": "Ascension",
+    "id": "monkComboTraitHandOfTheTiger"
+   },
+   {
+    "name": "Hand of Thunder",
+    "type": "Ascension",
+    "id": "monkComboTraitHandOfThunder"
+   },
+   {
+    "name": "Hand of Fury",
+    "type": "Ascension",
+    "id": "monkComboTraitHandOfFury"
+   },
+   {
+    "name": "Hand of the Elements",
+    "type": "Ascension",
+    "id": "monkComboTraitHandOfTheElements"
+   }
+  ]
+ },
+ "cutthroat": {
+  "name": "Cutthroat",
+  "traits": [
+   {
+    "name": "Parting Gift",
+    "type": "Offensive",
+    "id": "cutthroatTraitPartingGift"
+   },
+   {
+    "name": "Cherry on Top",
+    "type": "Defensive",
+    "id": "cutthroatTraitCherryOnTop"
+   },
+   {
+    "name": "Dead Man's Drop",
+    "type": "Defensive",
+    "id": "cutthroatTraitDeadMansDrop"
+   },
+   {
+    "name": "Liquid Courage",
+    "type": "Offensive",
+    "id": "cutthroatTraitLiquidCourage"
+   },
+   {
+    "name": "Powder Keg",
+    "type": "Utility",
+    "id": "cutthroatTraitPowderKeg"
+   },
+   {
+    "name": "Sleight of Hand",
+    "type": "Defensive",
+    "id": "cutthroatTraitSleightOfHand"
+   },
+   {
+    "name": "Breaking Bread",
+    "type": "Utility",
+    "id": "cutthroatTraitBreakingBread"
+   },
+   {
+    "name": "On the House",
+    "type": "Utility",
+    "id": "cutthroatTraitOnTheHouse"
+   },
+   {
+    "name": "Light the Fuse",
+    "type": "Defensive",
+    "id": "cutthroatTraitTrickplate"
+   },
+   {
+    "name": "Fool's Fortune",
+    "type": "Offensive",
+    "id": "cutthroatTraitJackpot"
+   },
+   {
+    "name": "Devil's Brew",
+    "type": "Offensive",
+    "id": "cutthroatTraitDevilsBrew"
+   },
+   {
+    "name": "Iron Stomach",
+    "type": "Defensive",
+    "id": "cutthroatTraitIronStomach"
+   },
+   {
+    "name": "Addict",
+    "type": "Ascension",
+    "id": "cutthroatTraitHeavyDose"
+   },
+   {
+    "name": "Unstable Reaction",
+    "type": "Ascension",
+    "id": "cutthroatTraitUnstableReaction"
+   },
+   {
+    "name": "Double or Nothing",
+    "type": "Ascension",
+    "id": "cutthroatTraitBlackMarketBet"
+   },
+   {
+    "name": "Tainted Powder",
+    "type": "Ascension",
+    "id": "cutthroatTraitDirtyBombs"
+   }
+  ]
+ },
+ "pyromancer": {
+  "name": "Pyromancer",
+  "traits": [
+   {
+    "name": "Kindling",
+    "type": "Offensive",
+    "id": "pyromancerReworkTraitKindling"
+   },
+   {
+    "name": "Ember Ward",
+    "type": "Defensive",
+    "id": "pyromancerReworkTraitEmberWard"
+   },
+   {
+    "name": "Wildfire",
+    "type": "Utility",
+    "id": "pyromancerReworkTraitWildfire"
+   },
+   {
+    "name": "Combustion",
+    "type": "Offensive",
+    "id": "pyromancerReworkTraitCombustion"
+   },
+   {
+    "name": "Heat Haze",
+    "type": "Defensive",
+    "id": "pyromancerReworkTraitHeatHaze"
+   },
+   {
+    "name": "Stoke",
+    "type": "Offensive",
+    "id": "pyromancerReworkTraitStoke"
+   },
+   {
+    "name": "Bellows",
+    "type": "Utility",
+    "id": "pyromancerReworkTraitBellows"
+   },
+   {
+    "name": "Phoenix Flame",
+    "type": "Utility",
+    "id": "pyromancerReworkTraitPhoenixFlame"
+   },
+   {
+    "name": "To Ashes With Them",
+    "type": "Utility",
+    "id": "pyromancerReworkTraitToAshesWithThem"
+   },
+   {
+    "name": "Everburn",
+    "type": "Offensive",
+    "id": "pyromancerReworkTraitEverburn"
+   },
+   {
+    "name": "Watchfire",
+    "type": "Defensive",
+    "id": "pyromancerReworkTraitWatchfire"
+   },
+   {
+    "name": "Hellfire Rite",
+    "type": "Offensive",
+    "id": "pyromancerReworkTraitHellfireRite"
+   },
+   {
+    "name": "Eternal Furnace",
+    "type": "Defensive",
+    "id": "pyromancerReworkTraitEternalFurnace"
+   },
+   {
+    "name": "Pride of the Sun",
+    "type": "Ascension",
+    "id": "pyromancerReworkTraitPrideOfTheSun"
+   },
+   {
+    "name": "Cinder Trail",
+    "type": "Ascension",
+    "id": "pyromancerReworkTraitSlowBurn"
+   },
+   {
+    "name": "Azurefire",
+    "type": "Ascension",
+    "id": "pyromancerReworkTraitAzurefire"
+   }
+  ]
+ },
+ "archer": {
+  "name": "Archer",
+  "traits": [
+   {
+    "name": "Kinship",
+    "type": "Offensive",
+    "id": "archerTraitKinship"
+   },
+   {
+    "name": "Fleetfoot",
+    "type": "Defensive",
+    "id": "archerTraitFleetfoot"
+   },
+   {
+    "name": "Ricochet",
+    "type": "Utility",
+    "id": "archerTraitRicochet"
+   },
+   {
+    "name": "Relentless Hunt",
+    "type": "Offensive",
+    "id": "archerTraitRelentlessHunt"
+   },
+   {
+    "name": "Light Step",
+    "type": "Defensive",
+    "id": "archerTraitLightStep"
+   },
+   {
+    "name": "Feather Shot",
+    "type": "Offensive",
+    "id": "archerTraitFeatherShot"
+   },
+   {
+    "name": "Eagle Eye",
+    "type": "Utility",
+    "id": "archerTraitEagleEye"
+   },
+   {
+    "name": "Composure",
+    "type": "Defensive",
+    "id": "archerTraitComposure"
+   },
+   {
+    "name": "Perfect Precision",
+    "type": "Offensive",
+    "id": "archerTraitSnapShot"
+   },
+   {
+    "name": "Spirit Bond",
+    "type": "Utility",
+    "id": "archerTraitSpiritBond"
+   },
+   {
+    "name": "Untouched",
+    "type": "Defensive",
+    "id": "archerTraitUntouched"
+   },
+   {
+    "name": "Razor Rain",
+    "type": "Offensive",
+    "id": "archerTraitRazorRain"
+   },
+   {
+    "name": "Keep Distance",
+    "type": "Defensive",
+    "id": "archerTraitKeepDistance"
+   },
+   {
+    "name": "Talon Strike",
+    "type": "Ascension",
+    "id": "archerTraitTalonStrike"
+   },
+   {
+    "name": "Apex Predator",
+    "type": "Ascension",
+    "id": "archerTraitFletchyEmpowers"
+   },
+   {
+    "name": "Guardian Wing",
+    "type": "Ascension",
+    "id": "archerTraitGuardianWing"
+   }
+  ]
+ },
+ "berserker": {
+  "name": "Berserker",
+  "traits": [
+   {
+    "name": "Wounded Beast",
+    "type": "Offensive",
+    "id": "berserkerTraitWoundedBeast"
+   },
+   {
+    "name": "Breaking Point",
+    "type": "Defensive",
+    "id": "berserkerTraitBreakingPoint"
+   },
+   {
+    "name": "Double Edged Axe",
+    "type": "Utility",
+    "id": "berserkerTraitDoubleEdgedAxe"
+   },
+   {
+    "name": "Coup",
+    "type": "Offensive",
+    "id": "berserkerTraitCoup"
+   },
+   {
+    "name": "Grit",
+    "type": "Defensive",
+    "id": "berserkerTraitGrit"
+   },
+   {
+    "name": "Open Wounds",
+    "type": "Utility",
+    "id": "berserkerTraitOpenWounds"
+   },
+   {
+    "name": "Lean In",
+    "type": "Defensive",
+    "id": "berserkerTraitLeanIn"
+   },
+   {
+    "name": "Battle Hunger",
+    "type": "Offensive",
+    "id": "berserkerTraitBattleHunger"
+   },
+   {
+    "name": "Red Thirst",
+    "type": "Defensive",
+    "id": "berserkerTraitRedThirst"
+   },
+   {
+    "name": "See Red",
+    "type": "Utility",
+    "id": "berserkerTraitSeeRed"
+   },
+   {
+    "name": "Berserker's Bargain",
+    "type": "Utility",
+    "id": "berserkerTraitBerserkersBargain"
+   },
+   {
+    "name": "Struggler's Resolve",
+    "type": "Offensive",
+    "id": "berserkerTraitTheStruggler"
+   },
+   {
+    "name": "Blood Rite",
+    "type": "Defensive",
+    "id": "berserkerTraitBloodRite"
+   },
+   {
+    "name": "Blood Rage",
+    "type": "Ascension",
+    "id": "berserkerTraitBloodRage"
+   },
+   {
+    "name": "Monster",
+    "type": "Ascension",
+    "id": "berserkerTraitMonster"
+   },
+   {
+    "name": "Blood Furnace",
+    "type": "Ascension",
+    "id": "berserkerTraitBloodFurnace"
+   }
+  ]
+ },
+ "wraith": {
+  "name": "Wraith",
+  "traits": [
+   {
+    "name": "Spectral Rhythm",
+    "type": "Offensive",
+    "id": "wraithTraitSpectralRhythm"
+   },
+   {
+    "name": "Dread Step",
+    "type": "Defensive",
+    "id": "wraithTraitDreadStep"
+   },
+   {
+    "name": "Light Touch",
+    "type": "Utility",
+    "id": "wraithTraitLightTouch"
+   },
+   {
+    "name": "Unburdened",
+    "type": "Defensive",
+    "id": "wraithTraitUnburdened"
+   },
+   {
+    "name": "Spirit Tithe",
+    "type": "Utility",
+    "id": "wraithTraitSpiritTithe"
+   },
+   {
+    "name": "Riposte Shade",
+    "type": "Defensive",
+    "id": "wraithTraitRiposteShade"
+   },
+   {
+    "name": "Ghost Tempo",
+    "type": "Offensive",
+    "id": "wraithTraitGhostTempo"
+   },
+   {
+    "name": "Vanishing Riposte",
+    "type": "Defensive",
+    "id": "wraithTraitVanishingRiposte"
+   },
+   {
+    "name": "Shade Rite",
+    "type": "Offensive",
+    "id": "wraithTraitShadeRite"
+   },
+   {
+    "name": "Spirit Veil",
+    "type": "Utility",
+    "id": "wraithTraitSpiritVeil"
+   },
+   {
+    "name": "Vanishing Act",
+    "type": "Offensive",
+    "id": "wraithTraitVanishingAct"
+   },
+   {
+    "name": "Ghost Dance",
+    "type": "Defensive",
+    "id": "wraithTraitGhostDance"
+   },
+   {
+    "name": "Smoke Image",
+    "type": "Ascension",
+    "id": "wraithTraitSmokeImage"
+   },
+   {
+    "name": "Echoing Steps",
+    "type": "Ascension",
+    "id": "wraithTraitEchoingSteps"
+   },
+   {
+    "name": "Phantom Guard",
+    "type": "Ascension",
+    "id": "wraithTraitPhantomGuard"
+   },
+   {
+    "name": "Ember Wake",
+    "type": "Ascension",
+    "id": "wraithTraitEmberWake"
+   }
+  ]
+ },
+ "rogue": {
+  "name": "Rogue",
+  "traits": [
+   {
+    "name": "Relentless",
+    "type": "Offensive",
+    "id": "rogueTraitRelentless"
+   },
+   {
+    "name": "Blindside",
+    "type": "Offensive",
+    "id": "rogueTraitBlindside"
+   },
+   {
+    "name": "Endless Dance",
+    "type": "Defensive",
+    "id": "rogueTraitEndlessDance"
+   },
+   {
+    "name": "Deep Cuts",
+    "type": "Utility",
+    "id": "rogueTraitDeepCuts"
+   },
+   {
+    "name": "Treacherous Blade",
+    "type": "Offensive",
+    "id": "rogueTraitTreacherousBlade"
+   },
+   {
+    "name": "Fancy Footwork",
+    "type": "Defensive",
+    "id": "rogueTraitFancyFootwork"
+   },
+   {
+    "name": "Sharpened Evasion",
+    "type": "Defensive",
+    "id": "rogueTraitSharpenedEvasion"
+   },
+   {
+    "name": "Blood Rush",
+    "type": "Utility",
+    "id": "rogueTraitBloodRush"
+   },
+   {
+    "name": "Death by a Thousand Cuts",
+    "type": "Offensive",
+    "id": "rogueTraitDeathByAThousandCuts"
+   },
+   {
+    "name": "Ragged Cuts",
+    "type": "Offensive",
+    "id": "rogueTraitRaggedCuts"
+   },
+   {
+    "name": "Lightfooted",
+    "type": "Defensive",
+    "id": "rogueTraitLightfooted"
+   },
+   {
+    "name": "Adrenaline Spike",
+    "type": "Utility",
+    "id": "rogueTraitAdrenalineSpike"
+   },
+   {
+    "name": "Over the Edge",
+    "type": "Ascension",
+    "id": "rogueTraitOverTheEdge"
+   },
+   {
+    "name": "Cruel Verdict",
+    "type": "Ascension",
+    "id": "rogueTraitCruelVerdict"
+   },
+   {
+    "name": "Bleed Out",
+    "type": "Ascension",
+    "id": "rogueTraitBleedOut"
+   },
+   {
+    "name": "Killing Rhythm",
+    "type": "Ascension",
+    "id": "rogueTraitKillingRhythm"
+   }
+  ]
+ },
+ "warlord": {
+  "name": "Warlord",
+  "traits": [
+   {
+    "name": "Hack",
+    "type": "Offensive",
+    "id": "warlordButcherTraitHack"
+   },
+   {
+    "name": "Coagulate",
+    "type": "Defensive",
+    "id": "warlordButcherTraitCoagulate"
+   },
+   {
+    "name": "Blood Drinker",
+    "type": "Utility",
+    "id": "warlordButcherTraitBloodDrinker"
+   },
+   {
+    "name": "First Cut",
+    "type": "Offensive",
+    "id": "warlordButcherTraitFirstCut"
+   },
+   {
+    "name": "Bloodiron",
+    "type": "Utility",
+    "id": "warlordButcherTraitBloodiron"
+   },
+   {
+    "name": "Blood Rain",
+    "type": "Offensive",
+    "id": "warlordButcherTraitBloodRain"
+   },
+   {
+    "name": "Reckless Butcher",
+    "type": "Utility",
+    "id": "warlordButcherTraitRecklessButcher"
+   },
+   {
+    "name": "Gutting Step",
+    "type": "Defensive",
+    "id": "warlordButcherTraitGuttingStep"
+   },
+   {
+    "name": "Tear Them Apart",
+    "type": "Offensive",
+    "id": "warlordButcherTraitHeavySwing"
+   },
+   {
+    "name": "Blood Offering",
+    "type": "Utility",
+    "id": "warlordButcherTraitBloodOffering"
+   },
+   {
+    "name": "Master of Battle",
+    "type": "Offensive",
+    "id": "warlordButcherTraitMasterOfBattle"
+   },
+   {
+    "name": "Blood Debt",
+    "type": "Defensive",
+    "id": "warlordButcherTraitBloodDebt"
+   },
+   {
+    "name": "Choice Cuts",
+    "type": "Ascension",
+    "id": "warlordButcherTraitChoiceCuts"
+   },
+   {
+    "name": "Gut Rip",
+    "type": "Ascension",
+    "id": "warlordButcherTraitGutRip"
+   },
+   {
+    "name": "Butcher's Verdict",
+    "type": "Ascension",
+    "id": "warlordButcherTraitProperCuts"
+   },
+   {
+    "name": "Red Rupture",
+    "type": "Ascension",
+    "id": "warlordButcherTraitRedRupture"
+   }
+  ]
+ },
+ "dragoon": {
+  "name": "Dragoon",
+  "traits": [
+   {
+    "name": "Spear's Reach",
+    "type": "Offensive",
+    "id": "dragoonTraitSpearsReach"
+   },
+   {
+    "name": "Windstep",
+    "type": "Defensive",
+    "id": "dragoonTraitWindstep"
+   },
+   {
+    "name": "Thunder Veil",
+    "type": "Utility",
+    "id": "dragoonTraitThunderVeil"
+   },
+   {
+    "name": "Wind Shear",
+    "type": "Defensive",
+    "id": "dragoonTraitWindShear"
+   },
+   {
+    "name": "Stormborne",
+    "type": "Offensive",
+    "id": "dragoonTraitStormborne"
+   },
+   {
+    "name": "Failsafe Landing",
+    "type": "Defensive",
+    "id": "dragoonTraitFailsafeLanding"
+   },
+   {
+    "name": "Tailwind",
+    "type": "Utility",
+    "id": "dragoonTraitTailwind"
+   },
+   {
+    "name": "Aiming Discipline",
+    "type": "Offensive",
+    "id": "dragoonTraitAimingDiscipline"
+   },
+   {
+    "name": "Feint and Counter",
+    "type": "Defensive",
+    "id": "dragoonTraitFeintAndCounter"
+   },
+   {
+    "name": "Studied Kill",
+    "type": "Utility",
+    "id": "dragoonTraitStudiedKill"
+   },
+   {
+    "name": "Death From Above",
+    "type": "Offensive",
+    "id": "dragoonTraitDeathFromAbove"
+   },
+   {
+    "name": "Slipstream Reversal",
+    "type": "Utility",
+    "id": "dragoonTraitSlipstreamReversal"
+   },
+   {
+    "name": "Distance Discipline",
+    "type": "Ascension",
+    "id": "dragoonTraitDistanceDiscipline"
+   },
+   {
+    "name": "Measured Thrust",
+    "type": "Ascension",
+    "id": "dragoonTraitMeasuredThrust"
+   },
+   {
+    "name": "Skybreaker",
+    "type": "Ascension",
+    "id": "dragoonTraitSkybreaker"
+   },
+   {
+    "name": "Slipstream Recovery",
+    "type": "Ascension",
+    "id": "dragoonTraitSlipstreamRecovery"
+   }
+  ]
+ },
+ "brute": {
+  "name": "Brute",
+  "traits": [
+   {
+    "name": "Bristleback",
+    "type": "Offensive",
+    "id": "bruteTraitBristleback"
+   },
+   {
+    "name": "Thick Skin",
+    "type": "Defensive",
+    "id": "bruteTraitThickSkin"
+   },
+   {
+    "name": "Weighted Quills",
+    "type": "Utility",
+    "id": "bruteTraitWeightedQuills"
+   },
+   {
+    "name": "Turtle Up",
+    "type": "Defensive",
+    "id": "bruteTraitTurtleUp"
+   },
+   {
+    "name": "Old Scores",
+    "type": "Offensive",
+    "id": "bruteTraitOldScores"
+   },
+   {
+    "name": "Slow Growth",
+    "type": "Utility",
+    "id": "bruteTraitSlowGrowth"
+   },
+   {
+    "name": "Hardened Shell",
+    "type": "Defensive",
+    "id": "bruteTraitHardenedShell"
+   },
+   {
+    "name": "Quillward",
+    "type": "Utility",
+    "id": "bruteTraitQuillward"
+   },
+   {
+    "name": "Spite",
+    "type": "Defensive",
+    "id": "bruteTraitSpite"
+   },
+   {
+    "name": "Hard Knocks",
+    "type": "Offensive",
+    "id": "bruteTraitShellbound"
+   },
+   {
+    "name": "Pincushion",
+    "type": "Utility",
+    "id": "bruteTraitPincushion"
+   },
+   {
+    "name": "Vengeful Hide",
+    "type": "Defensive",
+    "id": "bruteTraitVengefulHide"
+   },
+   {
+    "name": "Brittle Shell",
+    "type": "Ascension",
+    "id": "bruteTraitBrittleShell"
+   },
+   {
+    "name": "Thornwake",
+    "type": "Ascension",
+    "id": "bruteTraitThornwake"
+   },
+   {
+    "name": "Skewer",
+    "type": "Ascension",
+    "id": "bruteTraitSkewer"
+   },
+   {
+    "name": "Stoneshell",
+    "type": "Ascension",
+    "id": "bruteTraitStoneshell"
+   }
+  ]
+ },
+ "cleric": {
+  "name": "Cleric",
+  "traits": [
+   {
+    "name": "Offering",
+    "type": "Offensive",
+    "id": "clericTraitOffering"
+   },
+   {
+    "name": "Toll",
+    "type": "Defensive",
+    "id": "clericTraitToll"
+   },
+   {
+    "name": "Measured Blows",
+    "type": "Offensive",
+    "id": "clericTraitMeasuredBlows"
+   },
+   {
+    "name": "Overflow",
+    "type": "Utility",
+    "id": "clericTraitOverflow"
+   },
+   {
+    "name": "War Chant",
+    "type": "Offensive",
+    "id": "clericTraitWarChant"
+   },
+   {
+    "name": "Warding Verse",
+    "type": "Defensive",
+    "id": "clericTraitWardingVerse"
+   },
+   {
+    "name": "Wellspring",
+    "type": "Utility",
+    "id": "clericTraitWellspring"
+   },
+   {
+    "name": "Tithe",
+    "type": "Offensive",
+    "id": "clericTraitTithe"
+   },
+   {
+    "name": "Refrain",
+    "type": "Defensive",
+    "id": "clericTraitRefrain"
+   },
+   {
+    "name": "Open Hand",
+    "type": "Utility",
+    "id": "clericTraitOpenHand"
+   },
+   {
+    "name": "Devotion",
+    "type": "Offensive",
+    "id": "clericTraitKindling"
+   },
+   {
+    "name": "Stand Fast",
+    "type": "Defensive",
+    "id": "clericTraitStandFast"
+   },
+   {
+    "name": "Trial by Fire",
+    "type": "Defensive",
+    "id": "clericTraitTrialByFire"
+   },
+   {
+    "name": "Living Shrine",
+    "type": "Ascension",
+    "id": "clericTraitLivingShrine"
+   },
+   {
+    "name": "Anathema",
+    "type": "Ascension",
+    "id": "clericTraitAnathema"
+   },
+   {
+    "name": "Aegis Chant",
+    "type": "Ascension",
+    "id": "clericTraitAegisChant"
+   }
+  ]
+ },
+ "barbarian": {
+  "name": "Barbarian",
+  "traits": [
+   {
+    "name": "Heavy Hands",
+    "type": "Offensive",
+    "id": "barbarianTraitHeavyHands"
+   },
+   {
+    "name": "Brawn",
+    "type": "Utility",
+    "id": "barbarianTraitBrawn"
+   },
+   {
+    "name": "Shrug It Off",
+    "type": "Defensive",
+    "id": "barbarianTraitShrugItOff"
+   },
+   {
+    "name": "Follow Through",
+    "type": "Offensive",
+    "id": "barbarianTraitFollowThrough"
+   },
+   {
+    "name": "Grudge",
+    "type": "Defensive",
+    "id": "barbarianTraitGrudge"
+   },
+   {
+    "name": "Meet It Head On",
+    "type": "Defensive",
+    "id": "barbarianTraitMeetItHeadOn"
+   },
+   {
+    "name": "Pain is Fuel",
+    "type": "Utility",
+    "id": "barbarianTraitPainIsFuel"
+   },
+   {
+    "name": "Thick Hide",
+    "type": "Utility",
+    "id": "barbarianTraitThickHide"
+   },
+   {
+    "name": "Savage Swing",
+    "type": "Offensive",
+    "id": "barbarianTraitSavageSwing"
+   },
+   {
+    "name": "Pile On",
+    "type": "Utility",
+    "id": "barbarianTraitPileOn"
+   },
+   {
+    "name": "Bloodied",
+    "type": "Defensive",
+    "id": "barbarianTraitBloodied"
+   },
+   {
+    "name": "Wrath of the Ancients",
+    "type": "Offensive",
+    "id": "barbarianTraitWrathOfTheAncients"
+   },
+   {
+    "name": "Blood Feud",
+    "type": "Ascension",
+    "id": "barbarianTraitBloodFeud"
+   },
+   {
+    "name": "Weight of the Ages",
+    "type": "Ascension",
+    "id": "barbarianTraitWeightOfTheAges"
+   },
+   {
+    "name": "Demon Within",
+    "type": "Ascension",
+    "id": "barbarianTraitDemonWithin"
+   },
+   {
+    "name": "Earthshaker",
+    "type": "Ascension",
+    "id": "barbarianTraitEarthshaker"
+   }
+  ]
+ }
+}

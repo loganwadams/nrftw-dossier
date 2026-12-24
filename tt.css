@@ -286,3 +286,78 @@
 .tt-rn .rn-type{gap:0}
 .tt-rn .rn-wi{display:inline-block;flex:none;height:1.35em;width:1.32em;margin-right:.56em;background:url(img/rune-type-weapon.webp) center/contain no-repeat}
 .tt-rn .rn-wi.rn-ui{height:1.48em;width:1.27em;margin-right:.64em;background-image:url(img/rune-type-utility.webp)}
+
+/* gem effects grouped like the game: icon, group header, then one coloured effect line */
+.wd-gg{display:grid;grid-template-columns:26px 1fr;column-gap:10px;align-items:start;margin:6px 0 2px}
+.wd-gg-ic{padding-top:1px}
+.wd-gg-h{color:#c2c9cd;font-variant:small-caps;font-size:16px;line-height:1.2}
+.wd-gg-fx{display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px;margin-top:2px;color:#6588a0;font-size:15px}
+.tt .wd-gg-fx .wd-kw,.wd-gg-fx .wd-kw{color:#6a95b0;font-weight:700}
+.tt .wd-gg-fx .wd-num,.wd-card .wd-gg-fx .wd-num,.wd-gg-fx .wd-num{color:#70a07c;font-weight:400}
+.wd-gkw{color:#ddd9c4}
+.wd-desc{color:#bdc3c7}
+.wd-info .wd-kv .wd-k{color:#99a1a7;font-size:15px}
+.wd-info .wd-kv .wd-v{color:#c7ced3;font-size:17px}
+.wd-gg-fx .wd-school{font-weight:700}.wd-gg-fx .wd-school.lightning{color:#dcdf4e}
+
+.wd-gg-armors{display:block;width:26px;height:26px;background:url(img/gem-armors.png) center/26px 26px no-repeat}
+.wd-gg-weapons{display:block;width:26px;height:26px;background:url(img/gem-weapons.png) center/contain no-repeat}
+
+/* colors sampled from the game's item tooltip */
+.tt .wd-desc,.wd-card .wd-desc{color:#ccd0d3}
+.tt .wd-gkw,.wd-card .wd-gkw{color:#f2e6bd}
+.tt .wd-gg-h,.wd-card .wd-gg-h{color:#cfd5d7}
+.tt .wd-gg-fx,.wd-card .wd-gg-fx{color:#6a8c9e}
+.tt .wd-gg-fx .wd-kw,.wd-card .wd-gg-fx .wd-kw{color:#658ea6}
+.tt .wd-gg-fx .wd-num,.wd-card .wd-gg-fx .wd-num{color:#5b9968}
+.tt .wd-gg-fx .wd-school.lightning,.wd-card .wd-gg-fx .wd-school.lightning{color:#d0c000}
+.tt .wd-gg-fx .wd-school.plague,.wd-card .wd-gg-fx .wd-school.plague{color:#9060f0}
+.tt .wd-gg-fx .wd-school.ice,.wd-card .wd-gg-fx .wd-school.ice{color:#80c0f0}
+.tt .wd-gg-fx .wd-school.fire,.wd-card .wd-gg-fx .wd-school.fire{color:#f09000}
+.tt .wd-gg-fx .wd-school.physical,.wd-card .wd-gg-fx .wd-school.physical{color:#e0e0e0}
+.tt .wd-gg-fx .wd-school.bleed,.wd-card .wd-gg-fx .wd-school.bleed{color:#f07070}
+.tt .wd-info .wd-kv .wd-k,.wd-card .wd-info .wd-kv .wd-k{color:#a4a9ac}
+.tt .wd-info .wd-kv .wd-v,.wd-card .wd-info .wd-kv .wd-v{color:#cfd4d8}
+.tt .wd-info .wd-sell .wd-k{min-width:136px}
+.tt .wd-info .wd-sell .wd-v{flex:0 0 auto}
+
+/* standard card backdrop built like the game's tooltip: whole panel art stretched to the card, torn dark overlay at 44% */
+.tt.r-standard .lay.bg{background:#050f14 url(img/card/rl-std-bg-g.webp) 50% 50%/calc(100% + 17px) calc(100% + 22px) no-repeat;filter:none}
+.tt.r-standard .lay.top{display:block;opacity:1;filter:none;background:url(img/card/rl-std-top-g.webp) 0 0/100% 100% no-repeat;inset:19px 0 auto 0;height:167px;-webkit-mask:none;mask:none}
+.tt.r-standard .lay.vein{display:block;background:linear-gradient(180deg,rgba(60,140,170,.5) 0,rgba(60,140,170,.5) 1px,rgba(0,0,0,0) 1px),linear-gradient(180deg,rgba(0,0,0,.92),rgba(0,0,0,0) 16%);opacity:1;filter:none;mask:none;-webkit-mask:none}
+.tt.r-standard .lay.shade{background:none;border-image:url(img/card/rl-dark.png) 30 78 32 78 fill/15px 39px 16px 39px;opacity:.44;inset:-8px -39px 0 -39px}
+/* gems show no level in the game tooltip */
+.tt:has(.wd-gemfx) .tt-lv{display:none}
+.m-card[data-k^="/item/gem/"] .m-card-lv{display:none!important}
+/* gem tooltip in the game: title only, no art, no type line */
+.tt:has(.wd-gemfx) .tt-ic,.tt:has(.wd-gemfx) .tt-type{display:none}
+.tt:has(.wd-gemfx) .tt-head{grid-template-columns:1fr;padding:38px 18px 32px}.tt:has(.wd-gemfx) .tt-name{font-size:28px}
+.tt.tt-rune:has(.wd-gemfx):after{display:none!important}
+/* gem cards: layout and backdrop matched to the in-game gem tooltip */
+.tt{--g:.81}.tt.ip-tt{--g:1}
+.tt:has(.wd-gemfx) .tt-head{padding:calc(var(--g)*39px) calc(var(--g)*15px) 0 calc(var(--g)*14.2px)!important;height:calc(var(--g)*106px);box-sizing:border-box;position:relative}
+.tt:has(.wd-gemfx) .tt-head:after{content:"";position:absolute;left:calc(var(--g)*15px);right:calc(var(--g)*15px);bottom:calc(var(--g)*-1px);height:calc(var(--g)*1.5px);background:rgba(205,218,226,.2)}
+.tt:has(.wd-gemfx) .tt-name{font-size:calc(var(--g)*27px);line-height:calc(var(--g)*31px);margin:0}
+.tt:has(.wd-gemfx) .wd-hr{height:calc(var(--g)*1.5px);margin:0 calc(var(--g)*15px);background:rgba(205,218,226,.2);filter:none}
+.tt:has(.wd-gemfx) .wd-desc{font-size:calc(var(--g)*17.8px);line-height:calc(var(--g)*23px);padding:calc(var(--g)*2px) calc(var(--g)*13.7px) calc(var(--g)*13px)}
+.tt:has(.wd-gemfx) .wd-gemfx{padding:0 calc(var(--g)*14px) 0 calc(var(--g)*14px)}
+.tt:has(.wd-gemfx) .wd-gg{grid-template-columns:calc(var(--g)*32px) 1fr;column-gap:calc(var(--g)*11.5px);margin:calc(var(--g)*6px) 0 calc(var(--g)*11px)}
+.tt:has(.wd-gemfx) .wd-gg-ic{padding:0;margin-top:calc(var(--g)*-1px)}
+.tt:has(.wd-gemfx) .wd-gg-armors,.tt:has(.wd-gemfx) .wd-gg-weapons{width:calc(var(--g)*32px);height:calc(var(--g)*32px);background-size:contain}
+.tt:has(.wd-gemfx) .wd-gg-h{font-size:calc(var(--g)*20px);line-height:calc(var(--g)*24px)}
+.tt:has(.wd-gemfx) .wd-gg-fx{font-size:calc(var(--g)*18.3px);line-height:calc(var(--g)*24px);margin:calc(var(--g)*1px) 0 0 calc(var(--g)*-3.4px);word-spacing:calc(var(--g)*1.2px)}
+.tt:has(.wd-gemfx) .wd-gg-fx .wd-num{font-size:calc(var(--g)*18.3px)}
+.tt:has(.wd-gemfx) .wd-gg-fx .wd-ic.inl{margin-right:calc(var(--g)*-2.4px)}
+.tt:has(.wd-gemfx) .wd-info{padding:0}
+.tt:has(.wd-gemfx) .wd-card{padding-bottom:0}
+.tt:has(.wd-gemfx) .wd-kv.wd-sell{padding:calc(var(--g)*5px) calc(var(--g)*15px) calc(var(--g)*18px) calc(var(--g)*14.5px);align-items:center}
+.tt:has(.wd-gemfx) .wd-sell .wd-k{font-size:calc(var(--g)*17.2px);min-width:calc(var(--g)*131px)}
+.tt:has(.wd-gemfx) .wd-sell .wd-v{font-size:calc(var(--g)*18.3px);line-height:calc(var(--g)*26px)}
+.tt:has(.wd-gemfx) .wd-sell .wd-v .wd-ic{margin-left:calc(var(--g)*.5px);transform:scale(calc(1.05*var(--g)));transform-origin:left center}
+.tt.r-standard:has(.wd-gemfx) .lay.bg{background:url(img/card/gem-plate.webp) 0 0/100% 100% no-repeat}
+.tt.r-standard:has(.wd-gemfx) .lay.top,.tt.r-standard:has(.wd-gemfx) .lay.vein,.tt.r-standard:has(.wd-gemfx) .lay.shade{display:none}
+.wd-gg-fx .wd-ic[data-ic="StatMaxFocus"]{--gx:-0px;--gy:-128px;transform:scale(1.18)}
+.tt .wd-gemfx:empty{display:none}
+#catalog .m-card[data-k^="/item/gem/"]:not(.rd-full):not(#_),#arResults .m-card[data-k^="/item/gem/"]:not(.rd-full):not(#_){background-image:url(img/card/gem-plate.webp)!important;background-size:cover!important;background-position:center!important;background-color:#050f14!important}
+#catalog .m-card[data-k^="/item/gem/"]:not(.m-setcard):not(.rd-full):not(#_),#arResults .m-card[data-k^="/item/gem/"]:not(.m-setcard):not(.rd-full):not(#_){justify-content:center!important;padding:10px!important}
+#catalog .m-card[data-k^="/item/gem/"]:not(#_) .m-card-req,#arResults .m-card[data-k^="/item/gem/"]:not(#_) .m-card-req{display:none!important}#catalog .m-card[data-k^="/item/gem/"]:not(#_) .m-card-name,#arResults .m-card[data-k^="/item/gem/"]:not(#_) .m-card-name{min-height:0!important;height:auto!important}
