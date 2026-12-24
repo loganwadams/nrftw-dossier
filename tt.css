@@ -425,3 +425,4 @@
 .tt:has(.wd-buff) .wd-sell .wd-k{font-size:calc(var(--u)*21.6)}.tt:has(.wd-buff) .wd-sell .wd-v{font-size:calc(var(--u)*24.5)}
 /* pipe buff line in the card body font */
 .tt:has(.wd-buff) .wd-card>.wd-row:nth-child(2) .wd-sc,.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(2) .wd-buff{font-family:var(--body);letter-spacing:0}
+.tt .rn-sell>span,.rn-sell>span,.tt .rn-sell .wd-row,.rn-sell .wd-row,.rn-sell .wd-row *{color:#e4e0d8}
