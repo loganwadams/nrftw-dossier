@@ -2852,13 +2852,8 @@ body.cb-shared .cb-core-slot{pointer-events:none}
 .cb-rune-tip .rn-etx p:last-child{margin:0}
 .cb-rune-tip .rn-etx b{font-weight:400;color:#d6b677}
 .cb-rune-tip .rn-etx-r{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(185,160,105,.28)}
-.m-card.cb-pk-art{position:relative;overflow:hidden;background-color:#0a0d12;background-image:url(img/card/rl-std-bg.webp);background-position:center -40px;background-repeat:no-repeat;border-color:rgba(150,160,175,.28)}
-.m-card.cb-pk-art:hover,.m-card.cb-pk-art:focus-visible{border-color:rgba(216,207,174,.7)}
-.m-card.cb-pk-art>*{position:relative;z-index:1}
-.m-card.cb-pk-art:after{content:"";position:absolute;right:-22px;top:50%;width:132px;height:132px;transform:translateY(-50%) rotate(-10deg);background:var(--wm,none) center/contain no-repeat;opacity:.2;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
-.m-card.cb-pk-art-t:after{opacity:.1;width:120px;height:120px;right:-14px}
-.m-card.cb-pk-art:hover:after{opacity:.34}
-.m-card.cb-pk-art-t:hover:after{opacity:.2}
+.m-card .m-pk-ic{background-size:92% auto,100% 100%!important;background-position:center,0 0!important;background-repeat:no-repeat!important;background-color:transparent!important}
+.m-card .m-pk-ic-t{background-size:72% auto,100% 100%!important}
 .m-card .cb-pk-trait-ic{width:40px;height:40px;object-fit:contain;flex:none}
 .m-card.cb-pk-clear .m-card-name{color:#f15e4b;grid-column:1/-1;padding:8px 6px}
 .m-card .cb-pk-trait-ic{justify-self:center}
@@ -10003,8 +9998,8 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         if(!pickerTab){ var h5=document.createElement('h5'); h5.innerHTML=dmgEsc(g.name)+' <span>'+g.rows.length+'</span>'; main.appendChild(h5); }
         var grid=document.createElement('div'); grid.className='m-cards';
         g.rows.forEach(function(t){
-          var card=document.createElement('span'); card.className='m-card cb-pk-art cb-pk-art-t'; card.tabIndex=0; card.dataset.trait=t.name; card.dataset.c=g.k; card.style.setProperty('--wm','url(img/cb-class-'+g.k+'.webp)');
-          card.innerHTML='<img class="cb-pk-trait-ic" src="img/cb-class-'+g.k+'.webp" alt="" loading="lazy"><span class="m-card-name">'+dmgEsc(t.name)+'</span>';
+          var card=document.createElement('span'); card.className='m-card'; card.setAttribute('data-rar','standard'); card.tabIndex=0; card.dataset.trait=t.name; card.dataset.c=g.k;
+          card.innerHTML='<span class="m-ic m-pk-ic m-pk-ic-t" style="background-image:url(img/cb-class-'+g.k+'.webp),url(img/card/rl-std-bg.webp)"></span><span class="m-card-name">'+dmgEsc(t.name)+'</span>';
           grid.appendChild(card);
         });
         main.appendChild(grid);
@@ -10065,7 +10060,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     function runeArtKey(g){ var art=RUNE_ART[String(g.n).toLowerCase()]; if(!art){ var sq=String(g.n).toLowerCase().replace(/[^a-z0-9]/g,''); if(RUNE_FILES[sq]) art=sq; } return art||''; }
     function runeIcon(g){
       var art=runeArtKey(g);
-      return art?'<span class="m-ic m-rune-art" style="background-image:url(img/runeart/'+art+'.webp)"></span>':icHtml(g.p);
+      return art?'<span class="m-ic m-pk-ic" style="background-image:url(img/runeart/'+art+'.webp),url(img/card/rl-std-bg.webp)"></span>':icHtml(g.p);
     }
     function renderRunePicker(q){
       var body=document.getElementById('cbPickerBody'); body.innerHTML=''; if(!pickerRune) return;
@@ -10074,7 +10069,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       if(!pool.length){ body.innerHTML='<p class="cb-picker-empty">No runes match.</p>'; return; }
       var grid=document.createElement('div'); grid.className='m-cards';
       pool.forEach(function(g){
-        var card=document.createElement('span'); card.className='m-card cb-pk-art'; card.tabIndex=0; card.dataset.rune=g.n; var wk=runeArtKey(g); if(wk) card.style.setProperty('--wm','url(img/runeart/'+wk+'.webp)');
+        var card=document.createElement('span'); card.className='m-card'; card.setAttribute('data-rar','standard'); card.tabIndex=0; card.dataset.rune=g.n;
         card.innerHTML=runeIcon(g)+'<span class="m-card-name">'+dmgEsc(g.n)+'</span>';
         grid.appendChild(card);
       });
