@@ -2826,7 +2826,7 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-core-none{margin-bottom:6px;color:#f15e4b}
 body.cb-shared .cb-core-slot{pointer-events:none}
 .cb-bind-row{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
-.cb-class-row{min-height:48px}
+.cb-class-row{min-height:0}
 .cb-class-val{display:flex;align-items:center;gap:10px;font:400 16px/1.2 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#f1ede2}
 .cb-class-val img{width:40px;height:40px;object-fit:contain}
 .cb-class-val.none{font-size:13px;text-transform:none;letter-spacing:.04em;color:#8f8f8f}
@@ -7049,7 +7049,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var h=document.getElementById('cbTraitHint');
       if(h){ h.textContent=''; h.hidden=true; }
       var cv=document.getElementById('cbClassVal');
-      if(cv){ var hasW=bindingIds('weapon').length>0; cv.className='cb-class-val'+(CB_CLASS?'':' none'); cv.innerHTML=CB_CLASS?'<img src="img/cb-class-'+CB_CLASS+'.webp" alt="">'+dmgEsc(CB_CLASSES[CB_CLASS].name):(hasW?'None':'Set by your main-hand weapon'); }
+      if(cv){ var hasW=bindingIds('weapon').length>0; cv.className='cb-class-val'+(CB_CLASS?'':' none'); cv.innerHTML=CB_CLASS?dmgEsc(CB_CLASSES[CB_CLASS].name):(hasW?'None':'Set by your main-hand weapon'); }
       renderTraitSlots();
     }
     function renderTraitSlots(){
