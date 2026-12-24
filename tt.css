@@ -361,3 +361,5 @@
 #catalog .m-card[data-k^="/item/gem/"]:not(.rd-full):not(#_),#arResults .m-card[data-k^="/item/gem/"]:not(.rd-full):not(#_){background-image:url(img/card/gem-plate.webp)!important;background-size:cover!important;background-position:center!important;background-color:#050f14!important}
 #catalog .m-card[data-k^="/item/gem/"]:not(.m-setcard):not(.rd-full):not(#_),#arResults .m-card[data-k^="/item/gem/"]:not(.m-setcard):not(.rd-full):not(#_){justify-content:center!important;padding:10px!important}
 #catalog .m-card[data-k^="/item/gem/"]:not(#_) .m-card-req,#arResults .m-card[data-k^="/item/gem/"]:not(#_) .m-card-req{display:none!important}#catalog .m-card[data-k^="/item/gem/"]:not(#_) .m-card-name,#arResults .m-card[data-k^="/item/gem/"]:not(#_) .m-card-name{min-height:0!important;height:auto!important}
+
+.tt .wd-kw.wd-buff,.wd-kw.wd-buff{color:#af9264;font-family:"MarcellusSC","Marcellus",serif;font-weight:400;letter-spacing:.02em}
