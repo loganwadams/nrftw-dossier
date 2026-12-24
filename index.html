@@ -7615,12 +7615,29 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       if(!(A&&Math.floor(A*(1+0.2*(cardLv-1))+1e-6)===cardVal)) A=cardVal/(1+0.2*(cardLv-1));
       return Math.floor(A*(1+0.2*(L-1))+1e-6);
     }
+    var CORE_MODS=null;
+    try{ fetch('data/core-mods.json?v=1').then(function(r){ return r.json(); }).then(function(j){ CORE_MODS=j; try{ renderProfile(); }catch(x){} }).catch(function(){}); }catch(x){}
+    // Cerim Core stat changes, combined the way the game does: flat amounts add to the base, percentages add together, compounding ones multiply.
+    function coreStatMods(){
+      var o={base:{},pct:{},comp:{}}; if(!CORE_MODS||typeof coreSel==='undefined') return o;
+      var rally={};
+      coreSel.forEach(function(id){ (id&&CORE_MODS[id]||[]).forEach(function(e){ if(e[0]==='rally') rally[e[1]]=(rally[e[1]]||0)+e[2]; }); });
+      coreSel.forEach(function(id){
+        var c=id&&coreById(id); if(!c) return;
+        var k=1+(rally[c.cost]||0);
+        (CORE_MODS[id]||[]).forEach(function(e){
+          if(e[0]==='rally') return; var v=e[2]*k;
+          if(e[1]===0) o.base[e[0]]=(o.base[e[0]]||0)+v; else if(e[1]===1) o.pct[e[0]]=(o.pct[e[0]]||0)+v; else o.comp[e[0]]=(o.comp[e[0]]==null?1:o.comp[e[0]])*(1+v);
+        });
+      });
+      return o;
+    }
     function computeCharStats(){
       var a=attrVals, out={armor:0,armorParts:[],weight:0,loadPct:0,res:{},resNote:false};
       var hsLv=+document.getElementById('cbLevel').value, hs=window.CBEngine?CBEngine.heroStats(hsLv):null;
-      out.health=hs?Math.round(hs.health):Math.round(csCurve(CS_HEALTH,a.health));
-      out.stamina=hs?Math.round(hs.stamina):Math.round(csCurve(CS_STAMINA,a.stamina));
-      out.focus=hs?Math.round(hs.focus):Math.round(csCurve(CS_FOCUS,a.focus));
+      out.health=hs?hs.health:csCurve(CS_HEALTH,a.health);
+      out.stamina=hs?hs.stamina:csCurve(CS_STAMINA,a.stamina);
+      out.focus=hs?hs.focus:csCurve(CS_FOCUS,a.focus);
       var lvlDefault=+document.getElementById('cbLevel').value;
       Object.keys(equipped).forEach(function(id){
         var item=cards&&cards[equipped[id]]; var meta=slotEls[id]; if(!item||!meta) return;
@@ -7662,7 +7679,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       });
       out.loadBonus=out.loadBonus||0;
       var sp=out.statPct||{};
-      ['health','stamina','focus','armor'].forEach(function(k){ if(sp[k]) out[k]=Math.round(out[k]*(1+sp[k]/100)); });
+      var cmod=coreStatMods(), CSID={health:0,stamina:1,focus:2,armor:108}; out.coreMods=cmod;
+      ['health','stamina','focus','armor'].forEach(function(k){ var id=CSID[k]; out[k]=Math.round((out[k]+(cmod.base[id]||0))*(1+(sp[k]||0)/100+(cmod.pct[id]||0))*(cmod.comp[id]==null?1:cmod.comp[id])); });
       out.capacity=(70+csCurve(CS_LOAD,a.equipload))*(1+out.loadBonus/100);
       out.ratio=out.capacity?out.weight/out.capacity:0;
       out.cls=LOAD_CLASSES.filter(function(c){ return out.ratio<c.max; })[0];
@@ -7677,7 +7695,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       if(witem){
         try{
           var d=cardNum(witem,'StatDamage'), wl=+wm.level||+witem.lv||1;
-          if(d!=null) atk=Math.round(CBEngine.scaleWeapon(d,+witem.lv||1,wl)*hs.power);
+          if(d!=null){ var cm9=cs.coreMods||{base:{},pct:{},comp:{}}; atk=Math.round(CBEngine.scaleWeapon(d,+witem.lv||1,wl)*(hs.power+(cm9.base[9]||0))*(1+(cm9.pct[9]||0))*(cm9.comp[9]==null?1:cm9.comp[9])); }
           poise=cardNum(witem,'PoiseDamage');
           var st=WDCARD.facts(witem).stats; cost=parseFloat(st['Stamina:Cost']); gain=parseFloat(st['Focus:Gain']!=null?st['Focus:Gain']:st['Focus']);
           if(isNaN(cost)) cost=null; if(isNaN(gain)) gain=null;
@@ -7698,13 +7716,13 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var vit=grp([row('StatHealth','Health',R(cs.health)),row('StatHealthRegen','Health Regen',D),row('StatMaxHealth','Healing Efficiency',D),row('StatLifesteal','Lifesteal',D),row('StatMaxHealth','Retribution',D),row('StatBarrier','Barrier Gain',D)])
         +grp([row('StatFocus','Focus',R(cs.focus)),row('StatFocusRegen','Innate Focus',D),row('StatFocusGain','Focus Gain on Attack',R(gain)),row('StatFocusGain','Focus Gain on Block',D),row('StatFocusGain','Focus Gain on Parry',D)])
         +grp([row('StatMaxStamina','Stamina',R(cs.stamina)),row('StatStaminaRegen','Stamina Regen',D),row('StatStamina','Attack Cost',R(cost)),row('StatStamina','Parry Cost',D)]);
-      var off=row('StatPower','Power',R(Math.round(hs.power*100)))+head(witem,runes,rtot)
+      var pw=(hs.power+((cs.coreMods&&cs.coreMods.base[9])||0))*(1+((cs.coreMods&&cs.coreMods.pct[9])||0))*((cs.coreMods&&cs.coreMods.comp[9]!=null)?cs.coreMods.comp[9]:1); var off=row('StatPower','Power',R(Math.round(pw*100)))+head(witem,runes,rtot)
         +grp([row('StatMovementSpeed','Attack Speed',D),row('StatDamage','Attack Damage',R(atk)),row('PoiseDamage','Poise Damage',R(poise)),row('StatStaggerDamage','Stagger Damage',D),row('IconSkull','Backstab Damage',D),row('StatCritical','Critical Chance',R(hs.critChance*100,'%')),row('StatCritical','Critical Damage',R(hs.critDamage*100,'%')),row('StatLightningDamage','Lightning Bonus',D),row('StatPhysicalDamage','Physical Bonus',D)]);
       var offh=head(oitem,oruns,otot)+(oitem?grp([row('StatPoiseonBlock','Block Poise',D)]):'');
       var def=grp([row('StatArmor','Armor',R(cs.armor)),row('StatPoiseDefense','Poise Defense',D),row('StatStaggerResistance','Stagger Resistance',D),row('StatFireArmor','Fire Resistance Bonus',res('fire')),row('StatColdArmor','Ice Resistance Bonus',res('cold')),row('StatLightningArmor','Lightning Resistance Bonus',res('lightning')),row('StatPlagueArmor','Plague Resistance Bonus',res('plague'))]);
       var utl=grp([row('StatMovementSpeed','Movement Speed',D),row('StatExperience','Experience Gain Bonus',D),row('StatParry','Parry Window Bonus',D),row('StatDodge','Dodge Window Bonus',D)]);
       g.innerHTML='<div class="cb-stat-col"><h4>Vitals</h4>'+vit+'</div><div class="cb-stat-col"><h4>Offense</h4>'+off+'</div><div class="cb-stat-col"><h4 class="cb-stat-h-empty">&nbsp;</h4>'+offh+'</div><div class="cb-stat-col"><h4>Defense</h4>'+def+'<h4 class="cb-stat-h2">Utility</h4>'+utl+'</div>'
-        +'<p class="cb-stat-note">A dash means that number isn\u2019t calculated yet. Health, Power, Attack Damage and Critical stats are worked out from your level and weapon. Stamina and Focus show base values; bonuses from Cerim Cores and gear are not included yet.</p>';
+        +'<p class="cb-stat-note">A dash means that number isn\u2019t calculated yet. Health, Power, Attack Damage and Critical stats are worked out from your level and weapon. Health, Stamina, Focus, Armor and Power include your Cerim Cores. Core effects on other rows, and stat caps, are not included yet.</p>';
     }
     function renderProfile(){
       try{ renderStats(); }catch(x){}
@@ -8350,7 +8368,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var cp=document.getElementById('cbCoreCap'), over=used-L.cap;
       var fx=document.getElementById('cbCoreFx');
       if(fx){ var fh=''; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) fh+='<div class="cb-core-fxi"><span class="cb-core-fxn">'+c.name+'</span>'+(c.req>lv?'<span class="cb-core-warn">Requires level '+c.req+'</span>':'')+c.fx.replace(/<p class="cc-rl">[\s\S]*?<\/p>/g,'')+'</div>'; }); fx.innerHTML=fh; fx.hidden=!fh; }
-      cp.className='cb-core-cap'+(over>0?' over':'');
+      cp.className='cb-core-cap'+(over>0?' over':''); try{ renderProfile(); }catch(x){}
       cp.innerHTML='Capacity <b>'+used+'</b> / '+L.cap+(over>0?' &mdash; over by '+over+': +'+(over*10)+'% damage taken':'');
     }
     function openCorePick(i){
