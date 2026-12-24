@@ -426,4 +426,4 @@
 /* pipe buff line in the card body font */
 .tt:has(.wd-buff) .wd-card>.wd-row:nth-child(2) .wd-sc,.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(2) .wd-buff{font-family:var(--body);letter-spacing:0}
 .tt .rn-sell>span,.rn-sell>span,.tt .rn-sell .wd-row,.rn-sell .wd-row,.rn-sell .wd-row *{color:#e4e0d8}
-.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(2){padding-top:calc(var(--u)*12);padding-bottom:calc(var(--u)*8);min-height:0}
+.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(2){padding-top:calc(var(--u)*17);padding-bottom:calc(var(--u)*9);min-height:0}
