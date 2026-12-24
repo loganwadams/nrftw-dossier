@@ -5307,7 +5307,7 @@ function runeGrid(data,show){
   section('Cerim Runes');row(data.c,0);
   if(data.m.length){
     section('Mainhand Weapon Runes');
-    data.m.forEach(function(m){if(data.m.length>1)w.appendChild(el('div','rn-wn',m.w));row(m.r,4)});
+    data.m.forEach(function(m){if(data.m.length>1)w.appendChild(el('div','rn-wn',m.w));row(m.r,0)});
   }
   return {el:w,list:list};
 }
