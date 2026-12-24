@@ -387,7 +387,7 @@
 .tt:has(.wd-buff) .wd-slots{display:block;padding:calc(var(--u)*8) 0 calc(var(--u)*12.5) calc(var(--u)*22)}
 .tt:has(.wd-buff) .wd-slot{font-size:calc(var(--u)*21.5);line-height:calc(var(--u)*24);gap:calc(var(--u)*12);color:#87878a;min-height:0}
 .tt:has(.wd-buff) .wd-dot{width:calc(var(--u)*20);height:calc(var(--u)*20);flex:0 0 calc(var(--u)*20);border-color:#4a4a4c}
-.tt:has(.wd-buff) .wd-desc{font-size:calc(var(--u)*22.9);line-height:calc(var(--u)*27.5);padding:calc(var(--u)*3) calc(var(--u)*105) calc(var(--u)*11) calc(var(--u)*12);color:#cdcfd1}
+.tt:has(.wd-buff) .wd-desc{font-size:calc(var(--u)*22.9);line-height:calc(var(--u)*27.5);padding:calc(var(--u)*3) calc(var(--u)*105) calc(var(--u)*11) calc(var(--u)*12);color:#e4e0d8}
 .tt:has(.wd-buff) .wd-card>.wd-row:nth-child(9){padding:0 0 0 calc(var(--u)*14);height:calc(var(--u)*38.3);padding-bottom:calc(var(--u)*4);box-sizing:border-box;font-size:calc(var(--u)*23);color:#cbcdcf;position:relative;gap:calc(var(--u)*7)}
 .tt:has(.wd-buff) .wd-card>.wd-row:nth-child(9) .wd-ic~.wd-ic{position:absolute;left:calc(var(--u)*178);margin:0}.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(9) .wd-num{position:absolute;left:calc(var(--u)*208);font-size:calc(var(--u)*23);font-weight:400;color:#cbcdcf}
 .tt:has(.wd-buff) .wd-info{padding:0}
