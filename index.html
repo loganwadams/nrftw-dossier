@@ -2839,6 +2839,7 @@ body.cb-shared .cb-core-slot{pointer-events:none}
 .cb-rune-tip>.rn-under .wd-row,.cb-rune-tip>.rn-under .wd-kv{padding-left:4px;padding-right:4px}
 .cb-rune-tip{position:fixed;z-index:10050;width:min(440px,calc(100vw - 24px));pointer-events:none}
 .cb-rune-tip>.rn-under.ip-craft{margin:0;grid-row:auto;box-shadow:0 10px 30px rgba(0,0,0,.7);background-color:#0d0d0f}
+.cb-rune-tip>.rn-under.ip-craft{background-color:#0c0c0e!important}
 .cb-rune-tip h3 small{margin-left:10px;font-size:13px;color:#b9b9bb;letter-spacing:.04em}
 .cb-rune-tip .rn-etx{padding:0 4px;font-size:15px;line-height:1.45;color:#e4e0d8}
 .cb-rune-tip .rn-etx p{margin:0 0 10px}
@@ -9972,6 +9973,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         var m=window.__runeMore(c), tx=window.__runeText?window.__runeText(c):''; if(!m&&!tx){ hide(); return; }
         if(!tip){ tip=document.createElement('div'); tip.className='cb-rune-tip'; tip.id='cbRuneTip'; tip.hidden=true; document.body.appendChild(tip); }
         tip.innerHTML='<div class="rn-under ip-craft"><h3>Effects<small>'+dmgEsc(c.n)+'</small></h3>'+(tx?'<div class="rn-etx'+(m?' rn-etx-r':'')+'">'+tx+'</div>':'')+m.replace(/<(div|span)[^>]*>\s*Effects:?\s*<\/\1>/i,'')+'</div>';
+        Array.prototype.forEach.call(tip.querySelectorAll('.wd-attack'),function(a){ var n=a.nextElementSibling, pv=a.previousElementSibling; if(n&&n.classList.contains('wd-hr')) n.parentNode.removeChild(n); else if(pv&&pv.classList.contains('wd-hr')) pv.parentNode.removeChild(pv); a.parentNode.removeChild(a); });
         tip.hidden=false;
         var r=el.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight, x=r.left, y=r.bottom+8;
         if(x+tw>window.innerWidth-12) x=window.innerWidth-12-tw; if(x<12) x=12;
