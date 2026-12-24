@@ -6138,8 +6138,8 @@ ui();
       {id:'equipload',name:'Equip Load',color:'var(--gold-dim)',icon:'img/cb/icon-attr-equipload.webp'}
     ];
     var ROWS=[
-      {label:'Main Hand',icon:'weapon',cells:[{kind:'item',cat:'weapon'},{kind:'item',cat:'weapon'},{kind:'item',cat:'weapon'}]},
-      {label:'Off Hand',icon:'shield',cells:[{kind:'item',cat:'offhand'},{kind:'item',cat:'offhand'},{kind:'item',cat:'offhand'}]},
+      {label:'Main Hand',icon:'weapon',cells:[{kind:'item',cat:'weapon'}]},
+      {label:'Off Hand',icon:'shield',cells:[{kind:'item',cat:'offhand'}]},
       {label:'Armor',icon:'armor',cells:[{kind:'item',cat:'helm'},{kind:'item',cat:'chest'},{kind:'item',cat:'legs'},{kind:'item',cat:'gloves'}]},
       {label:'Rings',icon:'ring',cells:[{kind:'item',cat:'ring'},{kind:'item',cat:'ring'},{kind:'item',cat:'ring'}]}
     ];
@@ -8470,6 +8470,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       cbRestoring=true; CB_CREDIT=(o&&o.cr&&o.cr.a)?{n:String(o.cr.n||'').slice(0,60),a:String(o.cr.a).slice(0,40)}:null; showCreditNote();
       try{
         Object.keys(equipped).forEach(function(id){ setSlotEmpty(id); });
+        if(o&&o.e){ [0,1].forEach(function(n){ var a='r'+n+'c0'; if(o.e[a]) return; for(var c=1;c<3;c++){ var b='r'+n+'c'+c; if(o.e[b]){ o.e[a]=o.e[b]; if(o.m&&o.m[b]) o.m[a]=o.m[b]; break; } } }); }
         var lvEl=document.getElementById('cbLevel');
         lvEl.value=Math.max(1,Math.min(30,+o.lv||15));
         document.getElementById('cbLevelVal').textContent=lvEl.value;
