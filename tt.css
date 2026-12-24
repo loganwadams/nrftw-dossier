@@ -481,3 +481,7 @@
 /* class line inside the rune description, between separators */
 .rn-desc .rn-cls span{font-family:"MarcellusSC","Marcellus",serif;color:#a3a3a5;letter-spacing:.02em}
 .rn-desc .rn-cls b{font-family:"MarcellusSC","Marcellus",serif;font-weight:400;color:#ececec;letter-spacing:.02em}
+/* class rows: class on the left, its Insight cost on the right */
+.rn-desc .rn-cls{display:flex;align-items:center;gap:6px}
+.rn-desc .rn-cls .rn-ins{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-family:var(--body);font-size:19px;color:#e4e0d8;letter-spacing:0}
+.rn-desc .rn-cls .rn-ins img{width:22px;height:22px;display:block}
