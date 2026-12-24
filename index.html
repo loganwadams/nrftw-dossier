@@ -2892,8 +2892,9 @@ body.cb-shared .cb-trait-slot:after,body.cb-shared .cb-bind-slot i:after,body.cb
 @media (min-width:1101px){body #cerim-builder .cb-wrap{grid-template-columns:minmax(300px,1fr) minmax(300px,1fr)!important}}
 .cb-trait-hint{text-align:center;margin-top:6px;font:400 12px/1.2 "Marcellus",var(--display);letter-spacing:.06em;color:#8f8f8f}
 #cerim-builder .cb-panel.cb-class-wide{display:none}
-.cb-trait-pop{position:fixed;z-index:9999;min-width:200px;max-height:320px;overflow:auto;background:#0b0c0e;border:1px solid rgba(143,143,143,.35);padding:6px 0}
+.cb-trait-pop{position:fixed;z-index:9999;min-width:220px;max-height:min(60vh,460px);overflow:auto;background:#0b0c0e;border:1px solid rgba(143,143,143,.35);padding:6px 0}
 .cb-trait-pop-h{padding:6px 14px;font:400 12px/1 "Marcellus SC","Marcellus",var(--display);letter-spacing:.12em;text-transform:uppercase;color:#8f8f8f}
+.cb-trait-pop-c{padding:10px 14px 4px;font:400 12px/1 "Marcellus SC","Marcellus",var(--display);letter-spacing:.1em;text-transform:uppercase;color:#c8b06a;border-top:1px solid rgba(143,143,143,.2);margin-top:4px}
 .cb-trait-opt{padding:8px 14px;cursor:pointer;font:400 14px/1.2 "Marcellus",var(--display);color:#e8e2d0}
 .cb-trait-opt:hover{background:rgba(255,255,255,.08)}
 .cb-trait-clear{color:#8f8f8f}
@@ -5923,7 +5924,7 @@ ui();
           <div class="cb-lo-runes"><div class="cb-level-row"><label>Level</label><input type="range" id="cbLevel" min="1" max="30" value="15"><span id="cbLevelVal">15</span></div><div class="cb-bind-row" data-cat="weapon"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
           <div class="cb-bind-row" data-cat="offhand"><span class="cb-bind-name">Off hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
           <div class="cb-bind-row cb-core-row"><span class="cb-bind-name">Cerim cores</span><div class="cb-bind-slots cb-core-slots" id="cbCoreSlots"></div></div><div class="cb-core-cap" id="cbCoreCap"></div><div class="cb-core-fx" id="cbCoreFx"></div></div><div class="cb-lo-traits"><div class="cb-loadout-h">Traits</div>
-          <div class="cb-trait-hint" id="cbTraitHint">Equip a weapon to see its traits.</div>
+          <div class="cb-trait-hint" id="cbTraitHint">Any trait can be used with any weapon.</div>
           <div class="cb-trait-group"><span class="cb-trait-label t-off">Offensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Offensive" data-i="0" style="--f:url(img/cb-trait-offensive.webp)"></div><div class="cb-trait-slot" data-type="Offensive" data-i="1" style="--f:url(img/cb-trait-offensive.webp)"></div></div></div>
           <div class="cb-trait-group"><span class="cb-trait-label t-def">Defensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Defensive" data-i="0" style="--f:url(img/cb-trait-defensive.webp)"></div><div class="cb-trait-slot" data-type="Defensive" data-i="1" style="--f:url(img/cb-trait-defensive.webp)"></div></div></div>
           <div class="cb-trait-group"><span class="cb-trait-label t-util">Utility</span> <span class="cb-trait-label t-asc">/ Ascension</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Utility" data-i="0" style="--f:url(img/cb-trait-utility.webp)"></div><div class="cb-trait-slot" data-type="Ascension" data-i="0" style="--f:url(img/cb-trait-ascension.webp)"></div></div></div></div>
@@ -7017,8 +7018,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       });
     })();
     // Trait slots: pick from the class's traits (each class has its own trait list).
-    var CB_CLASSES=null, CB_CLASS='', traitSel={}, WEAPON_CLASS={};
-    function traitList(type){ var c=CB_CLASSES&&CB_CLASSES[CB_CLASS]; return c?c.traits.filter(function(t){ return t.type===type; }):[]; }
+    var CB_CLASSES=null, CB_CLASS='', traitSel={}, traitCls={}, WEAPON_CLASS={};
+    function traitGroups(type){ if(!CB_CLASSES) return []; var ks=Object.keys(CB_CLASSES).sort(function(a,b){ return a===CB_CLASS?-1:b===CB_CLASS?1:(CB_CLASSES[a].name<CB_CLASSES[b].name?-1:1); }); return ks.map(function(k){ return {k:k,name:CB_CLASSES[k].name,rows:CB_CLASSES[k].traits.filter(function(t){ return t.type===type; })}; }); }
     function refreshClass(){
       var ck='';
       ['weapon','offhand'].forEach(function(cat){
@@ -7026,9 +7027,9 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         bindingIds(cat).forEach(function(id){ if(ck) return; var w=WEAPON_CLASS[String(equipped[id]).split('/').pop()]; if(w) ck=w; });
       });
       var key=ck&&CB_CLASSES?Object.keys(CB_CLASSES).filter(function(k){ return k.toLowerCase()===ck; })[0]||'':'';
-      if(key!==CB_CLASS){ CB_CLASS=key; traitSel={}; }
+      CB_CLASS=key;
       var h=document.getElementById('cbTraitHint');
-      if(h) h.textContent=CB_CLASS?CB_CLASSES[CB_CLASS].name+' traits':'Equip a weapon to see its traits.';
+      if(h) h.textContent='Any trait can be used with any weapon.';
       renderTraitSlots();
     }
     function renderTraitSlots(){
@@ -7036,7 +7037,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       box.querySelectorAll('.cb-trait-slot').forEach(function(el){
         var k=el.dataset.type+el.dataset.i, nm=traitSel[k];
         el.classList.toggle('on',!!nm); el.title=nm||'';
-        el.innerHTML=nm?'<img class="cb-trait-glyph" src="img/cb-class-'+CB_CLASS+'.webp" alt=""><span class="cb-trait-nm">'+dmgEsc(nm)+'</span>':'';
+        el.innerHTML=nm?'<img class="cb-trait-glyph" src="img/cb-class-'+(traitCls[k]||CB_CLASS)+'.webp" alt=""><span class="cb-trait-nm">'+dmgEsc(nm)+'</span>':'';
       });
     }
     window.cbSelectedTraits=function(){ return Object.keys(traitSel).map(function(k){ return traitSel[k]; }).filter(Boolean); };
@@ -7052,18 +7053,18 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       function close(){ pop.hidden=true; curEl=null; }
       box.addEventListener('click',function(e){
         var sl=e.target.closest('.cb-trait-slot'); if(!sl||document.body.classList.contains('cb-shared')) return;
-        e.stopPropagation(); if(!CB_CLASS) return; curEl=sl;
+        e.stopPropagation(); if(!CB_CLASSES) return; curEl=sl;
         var type=sl.dataset.type, key=type+sl.dataset.i, taken={};
         Object.keys(traitSel).forEach(function(k){ if(k!==key&&traitSel[k]) taken[traitSel[k]]=1; });
-        var rows=traitList(type).filter(function(t){ return !taken[t.name]; });
-        pop.innerHTML='<div class="cb-trait-pop-h">'+type+' trait</div>'+(rows.length?rows.map(function(t){ return '<div class="cb-trait-opt" data-n="'+dmgEsc(t.name)+'">'+dmgEsc(t.name)+'</div>'; }).join(''):'<div class="cb-trait-none">No traits loaded.</div>')+(traitSel[key]?'<div class="cb-trait-opt cb-trait-clear" data-n="">Clear</div>':'');
+        var body=traitGroups(type).map(function(g){ var rows=g.rows.filter(function(t){ return !taken[t.name]; }); return rows.length?'<div class="cb-trait-pop-c">'+dmgEsc(g.name)+'</div>'+rows.map(function(t){ return '<div class="cb-trait-opt" data-c="'+g.k+'" data-n="'+dmgEsc(t.name)+'">'+dmgEsc(t.name)+'</div>'; }).join(''):''; }).join('');
+        pop.innerHTML='<div class="cb-trait-pop-h">'+type+' trait</div>'+(traitSel[key]?'<div class="cb-trait-opt cb-trait-clear" data-n="">Clear</div>':'')+(body||'<div class="cb-trait-none">No traits loaded.</div>');
         var r=sl.getBoundingClientRect(); pop.hidden=false;
         pop.style.left=Math.max(8,Math.min(r.left,window.innerWidth-pop.offsetWidth-8))+'px';
         pop.style.top=Math.min(r.bottom+4,window.innerHeight-pop.offsetHeight-8)+'px';
       });
       pop.addEventListener('click',function(e){
         var o=e.target.closest('.cb-trait-opt'); if(!o||!curEl) return;
-        var key=curEl.dataset.type+curEl.dataset.i; if(o.dataset.n) traitSel[key]=o.dataset.n; else delete traitSel[key];
+        var key=curEl.dataset.type+curEl.dataset.i; if(o.dataset.n){ traitSel[key]=o.dataset.n; traitCls[key]=o.dataset.c||''; } else { delete traitSel[key]; delete traitCls[key]; }
         close(); renderTraitSlots(); try{ renderProfile(); }catch(x){}
       });
       document.addEventListener('click',function(e){ if(!pop.hidden&&!pop.contains(e.target)) close(); });
@@ -8348,6 +8349,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     })();
     function resetBuild(){
       coreSel=[]; renderCores();
+      try{ traitSel={}; traitCls={}; renderTraitSlots(); }catch(x){}
       // equipment + utility rune slots
       Object.keys(equipped).forEach(function(id){ setSlotEmpty(id); });
       renderManifest();
