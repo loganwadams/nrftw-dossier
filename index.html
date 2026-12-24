@@ -4834,7 +4834,7 @@ footer li{color:#6f665b}
 #cerim-builder .cb-gp .cb-slot:hover .cb-slot-plus,#cerim-builder .cb-gp .cb-slot:focus-visible .cb-slot-plus{opacity:1;filter:brightness(1.6)}
 #cerim-builder .cb-gp .cb-slot-plus{display:block;width:14px;height:14px;font-size:0;line-height:0;color:transparent;opacity:1;background:linear-gradient(#8a8a8a,#8a8a8a) center/100% 2px no-repeat,linear-gradient(#8a8a8a,#8a8a8a) center/2px 100% no-repeat}
 #cerim-builder .cb-gp .cb-row-icon img{filter:grayscale(1) brightness(1.15)}
-@media (min-width:1300px){body:not(.cb-shared) #cerim-builder #cbLoadout .cb-bind-slots,body:not(.cb-shared) #cerim-builder #cbLoadout .cb-trait-pair{zoom:1.25}body:not(.cb-shared) #cerim-builder .cb-gm .cb-level-row{width:446px}body:not(.cb-shared) #cerim-builder .cb-core-fx{max-width:348px}body:not(.cb-shared) #cerim-builder .cb-core-row .cb-bind-name{padding-top:30px}}
+@media (min-width:1300px){body:not(.cb-shared) #cerim-builder .cb-wrap{grid-template-columns:466px minmax(0,1fr) minmax(0,1fr)!important}body:not(.cb-shared) #cerim-builder #cbLoadout .cb-bind-slots,body:not(.cb-shared) #cerim-builder #cbLoadout .cb-trait-pair{zoom:1.25}body:not(.cb-shared) #cerim-builder .cb-gm .cb-level-row{width:466px}body:not(.cb-shared) #cerim-builder .cb-core-fx{max-width:348px}body:not(.cb-shared) #cerim-builder .cb-core-row .cb-bind-name{padding-top:30px}}
 @media (min-width:1300px){body:not(.cb-shared) #cerim-builder .cb-gp .cb-slot{zoom:1.25}body:not(.cb-shared) #cerim-builder .cb-gp .cb-cells{gap:10px}body:not(.cb-shared) #cerim-builder .cb-gp .cb-cells-2up{width:156px}body:not(.cb-shared) #cerim-builder .cb-gp .cb-rows{gap:16px}body:not(.cb-shared) #cerim-builder .cb-gp .cb-row-icon{width:58px;height:58px}body:not(.cb-shared) #cerim-builder .cb-gp .cb-row-icon img{width:54px;height:54px}}
 
 /* Damage Output as the game's weapon table: no panel, italic headers over a single hairline */
@@ -4888,7 +4888,14 @@ body.cb-shared #cbShTop #cbProfileBars.cb-gmstats{display:block!important;grid-t
 body.cb-shared #cbShTop #cbProfileBars.cb-gmstats .gm-cols{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
 body.cb-shared #cbShTop .cb-stats-col #cbProfileNote{display:none}
 @media (min-width:1101px){
-body #cerim-builder .cb-wrap{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:40px!important}
+body #cerim-builder .cb-wrap{grid-template-columns:396px minmax(0,1fr) minmax(0,1fr)!important;column-gap:40px!important}
+body #cerim-builder #cbLoadout .cb-bind-row{flex-wrap:nowrap}
+body #cerim-builder #cbLoadout .cb-bind-name{width:104px;flex:none}
+body #cerim-builder #cbLoadout .cb-core-row .cb-bind-name{white-space:nowrap}
+body #cerim-builder .cb-gm .cb-level-row{width:396px}
+body #cerim-builder .cb-core-fx{max-width:278px;margin-left:118px}
+body #cerim-builder .cb-core-cap{max-width:278px;margin-left:118px}
+body #cerim-builder .cb-panel.cb-gp{padding-left:0!important;padding-right:0!important}
 body #cerim-builder .cb-wrap>.cb-col-char{grid-column:1/3!important;grid-row:1!important}
 body #cerim-builder .cb-wrap>.cb-col-equip{grid-column:3!important;grid-row:1!important}
 body #cerim-builder .cb-wrap>.cb-stats-col{grid-column:1/-1!important;grid-row:2!important}
