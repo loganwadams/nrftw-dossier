@@ -2826,11 +2826,12 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-core-none{margin-bottom:6px;color:#f15e4b}
 body.cb-shared .cb-core-slot{pointer-events:none}
 .cb-bind-row{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.cb-class-val{font:400 16px/1.2 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#f1ede2}
+.cb-class-val.none{font-size:13px;text-transform:none;letter-spacing:.04em;color:#8f8f8f}
 .cb-class-art{display:none}
 @media (min-width:1101px){
 .cb-class-art:not([hidden]){display:block;grid-column:3;grid-row:1;align-self:end;justify-self:end;position:relative;z-index:0;margin:0 -36px -6px 0;pointer-events:none;line-height:0}
 .cb-class-art img{display:block;height:300px;width:auto;mask-image:linear-gradient(180deg,#000 72%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent)}
-.cb-class-art span{position:absolute;right:14px;bottom:10px;font:400 15px/1 "Marcellus",var(--display);letter-spacing:.1em;text-transform:uppercase;color:#f1ede2;text-shadow:0 1px 4px #000,0 0 10px #000}
 #cerim-builder #cbLoadout>.cb-lo-traits{position:relative;z-index:1}
 }
 body.cb-shared .cb-class-art{display:none!important}
@@ -5942,7 +5943,7 @@ ui();
           <div class="cb-attr-list" id="cbAttrs"></div></div>
         <div class="cb-loadout" id="cbLoadout">
           
-          <div class="cb-lo-runes"><div class="cb-level-row"><label>Level</label><input type="range" id="cbLevel" min="1" max="30" value="15"><span id="cbLevelVal">15</span></div><div class="cb-bind-row" data-cat="weapon"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
+          <div class="cb-lo-runes"><div class="cb-level-row"><label>Level</label><input type="range" id="cbLevel" min="1" max="30" value="15"><span id="cbLevelVal">15</span></div><div class="cb-bind-row cb-class-row"><span class="cb-bind-name">Class</span><span class="cb-class-val" id="cbClassVal"></span></div><div class="cb-bind-row" data-cat="weapon"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
           <div class="cb-bind-row" data-cat="offhand"><span class="cb-bind-name">Off hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
           <div class="cb-bind-row cb-core-row"><span class="cb-bind-name">Cerim cores</span><div class="cb-bind-slots cb-core-slots" id="cbCoreSlots"></div></div><div class="cb-core-cap" id="cbCoreCap"></div><div class="cb-core-fx" id="cbCoreFx"></div></div><div class="cb-lo-traits"><div class="cb-loadout-h">Traits</div>
           <div class="cb-trait-hint" id="cbTraitHint" hidden></div>
@@ -7052,9 +7053,11 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       CB_CLASS=key;
       var h=document.getElementById('cbTraitHint');
       if(h){ h.textContent=''; h.hidden=true; }
+      var cv=document.getElementById('cbClassVal');
+      if(cv){ var hasW=bindingIds('weapon').length>0; cv.className='cb-class-val'+(CB_CLASS?'':' none'); cv.textContent=CB_CLASS?CB_CLASSES[CB_CLASS].name:(hasW?'None':'Set by your main-hand weapon'); }
       var wrapEl=document.querySelector('#cerim-builder .cb-wrap'), ca=document.getElementById('cbClassArt');
-      if(wrapEl&&!ca){ ca=document.createElement('div'); ca.id='cbClassArt'; ca.className='cb-class-art'; ca.hidden=true; ca.innerHTML='<img alt=""><span></span>'; wrapEl.appendChild(ca); }
-      if(ca){ if(CB_CLASS){ var cf='img/class-'+CB_CLASS.replace(/[A-Z]/g,function(m){ return '-'+m.toLowerCase(); })+'.webp', ci=ca.querySelector('img'); if(ci.getAttribute('src')!==cf) ci.setAttribute('src',cf); ca.querySelector('span').textContent=CB_CLASSES[CB_CLASS].name; ca.hidden=false; } else ca.hidden=true; }
+      if(wrapEl&&!ca){ ca=document.createElement('div'); ca.id='cbClassArt'; ca.className='cb-class-art'; ca.hidden=true; ca.innerHTML='<img alt="">'; wrapEl.appendChild(ca); }
+      if(ca){ if(CB_CLASS){ var cf='img/class-'+CB_CLASS.replace(/[A-Z]/g,function(m){ return '-'+m.toLowerCase(); })+'.webp', ci=ca.querySelector('img'); if(ci.getAttribute('src')!==cf) ci.setAttribute('src',cf); ca.hidden=false; } else ca.hidden=true; }
       renderTraitSlots();
     }
     function renderTraitSlots(){
