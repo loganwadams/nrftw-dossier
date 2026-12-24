@@ -478,3 +478,6 @@
 /* rune page video shown at the clip's own size */
 .ip-rvid{width:640px}
 .ip-rvid .ip-rarch{font-size:17px;padding:4px 26px 4px 18px}
+/* class line inside the rune description, between separators */
+.rn-desc .rn-cls span{font-family:"MarcellusSC","Marcellus",serif;color:#a3a3a5;letter-spacing:.02em}
+.rn-desc .rn-cls b{font-family:"MarcellusSC","Marcellus",serif;font-weight:400;color:#ececec;letter-spacing:.02em}
