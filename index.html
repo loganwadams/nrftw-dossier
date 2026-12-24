@@ -2810,6 +2810,8 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-core-opt:hover,.cb-core-opt:focus-visible{background:url(img/ui-border.webp) 50% 0/100% 2px no-repeat,url(img/ui-border.webp) 50% 100%/100% 2px no-repeat,url(img/ui-border-v.webp) 0 50%/2px 100% no-repeat,url(img/ui-border-v.webp) 100% 50%/2px 100% no-repeat,rgba(255,255,255,.09);outline:0}
 .cb-core-opt .cc-ic{flex:none;width:52px;height:52px}
 .cb-core-opt .cb-core-t{flex:1;min-width:0}
+.cb-core-warn{display:block;margin:4px 0;font:400 15px/1.19 Arcon,Marcellus,sans-serif;color:#f15e4b}
+.cb-core-opt.locked{background-color:rgba(241,94,75,.08)}
 .cb-core-opt .cb-core-n{display:block;font:400 16px/1.1 "MarcellusSC","Marcellus",serif;text-transform:uppercase;color:#dee3dc}
 .cb-core-opt .cb-core-e{display:block;margin-top:5px;font:400 15px/1.19 Arcon,Marcellus,sans-serif;color:#fff;-webkit-text-stroke:.011em}
 .cb-core-opt .cb-core-e p{margin:0 0 .35em;color:inherit;font-size:inherit;line-height:inherit}
@@ -8268,8 +8270,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var sec=document.getElementById('cerim-cores'); if(!sec) return CORES;
       Array.prototype.forEach.call(sec.querySelectorAll('.cc-it:not(.cc-lock)'),function(it){
         var art=it.querySelector('.cc-art'), nm=it.querySelector('.cc-nm'), cs=it.querySelector('.cc-cost'), d=it.querySelector('.cc-d'); if(!art||!nm||!cs||!d) return;
-        var ef=d.cloneNode(true); Array.prototype.forEach.call(ef.querySelectorAll('.cc-pt,.cc-pl,.cc-meta,.cc-rl'),function(x){ x.parentNode.removeChild(x); });
-        CORES.push({id:it.id.replace(/^core-/,''),name:nm.textContent,cost:+cs.textContent||0,src:art.getAttribute('src'),st:art.getAttribute('style')||'',fx:ef.innerHTML});
+        var rl=d.querySelector('.cc-rl'), rq=rl?(+(/(\d+)/.exec(rl.textContent)||[0,0])[1]||0):0; var ef=d.cloneNode(true); Array.prototype.forEach.call(ef.querySelectorAll('.cc-pt,.cc-pl,.cc-meta,.cc-rl'),function(x){ x.parentNode.removeChild(x); });
+        CORES.push({id:it.id.replace(/^core-/,''),name:nm.textContent,cost:+cs.textContent||0,src:art.getAttribute('src'),st:art.getAttribute('style')||'',fx:ef.innerHTML,req:rq});
       });
       return CORES;
     }
@@ -8305,7 +8307,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var used=0; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) used+=coreCost(c); });
       var cp=document.getElementById('cbCoreCap'), over=used-L.cap;
       var fx=document.getElementById('cbCoreFx');
-      if(fx){ var fh=''; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) fh+='<div class="cb-core-fxi"><span class="cb-core-fxn">'+c.name+'</span>'+c.fx.replace(/<p class="cc-rl">[\s\S]*?<\/p>/g,'')+'</div>'; }); fx.innerHTML=fh; fx.hidden=!fh; }
+      if(fx){ var fh=''; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) fh+='<div class="cb-core-fxi"><span class="cb-core-fxn">'+c.name+'</span>'+(c.req>lv?'<span class="cb-core-warn">Requires level '+c.req+'</span>':'')+c.fx.replace(/<p class="cc-rl">[\s\S]*?<\/p>/g,'')+'</div>'; }); fx.innerHTML=fh; fx.hidden=!fh; }
       cp.className='cb-core-cap'+(over>0?' over':'');
       cp.innerHTML='Capacity <b>'+used+'</b> / '+L.cap+(over>0?' &mdash; over by '+over+': +'+(over*10)+'% damage taken':'');
     }
@@ -8324,7 +8326,9 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!md.hidden) close(); });
       document.getElementById('cbCoreList').addEventListener('click',function(e){
         var b=e.target.closest&&e.target.closest('.cb-core-opt'); if(!b) return;
-        var id=b.getAttribute('data-id'); if(id) coreSel[coreAt]=id; else coreSel[coreAt]=''; 
+        var id=b.getAttribute('data-id'); var pc=id&&coreById(id), lvNow=+document.getElementById('cbLevel').value;
+        if(pc&&pc.req>lvNow){ var w=b.querySelector('.cb-core-warn'); if(!w){ w=document.createElement('span'); w.className='cb-core-warn'; b.querySelector('.cb-core-t').appendChild(w); } w.textContent='Requires level '+pc.req+'. Your build is level '+lvNow+'.'; b.classList.add('locked'); return; }
+        if(id) coreSel[coreAt]=id; else coreSel[coreAt]=''; 
         while(coreSel.length&&!coreSel[coreSel.length-1]) coreSel.pop();
         close(); renderCores();
       });
