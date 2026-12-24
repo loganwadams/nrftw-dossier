@@ -2781,6 +2781,10 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-core-bar{display:flex;gap:12px;padding:6px 0}
 .cb-core-slot.over:after{content:"";position:absolute;left:calc(50% - var(--cs)*.684);top:calc(50% - var(--cs)*.6);width:calc(var(--cs)*1.385);height:calc(var(--cs)*1.57);background:url(img/cb-core-over.webp) center/100% 100% no-repeat;pointer-events:none;z-index:2}
 .cb-core-slot .cb-core-c{z-index:3}
+.cb-core-slot .cb-slot-edit{z-index:5}
+.cb-core-slot:hover .cb-slot-edit,.cb-core-slot:focus-visible .cb-slot-edit{opacity:1;background:rgba(10,8,6,.95)}
+.cb-core-slot .cb-slot-clear{top:-4px;right:-4px}
+.cb-core-slot:hover .cb-slot-clear,.cb-core-slot .cb-slot-clear:focus-visible{opacity:1}
 @media (max-width:620px){.cb-core-slots{--cs:38px}.cb-core-bar{gap:6px;padding:4px 0}#cerim-builder .cb-core-slot .cc-ic,.cb-core-slot .cb-core-plus{width:34px;height:34px}.cb-core-cap{margin-left:0}}
 .cb-core-slot{position:relative;width:var(--cs);height:var(--cs);flex:none;display:grid;place-items:center;cursor:pointer;background:none;border:0;padding:0;color:#8f8a7d}
 .cb-core-slot .cb-core-plus{width:52px;height:52px;border-radius:50%;font-size:0;color:transparent;background:url(img/cb-core-slot.webp) center/100% 100% no-repeat,radial-gradient(closest-side,#06070a 88%,transparent 90%);opacity:.8;transition:opacity .15s,filter .15s}
@@ -8265,7 +8269,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       for(var i=0;i<L.slots;i++){
         var c=coreSel[i]?coreById(coreSel[i]):null; if(c) cum+=c.cost;
         if(i%5===0) h+=(i?'</div>':'')+'<div class="cb-core-bar">';
-        h+= c ? '<button type="button" class="cb-core-slot'+(cum>L.cap?' over':'')+'" data-i="'+i+'" aria-label="'+c.name+', change">'+coreIcon(c)+'<span class="cb-core-c">'+c.cost+'</span></button>'
+        h+= c ? '<div class="cb-core-slot filled'+(cum>L.cap?' over':'')+'" data-i="'+i+'" role="button" tabindex="0" aria-label="'+c.name+', edit">'+coreIcon(c)+'<span class="cb-core-c">'+c.cost+'</span><span class="cb-slot-edit">Edit</span><button type="button" class="cb-slot-clear" aria-label="Remove '+c.name+'">&times;</button></div>'
               : '<button type="button" class="cb-core-slot" data-i="'+i+'" aria-label="Add a Cerim Core"><span class="cb-core-plus">+</span></button>';
       }
       if(L.slots) h+='</div>';
@@ -8295,7 +8299,14 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         close(); renderCores();
       });
       document.getElementById('cbCoreSlots').addEventListener('click',function(e){
-        var b=e.target.closest&&e.target.closest('.cb-core-slot'); if(b) openCorePick(+b.getAttribute('data-i'));
+        var b=e.target.closest&&e.target.closest('.cb-core-slot'); if(!b||document.body.classList.contains('cb-shared')) return;
+        var n=+b.getAttribute('data-i');
+        if(e.target.closest('.cb-slot-clear')){ e.stopPropagation(); coreSel[n]=''; while(coreSel.length&&!coreSel[coreSel.length-1]) coreSel.pop(); renderCores(); return; }
+        openCorePick(n);
+      });
+      document.getElementById('cbCoreSlots').addEventListener('keydown',function(e){
+        if(e.key!=='Enter'&&e.key!==' ') return; var b=e.target; if(!b.classList||!b.classList.contains('cb-core-slot')||b.tagName==='BUTTON') return;
+        e.preventDefault(); openCorePick(+b.getAttribute('data-i'));
       });
       document.getElementById('cbLevel').addEventListener('input',renderCores);
       renderCores();
