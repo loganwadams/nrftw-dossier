@@ -423,3 +423,5 @@
 .tt:has(.wd-buff) .tt-type{font-size:calc(var(--u)*22.2);line-height:calc(var(--u)*23)}
 .tt:has(.wd-buff) .wd-card>.wd-row:nth-child(1) .wd-sc,.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(2) .wd-sc,.tt:has(.wd-buff) .wd-buff,.tt:has(.wd-buff) .wd-h,.tt:has(.wd-buff) .wd-slot,.tt:has(.wd-buff) .wd-desc,.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(9),.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(9) .wd-num{font-size:calc(var(--u)*19.9)}
 .tt:has(.wd-buff) .wd-sell .wd-k{font-size:calc(var(--u)*21.6)}.tt:has(.wd-buff) .wd-sell .wd-v{font-size:calc(var(--u)*24.5)}
+/* pipe buff line in the card body font */
+.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(2) .wd-sc,.tt:has(.wd-buff) .wd-card>.wd-row:nth-child(2) .wd-buff{font-family:var(--body);letter-spacing:0}
