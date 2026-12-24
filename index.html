@@ -11197,7 +11197,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     var host=document.getElementById('item-page'); if(host&&window.MutationObserver) new MutationObserver(function(){ ensure(); norm(); }).observe(host,{childList:true,subtree:true});
   })();
   var ipBack=document.getElementById('ipBack');
-  if(ipBack) ipBack.addEventListener('click',function(e){ e.preventDefault(); if(window.__ipFrom&&history.length>1){ window.__ipFrom=null; history.back(); } else { var fh=null; try{ fh=sessionStorage.getItem('wd.ipFromHref'); }catch(x){} if(fh&&fh.indexOf('#item/')<0&&fh.indexOf('/item/')<0&&/^https?:/.test(fh)&&fh.split('#')[0]===location.href.split('#')[0]&&fh.indexOf('#')>0) location.hash=fh.split('#')[1]; else if(window.__pgGoto) window.__pgGoto('archive'); } });
+  if(ipBack) ipBack.addEventListener('click',function(e){ e.preventDefault(); if(window.__ipFrom&&history.length>1){ window.__ipFrom=null; history.back(); } else { var fh=null; try{ fh=sessionStorage.getItem('wd.ipFromHref'); }catch(x){} if(fh&&fh.indexOf('#item/')<0&&fh.indexOf('/item/')<0&&/^https?:/.test(fh)&&fh.split('#')[0]===location.href.split('#')[0]&&fh.indexOf('#')>0) location.hash=fh.split('#')[1]; else if(fh&&fh.indexOf('#item/')<0&&fh.indexOf('/item/')<0&&fh.indexOf(location.origin+'/')===0) location.href=fh; else if(window.__pgGoto) window.__pgGoto('archive'); } });
   function route(){
     // Item pages take priority over everything below - a hash of "item/<key>" never matches a
     // real element id, so left to the generic lookup below it would just silently fall through
