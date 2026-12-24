@@ -239,7 +239,7 @@
   window.wdTorso=function(t){ return String(t==null?'':t).replace(/\bBody$/,'Torso'); };
   window.WDCARD={html:cardHtml,text:cardText,facts:cardFacts,icon:icon,src:srcChip,SRC:SRC,ABBR:ABBR,esc:esc};
 })();
-</script><link rel="stylesheet" href="tt.css?v=1224k"><!-- TT:css -->
+</script><link rel="stylesheet" href="tt.css?v=1224l"><!-- TT:css -->
 <!-- PG:css --><style>
 /* Until the router (end of the file) has picked the page, keep everything below the masthead
    out of sight - otherwise a fresh load paints Home first and the real page replaces it a
@@ -10600,7 +10600,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     var h='<button type="button" class="tt-close" aria-label="Close">&times;</button><div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div>';
     h+='<div class="rn-head"><div class="rn-name">'+E(c.n)+'</div><div class="rn-row"><span class="rn-type">'+(utility?fist:sword)+kind+' Rune</span>'+costHtml+'</div></div>';
     if(comp||catg){ h+='<div class="rn-compat">'+(comp?(function(){ var t=(comp.parts[0]||{}).t||'', k=/^One/.test(t)?'1h':/^Two/.test(t)?'2h':/^Dual/.test(t)?'dual':/^Magic/.test(t)?'magic':''; return '<p><span>Compatibility:</span> '+(k?'<img class="rn-cti" src="img/card/rune-type-'+k+'.webp" alt="">':'')+'<b>'+E(t)+'</b></p>'; })():'')+(catg?'<p class="rn-catg">'+E((catg.parts[0]||{}).t||'')+'</p>':'')+'</div>'; }
-    h+='<div class="rn-desc"><p>'+first+'</p>'+body+'</div>';
+    h+='<div class="rn-desc"><p>'+first+'</p>'+(body?'<div class="rn-sep"></div>':'')+body+'</div>';
     if(full&&rest.length){ h+='<div class="rn-more">'+WDCARD.html({s:rest.reduce(function(o,b,i){ if(i) o.push({k:'hr',full:false}); o.push(b); return o; },[])})+'</div>'; }
     if(sell){ h+='<div class="rn-sell"><span>Sell Value</span>'+WDCARD.html({s:[{k:'row',parts:sell.parts}]})+'</div>'; }
     return h;
