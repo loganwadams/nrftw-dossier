@@ -5,7 +5,7 @@
 .tt-close{display:none;position:absolute;top:-11px;right:-11px;width:26px;height:26px;z-index:3;appearance:none;border-radius:50%;background:#1c1713;border:1px solid rgba(201,169,110,.55);color:#cfc3ac;font-size:17px;line-height:1;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;box-shadow:0 4px 10px rgba(0,0,0,.5)}
 @media (hover:none){.tt-close{display:flex}}
 .tt-head{display:grid;grid-template-columns:64px 1fr 48px;gap:12px;align-items:start;padding:14px 14px 10px}
-.tt-ic{width:64px;height:64px;background:rgba(0,0,0,.45) url(img/items-sheet.webp?v=1224x) no-repeat;background-size:2048px auto;border:1px solid rgba(201,169,110,.35)}
+.tt-ic{width:64px;height:64px;background:rgba(0,0,0,.45) url(img/items-sheet.webp?v=1224z) no-repeat;background-size:2048px auto;border:1px solid rgba(201,169,110,.35)}
 .tt-name{font-family:var(--display);font-size:19px;line-height:1.1;color:#f0e6cf;margin:2px 0 3px}
 .tt-type{font-size:12.5px;color:#9b917f;letter-spacing:.02em}
 .tt-lv{width:36px;height:36px;margin:4px 4px 0 auto;display:grid;place-items:center;font-family:var(--data);font-size:15px;color:#f0e6cf;background:linear-gradient(135deg,#3a3a3c,#151516);transform:rotate(45deg);border:1px solid rgba(201,169,110,.35)}
@@ -130,7 +130,7 @@
 .wd-dot{width:14px;height:14px;border-radius:50%;border:1px solid #6d6557;flex:0 0 14px}
 .wd-link{display:inline-flex;align-items:center;gap:6px;color:#f0e6cf;text-decoration:none}
 .tt a.wd-link:hover{text-decoration:none;color:#fff}
-.wd-li-ic{display:block;width:18px;height:18px;flex:0 0 18px;background:url(img/items-sheet.webp?v=1224x) no-repeat;background-size:576px auto}
+.wd-li-ic{display:block;width:18px;height:18px;flex:0 0 18px;background:url(img/items-sheet.webp?v=1224z) no-repeat;background-size:576px auto}
 .wd-li-ic.none{background:none;border:1px solid #6d6557;border-radius:50%;width:14px;height:14px;flex-basis:14px}
 .wd-ench{margin:4px 0;padding:6px 14px 6px}
 .wd-en{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;margin:3px 0;padding-left:2px}
@@ -188,7 +188,7 @@
 .tt.r-unique .enchant-panel{background-image:url(img/card/rl-un-ban.webp)}
 .tt .wd-info{background:rgba(0,0,0,.3)}
 /* sprites from the item sheet shown inline inside armor-set cards */
-.tt .wd-li-ic{display:block;width:18px;height:18px;background:url(img/items-sheet.webp?v=1224x) no-repeat;background-size:576px auto}
+.tt .wd-li-ic{display:block;width:18px;height:18px;background:url(img/items-sheet.webp?v=1224z) no-repeat;background-size:576px auto}
 .tt .tt-close{top:6px;right:6px}
 
 /* Trove / catalog cards: the box each item sits in takes the item's base rarity from the game's card art */
@@ -221,7 +221,7 @@
 .tt.tt-ex .tt-ic:after{content:"";position:absolute;left:-4px;top:-6px;width:4px;height:84px;pointer-events:none;z-index:2;background:linear-gradient(90deg,#1a1408 0,#1a1408 22%,#cdb978 45%,#f0e1a6 62%,#8a7440 82%,#1a1408 100%);-webkit-mask:linear-gradient(180deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 8%,#000 92%,transparent 100%);box-shadow:0 0 5px rgba(217,190,110,.35)}
 
 
-.wd-ic[data-ic="ResearchPaper"]{background:url(img/items-sheet.webp?v=1224x) no-repeat;background-size:704px auto;background-position:-242px -308px}
+.wd-ic[data-ic="ResearchPaper"]{background:url(img/items-sheet.webp?v=1224z) no-repeat;background-size:704px auto;background-position:-242px -308px}
 .wd-ic.inl[data-ic="ResearchPaper"]{background-size:576px auto;background-position:-198px -252px}
 
 .wd-craft{padding:6px 14px 8px}
@@ -236,7 +236,7 @@
 .wd-research .wd-num{color:#d9d3c3}
 
 /* rune cards: the rune's own art, large, behind the text in the bottom right */
-.tt.tt-rune:after{content:"";position:absolute;right:-95px;top:50%;margin-top:-165px;width:300px;height:300px;background:url(img/items-sheet.webp?v=1224x) var(--rx,0) var(--ry,0)/9600px auto no-repeat;z-index:-1;pointer-events:none;opacity:.32}
+.tt.tt-rune:after{content:"";position:absolute;right:-95px;top:50%;margin-top:-165px;width:300px;height:300px;background:url(img/items-sheet.webp?v=1224z) var(--rx,0) var(--ry,0)/9600px auto no-repeat;z-index:-1;pointer-events:none;opacity:.32}
 
 /* in-game style rune card */
 .tt.tt-rn{padding:0}
