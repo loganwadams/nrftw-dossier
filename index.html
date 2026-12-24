@@ -8278,7 +8278,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     function openCorePick(i){
       coreAt=i; var l=loadCores(), h='';
       if(coreSel[i]) h+='<button type="button" class="cb-core-opt cb-core-none" data-id="">Remove this core</button>';
-      l.forEach(function(c){ h+='<button type="button" class="cb-core-opt" data-id="'+c.id+'">'+coreIcon(c)+'<span class="cb-core-t"><span class="cb-core-n">'+c.name+'</span><span class="cb-core-e">'+c.fx+'</span></span><span class="cb-core-k">Capacity '+c.cost+'</span></button>'; });
+      l.forEach(function(c){ var at=coreSel.indexOf(c.id); if(at>-1&&at!==i) return; h+='<button type="button" class="cb-core-opt" data-id="'+c.id+'">'+coreIcon(c)+'<span class="cb-core-t"><span class="cb-core-n">'+c.name+'</span><span class="cb-core-e">'+c.fx+'</span></span><span class="cb-core-k">Capacity '+c.cost+'</span></button>'; });
       document.getElementById('cbCoreList').innerHTML=h; document.getElementById('cbCoreModal').hidden=false;
     }
     (function(){
@@ -8426,7 +8426,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           var lb=slotEls[id].el.querySelector('.cb-slot-lv'); if(lb) lb.textContent=cur.level;
         });
         renderManifest(); refreshPoints();
-        coreSel=(o.k||[]).map(function(id){ return coreById(id)?id:''; }); renderCores();
+        coreSel=(o.k||[]).map(function(id,n,a){ return (coreById(id)&&a.indexOf(id)===n)?id:''; }); renderCores();
       } finally { cbRestoring=false; }
     }
     function showCreditNote(){
