@@ -485,3 +485,7 @@
 .rn-desc .rn-cls{display:flex;align-items:center;gap:6px}
 .rn-desc .rn-cls .rn-ins{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-family:var(--body);font-size:19px;color:#e4e0d8;letter-spacing:0}
 .rn-desc .rn-cls .rn-ins img{width:22px;height:22px;display:block}
+/* rune page: Archetype label sits on the game's stripe, same proportions as the class pages */
+.ip-rvid{container-type:inline-size}
+.ip-rvid .ip-rarch{padding:.581cqw 4.651cqw .581cqw 3.721cqw;background:none;border-style:solid;border-width:0 3.953cqw 0 0;border-image:url(img/kw-stripe.webp) 0 46 0 51 fill / 0 3.953cqw 0 4.419cqw stretch;font-size:3.424cqw}
+.ip-rvid.ip-rnv .ip-rarch{position:static;padding:0;border:0;border-image:none;font-size:17px}
