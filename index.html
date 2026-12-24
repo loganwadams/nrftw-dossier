@@ -2826,6 +2826,10 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-core-none{margin-bottom:6px;color:#f15e4b}
 body.cb-shared .cb-core-slot{pointer-events:none}
 .cb-bind-row{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.cb-class-row{min-height:48px}
+.cb-class-val{display:flex;align-items:center;gap:10px;font:400 16px/1.2 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#f1ede2}
+.cb-class-val img{width:40px;height:40px;object-fit:contain}
+.cb-class-val.none{font-size:13px;text-transform:none;letter-spacing:.04em;color:#8f8f8f}
 .cb-bind-name{width:84px;font:400 13px/1.2 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#a9a597}
 .cb-bind-slots{display:flex;gap:10px}
 .cb-bind-slot{display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -5934,7 +5938,7 @@ ui();
           <div class="cb-attr-list" id="cbAttrs"></div></div>
         <div class="cb-loadout" id="cbLoadout">
           
-          <div class="cb-lo-runes"><div class="cb-level-row"><label>Level</label><input type="range" id="cbLevel" min="1" max="30" value="15"><span id="cbLevelVal">15</span></div><div class="cb-bind-row" data-cat="weapon"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
+          <div class="cb-lo-runes"><div class="cb-level-row"><label>Level</label><input type="range" id="cbLevel" min="1" max="30" value="15"><span id="cbLevelVal">15</span></div><div class="cb-bind-row cb-class-row"><span class="cb-bind-name">Class</span><span class="cb-class-val" id="cbClassVal"></span></div><div class="cb-bind-row" data-cat="weapon"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
           <div class="cb-bind-row" data-cat="offhand"><span class="cb-bind-name">Off hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
           <div class="cb-bind-row cb-core-row"><span class="cb-bind-name">Cerim cores</span><div class="cb-bind-slots cb-core-slots" id="cbCoreSlots"></div></div><div class="cb-core-cap" id="cbCoreCap"></div><div class="cb-core-fx" id="cbCoreFx"></div></div><div class="cb-lo-traits"><div class="cb-loadout-h">Traits</div>
           <div class="cb-trait-hint" id="cbTraitHint" hidden></div>
@@ -7036,7 +7040,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     function traitGroups(type){ if(!CB_CLASSES) return []; var ks=Object.keys(CB_CLASSES).sort(function(a,b){ return a===CB_CLASS?-1:b===CB_CLASS?1:(CB_CLASSES[a].name<CB_CLASSES[b].name?-1:1); }); return ks.map(function(k){ return {k:k,name:CB_CLASSES[k].name,rows:CB_CLASSES[k].traits.filter(function(t){ return t.type===type; })}; }); }
     function refreshClass(){
       var ck='';
-      ['weapon','offhand'].forEach(function(cat){
+      ['weapon'].forEach(function(cat){
         if(ck) return;
         bindingIds(cat).forEach(function(id){ if(ck) return; var w=WEAPON_CLASS[String(equipped[id]).split('/').pop()]; if(w) ck=w; });
       });
@@ -7044,6 +7048,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       CB_CLASS=key;
       var h=document.getElementById('cbTraitHint');
       if(h){ h.textContent=''; h.hidden=true; }
+      var cv=document.getElementById('cbClassVal');
+      if(cv){ var hasW=bindingIds('weapon').length>0; cv.className='cb-class-val'+(CB_CLASS?'':' none'); cv.innerHTML=CB_CLASS?'<img src="img/cb-class-'+CB_CLASS+'.webp" alt="">'+dmgEsc(CB_CLASSES[CB_CLASS].name):(hasW?'None':'Set by your main-hand weapon'); }
       renderTraitSlots();
     }
     function renderTraitSlots(){
