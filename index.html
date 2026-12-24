@@ -2794,6 +2794,12 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-core-slot:hover .cc-rg,.cb-core-slot:focus-visible .cc-rg{opacity:1}
 .cb-core-cap{margin:22px 0 0 98px;font:400 13px/1.3 "Marcellus",var(--display);letter-spacing:.06em;color:#a9a597}
 .cb-core-cap b{color:#f1ede2;font-weight:400}
+.cb-core-fx{margin:16px 0 0 98px;max-width:300px;display:flex;flex-direction:column;gap:12px;font:400 14px/1.35 "Marcellus",var(--display);color:#bdb9ae}
+.cb-core-fxn{display:block;margin-bottom:2px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#f1ede2}
+.cb-core-fx p{margin:0}
+.cb-core-fx b{color:#fff;font-weight:400}
+.cb-core-fx .cc-si{width:1.1em;height:1.1em}
+@media (max-width:620px){.cb-core-fx{margin-left:0}}
 .cb-core-cap.over,.cb-core-cap.over b{color:#f15e4b}
 .cb-core-card{max-width:560px}
 #cbCoreList{display:flex;flex-direction:column;gap:8px;max-height:62vh;overflow:auto;padding-right:6px}
@@ -5905,7 +5911,7 @@ ui();
           
           <div class="cb-lo-runes"><div class="cb-level-row"><label>Level</label><input type="range" id="cbLevel" min="1" max="30" value="15"><span id="cbLevelVal">15</span></div><div class="cb-bind-row" data-cat="weapon"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
           <div class="cb-bind-row" data-cat="offhand"><span class="cb-bind-name">Off hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
-          <div class="cb-bind-row cb-core-row"><span class="cb-bind-name">Cerim cores</span><div class="cb-bind-slots cb-core-slots" id="cbCoreSlots"></div></div><div class="cb-core-cap" id="cbCoreCap"></div></div><div class="cb-lo-traits"><div class="cb-loadout-h">Traits</div>
+          <div class="cb-bind-row cb-core-row"><span class="cb-bind-name">Cerim cores</span><div class="cb-bind-slots cb-core-slots" id="cbCoreSlots"></div></div><div class="cb-core-cap" id="cbCoreCap"></div><div class="cb-core-fx" id="cbCoreFx"></div></div><div class="cb-lo-traits"><div class="cb-loadout-h">Traits</div>
           <div class="cb-trait-hint" id="cbTraitHint">Equip a weapon to see its traits.</div>
           <div class="cb-trait-group"><span class="cb-trait-label t-off">Offensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Offensive" data-i="0" style="--f:url(img/cb-trait-offensive.webp)"></div><div class="cb-trait-slot" data-type="Offensive" data-i="1" style="--f:url(img/cb-trait-offensive.webp)"></div></div></div>
           <div class="cb-trait-group"><span class="cb-trait-label t-def">Defensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Defensive" data-i="0" style="--f:url(img/cb-trait-defensive.webp)"></div><div class="cb-trait-slot" data-type="Defensive" data-i="1" style="--f:url(img/cb-trait-defensive.webp)"></div></div></div>
@@ -8290,6 +8296,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       box.innerHTML=h;
       var used=0; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) used+=coreCost(c); });
       var cp=document.getElementById('cbCoreCap'), over=used-L.cap;
+      var fx=document.getElementById('cbCoreFx');
+      if(fx){ var fh=''; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) fh+='<div class="cb-core-fxi"><span class="cb-core-fxn">'+c.name+'</span>'+c.fx.replace(/<p class="cc-rl">[\s\S]*?<\/p>/g,'')+'</div>'; }); fx.innerHTML=fh; fx.hidden=!fh; }
       cp.className='cb-core-cap'+(over>0?' over':'');
       cp.innerHTML='Capacity <b>'+used+'</b> / '+L.cap+(over>0?' &mdash; over by '+over+': +'+(over*10)+'% damage taken':'');
     }
