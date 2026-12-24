@@ -225,7 +225,8 @@
     "h": "spell",
     "type": "Skill",
     "arch": "Basic / Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Throw a dart of ice for <span class=\"tx-TraitIce\">115% Ice damage</span>. Counts as a <span class=\"tx-TraitAction\">Basic Attack</span>."
    },
    {
     "n": "Cold Sling",
@@ -377,7 +378,8 @@
     "h": "spell",
     "type": "Skill",
     "arch": "Basic / Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Throw a dart of lightning for <span class=\"tx-TraitLightning\">115% Lightning damage</span>. Counts as a <span class=\"tx-TraitAction\">Basic Attack</span>."
    },
    {
     "n": "Lightning Flash",
@@ -884,7 +886,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Combo",
-      "v": 1
+      "v": 1,
+      "d": "Strike 3 times in quick succession for <span class=\"tx-TraitDamage\">100% damage</span> each."
      },
      {
       "n": "Double Spin",
@@ -896,8 +899,7 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Knockdown",
-      "v": 1,
-      "d": "Spin and strike for <span class=\"tx-TraitDamage\">120% damage</span>, then strike again for <span class=\"tx-TraitDamage\">120% damage</span>."
+      "v": 1
      },
      {
       "n": "Twin Cut",
@@ -927,7 +929,8 @@
     "h": "1h",
     "type": "Skill",
     "arch": "Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Hurl your weapon for <span class=\"tx-TraitDamage\">100% damage</span>. It hits again on the way back."
    },
    {
     "n": "Ice Throw",
@@ -1007,7 +1010,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Combo",
-      "v": 1
+      "v": 1,
+      "d": "Spin in a prolonged whirlwind, hitting enemies around you 6 times for <span class=\"tx-TraitIce\">100% Ice damage</span> each."
      },
      {
       "n": "Frost Strike",
@@ -1159,7 +1163,8 @@
       "h": "2h",
       "type": "Spell",
       "arch": "Combo",
-      "v": 1
+      "v": 1,
+      "d": "Surge forward and swing 4 times for <span class=\"tx-TraitDamage\">100% damage</span> each."
      }
     ]
    }
@@ -1177,7 +1182,8 @@
     "h": "spell",
     "type": "Skill",
     "arch": "Basic / Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Throw a dart of plague for <span class=\"tx-TraitPlague\">115% Plague damage</span>. Counts as a <span class=\"tx-TraitAction\">Basic Attack</span>."
    },
    {
     "n": "Plague Smite",
@@ -1309,7 +1315,8 @@
       "h": "spell",
       "type": "Spell",
       "arch": "Super",
-      "v": 1
+      "v": 1,
+      "d": "Aim at a spot, then leap up and slam down on it for <span class=\"tx-DamageInstance\">1100%</span> <span class=\"tx-Plague\">Plague</span> damage <span class=\"tr-si e\"><img src=\"img/stat/StatPlagueDamage.webp\" alt=\"\"></span>  to enemies in a large radius."
      },
      {
       "n": "Plague Barrage",
@@ -1321,7 +1328,8 @@
       "h": "spell",
       "type": "Spell",
       "arch": "Combo",
-      "v": 1
+      "v": 1,
+      "d": "Charge forward and fire <span class=\"tx-SimpleNumber\">5</span> plague bolts at <span class=\"tx-TraitCondition\">Nearby</span> enemies for <span class=\"tx-DamageInstance\">200%</span> <span class=\"tx-Plague\">Plague</span> damage <span class=\"tr-si e\"><img src=\"img/stat/StatPlagueDamage.webp\" alt=\"\"></span>  each."
      },
      {
       "n": "Plague Explosion",
@@ -1984,7 +1992,8 @@
     "h": "spell",
     "type": "Skill",
     "arch": "Basic / Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Throw a dart of fire for <span class=\"tx-TraitFire\">115% Fire damage</span>. Counts as a <span class=\"tx-TraitAction\">Basic Attack</span>."
    },
    {
     "n": "Fire Blast",
@@ -2103,7 +2112,8 @@
       "h": "spell",
       "type": "Spell",
       "arch": "Super",
-      "v": 1
+      "v": 1,
+      "d": "Aim at a spot, then leap up and slam down on it for <span class=\"tx-DamageInstance\">1100%</span> <span class=\"tx-Fire\">Fire</span> damage <span class=\"tr-si e\"><img src=\"img/stat/StatFireDamage.webp\" alt=\"\"></span>  to enemies in a large radius."
      },
      {
       "n": "Converging Flame",
@@ -2128,7 +2138,8 @@
       "h": "spell",
       "type": "Spell",
       "arch": "Area Denial",
-      "v": 1
+      "v": 1,
+      "d": "Create a wall of fire in front of you for <span class=\"tx-DamageInstance\">150%</span> <span class=\"tx-Fire\">Fire</span> damage <span class=\"tr-si e\"><img src=\"img/stat/StatFireDamage.webp\" alt=\"\"></span>  to enemies that touch it."
      },
      {
       "n": "Spin Strike",
@@ -2140,7 +2151,8 @@
       "h": "spell",
       "type": "Spell",
       "arch": "Combo",
-      "v": 1
+      "v": 1,
+      "d": "Spin <span class=\"tx-SimpleNumber\">4</span> times for <span class=\"tx-DamageInstance\">200%</span> <span class=\"tx-Fire\">Fire</span> damage <span class=\"tr-si e\"><img src=\"img/stat/StatFireDamage.webp\" alt=\"\"></span>  each to enemies around you."
      },
      {
       "n": "Inferno",
@@ -2452,7 +2464,8 @@
     "h": "1h",
     "type": "Skill",
     "arch": "Gap Closer / Teleport",
-    "v": 1
+    "v": 1,
+    "d": "Blink to your target mid swing and strike down for <span class=\"tx-TraitDamage\">100% damage</span>."
    },
    {
     "n": "Shadow Double",
@@ -2479,7 +2492,8 @@
     "rl": 17,
     "type": "Spell",
     "arch": "Gap Closer / Aimed",
-    "v": 1
+    "v": 1,
+    "d": "Aim during the windup, then lunge through every enemy in your path for <span class=\"tx-TraitDamage\">400% damage</span>."
    },
    {
     "n": "Phantom Severance",
@@ -2607,7 +2621,8 @@
     "rl": 17,
     "type": "Spell",
     "arch": "Gap Closer / Aimed",
-    "v": 1
+    "v": 1,
+    "d": "Coil low while you aim, then lunge through every enemy in your path for <span class=\"tx-TraitDamage\">400% damage</span>."
    },
    {
     "n": "Tornado Spin",
@@ -2889,7 +2904,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Combo",
-      "v": 1
+      "v": 1,
+      "d": "Spin in a prolonged whirlwind, hitting enemies around you 6 times for <span class=\"tx-TraitLightning\">100% Lightning damage</span> each."
      },
      {
       "n": "Lightning Slam",
@@ -3000,7 +3016,8 @@
       "h": "1h",
       "type": "Skill",
       "arch": "Combo",
-      "v": 1
+      "v": 1,
+      "d": "Spin in place, hitting enemies around you 3 times for <span class=\"tx-TraitDamage\">100% damage</span> each."
      },
      {
       "n": "Spin",
@@ -3124,7 +3141,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Combo",
-      "v": 1
+      "v": 1,
+      "d": "Spin in a prolonged whirlwind, hitting enemies around you 6 times for <span class=\"tx-TraitLightning\">100% Lightning damage</span> each."
      }
     ]
    }
@@ -3198,7 +3216,8 @@
       "h": "2h",
       "type": "Spell",
       "arch": "Combo",
-      "v": 1
+      "v": 1,
+      "d": "Swing 3 times for <span class=\"tx-TraitDamage\">100% damage</span> each."
      },
      {
       "n": "Spiral Crash",
@@ -3223,7 +3242,8 @@
       "h": "2h",
       "type": "Skill",
       "arch": "AoE",
-      "v": 1
+      "v": 1,
+      "d": "Smash your weapon into the ground, sending out a shockwave that deals <span class=\"tx-TraitDamage\">100% damage</span> to enemies within 5 units and knocks them down."
      },
      {
       "n": "Hammer Flurry",
