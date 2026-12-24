@@ -6251,7 +6251,7 @@ ui();
     function slotFilter(item,cat){
       switch(cat){
         case 'weapon': return item.cat==='weapon';
-        case 'offhand': return item.cat==='shield' || (item.cat==='weapon' && /^(One-Handed|Dual Wielding)/.test(item.t||''));
+        case 'offhand': return item.cat==='shield' || item.cat==='quiver';
         case 'helm': return item.cat==='armour' && /Helmet$/.test(item.t||'');
         case 'chest': return item.cat==='armour' && /Body$/.test(item.t||'');
         case 'legs': return item.cat==='armour' && /Pants$/.test(item.t||'');
