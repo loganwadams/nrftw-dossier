@@ -4865,6 +4865,7 @@ body #cerim-builder .cb-wrap>.cb-stats-col{grid-column:1/-1!important;grid-row:2
 /* shared build view: box starts below the back link; hero and loadout get side padding */
 body.cb-shared #cbShTop{padding:34px 48px 0!important;margin-top:61px;box-sizing:border-box}
 body:not(.cb-shared) #cerim-builder .cb-reset-wrap{margin-top:63px!important}
+@media (min-width:1300px){body:not(.cb-shared) #cerim-builder .cb-reset-wrap{position:relative;z-index:3;pointer-events:none}body:not(.cb-shared) #cerim-builder .cb-reset-wrap>*{pointer-events:auto}body:not(.cb-shared) #cerim-builder .cb-wrap{margin-top:-70px}}
 body.cb-shared #cbShLayout{padding:0 48px!important;box-sizing:border-box}
 body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
 </style>
