@@ -168,7 +168,7 @@
         b.items.forEach(function(g){ if(!g.parts.length) return; var cat=AR[g.slot]?'Armors':g.slot, k=cat+'|'+pText(g.parts); if(!(k in idx)){ idx[k]=gg.length; gg.push({parts:g.parts,cat:cat,ic:g.ic}); } });
         return '<div class="wd-gemfx">'+gg.map(function(g){ return '<div class="wd-gg"><span class="wd-gg-ic">'+(g.cat==='Armors'?'<i class="wd-gg-armors"></i>':g.cat==='Weapons'?'<i class="wd-gg-weapons"></i>':(g.ic?icon(g.ic):''))+'</span><div class="wd-gg-b"><div class="wd-gg-h">'+esc(g.cat)+'</div><div class="wd-gg-fx">'+parts(g.parts,adj,true)+'</div></div></div>'; }).join('')+'</div>';
       case 'set': return '<div class="wd-set">'+b.items.map(function(g){ return '<div class="wd-set-pc">'+(g.ic?icon(g.ic):'')+(g.parts.length?parts(g.parts,adj):'<span class="wd-muted">–</span>')+'</div>'; }).join('')+'</div>';
-      case 'info': var rows=b.rows.filter(function(r){ return !/^Source/i.test(r.label); }); return rows.length?'<div class="wd-info">'+rows.map(function(r){ var sv=r.label==='Sell Value', ps=sv?r.parts.filter(function(x){return !('ic' in x);}).concat(r.parts.filter(function(x){return 'ic' in x;})):r.parts; return '<div class="wd-kv'+(sv?' wd-sell':'')+'"><span class="wd-k">'+esc(r.label)+'</span><span class="wd-v">'+parts(ps,adj)+'</span></div>'; }).join('')+'</div>':'';
+      case 'info': var rows=b.rows.filter(function(r){ return !/^Source/i.test(r.label); }); return rows.length?'<div class="wd-info">'+rows.map(function(r){ var sv=r.label==='Sell Value', ps=r.parts; if(sv){ ps=[]; for(var qi=0;qi<r.parts.length;qi++){ var qa=r.parts[qi], qb=r.parts[qi+1]; if(qa&&('ic' in qa)&&qb&&!('ic' in qb)){ ps.push(qb,qa); qi++; } else ps.push(qa); } } return '<div class="wd-kv'+(sv?' wd-sell':'')+'"><span class="wd-k">'+esc(r.label)+'</span><span class="wd-v">'+parts(ps,adj)+'</span></div>'; }).join('')+'</div>':'';
       case 'attack': return '<div class="wd-kv wd-attack"><span class="wd-k">'+esc(b.label)+'</span><span class="wd-v">'+b.attacks.map(function(a){ return '<div class="wd-atk"><div class="wd-atk-main"><div class="wd-atk-school">'+parts(a.school,adj)+'</div><div class="wd-atk-mods">'+parts(a.mods,adj)+'</div>'+(a.extra||[]).map(function(e){ return '<div class="wd-atk-x">'+parts(e,adj)+'</div>'; }).join('')+'</div>'+(a.mult?'<span class="wd-atk-mult">'+esc(a.mult)+'</span>':'')+'</div>'; }).join('')+'</span></div>';
     }
     return '';
@@ -6255,7 +6255,7 @@ ui();
     function loadCards(){
       if(cards) return Promise.resolve(cards);
       if(cardsLoading) return cardsLoading;
-      cardsLoading=fetch('data/cards.json?v=1224b').then(function(r){return r.json()}).then(function(j){
+      cardsLoading=fetch('data/cards.json?v=1224c').then(function(r){return r.json()}).then(function(j){
         cards=j; window.__cardsRef=j;
         allItems=Object.keys(j).map(function(k){
           var v=j[k], parts=k.split('/');
@@ -10477,7 +10477,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
 (function(){
   var cards=null, loading=null, tip=null, timer=null, cur=null;
   function load(){ if(cards) return Promise.resolve(cards); if(loading) return loading;
-    loading=fetch('data/cards.json?v=1224b').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
+    loading=fetch('data/cards.json?v=1224c').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
   // Exposed so the Trove's own item-detail page (ITEMPAGE block, below) can reuse the same
   // lazily-loaded item database instead of fetching data/cards.json a second time.
   window.__ttLoad=load;
@@ -11408,7 +11408,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     return o; }
   function loadCards(cb){ if(cb){ if(cardText) cb(); else cardWaiters.push(cb); }
     if(cardText||cardsLoading) return; cardsLoading=true;
-    fetch('data/cards.json?v=1224b').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1224c').then(function(r){ return r.json(); }).then(function(j){
       cardText={}; cardNorm={}; info={}; typeWords={};
       Object.keys(j).forEach(function(k){ var c=j[k]; cardText[k]=WDCARD.text(c); cardNorm[k]=norm(cardText[k]); try{ info[k]=parseInfo(k,c); }catch(e){}
         (norm(c.t).split(/[\s-]+/)).forEach(function(w){ if(w.length>2) typeWords[w]=1; }); });
@@ -12127,7 +12127,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     el.style.backgroundColor='transparent';
   }
   function sweep(root){ var n=(root.querySelectorAll?root.querySelectorAll('.m-ic:not([data-slot])'):[]); for(var i=0;i<n.length;i++) paint(n[i]); if(root.matches&&root.matches('.m-ic')) paint(root); }
-  fetch('data/cards.json?v=1224b').then(function(r){return r.json()}).then(function(j){
+  fetch('data/cards.json?v=1224c').then(function(r){return r.json()}).then(function(j){
     C=j; sweep(document);
     new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(nd){ if(nd.nodeType===1) sweep(nd); }); }); }).observe(document.body,{childList:true,subtree:true});
   }).catch(function(){});
@@ -12171,7 +12171,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   var AB={Strength:'STR',Dexterity:'DEX',Intelligence:'INT',Faith:'FAI'};
   function run(){
     var cards=document.querySelectorAll('#catalog .m-card[data-k]'); if(!cards.length||!window.WDCARD) return;
-    fetch('data/cards.json?v=1224b').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1224c').then(function(r){ return r.json(); }).then(function(j){
       cards.forEach(function(el){
         if(el.querySelector('.m-card-req')) return;
         var c=j[el.getAttribute('data-k')]; if(!c) return;
