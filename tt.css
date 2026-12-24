@@ -475,3 +475,6 @@
 .ip-rvid.ip-rnv{aspect-ratio:auto;height:28px}
 #ipBody>.ip-rvid{grid-column:2;grid-row:1;margin:0}
 @media(max-width:1000px){#ipBody>.ip-rvid{grid-column:1;grid-row:auto;margin:14px 0 0}}
+/* rune page video shown at the clip's own size */
+.ip-rvid{width:640px}
+.ip-rvid .ip-rarch{font-size:17px;padding:4px 26px 4px 18px}
