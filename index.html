@@ -8268,7 +8268,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var sec=document.getElementById('cerim-cores'); if(!sec) return CORES;
       Array.prototype.forEach.call(sec.querySelectorAll('.cc-it:not(.cc-lock)'),function(it){
         var art=it.querySelector('.cc-art'), nm=it.querySelector('.cc-nm'), cs=it.querySelector('.cc-cost'), d=it.querySelector('.cc-d'); if(!art||!nm||!cs||!d) return;
-        var ef=d.cloneNode(true); Array.prototype.forEach.call(ef.querySelectorAll('.cc-pt,.cc-pl,.cc-meta'),function(x){ x.parentNode.removeChild(x); });
+        var ef=d.cloneNode(true); Array.prototype.forEach.call(ef.querySelectorAll('.cc-pt,.cc-pl,.cc-meta,.cc-rl'),function(x){ x.parentNode.removeChild(x); });
         CORES.push({id:it.id.replace(/^core-/,''),name:nm.textContent,cost:+cs.textContent||0,src:art.getAttribute('src'),st:art.getAttribute('style')||'',fx:ef.innerHTML});
       });
       return CORES;
