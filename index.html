@@ -2775,7 +2775,7 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-points strong{font-family:var(--display);color:var(--gold);font-weight:400;font-size:15px}
 .cb-points.cb-pts-zero strong{color:var(--rust)}
 #cbLoadout{width:max-content;max-width:100%}
-.cb-core-row{align-items:flex-start}
+#cerim-builder .cb-bind-row.cb-core-row{align-items:flex-start}
 .cb-core-row .cb-bind-name{padding-top:22px}
 .cb-core-slots{flex-direction:column;gap:26px;--cs:62px}
 .cb-core-bar{display:flex;gap:10px;padding:6px 0}
@@ -8282,7 +8282,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var h='', cum=0;
       for(var i=0;i<L.slots;i++){
         var c=coreSel[i]?coreById(coreSel[i]):null; if(c) cum+=coreCost(c);
-        if(i%5===0) h+=(i?'</div>':'')+'<div class="cb-core-bar">';
+        if(i%4===0) h+=(i?'</div>':'')+'<div class="cb-core-bar">';
         h+= c ? '<div class="cb-core-slot filled'+(cum>L.cap?' over':'')+'" data-i="'+i+'" role="button" tabindex="0" aria-label="'+c.name+', edit">'+coreIcon(c)+'<span class="cb-core-c">'+coreCost(c)+'</span><span class="cb-slot-edit">Edit</span><button type="button" class="cb-slot-clear" aria-label="Remove '+c.name+'">&times;</button></div>'
               : '<button type="button" class="cb-core-slot" data-i="'+i+'" aria-label="Add a Cerim Core"><span class="cb-core-plus">+</span></button>';
       }
