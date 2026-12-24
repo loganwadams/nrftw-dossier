@@ -460,3 +460,6 @@
 .tt:has(.wd-buff) .tt-type{color:#d9d6cf}
 .tt:has(.rn-head) .rn-wi{height:1.15em;width:1.12em;margin-right:.5em}
 .tt:has(.rn-head) .rn-wi.rn-ui{height:1.2em;width:1.03em;margin-right:.55em}
+/* rune cost sits on the type line; the head no longer reserves the diamond's full height */
+.tt:has(.rn-head) .rn-row{height:calc(var(--u)*23);overflow:visible}
+.tt:has(.rn-head) .rn-cost{margin-top:-9px}
