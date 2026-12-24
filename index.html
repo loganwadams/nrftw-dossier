@@ -8271,8 +8271,9 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     function coreLimits(lv){
       var T=coreTierRow(), th=[1,5,10,15,20,25,30,35,40,45,50,54], k=0;
       for(var i=0;i<th.length;i++) if(lv>=th[i]) k=i;
-      return {slots:T.c[k]||0,cap:T.c[k]||0};
+      return {slots:T.s[k]||0,cap:T.c[k]||0};
     }
+    function coreCost(c){ if(c.id!=='unity') return c.cost; var n=0; coreSel.forEach(function(id){ var o=id&&coreById(id); if(o&&o.cost===1) n++; }); return Math.max(0,c.cost-n); }
     function coreIcon(c){ return '<span class="cc-ic"><span class="cc-rg"></span><img class="cc-art" style="'+c.st+'" src="'+c.src+'" alt="" width="104" height="104"></span>'; }
     function renderCores(){
       var box=document.getElementById('cbCoreSlots'); if(!box) return;
@@ -8280,14 +8281,14 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       if(coreSel.length>L.slots) coreSel.length=L.slots;
       var h='', cum=0;
       for(var i=0;i<L.slots;i++){
-        var c=coreSel[i]?coreById(coreSel[i]):null; if(c) cum+=c.cost;
+        var c=coreSel[i]?coreById(coreSel[i]):null; if(c) cum+=coreCost(c);
         if(i%5===0) h+=(i?'</div>':'')+'<div class="cb-core-bar">';
-        h+= c ? '<div class="cb-core-slot filled'+(cum>L.cap?' over':'')+'" data-i="'+i+'" role="button" tabindex="0" aria-label="'+c.name+', edit">'+coreIcon(c)+'<span class="cb-core-c">'+c.cost+'</span><span class="cb-slot-edit">Edit</span><button type="button" class="cb-slot-clear" aria-label="Remove '+c.name+'">&times;</button></div>'
+        h+= c ? '<div class="cb-core-slot filled'+(cum>L.cap?' over':'')+'" data-i="'+i+'" role="button" tabindex="0" aria-label="'+c.name+', edit">'+coreIcon(c)+'<span class="cb-core-c">'+coreCost(c)+'</span><span class="cb-slot-edit">Edit</span><button type="button" class="cb-slot-clear" aria-label="Remove '+c.name+'">&times;</button></div>'
               : '<button type="button" class="cb-core-slot" data-i="'+i+'" aria-label="Add a Cerim Core"><span class="cb-core-plus">+</span></button>';
       }
       if(L.slots) h+='</div>';
       box.innerHTML=h;
-      var used=0; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) used+=c.cost; });
+      var used=0; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) used+=coreCost(c); });
       var cp=document.getElementById('cbCoreCap'), over=used-L.cap;
       cp.className='cb-core-cap'+(over>0?' over':'');
       cp.innerHTML='Capacity <b>'+used+'</b> / '+L.cap+(over>0?' &mdash; over by '+over+': +'+(over*10)+'% damage taken':'');
