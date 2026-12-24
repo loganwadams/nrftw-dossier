@@ -896,7 +896,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Knockdown",
-      "v": 1
+      "v": 1,
+      "d": "Spin and strike for <span class=\"tx-TraitDamage\">120% damage</span>, then strike again for <span class=\"tx-TraitDamage\">120% damage</span>."
      },
      {
       "n": "Twin Cut",
@@ -1225,7 +1226,8 @@
     "rl": 17,
     "type": "Spell",
     "arch": "Evasion",
-    "v": 1
+    "v": 1,
+    "d": "Leap backward, then send a wave of plague along the ground for <span class=\"tx-TraitPlague\">800% Plague damage</span> to every enemy in its path."
    },
    {
     "n": "Plague Splatter",
@@ -2180,7 +2182,8 @@
     "rc": 25,
     "type": "Skill",
     "arch": "Evasion / Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Leap back and fire an arrow for <span class=\"tx-TraitDamage\">130% damage</span>."
    },
    {
     "n": "Triple Shot",
@@ -2192,7 +2195,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "Combo / Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Fire 3 arrows in quick succession for <span class=\"tx-TraitDamage\">67% damage</span> each."
    },
    {
     "n": "Breakstep",
@@ -2216,7 +2220,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Fire a heavy arrow for <span class=\"tx-TraitDamage\">400% damage</span>. Counts as a <span class=\"tx-TraitAction\">Charged Attack</span>."
    },
    {
     "n": "Arrowstorm",
@@ -2896,7 +2901,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Evasion",
-      "v": 1
+      "v": 1,
+      "d": "Leap into the air and slam down for <span class=\"tx-TraitLightning\">400% Lightning damage</span> to enemies within 5 units."
      }
     ]
    }
