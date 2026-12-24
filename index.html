@@ -6285,7 +6285,7 @@ ui();
       return '<span class="'+(cls||'m-ic')+'" style="background-position:-'+(p[0]*48)+'px -'+(p[1]*48)+'px"></span>';
     }
 
-    var OFFHAND_WEAPON=/^\/item\/weapon\/light\//;
+    var OFFHAND_WEAPON=/^\/item\/weapon\/(light|pipe|tome|offhandtrinket|orb|hook)\//;
     function slotFilter(item,cat){
       switch(cat){
         case 'weapon': return item.cat==='weapon' && !OFFHAND_WEAPON.test(item.k);
