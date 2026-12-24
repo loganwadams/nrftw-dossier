@@ -5925,7 +5925,7 @@ ui();
           <div class="cb-lo-runes"><div class="cb-level-row"><label>Level</label><input type="range" id="cbLevel" min="1" max="30" value="15"><span id="cbLevelVal">15</span></div><div class="cb-bind-row" data-cat="weapon"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
           <div class="cb-bind-row" data-cat="offhand"><span class="cb-bind-name">Off hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
           <div class="cb-bind-row cb-core-row"><span class="cb-bind-name">Cerim cores</span><div class="cb-bind-slots cb-core-slots" id="cbCoreSlots"></div></div><div class="cb-core-cap" id="cbCoreCap"></div><div class="cb-core-fx" id="cbCoreFx"></div></div><div class="cb-lo-traits"><div class="cb-loadout-h">Traits</div>
-          <div class="cb-trait-hint" id="cbTraitHint">Any trait can be used with any weapon.</div>
+          <div class="cb-trait-hint" id="cbTraitHint" hidden></div>
           <div class="cb-trait-group"><span class="cb-trait-label t-off">Offensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Offensive" data-i="0" style="--f:url(img/cb-trait-offensive.webp)"></div><div class="cb-trait-slot" data-type="Offensive" data-i="1" style="--f:url(img/cb-trait-offensive.webp)"></div></div></div>
           <div class="cb-trait-group"><span class="cb-trait-label t-def">Defensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Defensive" data-i="0" style="--f:url(img/cb-trait-defensive.webp)"></div><div class="cb-trait-slot" data-type="Defensive" data-i="1" style="--f:url(img/cb-trait-defensive.webp)"></div></div></div>
           <div class="cb-trait-group"><span class="cb-trait-label t-util">Utility</span> <span class="cb-trait-label t-asc">/ Ascension</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Utility" data-i="0" style="--f:url(img/cb-trait-utility.webp)"></div><div class="cb-trait-slot" data-type="Ascension" data-i="0" style="--f:url(img/cb-trait-ascension.webp)"></div></div></div></div>
@@ -7030,7 +7030,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var key=ck&&CB_CLASSES?Object.keys(CB_CLASSES).filter(function(k){ return k.toLowerCase()===ck; })[0]||'':'';
       CB_CLASS=key;
       var h=document.getElementById('cbTraitHint');
-      if(h) h.textContent='Any trait can be used with any weapon.';
+      if(h){ h.textContent=''; h.hidden=true; }
       renderTraitSlots();
     }
     function renderTraitSlots(){
