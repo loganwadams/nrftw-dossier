@@ -396,6 +396,7 @@
 .tt:has(.wd-buff) .wd-sell .wd-v{font-size:calc(var(--u)*24.5);color:#cbcdcf}
 .tt:has(.wd-buff) .wd-sell .wd-v .wd-ic{margin-left:calc(var(--u)*12);transform:scale(calc(var(--g)*1.12));transform-origin:left center}
 .tt:has(.wd-buff) .wd-card>.wd-row .wd-sc,.tt:has(.wd-buff) .wd-buff{white-space:nowrap}
+.wd-bfx{display:inline-flex;align-items:center;gap:calc(var(--u,1px)*5.5);white-space:nowrap}
 /* item art sits beside the page title, not behind the card */
 .tt.tt-rune:after{display:none!important}
 #item-page .sect-head h2{display:flex;align-items:center;gap:14px}

@@ -158,7 +158,8 @@
       case 'hr': return '<div class="wd-hr'+(b.full?' full':'')+'"></div>';
       case 'h': return '<div class="wd-h">'+esc(b.t)+'</div>';
       case 'cols': return '<div class="wd-cols">'+b.rows.map(function(r){ return blockHtml(r,adj); }).join('')+'</div>';
-      case 'row': return '<div class="wd-row">'+parts(b.parts,adj)+'</div>';
+      case 'row': if(b.parts&&b.parts.length>1&&('bf' in b.parts[0])) return '<div class="wd-row">'+parts([b.parts[0]],adj)+'<span class="wd-bfx">'+parts(b.parts.slice(1),adj)+'</span></div>';
+        return '<div class="wd-row">'+parts(b.parts,adj)+'</div>';
       case 'kv': return kvHtml(b,adj);
       case 'craft': return '<div class="wd-craft"><div class="wd-craft-h"><span>Crafting Requirements</span>'+(b.crafts?'<span>Crafts '+esc(b.crafts)+'</span>':'')+'</div>'+b.ing.map(function(g){ return '<div class="wd-craft-r"><span class="wd-li-ic'+(g.p?'':' none')+'"'+(g.p?' style="background-position:'+(-g.p[0]*18)+'px '+(-g.p[1]*18)+'px"':'')+'></span><span class="wd-craft-n">'+esc(g.name)+'</span><span class="wd-craft-c">'+esc(g.n)+'</span></div>'; }).join('')+'</div>';
       case 'research': return '<div class="wd-research"><span class="wd-research-k">Research</span>'+'<span class="wd-li-ic wd-rp" style="width:24px;height:24px;flex-basis:24px;background-size:768px auto;background-position:-264px -336px"></span><b class="wd-num">'+esc(b.n)+'</b></div>';
@@ -239,7 +240,7 @@
   window.wdTorso=function(t){ return String(t==null?'':t).replace(/\bBody$/,'Torso'); };
   window.WDCARD={html:cardHtml,text:cardText,facts:cardFacts,icon:icon,src:srcChip,SRC:SRC,ABBR:ABBR,esc:esc};
 })();
-</script><link rel="stylesheet" href="tt.css?v=1225e"><!-- TT:css -->
+</script><link rel="stylesheet" href="tt.css?v=1225f"><!-- TT:css -->
 <!-- PG:css --><style>
 /* Until the router (end of the file) has picked the page, keep everything below the masthead
    out of sight - otherwise a fresh load paints Home first and the real page replaces it a
