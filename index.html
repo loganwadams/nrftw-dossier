@@ -2842,7 +2842,10 @@ body.cb-shared .cb-core-slot{pointer-events:none}
 .cb-trait-slot[data-type="Defensive"]:after{translate:4px -5px}
 .cb-trait-slot[data-type="Utility"]:after{translate:1px -1px}
 .cb-trait-slot[data-type="Ascension"]:after{translate:1px -3px}
-.cb-trait-slot:not(.on):hover:after,.cb-bind-slot:not(.filled):hover i:after{filter:brightness(1.6)}
+.cb-bind-slot:not(.filled):hover i:after{filter:brightness(1.6)}
+.cb-trait-slot{transition:filter .15s}
+.cb-trait-slot:hover,.cb-trait-slot:focus-visible{filter:brightness(1.6)}
+body.cb-shared .cb-trait-slot:hover{filter:none}
 body.cb-shared .cb-trait-slot:after,body.cb-shared .cb-bind-slot i:after,body.cb-shared .cb-core-plus:after{display:none}
 .cb-trait-glyph{width:46px;height:auto;opacity:.95;pointer-events:none}
 .cb-trait-nm{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;font:400 11px/1.1 "Marcellus",var(--display);letter-spacing:.04em;color:#d8d2c0;pointer-events:none}
