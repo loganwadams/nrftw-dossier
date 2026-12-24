@@ -2846,6 +2846,9 @@ body.cb-shared .cb-core-slot{pointer-events:none}
 .cb-rune-tip .rn-etx p:last-child{margin:0}
 .cb-rune-tip .rn-etx b{font-weight:400;color:#d6b677}
 .cb-rune-tip .rn-etx-r{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(185,160,105,.28)}
+.m-card .cb-pk-trait-ic{width:40px;height:40px;object-fit:contain;flex:none}
+.m-card.cb-pk-clear .m-card-name{color:#f15e4b;grid-column:1/-1;padding:8px 6px}
+.m-card .cb-pk-trait-ic{justify-self:center}
 .m-card .m-rune-art{background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;background-color:transparent!important;border:0!important;box-shadow:none!important}
 .cb-class-val.none{font-size:13px;text-transform:none;letter-spacing:.04em;color:#8f8f8f}
 .cb-bind-name{width:84px;font:400 13px/1.2 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#a9a597}
@@ -7118,6 +7121,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         e.stopPropagation(); if(!CB_CLASSES) return; curEl=sl;
         var type=sl.dataset.type, key=type+sl.dataset.i, taken={};
         Object.keys(traitSel).forEach(function(k){ if(k!==key&&traitSel[k]) taken[traitSel[k]]=1; });
+        if(typeof openTraitPicker==='function'){ curEl=null; openTraitPicker(type,key); return; }
         var body=traitGroups(type).map(function(g){ var rows=g.rows.filter(function(t){ return !taken[t.name]; }); return rows.length?'<div class="cb-trait-pop-c">'+dmgEsc(g.name)+'</div>'+rows.map(function(t){ return '<div class="cb-trait-opt" data-c="'+g.k+'" data-n="'+dmgEsc(t.name)+'">'+dmgEsc(t.name)+'</div>'; }).join(''):''; }).join('');
         pop.innerHTML='<div class="cb-trait-pop-h">'+type+' trait</div>'+(traitSel[key]?'<div class="cb-trait-opt cb-trait-clear" data-n="">Clear</div>':'')+(body||'<div class="cb-trait-none">'+'No traits left to pick.'+'</div>');
         var r=sl.getBoundingClientRect(); pop.hidden=false;
@@ -9943,7 +9947,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     var CB_WANTS_AUTOFOCUS=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
     function openPicker(id){
       var meta=slotEls[id]; if(!meta) return;
-      pickerOpenFor=id; pickerTab=''; pickerRune=null;
+      pickerOpenFor=id; pickerTab=''; pickerRune=null; pickerTrait=null;
       pickerOpenPanel=meta.el.closest('.cb-panel');
       var picker=document.getElementById('cbPicker');
       document.getElementById('cbPickerTitle').textContent='Choose '+(CAT_META[meta.cat]?CAT_META[meta.cat].title:'Item')+(meta.ord>1?' ('+meta.ord+')':'');
@@ -9962,9 +9966,47 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     function closePicker(){
       document.getElementById('cbPicker').hidden=true;
       document.body.classList.remove('cb-picker-locked');
-      pickerOpenFor=null; pickerRune=null;
+      pickerOpenFor=null; pickerRune=null; pickerTrait=null;
     }
-    var pickerRune=null;
+    var pickerRune=null, pickerTrait=null;
+    function renderTraitPicker(q){
+      var body=document.getElementById('cbPickerBody'); if(!pickerTrait) return;
+      var oldNav=body.querySelector('.cb-pk-nav'), navTop=oldNav?oldNav.scrollTop:0; body.innerHTML='';
+      var taken={}; Object.keys(traitSel).forEach(function(k){ if(k!==pickerTrait.key&&traitSel[k]) taken[traitSel[k]]=1; });
+      q=(q||'').toLowerCase();
+      var groups=traitGroups(pickerTrait.type).map(function(g){ return {k:g.k,name:g.name,rows:g.rows.filter(function(t){ return !taken[t.name]&&(!q||t.name.toLowerCase().indexOf(q)>-1); })}; }).filter(function(g){ return g.rows.length; });
+      var total=groups.reduce(function(n,g){ return n+g.rows.length; },0);
+      if(!total&&!traitSel[pickerTrait.key]){ body.innerHTML='<p class="cb-picker-empty">No traits match.</p>'; return; }
+      if(pickerTab&&!groups.some(function(g){ return g.name===pickerTab; })) pickerTab='';
+      var lay=document.createElement('div'); lay.className='cb-pk-layout';
+      var nav=document.createElement('div'); nav.className='cb-pk-nav'; nav.setAttribute('role','tablist');
+      function tabBtn(key,label,n){ var b=document.createElement('button'); b.type='button'; b.className='cb-pk-tab'+(pickerTab===key?' on':''); b.dataset.g=key; b.setAttribute('role','tab'); b.innerHTML='<span>'+dmgEsc(label)+'</span><em>'+n+'</em>'; nav.appendChild(b); }
+      tabBtn('','All',total); groups.forEach(function(g){ tabBtn(g.name,g.name,g.rows.length); });
+      var main=document.createElement('div'); main.className='cb-pk-main'; lay.appendChild(nav); lay.appendChild(main); body.appendChild(lay); nav.scrollTop=navTop;
+      if(traitSel[pickerTrait.key]){ var cg=document.createElement('div'); cg.className='m-cards'; cg.innerHTML='<span class="m-card cb-pk-clear" tabindex="0" data-trait=""><span class="m-card-name">Clear this trait</span></span>'; main.appendChild(cg); }
+      groups.forEach(function(g){
+        if(pickerTab&&g.name!==pickerTab) return;
+        if(!pickerTab){ var h5=document.createElement('h5'); h5.innerHTML=dmgEsc(g.name)+' <span>'+g.rows.length+'</span>'; main.appendChild(h5); }
+        var grid=document.createElement('div'); grid.className='m-cards';
+        g.rows.forEach(function(t){
+          var card=document.createElement('span'); card.className='m-card'; card.tabIndex=0; card.dataset.trait=t.name; card.dataset.c=g.k;
+          card.innerHTML='<img class="cb-pk-trait-ic" src="img/cb-class-'+g.k+'.webp" alt="" loading="lazy"><span class="m-card-name">'+dmgEsc(t.name)+'</span>';
+          grid.appendChild(card);
+        });
+        main.appendChild(grid);
+      });
+    }
+    function openTraitPicker(type,key){
+      pickerOpenFor=null; pickerRune=null; pickerTrait={type:type,key:key}; pickerTab='';
+      var picker=document.getElementById('cbPicker');
+      document.getElementById('cbPickerTitle').textContent='Choose '+type+' Trait';
+      document.getElementById('cbPickerSearch').value='';
+      picker.hidden=false;
+      renderTraitPicker('');
+      if(CB_IS_MOBILE_PICKER.matches) document.body.classList.add('cb-picker-locked');
+      else picker.scrollIntoView({block:'nearest',behavior:'smooth'});
+      if(CB_WANTS_AUTOFOCUS) document.getElementById('cbPickerSearch').focus();
+    }
     (function runeTips(){
       var tip=null, cur=null;
       function hide(){ if(tip) tip.hidden=true; cur=null; }
@@ -10006,7 +10048,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     }
     function openRunePicker(id,i){
       var m=itemMeta[id]; if(!m||!m.runes||i>=m.runes.length) return;
-      pickerOpenFor=null; pickerRune={id:id,i:i}; pickerTab='';
+      pickerOpenFor=null; pickerRune={id:id,i:i}; pickerTrait=null; pickerTab='';
       var picker=document.getElementById('cbPicker');
       document.getElementById('cbPickerTitle').textContent='Choose Rune ('+(i+1)+')';
       document.getElementById('cbPickerSearch').value='';
@@ -10062,16 +10104,26 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       });
     }
     document.getElementById('cbPickerBody').addEventListener('click',function(e){
-      var t=e.target.closest('.cb-pk-tab'); if(!t||!pickerOpenFor) return;
+      var t=e.target.closest('.cb-pk-tab'); if(t&&pickerTrait){ pickerTab=t.dataset.g; renderTraitPicker(document.getElementById('cbPickerSearch').value); return; }
+      if(!t||!pickerOpenFor) return;
       pickerTab=t.dataset.g; renderPicker(slotEls[pickerOpenFor].cat,document.getElementById('cbPickerSearch').value);
     });
     document.getElementById('cbPickerSearch').addEventListener('input',function(){
       if(pickerRune){ renderRunePicker(this.value); return; }
+      if(pickerTrait){ renderTraitPicker(this.value); return; }
       if(!pickerOpenFor) return;
       renderPicker(slotEls[pickerOpenFor].cat,this.value);
     });
     document.getElementById('cbPickerClose').addEventListener('click',closePicker);
     document.getElementById('cbPickerBody').addEventListener('click',function(e){
+      var tc=e.target.closest('.m-card[data-trait]');
+      if(tc&&pickerTrait){
+        e.preventDefault(); e.stopPropagation();
+        var tk=pickerTrait.key; if(tc.dataset.trait){ traitSel[tk]=tc.dataset.trait; traitCls[tk]=tc.dataset.c||''; } else { delete traitSel[tk]; delete traitCls[tk]; }
+        closePicker(); renderTraitSlots(); try{ renderProfile(); }catch(err){}
+        try{ var ts=document.querySelector('#cbLoadout .cb-lo-traits'); if(ts) ts.scrollIntoView({block:'center',inline:'nearest'}); }catch(err){}
+        return;
+      }
       var rc=e.target.closest('.m-card[data-rune]');
       if(rc&&pickerRune){
         e.preventDefault(); e.stopPropagation();
