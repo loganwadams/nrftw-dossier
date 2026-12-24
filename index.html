@@ -6302,7 +6302,8 @@ ui();
     }
     function groupKey(item,cat){
       if(cat==='helm'||cat==='chest'||cat==='legs'||cat==='gloves') return (item.t||'').split(' ')[0];
-      if(cat==='weapon'||cat==='offhand') return item.t||'Other';
+      if(cat==='offhand') return (item.t||'Other').replace(/^Off-Hand\s+/,'');
+      if(cat==='weapon') return item.t||'Other';
       return null;
     }
 
