@@ -239,7 +239,7 @@
   window.wdTorso=function(t){ return String(t==null?'':t).replace(/\bBody$/,'Torso'); };
   window.WDCARD={html:cardHtml,text:cardText,facts:cardFacts,icon:icon,src:srcChip,SRC:SRC,ABBR:ABBR,esc:esc};
 })();
-</script><link rel="stylesheet" href="tt.css?v=1224h"><!-- TT:css -->
+</script><link rel="stylesheet" href="tt.css?v=1224i"><!-- TT:css -->
 <!-- PG:css --><style>
 /* Until the router (end of the file) has picked the page, keep everything below the masthead
    out of sight - otherwise a fresh load paints Home first and the real page replaces it a
@@ -11051,7 +11051,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     if(!art&&c.p&&window.__QUICK_HI&&window.__QUICK_HI.indexOf(qk)>-1) art='img/quick/'+qk+'.webp?v=2';
     if(art){ el=document.createElement('img'); el.src=art; el.alt=''; }
     else if(c.p){ el=document.createElement('span'); el.style.background='url(img/items-sheet.webp) '+(-c.p[0]*48)+'px '+(-c.p[1]*48)+'px/1536px auto no-repeat'; }
-    if(el){ el.className='ip-h-ic'; h2.insertBefore(el,h2.firstChild); }
+    if(el){ el.className='ip-h-ic'; h2.appendChild(el); }
   }
   function ipRender(key){
     var body=document.getElementById('ipBody'); if(!body) return;
