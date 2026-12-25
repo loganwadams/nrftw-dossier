@@ -86,6 +86,7 @@
 // markup, and answers structured questions about a card (stats, requirements, slots...) so nothing
 // else on the site has to look inside HTML. Icons are named by the game's stat ids; until the
 // stat glyphs are cut from the game's sprites each icon shows its short label.
+window.wdClsTag=function(c){ if(!c||!c.kc) return ''; var s=c.kc==='Storm Bringer'?'stormbringer':String(c.kc).toLowerCase().replace(/\s+/g,'-'); return '<div class="tt-cls"><span>'+c.kc+'</span><img src="img/tr-glyph-'+s+'.webp" alt=""></div>'; };
 (function(){
   var ABBR={
     StatDamage:['DMG','Damage'],PoiseDamage:['POISE','Poise Damage'],StatCritical:['CRIT','Critical'],
@@ -241,7 +242,7 @@
   window.wdTorso=function(t){ return String(t==null?'':t).replace(/\bBody$/,'Torso'); };
   window.WDCARD={html:cardHtml,text:cardText,facts:cardFacts,icon:icon,src:srcChip,SRC:SRC,ABBR:ABBR,esc:esc};
 })();
-</script><link rel="stylesheet" href="tt.css?v=1225g"><!-- TT:css -->
+</script><link rel="stylesheet" href="tt.css?v=1225h"><!-- TT:css -->
 <!-- PG:css --><style>
 /* Until the router (end of the file) has picked the page, keep everything below the masthead
    out of sight - otherwise a fresh load paints Home first and the real page replaces it a
@@ -6308,7 +6309,7 @@ ui();
     function loadCards(){
       if(cards) return Promise.resolve(cards);
       if(cardsLoading) return cardsLoading;
-      cardsLoading=fetch('data/cards.json?v=1225m').then(function(r){return r.json()}).then(function(j){
+      cardsLoading=fetch('data/cards.json?v=1225n').then(function(r){return r.json()}).then(function(j){
         cards=j; window.__cardsRef=j;
         allItems=Object.keys(j).map(function(k){
           var v=j[k], parts=k.split('/');
@@ -10675,7 +10676,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
 (function(){
   var cards=null, loading=null, tip=null, timer=null, cur=null;
   function load(){ if(cards) return Promise.resolve(cards); if(loading) return loading;
-    loading=fetch('data/cards.json?v=1225m').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
+    loading=fetch('data/cards.json?v=1225n').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
   // Exposed so the Trove's own item-detail page (ITEMPAGE block, below) can reuse the same
   // lazily-loaded item database instead of fetching data/cards.json a second time.
   window.__ttLoad=load;
@@ -10736,7 +10737,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       if(WM_TYPES[c.t]&&c.p){ t.classList.add('tt-rune'); t.style.setProperty('--rx',(-c.p[0]*300)+'px'); t.style.setProperty('--ry',(-c.p[1]*300)+'px'); }
       var ic=c.p?'<span class="tt-ic" style="background-position:-'+(c.p[0]*64)+'px -'+(c.p[1]*64)+'px"></span>':'<span class="tt-ic"></span>';
       t.classList.toggle('tt-ex',!!c.ex); t.classList.toggle('tt-ex-un',!!c.ex&&c.r==='unique');
-      t.innerHTML='<button type="button" class="tt-close" aria-label="Close">&times;</button><div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div>'+(c.ex?'<div class="lay ex-t"></div><div class="lay ex-b"></div><div class="lay ex-r"></div><div class="tt-exlbl">Exalted</div>':'')+'<div class="tt-head">'+ic+'<div><div class="tt-name">'+c.n+'</div><div class="tt-type">'+wdTorso(c.t)+'</div></div>'+((c.lv&&!/^\/item\/trinkets\//.test(k||''))?'<div class="tt-lv">'+lvFill(c.lv,c.cr)+'<span>'+c.lv+'</span></div>':'<div></div>')+'</div>'+(c.h||WDCARD.html(c));
+      t.innerHTML='<button type="button" class="tt-close" aria-label="Close">&times;</button><div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div>'+(c.ex?'<div class="lay ex-t"></div><div class="lay ex-b"></div><div class="lay ex-r"></div><div class="tt-exlbl">Exalted</div>':'')+(window.wdClsTag?wdClsTag(c):'')+'<div class="tt-head">'+ic+'<div><div class="tt-name">'+c.n+'</div><div class="tt-type">'+wdTorso(c.t)+'</div></div>'+((c.lv&&!/^\/item\/trinkets\//.test(k||''))?'<div class="tt-lv">'+lvFill(c.lv,c.cr)+'<span>'+c.lv+'</span></div>':'<div></div>')+'</div>'+(c.h||WDCARD.html(c));
       if(c.t==='Rune'&&c.p&&!c.ex){ try{ t.innerHTML=runeCardHtml(c,!!full); t.classList.add('tt-rn'); }catch(err){} } else t.classList.remove('tt-rn');
       t.classList.add('on'); place(x,y); }); }
   function closeTip(){ cur=null; clearTimeout(timer); if(tip) tip.classList.remove('on'); }
@@ -11277,7 +11278,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         document.title=(c.n?c.n+' - ':'')+BASE_TITLE;
         return;
       }
-      body.innerHTML='<div class="tt ip-tt'+wmCls+' r-'+(c.r||'standard')+'"'+wmSty+'><div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div><div class="tt-head">'+ic+'<div><div class="tt-name">'+c.n+'</div><div class="tt-type">'+wdTorso(c.t)+'</div></div>'+((c.lv&&!/^\/item\/trinkets\//.test(key))?'<div class="tt-lv">'+lvFill(c.lv,c.cr)+'<span>'+c.lv+'</span></div>':'<div></div>')+'</div>'+WDCARD.html(c)+'</div><div id="ipMats"></div><div id="ipDrops"></div>';
+      body.innerHTML='<div class="tt ip-tt'+wmCls+' r-'+(c.r||'standard')+'"'+wmSty+'><div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div>'+(window.wdClsTag?wdClsTag(c):'')+'<div class="tt-head">'+ic+'<div><div class="tt-name">'+c.n+'</div><div class="tt-type">'+wdTorso(c.t)+'</div></div>'+((c.lv&&!/^\/item\/trinkets\//.test(key))?'<div class="tt-lv">'+lvFill(c.lv,c.cr)+'<span>'+c.lv+'</span></div>':'<div></div>')+'</div>'+WDCARD.html(c)+'</div><div id="ipMats"></div><div id="ipDrops"></div>';
       ipDrops(key,body);
       var hasOwnCraft=(c.s||[]).some(function(b){ return b.k==='craft'; });
       loadCraft().then(function(D){
@@ -11308,7 +11309,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
           var ic=c.p?'<span class="tt-ic" style="background-position:-'+(c.p[0]*64)+'px -'+(c.p[1]*64)+'px"></span>':'<span class="tt-ic"></span>';
           el.classList.add('rd-full'); el.removeAttribute('tabindex'); el.removeAttribute('data-k');
           var wm='', qk=(c.n||'').toLowerCase().replace(/[^a-z0-9]/g,''); var HIA=window.__artFor(c); if(HIA) wm=' tt-rune tt-rune-hi tt-qhi" style="--rx:'+(-c.p[0]*300)+'px;--ry:'+(-c.p[1]*300)+'px;--ra:url('+HIA+')'; else if(c.p&&window.__QUICK_HI&&window.__QUICK_HI.indexOf(qk)>-1) wm=' tt-rune tt-rune-hi tt-qhi" style="--rx:'+(-c.p[0]*300)+'px;--ry:'+(-c.p[1]*300)+'px;--ra:url(img/quick/'+qk+'.webp?v=2)';
-          el.innerHTML='<a class="rd-link" href="'+(window.__itemUrl?window.__itemUrl(key):'#item/'+encodeURIComponent(key)).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'"><div class="tt ip-tt r-'+(c.r||'standard')+wm+'"><div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div><div class="tt-head">'+ic+'<div><div class="tt-name">'+c.n+'</div><div class="tt-type">'+wdTorso(c.t)+'</div></div>'+(c.lv?'<div class="tt-lv">'+lvFill(c.lv,c.cr)+'<span>'+c.lv+'</span></div>':'<div></div>')+'</div>'+WDCARD.html(c)+'</div></a>';
+          el.innerHTML='<a class="rd-link" href="'+(window.__itemUrl?window.__itemUrl(key):'#item/'+encodeURIComponent(key)).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'"><div class="tt ip-tt r-'+(c.r||'standard')+wm+'"><div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div>'+(window.wdClsTag?wdClsTag(c):'')+'<div class="tt-head">'+ic+'<div><div class="tt-name">'+c.n+'</div><div class="tt-type">'+wdTorso(c.t)+'</div></div>'+(c.lv?'<div class="tt-lv">'+lvFill(c.lv,c.cr)+'<span>'+c.lv+'</span></div>':'<div></div>')+'</div>'+WDCARD.html(c)+'</div></a>';
           (function(k2){ var a2=el.querySelector('a.rd-link'); if(a2) a2.addEventListener('click',function(ev){ if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.button||!window.__gotoItem) return; ev.preventDefault(); window.__gotoItem(k2); }); })(key);
         });
         var dropTip=function(){ document.querySelectorAll('.tt.on:not(.ip-tt)').forEach(function(t){ t.classList.remove('on'); }); }; // drop a hover tip opened on a small tile just before it was swapped
@@ -11618,7 +11619,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     return o; }
   function loadCards(cb){ if(cb){ if(cardText) cb(); else cardWaiters.push(cb); }
     if(cardText||cardsLoading) return; cardsLoading=true;
-    fetch('data/cards.json?v=1225m').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1225n').then(function(r){ return r.json(); }).then(function(j){
       cardText={}; cardNorm={}; info={}; typeWords={};
       Object.keys(j).forEach(function(k){ var c=j[k]; cardText[k]=WDCARD.text(c); cardNorm[k]=norm(cardText[k]); try{ info[k]=parseInfo(k,c); }catch(e){}
         (norm(c.t).split(/[\s-]+/)).forEach(function(w){ if(w.length>2) typeWords[w]=1; }); });
@@ -12337,7 +12338,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     el.style.backgroundColor='transparent';
   }
   function sweep(root){ var n=(root.querySelectorAll?root.querySelectorAll('.m-ic:not([data-slot])'):[]); for(var i=0;i<n.length;i++) paint(n[i]); if(root.matches&&root.matches('.m-ic')) paint(root); }
-  fetch('data/cards.json?v=1225m').then(function(r){return r.json()}).then(function(j){
+  fetch('data/cards.json?v=1225n').then(function(r){return r.json()}).then(function(j){
     C=j; sweep(document);
     new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(nd){ if(nd.nodeType===1) sweep(nd); }); }); }).observe(document.body,{childList:true,subtree:true});
   }).catch(function(){});
@@ -12381,7 +12382,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   var AB={Strength:'STR',Dexterity:'DEX',Intelligence:'INT',Faith:'FAI'};
   function run(){
     var cards=document.querySelectorAll('#catalog .m-card[data-k]'); if(!cards.length||!window.WDCARD) return;
-    fetch('data/cards.json?v=1225m').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1225n').then(function(r){ return r.json(); }).then(function(j){
       cards.forEach(function(el){
         if(el.querySelector('.m-card-req')) return;
         var c=j[el.getAttribute('data-k')]; if(!c) return;
@@ -12436,7 +12437,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         var c=db[k]; if(!c) return;
         var ic=c.p?'<span class="tt-ic" style="background-position:-'+(c.p[0]*64)+'px -'+(c.p[1]*64)+'px"></span>':'<span class="tt-ic"></span>';
         var d=document.createElement('div'); d.className='tt ip-tt r-'+(c.r||'standard');
-        d.innerHTML='<div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div><div class="tt-head">'+ic+'<div><div class="tt-name">'+c.n+'</div><div class="tt-type">'+wdTorso(c.t)+'</div></div>'+(c.lv&&window.lvFill?'<div class="tt-lv">'+window.lvFill(c.lv,c.cr)+'<span>'+c.lv+'</span></div>':'<div></div>')+'</div>'+(c.h||window.WDCARD.html(c));
+        d.innerHTML='<div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div>'+(window.wdClsTag?wdClsTag(c):'')+'<div class="tt-head">'+ic+'<div><div class="tt-name">'+c.n+'</div><div class="tt-type">'+wdTorso(c.t)+'</div></div>'+(c.lv&&window.lvFill?'<div class="tt-lv">'+window.lvFill(c.lv,c.cr)+'<span>'+c.lv+'</span></div>':'<div></div>')+'</div>'+(c.h||window.WDCARD.html(c));
         host.appendChild(d);
       });
       var old=document.getElementById('infGemCards'); if(old) old.remove();
@@ -12623,7 +12624,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         var ic=c.p?'<span class="tt-ic" style="background-position:-'+(c.p[0]*64)+'px -'+(c.p[1]*64)+'px"></span>':'<span class="tt-ic"></span>';
         var d=document.createElement('div'); d.className='tt ip-tt r-'+(c.r||'standard');
         var qk=(c.n||'').toLowerCase().replace(/[^a-z0-9]/g,''); var HIA=window.__artFor(c); if(HIA){ d.classList.add('tt-rune','tt-rune-hi','tt-qhi'); d.style.setProperty('--rx',(-c.p[0]*300)+'px'); d.style.setProperty('--ry',(-c.p[1]*300)+'px'); d.style.setProperty('--ra','url('+HIA+')'); } else if(c.p&&window.__QUICK_HI&&window.__QUICK_HI.indexOf(qk)>-1){ d.classList.add('tt-rune','tt-rune-hi','tt-qhi'); d.style.setProperty('--rx',(-c.p[0]*300)+'px'); d.style.setProperty('--ry',(-c.p[1]*300)+'px'); d.style.setProperty('--ra','url(img/quick/'+qk+'.webp?v=2)'); }
-        d.innerHTML='<div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div><div class="tt-head">'+ic+'<div><div class="tt-name">'+c.n+'</div><div class="tt-type">'+wdTorso(c.t)+'</div></div>'+(c.lv&&window.lvFill?'<div class="tt-lv">'+window.lvFill(c.lv,c.cr)+'<span>'+c.lv+'</span></div>':'<div></div>')+'</div>'+(c.h||window.WDCARD.html(hostId==='quickCards'?noFx(c):c));
+        d.innerHTML='<div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div>'+(window.wdClsTag?wdClsTag(c):'')+'<div class="tt-head">'+ic+'<div><div class="tt-name">'+c.n+'</div><div class="tt-type">'+wdTorso(c.t)+'</div></div>'+(c.lv&&window.lvFill?'<div class="tt-lv">'+window.lvFill(c.lv,c.cr)+'<span>'+c.lv+'</span></div>':'<div></div>')+'</div>'+(c.h||window.WDCARD.html(hostId==='quickCards'?noFx(c):c));
         var a=document.createElement('a'); a.className='rd-link'; a.href=(window.__itemUrl?window.__itemUrl(k):'#item/'+encodeURIComponent(k)); a.appendChild(d); a.addEventListener('click',function(ev){ if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.button||!window.__gotoItem) return; ev.preventDefault(); window.__gotoItem(k); });
         host.appendChild(a);
       });

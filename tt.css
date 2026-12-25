@@ -492,3 +492,7 @@
 .ip-rvid.ip-rnv .ip-rarch{position:static;padding:0;border:0;border-image:none;font-size:17px}
 /* forced line break inside a card row (pipe buff: second effect on its own line) */
 .wd-nl{display:block;flex-basis:100%;width:100%;height:0}
+/* weapon cards: class name and class glyph at the top right, as on the in-game card */
+.tt:has(>.tt-cls){overflow:visible}
+.tt>.tt-cls{position:absolute;top:0;right:0;z-index:3;height:24px;padding-right:58px;display:flex;align-items:center;font-family:"MarcellusSC","Marcellus",serif;font-size:14.5px;letter-spacing:.03em;color:#d6d4ce;pointer-events:none}
+.tt>.tt-cls img{position:absolute;right:2px;top:-22px;width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.85))}
