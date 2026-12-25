@@ -7655,6 +7655,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       return Math.floor(A*(1+0.2*(L-1))+1e-6);
     }
     var CORE_MODS=null;
+    var GEAR_BONUS=null;
+    try{ fetch('data/gear-bonus.json?v=1').then(function(r){ return r.json(); }).then(function(j){ GEAR_BONUS=j; try{ renderProfile(); }catch(x){} }).catch(function(){}); }catch(x){}
     try{ fetch('data/core-mods.json?v=1').then(function(r){ return r.json(); }).then(function(j){ CORE_MODS=j; try{ renderProfile(); }catch(x){} }).catch(function(){}); }catch(x){}
     // Cerim Core stat changes, combined the way the game does: flat amounts add to the base, percentages add together, compounding ones multiply.
     function coreStatMods(){
@@ -7719,6 +7721,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       out.loadBonus=out.loadBonus||0;
       var sp=out.statPct||{};
       var cmod=coreStatMods(), CSID={health:0,stamina:1,focus:2,armor:108}; out.coreMods=cmod;
+      if(GEAR_BONUS) Object.keys(equipped).forEach(function(sl){ var gk=equipped[sl]&&String(equipped[sl]).split('/').pop(); (gk&&GEAR_BONUS[gk]||[]).forEach(function(e){ var t=e[1]===0?cmod.base:cmod.pct; t[e[0]]=(t[e[0]]||0)+e[2]; }); });
       ['health','stamina','focus','armor'].forEach(function(k){ var id=CSID[k]; out[k]=Math.round((out[k]+(cmod.base[id]||0))*(1+(sp[k]||0)/100+(cmod.pct[id]||0))*(cmod.comp[id]==null?1:cmod.comp[id])); });
       out.capacity=(70+csCurve(CS_LOAD,a.equipload))*(1+out.loadBonus/100);
       out.ratio=out.capacity?out.weight/out.capacity:0;
