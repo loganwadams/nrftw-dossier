@@ -102,6 +102,9 @@ for slug, (title, desc) in PAGES.items():
     out = sub1(out, r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{d}">')
     out = sub1(out, r'<meta name="twitter:title" content="[^"]*">', f'<meta name="twitter:title" content="{t}">')
     out = sub1(out, r'<meta name="twitter:description" content="[^"]*">', f'<meta name="twitter:description" content="{d}">')
-    if '/' in slug: os.makedirs(os.path.dirname(slug), exist_ok=True)
+    if '/' in slug:
+        # nested pages need the site root as their base before the browser starts fetching anything
+        out = sub1(out, r'<meta charset="utf-8">', '<meta charset="utf-8"><base href="/">')
+        os.makedirs(os.path.dirname(slug), exist_ok=True)
     open(f'{slug}.html', 'w', encoding='utf-8').write(out)
     print(f'wrote {slug}.html')
