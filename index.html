@@ -4993,6 +4993,7 @@ html body #cerim-builder>.sect-head .cb-reset-wrap{margin:0 0 0 auto!important;p
 body:not(.cb-shared) #cerim-builder .cb-wrap{margin-top:60px;padding-bottom:30px}
 body.cb-shared #cbShLayout{padding:0 48px!important;box-sizing:border-box}
 body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
+@media (min-width:981px) and (max-width:1100px){html body .pgbar{column-gap:0}html body .pgbar-item>button,html body .pgbar-row>button{font-size:11.5px;padding:8px 2px}html body .pgbar-logo{padding-right:6px;margin-right:2px}}
 </style>
 
 <canvas id="embers" aria-hidden="true"></canvas>
@@ -10956,8 +10957,8 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     {id:'cerim-cores', num:'', label:'Cerim Cores', group:'cores', target:'cerim-cores', tag:['cerim-cores'], aria:'Cerim Cores'},
     {id:'systems',      num:'03', label:'Systems',            group:'world', target:'systems', tag:['systems'], cls:'pg-hide', hidden:true},
     {id:'lore',         num:'',   label:'Codex',              group:'world', target:'factions', tag:[], drop:true, hidden:true}, // Codex dropdown retired: Classes is its own tab
-    {id:'vendors',      num:'06', label:'Vendors',           group:'vend',  target:'vendors', tag:['vendors'], drop:true},
-    {id:'building-projects', num:'', label:'Building Projects', group:'projects', target:'building-projects', tag:['building-projects'], hidden:true},
+    {id:'vendors',      num:'06', label:'Vendors',           group:'vend',  target:'vendors', tag:['vendors']},
+    {id:'building-projects', num:'', label:'Building Projects', group:'projects', target:'building-projects', tag:['building-projects']},
     {id:'bosses',       num:'',   label:'Bosses',            group:'bosses', target:'bosses', tag:['bosses'], hidden:true},
     {id:'bounties',     num:'',   label:'Bounties & Challenges', group:'bounties', target:'bounties', tag:['bounties']},
     {id:'quests',       num:'',   label:'Quests', group:'quests', target:'quests', tag:['quests']},
@@ -11017,7 +11018,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // read as "Infusions" in the title (not the generic "Gear"), and viewing either one by its
   // dropdown link or a direct #hash should still light up the Gear tab as the active button.
   CHAP_TITLE['gear']='Archive'; CHAP_TITLE['systems']='Classes';
-  var CHAP_NAV_ALIAS={infusions:'gear',enchantments:'gear',catalog:'gear',recipes:'gear',armory:'gear','item-page':'gear',systems:'factions','building-projects':'vendors','community-builds':'cerim-hub','cerim-builder':'cerim-hub'};
+  var CHAP_NAV_ALIAS={infusions:'gear',enchantments:'gear',catalog:'gear',recipes:'gear',armory:'gear','item-page':'gear',systems:'factions','community-builds':'cerim-hub','cerim-builder':'cerim-hub'};
   function syncNavTg(){ if(!navTg) return; var m=document.body.classList.contains('nav-min'); navTg.setAttribute('aria-label',m?'Show menu':'Hide menu'); navTg.setAttribute('aria-expanded',m?'false':'true'); }
   function show(group,chap){ current=group; currentChap=chap;
     document.querySelectorAll('[data-page]').forEach(function(el){ el.classList.toggle('pg-on', el.getAttribute('data-page')===group); }); var wasMap=document.body.classList.contains('on-map'), isMap=group==='map'; if(isMap&&!wasMap){ window.scrollTo(0,0) } document.body.classList.toggle('on-map',isMap); syncNavTg(); document.body.classList.toggle('on-home',group==='home'); document.body.classList.toggle('on-archive',group==='archive'); document.body.classList.toggle('on-media',group==='vid'); document.body.classList.toggle('on-cerim',group==='cerim'||group==='builds'||group==='cerimhub'||group==='cores'); document.body.classList.toggle('on-builds',group==='builds'); document.body.classList.toggle('on-armory',group==='armory'||group==='quests'); document.body.classList.toggle('on-vend',group==='vend'); document.body.classList.toggle('on-arch',['archive','vend','projects','gear','enchant','cat','recipes','armory','quests','itempage'].indexOf(group)>-1); document.body.classList.toggle('on-profile',group==='profile'); document.body.classList.toggle('on-bounties',group==='bounties'); if(group==='archive'&&!document.body.classList.contains('ar-preview')) window.scrollTo(0,0);
@@ -11146,10 +11147,6 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         if(!f.id){ var slug=(img.getAttribute('src')||'').split('/').pop().replace(/\.[a-z0-9]+$/i,''); f.id='fac-'+slug; }
         items.push({id:f.id, img:img.getAttribute('src'), name:name.textContent}); });
       return dropFrom(items); },
-    vendors:function(){ var ul=document.createElement('ul'); ul.className='toc-drop';
-      var li=document.createElement('li'); var row=document.createElement('div'); row.className='toc-drop-row';
-      var a=document.createElement('a'); a.href='#building-projects'; a.textContent='Building Projects'; navLink(a,'building-projects');
-      row.appendChild(a); li.appendChild(row); ul.appendChild(li); return ul; },
     catalog:function(){ var PICK={'pool-structures':"Adventurer's Respite Bed", 'pool-armor':'Reckless Tallbear Garb', 'pool-weapon':'Weeping Earth', 'pool-gem':'Mottled Amethyst'}; var items=[];
       document.querySelectorAll('#catalog .m-cat-head').forEach(function(h){
         var title=h.querySelector('h3'); if(!title||!h.id) return;
@@ -11186,6 +11183,9 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     }
     if(c.id==='cerim-cores'){   // "New" tag on Cerim Cores for three weeks from launch (2026-12-22)
       if((Date.now()-Date.parse('2026-12-22T00:00:00'))/864e5<=21){ var ctag=document.createElement('span'); ctag.className='pg-new'; ctag.textContent='new'; b.appendChild(ctag); }
+    }
+    if(c.id==='building-projects'){   // "New" tag on Building Projects for three weeks from launch (2026-12-26)
+      if((Date.now()-Date.parse('2026-12-26T00:00:00'))/864e5<=21){ var ptag=document.createElement('span'); ptag.className='pg-new'; ptag.textContent='new'; b.appendChild(ptag); }
     }
     if(c.id==='factions'){   // "New" tag on Classes for three weeks from launch (2026-12-21), whether or not the page has been opened
       if((Date.now()-Date.parse('2026-12-21T00:00:00'))/864e5<=21){ var ftag=document.createElement('span'); ftag.className='pg-new'; ftag.textContent='new'; b.appendChild(ftag); }
