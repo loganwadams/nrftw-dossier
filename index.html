@@ -1620,10 +1620,14 @@ body:not(.cb-shared) #cerim-builder .cb-gmstats section,body:not(.cb-shared) #ce
 #building-projects>.sect-head{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #building-projects{--s:.6;--pw:420px;--gw:110px;--u:.646;padding-block:0;max-width:none}
 #building-projects [hidden]{display:none!important}
-#building-projects .bp-game{display:grid;grid-template-columns:var(--gw) minmax(0,1fr) var(--pw);background:#0c0a09;color:#e9e4d6;font-family:var(--data)}
+#building-projects .bp-game{display:grid;grid-template-columns:var(--gw) minmax(0,1fr) var(--pw);color:#e9e4d6;font-family:var(--data)}
 #building-projects button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;cursor:pointer;box-shadow:none;text-transform:none;letter-spacing:normal}
 #building-projects img{max-width:none;display:block}
-#building-projects .bp-game::before{content:"";grid-area:1/1/2/-1;position:sticky;top:52px;align-self:start;height:calc(100vh - 52px);background:url(img/bp/sheet.webp) center/cover no-repeat}
+/* both backings are pinned to the window and run down behind the footer; only the content scrolls */
+#building-projects.pg-on::before,#building-projects.pg-on::after{content:"";position:fixed;z-index:-1;top:var(--top,52px);bottom:0;pointer-events:none}
+#building-projects.pg-on::before{left:0;right:0;background:#0c0a09 url(img/bp/sheet.webp) center/cover no-repeat}
+#building-projects.pg-on::after{right:0;width:var(--pw);background:url(img/bp/side.webp) center/100% 100% no-repeat}
+html:has(#building-projects.pg-on) footer .footer-bg{display:none!important}
 #building-projects .bp-gutter,#building-projects .bp-main,#building-projects .bp-panel{grid-row:1;z-index:1}
 #building-projects .bp-gutter{grid-column:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;position:sticky;top:0;align-self:start;height:calc(100vh - 56px)}
 #building-projects .bp-tier{margin-top:18vh}
@@ -1665,7 +1669,7 @@ body:not(.cb-shared) #cerim-builder .cb-gmstats section,body:not(.cb-shared) #ce
 #building-projects .bp-node.is-locked h4{color:#8f8c86}
 #building-projects .bp-node.is-locked.bp-on h4{color:#e9e4d6}
 #building-projects .bp-rule{position:absolute;left:11%;right:11%;top:calc(var(--s) * 263px);height:1px;background:linear-gradient(90deg,transparent,#5b564a 12%,#5b564a 88%,transparent)}
-#building-projects .bp-panel{grid-column:3;position:sticky;top:0;align-self:start;height:calc(100vh - 56px);overflow-y:auto;scrollbar-width:thin;background:url(img/bp/side.webp) center/100% 100% no-repeat}
+#building-projects .bp-panel{grid-column:3;position:sticky;top:0;align-self:start;height:calc(100vh - 56px);overflow-y:auto;scrollbar-width:thin}
 #building-projects .bp-close{display:none}
 #building-projects .bp-scene img{width:100%;height:auto;aspect-ratio:650/300;object-fit:cover}
 #building-projects .bp-text{padding:0 calc(var(--u) * 48px) 40px calc(var(--u) * 150px);font-size:max(13px,calc(var(--u) * 23px));line-height:1.45;margin-top:calc(var(--u) * 18px)}
@@ -1692,12 +1696,13 @@ body:not(.cb-shared) #cerim-builder .cb-gmstats section,body:not(.cb-shared) #ce
 #building-projects{--s:.44;--gw:0px;--pw:100vw;--u:.62}
 #building-projects .bp-game{grid-template-columns:minmax(0,1fr)}
 #building-projects .bp-gutter{display:none}
+#building-projects.pg-on::after{display:none}
 #building-projects .bp-main,#building-projects .bp-panel{grid-column:1}
 #building-projects .bp-tabs{gap:10px;padding:14px 6px 16px}
 #building-projects .bp-tab{font-size:12px;white-space:normal}
 #building-projects .bp-tab[aria-selected=true]{padding-inline:16px}
 #building-projects .bp-scroll{overflow-x:auto;overscroll-behavior-x:contain}
-#building-projects .bp-panel{display:none;position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;height:auto;max-height:78vh;z-index:60;background-color:#100e0d;border-top:1px solid #6d624a;box-shadow:0 -10px 30px #000}
+#building-projects .bp-panel{display:none;position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;height:auto;max-height:78vh;z-index:60;background:#100e0d url(img/bp/side.webp) center/100% 100% no-repeat;border-top:1px solid #6d624a;box-shadow:0 -10px 30px #000}
 #building-projects .bp-game.bp-show .bp-panel{display:block}
 #building-projects .bp-close{display:block;position:sticky;top:6px;float:right;z-index:2;width:36px;height:36px;margin:6px 6px -42px 0;font-size:24px;line-height:1;background:#14110f;border:1px solid #6d624a;border-radius:50%}
 #building-projects .bp-text{padding:0 20px 28px}
@@ -13161,6 +13166,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     sec.style.marginLeft='0px'; sec.style.width='auto';
     var w=document.documentElement.clientWidth, left=sec.getBoundingClientRect().left;
     sec.style.marginLeft=(-left)+'px'; sec.style.width=w+'px';
+    sec.style.setProperty('--top',Math.round(sec.getBoundingClientRect().top+window.scrollY)+'px');
     if(phone()){ ['--s','--pw','--gw','--u'].forEach(function(p){ sec.style.removeProperty(p); }); return; }
     var pw=Math.round(Math.max(290,Math.min(540,w*.29))), gw=Math.round(Math.max(64,Math.min(130,w*.065)));
     var s=Math.max(.36,Math.min(.8,(w-pw-gw)/1620));
