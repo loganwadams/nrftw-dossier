@@ -11265,8 +11265,8 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     });
   }
   // Attacks on a weapon and gathering yields on a material, read from the game's own records
-  // (data/attacks.json, data/gather.json). The combat rules are the game's stagger, poise and parry settings.
-  var ipxLoading={}, IP_RULES=[['Stagger decay rate','3'],['Stagger freeze time','2.5'],['Poise interruption decay rate','20'],['Poise interruption freeze time','3'],['Poise damage an enemy takes when parried','&times;1.5'],['Poise damage a boss takes when parried','&times;1.1']];
+  // (data/attacks.json, data/gather.json).
+  var ipxLoading={};
   function ipxLoad(f){ if(!ipxLoading[f]) ipxLoading[f]=fetch('data/'+f+'.json?v=1225b').then(function(r){return r.json()}).catch(function(){ return {}; }); return ipxLoading[f]; }
   function ipxTbl(cls,head,rows){ return '<table class="ip-upt'+cls+'"><thead><tr>'+head.map(function(h){ return '<th>'+h+'</th>'; }).join('')+'</tr></thead><tbody>'+rows.map(function(r){ return '<tr>'+r.map(function(c){ return '<td>'+c+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table>'; }
   function ipMore(key,body){
@@ -11276,8 +11276,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       var L=D&&D[key], h=''; if(!L) return;
       if(isW){
         var rows=[]; L.forEach(function(r){ rows.push([r[0],r[1]]); if(r[2]) rows.push([/^Basic Attack/.test(r[0])?r[0].replace('Basic','Charged'):r[0]+', charged',r[2]]); });
-        h='<div class="ip-craft"><h3>Attacks</h3><p class="ip-craft-station">Damage is a share of the weapon&rsquo;s Damage.</p>'+ipxTbl('',['Attack','Damage'],rows)+'</div>'
-         +'<div class="ip-craft"><h3>Combat Rules</h3><p class="ip-craft-station">The same for every weapon.</p>'+ipxTbl('',['Rule','Value'],IP_RULES)+'</div>';
+        h='<div class="ip-craft"><h3>Attacks</h3><p class="ip-craft-station">Damage is a share of the weapon&rsquo;s Damage.</p>'+ipxTbl('',['Attack','Damage'],rows)+'</div>';
       } else {
         h='<div class="ip-craft"><h3>Gathering</h3><p class="ip-craft-station">From '+(/^[aeiou]/i.test(L.s)?'an ':'a ')+L.s+', once it is fully harvested. Columns are the average timing of every hit on it.</p>'+ipxTbl(' ip-x4',['Yield','Good','Great','Perfect'],L.r)+'</div>';
       }
