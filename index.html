@@ -11253,13 +11253,13 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // Drops for an item: which enemy or node drops it, the region where the game data states one, and the
   // chance, worked out from the game's loot tables (data/drops.json).
   var dropsLoading=null;
-  function loadDrops(){ if(!dropsLoading) dropsLoading=fetch('data/drops.json?v=1225b').then(function(r){return r.json()}).catch(function(){ return {}; }); return dropsLoading; }
+  function loadDrops(){ if(!dropsLoading) dropsLoading=fetch('data/drops.json?v=1225c').then(function(r){return r.json()}).catch(function(){ return {}; }); return dropsLoading; }
   function ipDrops(key,body){
     loadDrops().then(function(D){
       var box=document.getElementById('ipDrops'); if(!box||document.getElementById('ipBody')!==body) return;
       var L=D&&D[key]; if(!L||!L.length) return;
       var pool=L.some(function(r){ return r[4]; });
-      box.innerHTML='<div class="ip-craft ip-drops"><h3>Where It Drops</h3><p class="ip-craft-station">Chance each time, calculated from the game&rsquo;s loot tables.'+(pool?' * Chance that an item of this type drops; which one depends on the area&rsquo;s level.':'')+'</p><table class="ip-upt"><thead><tr><th>Source</th><th>Region</th><th>Chance</th></tr></thead><tbody>'+L.map(function(r){
+      box.innerHTML='<div class="ip-craft ip-drops"><h3>Where It Drops</h3><p class="ip-craft-station">Chance each time, calculated from the game&rsquo;s loot tables.'+(pool?' * Chance that an item of this type drops; which one depends on the area&rsquo;s level.':'')+(L.some(function(r){ return /tree|vein|Digging spot/.test(r[0])&&/\d\u2013\d/.test(r[2]); })?' For trees, veins and digging spots the range runs from mistimed hits to all Perfect hits.':'')+'</p><table class="ip-upt"><thead><tr><th>Source</th><th>Region</th><th>Chance</th></tr></thead><tbody>'+L.map(function(r){
         return '<tr><td>'+r[0]+(r[3]?'<span class="ip-boss">Boss</span>':'')+'</td><td>'+(r[1]||'&ndash;')+'</td><td>'+r[2]+(r[4]?'*':'')+'</td></tr>'; }).join('')+'</tbody></table></div>';
       [].forEach.call(box.querySelectorAll('.ip-upt tr,.ip-craft'),function(e){ e.style.setProperty('--ul-s',(100+Math.random()*170)+'%'); e.style.setProperty('--ul-x',(Math.random()*100)+'%'); e.style.setProperty('--ul-f',Math.random()<.5?-1:1); e.style.setProperty('--ul-o',(.6+Math.random()*.4).toFixed(2)); });
     });
