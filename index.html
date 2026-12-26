@@ -11253,7 +11253,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // Drops for an item: which enemy or node drops it, the region where the game data states one, and the
   // chance, worked out from the game's loot tables (data/drops.json).
   var dropsLoading=null;
-  function loadDrops(){ if(!dropsLoading) dropsLoading=fetch('data/drops.json').then(function(r){return r.json()}).catch(function(){ return {}; }); return dropsLoading; }
+  function loadDrops(){ if(!dropsLoading) dropsLoading=fetch('data/drops.json?v=1225b').then(function(r){return r.json()}).catch(function(){ return {}; }); return dropsLoading; }
   function ipDrops(key,body){
     loadDrops().then(function(D){
       var box=document.getElementById('ipDrops'); if(!box||document.getElementById('ipBody')!==body) return;
@@ -11267,7 +11267,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // Attacks on a weapon and gathering yields on a material, read from the game's own records
   // (data/attacks.json, data/gather.json). The combat rules are the game's stagger, poise and parry settings.
   var ipxLoading={}, IP_RULES=[['Stagger decay rate','3'],['Stagger freeze time','2.5'],['Poise interruption decay rate','20'],['Poise interruption freeze time','3'],['Poise damage an enemy takes when parried','&times;1.5'],['Poise damage a boss takes when parried','&times;1.1']];
-  function ipxLoad(f){ if(!ipxLoading[f]) ipxLoading[f]=fetch('data/'+f+'.json?v=1225a').then(function(r){return r.json()}).catch(function(){ return {}; }); return ipxLoading[f]; }
+  function ipxLoad(f){ if(!ipxLoading[f]) ipxLoading[f]=fetch('data/'+f+'.json?v=1225b').then(function(r){return r.json()}).catch(function(){ return {}; }); return ipxLoading[f]; }
   function ipxTbl(cls,head,rows){ return '<table class="ip-upt'+cls+'"><thead><tr>'+head.map(function(h){ return '<th>'+h+'</th>'; }).join('')+'</tr></thead><tbody>'+rows.map(function(r){ return '<tr>'+r.map(function(c){ return '<td>'+c+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table>'; }
   function ipMore(key,body){
     var isW=/^\/item\/weapon\//.test(key);
@@ -11279,7 +11279,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         h='<div class="ip-craft"><h3>Attacks</h3><p class="ip-craft-station">Damage is a share of the weapon&rsquo;s Damage.</p>'+ipxTbl('',['Attack','Damage'],rows)+'</div>'
          +'<div class="ip-craft"><h3>Combat Rules</h3><p class="ip-craft-station">The same for every weapon.</p>'+ipxTbl('',['Rule','Value'],IP_RULES)+'</div>';
       } else {
-        h='<div class="ip-craft"><h3>Gathering</h3><p class="ip-craft-station">From '+(/^[aeiou]/i.test(L.s)?'an ':'a ')+L.s+', by how well the hit is timed.</p>'+ipxTbl(' ip-x4',['Yield','Good','Great','Perfect'],L.r)+'</div>';
+        h='<div class="ip-craft"><h3>Gathering</h3><p class="ip-craft-station">From '+(/^[aeiou]/i.test(L.s)?'an ':'a ')+L.s+', once it is fully harvested. Columns are the average timing of every hit on it.</p>'+ipxTbl(' ip-x4',['Yield','Good','Great','Perfect'],L.r)+'</div>';
       }
       box.innerHTML=h;
       [].forEach.call(box.querySelectorAll('.ip-upt tr,.ip-craft'),function(e){ e.style.setProperty('--ul-s',(100+Math.random()*170)+'%'); e.style.setProperty('--ul-x',(Math.random()*100)+'%'); e.style.setProperty('--ul-f',Math.random()<.5?-1:1); e.style.setProperty('--ul-o',(.6+Math.random()*.4).toFixed(2)); });
