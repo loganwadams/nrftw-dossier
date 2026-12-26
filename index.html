@@ -6306,7 +6306,7 @@ ui();
       unique:{groups:[{type:3,min:1,max:4,label:'Unique'}]}
     };
     function enchantCapForLevel(lv){
-      var pts=[[1,1],[4,2],[9,3],[16,4]]; lv=Math.max(1,Math.min(16,+lv||1));
+      var pts=[[1,1],[4,2],[9,3],[16,4]]; lv=Math.max(1,Math.min(15,+lv||1));
       for(var i=0;i<pts.length-1;i++){
         if(lv<=pts[i+1][0]) return Math.floor(pts[i][1]+(pts[i+1][1]-pts[i][1])*(lv-pts[i][0])/(pts[i+1][0]-pts[i][0])+1e-9);
       }
@@ -6321,7 +6321,7 @@ ui();
       });
       return plan;
     }
-    function enchantSlotsForRarity(r,lv){ return enchantPlan(r,lv==null?16:lv).length; }
+    function enchantSlotsForRarity(r,lv){ return enchantPlan(r,lv==null?15:lv).length; }
     // Facet names pulled verbatim from the per-class guidance already written elsewhere on
     // the site, offered as suggestions (not a closed list - a facet field stays free text).
     var FACET_SUGGESTIONS=['Agile','Blunt','Bulky','Dense','Durable','Festering','Fireproof',
@@ -6332,8 +6332,8 @@ ui();
       return {
         cat:cat,
         rarity:'standard',
-        level:Math.max(1,Math.min(16,+lv||1)), // upgrade level (1-16): sets damage and armor
-        creation:Math.max(1,Math.min(16,+lv||1)), // creation level (1-16, never above the upgrade level): sets attribute requirements
+        level:Math.max(1,Math.min(15,+lv||1)), // upgrade level (1-15): sets damage and armor
+        creation:Math.max(1,Math.min(15,+lv||1)), // creation level (1-15, never above the upgrade level): sets attribute requirements
         facet:'',
         gems:new Array(gemSlotsForRarity('standard')).fill(''),
         enchants:[],
@@ -6690,6 +6690,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         var pool=ENCH_BY_SLOT[(cur.getAttribute('data-pool')||'weapon_melee')]||[];
         var et=cur.getAttribute('data-etype');
         if(et!==null&&et!=='') pool=pool.filter(function(r){ return r[2]===+et; });
+        var ilv=+((itemMeta[cur.dataset.id]||{}).level)||1; pool=pool.filter(function(r){ return !r[4]||r[4]<=ilv; });
         if(et==='3'){ var own=UNIQ_BY_ITEM[equipped[cur.dataset.id]]; if(own&&own.length) pool=pool.filter(function(r){ return own.indexOf(r[0])>-1; }); }
         var q=norm(cur.value).split(' ').filter(Boolean);
         rows=pool.filter(function(r){ var n=norm(r[0]); return q.every(function(w){ return n.indexOf(w)>-1; }); });
@@ -6978,7 +6979,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Runes a weapon ships with are fixed: the game does not let you remove them.
     // A unique item always carries its own fixed enchantments; they come pre-filled and cannot be swapped.
     // A unique item is created at its listed level at the earliest, so neither creation nor upgrade can go below it.
-    function uniqFloor(id){ var m=itemMeta[id], c=cards[equipped[id]]; return (m&&m.rarity==='unique'&&UNIQ_BY_ITEM[equipped[id]]&&c)?(Math.max(1,Math.min(16,+c.lv||1))):1; }
+    function uniqFloor(id){ var m=itemMeta[id], c=cards[equipped[id]]; return (m&&m.rarity==='unique'&&UNIQ_BY_ITEM[equipped[id]]&&c)?(Math.max(1,Math.min(15,+c.lv||1))):1; }
     function clampUniqLv(id){ var m=itemMeta[id]; if(!m) return; var f=uniqFloor(id); if(f>1){ m.creation=Math.max(f,m.creation||0); m.level=Math.max(m.creation,m.level||f); } }
     function uniqueOwn(id){ var k=equipped[id], o=UNIQ_BY_ITEM[k]||RING_OWN[k]; return o&&o.length?o:null; }
     // Rings (magical and plagued) carry fixed enchantments of their own, listed on the card with a value range: the enchantment itself is
@@ -7009,7 +7010,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     }
     // Exalting: an item gets 3 exalt steps TOTAL, split however across its enchants.
     // A row's bonus depends on how many steps it holds: +20%, +50%, +100%.
-    var EXALT_MAX=3, EXALT_BONUS=[0,0.2,0.5,1];
+    var EXALT_MAX=3, EXALT_BONUS=[0,0.2,0.5,1], EXALT_MIN_LV=13;
     // Rings, gems/runes and a Plagued item's downside
     // roll (etype 2) can't be exalted at all (both confirmed in game).
     function cbExaltTotal(mm){
@@ -7025,7 +7026,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var ex=(mm.exalts&&mm.exalts[i])||0, total=cbExaltTotal(mm);
       var pips='';
       for(var n=1;n<=EXALT_MAX;n++){
-        var on=n<=ex, canLight=on||(total<EXALT_MAX);
+        var on=n<=ex, canLight=on||((+mm.level||1)>=EXALT_MIN_LV&&total<EXALT_MAX);
         pips+='<span class="cb-exalt-pip'+(on?' on':'')+(canLight?'':' locked')+'" data-n="'+n+'" role="button" tabindex="0" aria-label="Exalt step '+n+'"></span>';
       }
       return '<div class="cb-exalt" data-id="'+id+'" data-i="'+i+'"><span class="cb-exalt-lbl">Exalt</span><div class="cb-exalt-row"><div class="cb-exalt-pips">'+pips+'</div><span class="cb-exalt-boost'+(ex?' on':'')+'">'+(ex?('+'+Math.round((EXALT_BONUS[ex]||0)*100)+'%'):'&mdash;')+'</span></div></div>';
@@ -7087,8 +7088,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var html='<div class="cb-mf-detail" data-id="'+id+'">';
       if(uniqOk&&m.rarity==='unique') rarityOpts='<option value="unique" selected>Unique</option>'; // a unique item is always unique
       html+=detailFieldRow('Rarity','<select class="cb-detail-rarity" data-id="'+id+'"'+(uniqOk&&m.rarity==='unique'?' disabled title="Unique items are always Unique"':'')+'>'+rarityOpts+'</select>');
-      html+=detailFieldRow('Creation Level (1&ndash;16)','<input type="number" inputmode="numeric" pattern="[0-9]*" class="cb-detail-creation" data-id="'+id+'" min="'+uniqFloor(id)+'" max="16" value="'+Math.min(m.creation||m.level,m.level)+'"><small class="cb-detail-hint cb-rule">Upgrade level can\u2019t be lower than creation level, so raising creation raises upgrade too.</small>');
-      html+=detailFieldRow('Upgrade Level (1&ndash;16)','<input type="number" inputmode="numeric" pattern="[0-9]*" class="cb-detail-level" data-id="'+id+'" min="'+uniqFloor(id)+'" max="16" value="'+m.level+'">');
+      html+=detailFieldRow('Creation Level (1&ndash;15)','<input type="number" inputmode="numeric" pattern="[0-9]*" class="cb-detail-creation" data-id="'+id+'" min="'+uniqFloor(id)+'" max="15" value="'+Math.min(m.creation||m.level,m.level)+'"><small class="cb-detail-hint cb-rule">Upgrade level can\u2019t be lower than creation level, so raising creation raises upgrade too.</small>');
+      html+=detailFieldRow('Upgrade Level (1&ndash;15)','<input type="number" inputmode="numeric" pattern="[0-9]*" class="cb-detail-level" data-id="'+id+'" min="'+uniqFloor(id)+'" max="15" value="'+m.level+'">');
       html+=detailFieldRow('Facet','<span class="cb-clrw"><input type="text" class="cb-detail-facet" data-id="'+id+'" data-pool="'+enchPoolFor(id)+'" autocomplete="off" value="'+(m.facet||'').replace(/"/g,'&quot;')+'" placeholder="None"><button type="button" class="cb-clr" tabindex="-1" aria-label="Clear" title="Clear">&times;</button></span>');
       html+=detailFieldRow('Gems ('+m.gems.length+')','<span class="cb-detail-slots">'+detailSlotInputs(id,'gems',m.gems,'Gem')+'</span><small class="cb-detail-hint cb-rule">'+gemRuleText(m.rarity)+'</small><span class="cb-gemfx-box">'+gemEffectLines(id,m)+'</span>');
       html+=m.enchants.length
@@ -7400,7 +7401,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       }
       if(e.target.classList.contains('cb-detail-creation')){
         // Upgrade level can never sit below creation level, so raising creation pulls upgrade up with it.
-        var cv=Math.max(uniqFloor(e.target.getAttribute('data-id')),Math.min(16,+e.target.value||1));
+        var cv=Math.max(uniqFloor(e.target.getAttribute('data-id')),Math.min(15,+e.target.value||1));
         m.creation=cv; e.target.value=cv;
         if((m.level||1)<cv){
           m.level=cv;
@@ -7413,7 +7414,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         return;
       }
       if(e.target.classList.contains('cb-detail-level')){
-        var v=Math.max(uniqFloor(e.target.getAttribute('data-id')),Math.min(16,+e.target.value||1));
+        var v=Math.max(uniqFloor(e.target.getAttribute('data-id')),Math.min(15,+e.target.value||1));
         m.level=v; e.target.value=v;
         if((m.creation||v)>v){ m.creation=v; var ce=e.target.closest('.cb-mf-detail'); ce=ce&&ce.querySelector('.cb-detail-creation'); if(ce) ce.value=v; }
         
@@ -7546,6 +7547,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // the boost for the steps that row holds to its rolled value (past its normal max).
     function cbExaltApply(id,i,want){
       var m=itemMeta[id]; if(!m) return false;
+      if((+m.level||1)<EXALT_MIN_LV&&want>((m.exalts&&m.exalts[i])||0)) return false;
       if(!m.exalts) m.exalts=[];
       var cur=m.exalts[i]||0, total=cbExaltTotal(m), budgetLeft=EXALT_MAX-(total-cur);
       want=Math.max(0,Math.min(want,budgetLeft,EXALT_MAX));
@@ -8041,7 +8043,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     window.cbTipAdjust=function(anchor,c){
       var slot=anchor.closest&&anchor.closest('.cb-slot,.cb-sh-item'); if(!slot) return c;
       var id=slot.dataset.slot, m=itemMeta[id], key=equipped[id]; if(!m||!key) return c;
-      var out=Object.assign({},c), lv=Math.max(1,Math.min(16,+m.level||+c.lv||1));
+      var out=Object.assign({},c), lv=Math.max(1,Math.min(15,+m.level||+c.lv||1));
       out.lv=lv; out.ex=(function(){ var t=0; (m.exalts||[]).forEach(function(n){ t+=n||0; }); return t>0; })(); out.r=m.rarity||c.r; out.cr=Math.max(1,Math.min(lv,+(m.creation||+c.lv)||+c.lv||lv)); if(/^(unique|legendary)$/.test(out.r)) out.cr=Math.max(out.cr,Math.min(lv,+c.lv||1));
       try{
         var cardLv=+c.lv||lv, folder=key.split('/')[3]||'', isShield=(key.split('/')[2]||'')==='shield';
@@ -8202,7 +8204,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           res.shields++;
           var sst=weaponStats(key), sm=itemMeta[id]||defaultItemMeta(meta.cat,item.lv);
           if(sst && sst.armor){
-            var sLv=Math.max(1,Math.min(16,+(sm.level||item.lv)||1)), sCard=+item.lv||sLv, sCr=Math.max(1,Math.min(sLv,+(sm.creation||sCard)||sCard));
+            var sLv=Math.max(1,Math.min(15,+(sm.level||item.lv)||1)), sCard=+item.lv||sLv, sCr=Math.max(1,Math.min(sLv,+(sm.creation||sCard)||sCard));
             var sReq=(sst.req||[]).map(function(r){ return {attr:r.attr,n:sCr!==sCard?reqAtLevel(sst.req.length,sCr):r.n}; });
             var sShort=sReq.filter(function(r){ return (attrVals[r.attr.toLowerCase()]||10)<r.n; });
             var sArm=armorAtLevel(item,sst.armor,sLv);
