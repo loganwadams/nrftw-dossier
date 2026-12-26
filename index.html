@@ -11253,7 +11253,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // Drops for an item: which enemy or node drops it, the region where the game data states one, and the
   // chance, worked out from the game's loot tables (data/drops.json).
   var dropsLoading=null;
-  function loadDrops(){ if(!dropsLoading) dropsLoading=fetch('data/drops.json?v=1225d').then(function(r){return r.json()}).catch(function(){ return {}; }); return dropsLoading; }
+  function loadDrops(){ if(!dropsLoading) dropsLoading=fetch('data/drops.json?v=1225e').then(function(r){return r.json()}).catch(function(){ return {}; }); return dropsLoading; }
   function ipDrops(key,body){
     loadDrops().then(function(D){
       var box=document.getElementById('ipDrops'); if(!box||document.getElementById('ipBody')!==body) return;
