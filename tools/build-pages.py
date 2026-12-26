@@ -36,8 +36,6 @@ PAGES = {
                 'Gordon\'s Pantry in No Rest for the Wicked: what each upgrade level adds and the materials it needs.'),
     'building-projects/grinnichs-general-goods': ('Grinnich\'s General Goods \u2014 Building Projects | Wicked Dossier',
                 'Grinnich\'s General Goods in No Rest for the Wicked: what each upgrade level adds and the materials it needs.'),
-    'building-projects/ilarias-sanctum': ('Ilaria\'s Sanctum \u2014 Building Projects | Wicked Dossier',
-                'Ilaria\'s Sanctum in No Rest for the Wicked: what each upgrade level adds and the materials it needs.'),
     'building-projects/markos-alchemy-stand': ('Markos\' Alchemy Stand \u2014 Building Projects | Wicked Dossier',
                 'Markos\' Alchemy Stand in No Rest for the Wicked: what each upgrade level adds and the materials it needs.'),
     'building-projects/mira-and-meris-tailor-shop': ('Mira and Meri\'s Tailor Shop \u2014 Building Projects | Wicked Dossier',
