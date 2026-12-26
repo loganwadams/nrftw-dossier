@@ -13225,11 +13225,23 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     url(k,k?u:null); fit(); select(u); sheet(!!k); reveal(nodeOf(u));
   };
   sec.addEventListener('click',function(e){
-    var n=e.target.closest('.bp-node'); if(n){ pick(n.getAttribute('data-u')); return; }
+    var n=e.target.closest('.bp-node'); if(n){ clearTimeout(wait); pick(n.getAttribute('data-u')); return; }
     var g=e.target.closest('.bp-unlock'); if(g){ var u=g.getAttribute('data-go'); pick(u); reveal(nodeOf(u)); return; }
     var t=e.target.closest('.bp-tab'); if(t){ var name=t.getAttribute('data-tab'); if(tab(name)){ var f=sec.querySelector('.bp-tree[data-tab="'+name+'"] .bp-node'); select(f.getAttribute('data-u')); sheet(false); url(null); reveal(f); } return; }
     if(e.target.closest('.bp-close')){ close(); }
   });
+  // with a mouse, resting on a card (or tabbing to it) is enough to show it. It follows
+  // real mouse movement only, so a page opened under a still pointer keeps its project,
+  // and it waits a moment so crossing other cards on the way to the panel does not swap it
+  var wait=0, over=null;
+  function peek(e){ var n=e.target.closest&&e.target.closest('.bp-node'); if(n&&!phone()) select(n.getAttribute('data-u')); }
+  sec.addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse') return;
+    var n=e.target.closest('.bp-node'); if(n===over) return;
+    over=n; clearTimeout(wait); if(n) wait=setTimeout(function(){ peek(e); },90);
+  });
+  sec.addEventListener('pointerleave',function(){ over=null; clearTimeout(wait); });
+  sec.addEventListener('focusin',function(e){ if(e.target.matches&&e.target.matches(':focus-visible')) peek(e); });
   document.addEventListener('keydown',function(e){
     if(!sec.classList.contains('pg-on')||e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     if(e.key==='Escape'&&openKey()) close();
