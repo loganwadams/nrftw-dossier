@@ -11227,7 +11227,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     if(mc) h+='<div class="ip-craft"><h3>What It Refines</h3><table class="ip-upt"><thead><tr><th>Input</th><th>Output</th><th>Time</th></tr></thead><tbody>'+mc.map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+fmtMin(r[2])+'</td></tr>'; }).join('')+'</tbody></table></div>';
     var lv=e.u&&D.tpl[e.u];
     if(lv){
-      h+='<div class="ip-craft ip-upg"><h3>Upgrading</h3><p class="ip-craft-station">Materials needed for each upgrade level:</p><table class="ip-upt"><thead><tr><th>Level</th><th>Materials</th></tr></thead><tbody>'+
+      h+='<div class="ip-craft ip-upg"><h3>Upgrading</h3><table class="ip-upt"><thead><tr><th>Level</th><th>Materials</th></tr></thead><tbody>'+
         lv.map(function(L,i){ return '<tr><td>'+(i+1)+'</td><td><ul class="ip-mats">'+L[1].map(function(p){ return matChip(D,p); }).join('')+'</ul></td></tr>'; }).join('')+'</tbody></table></div>';
     }
     return h;
