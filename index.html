@@ -534,10 +534,18 @@ body.on-cerim .totop:hover,body.on-cerim .totop:focus-visible{color:#c8a04a}
 #ipDrops{grid-column:1;grid-row:2;min-width:0}
 #ipMats{grid-row:1/span 2}
 #ipDrops:empty{display:none}
+#ipMore{grid-column:1;grid-row:3;min-width:0}
+#ipMore:empty{display:none}
+#ipMore .ip-craft{max-width:none;margin:28px 0 0;padding:24px 18px}
+#ipMore .ip-upt tr{grid-template-columns:minmax(0,1fr) 84px;column-gap:10px}
+#ipMore .ip-upt.ip-x4 tr{grid-template-columns:minmax(0,1fr) 62px 62px 62px}
+#ipMore .ip-upt th+th,#ipMore .ip-upt td+td{text-align:right;white-space:nowrap}
+#ipMore .ip-upt td:first-child{white-space:normal}
+#ipMore .ip-upt td{font-size:15px;line-height:1.35}
 #ipDrops .ip-craft{max-width:none;margin:28px 0 0}
 .ip-drops .ip-upt tr{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 64px;column-gap:10px}
 #ipDrops .ip-craft{padding:24px 18px}
-#ipBody #ipMats .ip-craft,#ipBody>.rn-under.ip-craft,#ipDrops .ip-craft.ip-drops{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 100%/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/2px 100% no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 100% 0/2px 100% no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 2px no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 2px no-repeat,url(img/ui-border-v.webp) 0 var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,url(img/ui-border-v.webp) 100% var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,rgba(2,2,3,.88) url(img/frame/bg-tile-gray.webp) 50% 0/2400px auto repeat-y!important}
+#ipBody #ipMats .ip-craft,#ipBody>.rn-under.ip-craft,#ipDrops .ip-craft.ip-drops,#ipMore .ip-craft{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 100%/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/2px 100% no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 100% 0/2px 100% no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 2px no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 2px no-repeat,url(img/ui-border-v.webp) 0 var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,url(img/ui-border-v.webp) 100% var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,rgba(2,2,3,.88) url(img/frame/bg-tile-gray.webp) 50% 0/2400px auto repeat-y!important}
 .ip-drops .ip-upt td{font-size:14px}
 .ip-drops .ip-upt th:last-child,.ip-drops .ip-upt td:last-child{text-align:right;white-space:nowrap}
 .ip-drops .ip-upt td{font-size:15px;line-height:1.35}
@@ -11256,6 +11264,27 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       [].forEach.call(box.querySelectorAll('.ip-upt tr,.ip-craft'),function(e){ e.style.setProperty('--ul-s',(100+Math.random()*170)+'%'); e.style.setProperty('--ul-x',(Math.random()*100)+'%'); e.style.setProperty('--ul-f',Math.random()<.5?-1:1); e.style.setProperty('--ul-o',(.6+Math.random()*.4).toFixed(2)); });
     });
   }
+  // Attacks on a weapon and gathering yields on a material, read from the game's own records
+  // (data/attacks.json, data/gather.json). The combat rules are the game's stagger, poise and parry settings.
+  var ipxLoading={}, IP_RULES=[['Stagger decay rate','3'],['Stagger freeze time','2.5'],['Poise interruption decay rate','20'],['Poise interruption freeze time','3'],['Poise damage an enemy takes when parried','&times;1.5'],['Poise damage a boss takes when parried','&times;1.1']];
+  function ipxLoad(f){ if(!ipxLoading[f]) ipxLoading[f]=fetch('data/'+f+'.json?v=1225a').then(function(r){return r.json()}).catch(function(){ return {}; }); return ipxLoading[f]; }
+  function ipxTbl(cls,head,rows){ return '<table class="ip-upt'+cls+'"><thead><tr>'+head.map(function(h){ return '<th>'+h+'</th>'; }).join('')+'</tr></thead><tbody>'+rows.map(function(r){ return '<tr>'+r.map(function(c){ return '<td>'+c+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table>'; }
+  function ipMore(key,body){
+    var isW=/^\/item\/weapon\//.test(key);
+    ipxLoad(isW?'attacks':'gather').then(function(D){
+      var box=document.getElementById('ipMore'); if(!box||document.getElementById('ipBody')!==body) return;
+      var L=D&&D[key], h=''; if(!L) return;
+      if(isW){
+        var rows=[]; L.forEach(function(r){ rows.push([r[0],r[1]]); if(r[2]) rows.push([/^Basic Attack/.test(r[0])?r[0].replace('Basic','Charged'):r[0]+', charged',r[2]]); });
+        h='<div class="ip-craft"><h3>Attacks</h3><p class="ip-craft-station">Damage is a share of the weapon&rsquo;s Damage.</p>'+ipxTbl('',['Attack','Damage'],rows)+'</div>'
+         +'<div class="ip-craft"><h3>Combat Rules</h3><p class="ip-craft-station">The same for every weapon.</p>'+ipxTbl('',['Rule','Value'],IP_RULES)+'</div>';
+      } else {
+        h='<div class="ip-craft"><h3>Gathering</h3><p class="ip-craft-station">From '+(/^[aeiou]/i.test(L.s)?'an ':'a ')+L.s+', by how well the hit is timed.</p>'+ipxTbl(' ip-x4',['Yield','Good','Great','Perfect'],L.r)+'</div>';
+      }
+      box.innerHTML=h;
+      [].forEach.call(box.querySelectorAll('.ip-upt tr,.ip-craft'),function(e){ e.style.setProperty('--ul-s',(100+Math.random()*170)+'%'); e.style.setProperty('--ul-x',(Math.random()*100)+'%'); e.style.setProperty('--ul-f',Math.random()<.5?-1:1); e.style.setProperty('--ul-o',(.6+Math.random()*.4).toFixed(2)); });
+    });
+  }
   function ipHeadSet(h2,c){
     h2.textContent=c.n||'Item';
     var qk=(c.n||'').toLowerCase().replace(/[^a-z0-9]/g,''), art=window.__artFor?window.__artFor(c):'', el=null;
@@ -11285,8 +11314,8 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         document.title=(c.n?c.n+' - ':'')+BASE_TITLE;
         return;
       }
-      body.innerHTML='<div class="tt ip-tt'+wmCls+' r-'+(c.r||'standard')+'"'+wmSty+'><div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div>'+(window.wdClsTag?wdClsTag(c):'')+'<div class="tt-head">'+ic+'<div><div class="tt-name">'+c.n+'</div><div class="tt-type">'+wdTorso(c.t)+'</div></div>'+((c.lv&&!/^\/item\/trinkets\//.test(key))?'<div class="tt-lv">'+lvFill(c.lv,c.cr)+'<span>'+c.lv+'</span></div>':'<div></div>')+'</div>'+WDCARD.html(c)+'</div><div id="ipMats"></div><div id="ipDrops"></div>';
-      ipDrops(key,body);
+      body.innerHTML='<div class="tt ip-tt'+wmCls+' r-'+(c.r||'standard')+'"'+wmSty+'><div class="lay bg"></div><div class="lay vein"></div><div class="lay top"></div><div class="lay shade"></div>'+(window.wdClsTag?wdClsTag(c):'')+'<div class="tt-head">'+ic+'<div><div class="tt-name">'+c.n+'</div><div class="tt-type">'+wdTorso(c.t)+'</div></div>'+((c.lv&&!/^\/item\/trinkets\//.test(key))?'<div class="tt-lv">'+lvFill(c.lv,c.cr)+'<span>'+c.lv+'</span></div>':'<div></div>')+'</div>'+WDCARD.html(c)+'</div><div id="ipMats"></div><div id="ipDrops"></div><div id="ipMore"></div>';
+      ipDrops(key,body); ipMore(key,body);
       var hasOwnCraft=(c.s||[]).some(function(b){ return b.k==='craft'; });
       loadCraft().then(function(D){
         var box=document.getElementById('ipMats'); if(!box||document.getElementById('ipBody')!==body) return;
