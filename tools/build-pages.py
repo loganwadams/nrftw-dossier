@@ -60,6 +60,8 @@ PAGES = {
                  'Captain Randolph\'s daily and weekly challenges in No Rest for the Wicked, with the briefing and objective for each.'),
     'cerim-builder': ('Cerim Builder — No Rest for the Wicked Build Planner | Wicked Dossier',
                       'Plan a No Rest for the Wicked build: pick weapons, armor, runes, gems and enchantments, see your stats and requirements, rate the build and share it with a link.'),
+    'research': ('Research \u2014 No Rest for the Wicked | Wicked Dossier',
+        'The Scribe Table research screen from No Rest for the Wicked: every item with a recipe, by class, armor type and category.'),
     'cerim-cores': ('Cerim Cores \u2014 No Rest for the Wicked | Wicked Dossier',
                     'Every Cerim Core in No Rest for the Wicked: effects, capacity cost, unlock level and how core slots and Core Capacity grow.'),
     'community-builds': ('Community Builds \u2014 No Rest for the Wicked Player Builds | Wicked Dossier',

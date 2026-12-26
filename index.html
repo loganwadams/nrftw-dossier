@@ -5820,6 +5820,24 @@ ui();
       <a class="ar-card" href="#community-builds"><h3>Community Builds</h3><span class="ch-uc"><i></i><b>Under Construction<br>Coming Soon</b><i></i></span><span class="ar-go">Open</span></a>
     </div>
   </section>
+  <section id="research" class="rs">
+    <h2 class="rs-sr">Research</h2>
+    <div class="rs-screen">
+      <div class="rs-bg" aria-hidden="true"></div>
+      <div class="rs-top">
+        <div class="rs-paper" title="Research Paper"><img src="img/research/paper.webp" alt="Research Paper"><b>25</b></div>
+        <div class="rs-title">Research - Adept Scribe Table</div>
+        <div class="rs-tabrow"><button type="button" class="rs-key" data-step="-1" aria-label="Previous tab">1</button><div class="rs-tabs" role="tablist"></div><button type="button" class="rs-key" data-step="1" aria-label="Next tab">3</button></div>
+      </div>
+      <div class="rs-body">
+        <div class="rs-list"></div>
+        <div class="rs-grid"></div>
+      </div>
+      <div class="rs-foot">
+        <button type="button" data-act="back"><i class="rs-key">Esc</i>Back</button>
+      </div>
+    </div>
+  </section>
   <section id="cerim-cores">
     <div class="sect-head"><h2>Cerim Cores</h2></div>
     <div class="cc-rules">
@@ -10953,6 +10971,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     {id:'vid',   ids:['videos']},
     {id:'cerimhub', ids:['cerim-hub']},
     {id:'cores', ids:['cerim-cores']},
+    {id:'research', ids:['research']},
     {id:'cerim', ids:['cerim-builder']},
     {id:'builds', ids:['community-builds']},
     {id:'forum', ids:['forum']},
@@ -10968,6 +10987,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     {id:'gear',         num:'04', label:'Archive',            group:'archive', target:'archive', tag:['archive']},
     {id:'factions',     num:'02', label:'Classes',                     group:'world', target:'factions', tag:['factions']},
     {id:'cerim-cores', num:'', label:'Cerim Cores', group:'cores', target:'cerim-cores', tag:['cerim-cores'], aria:'Cerim Cores'},
+    {id:'research', num:'', label:'Research', group:'research', target:'research', tag:['research'], aria:'Research'},
     {id:'systems',      num:'03', label:'Systems',            group:'world', target:'systems', tag:['systems'], cls:'pg-hide', hidden:true},
     {id:'lore',         num:'',   label:'Codex',              group:'world', target:'factions', tag:[], drop:true, hidden:true}, // Codex dropdown retired: Classes is its own tab
     {id:'vendors',      num:'06', label:'Vendors',           group:'vend',  target:'vendors', tag:['vendors']},
@@ -10994,7 +11014,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // Every top-level section gets a clean path. A group's first chapter is the bare path
   // (/factions, /items = Infusions); later chapters in a shared page hang a hash off it
   // (/items#enchantments). Old /#factions and /#infusions links still resolve via the hash.
-  var CLEAN_PATHS={world:'/classes', gear:'/items', enchant:'/archive/enchantments', archive:'/archive', vend:'/vendors', projects:'/building-projects', bosses:'/bosses', bounties:'/bounties-and-challenges', map:'/map', cat:'/trove', recipes:'/archive/crafting-recipes', armory:'/archive/armory', quests:'/quests', vid:'/media', cerim:'/cerim-builder', builds:'/community-builds', cerimhub:'/cerim-builds', cores:'/cerim-cores', forum:'/forum'};
+  var CLEAN_PATHS={world:'/classes', gear:'/items', enchant:'/archive/enchantments', archive:'/archive', vend:'/vendors', projects:'/building-projects', bosses:'/bosses', bounties:'/bounties-and-challenges', map:'/map', cat:'/trove', recipes:'/archive/crafting-recipes', armory:'/archive/armory', quests:'/quests', vid:'/media', cerim:'/cerim-builder', builds:'/community-builds', cerimhub:'/cerim-builds', cores:'/cerim-cores', research:'/research', forum:'/forum'};
   var PATH_TO_GROUP={}; for(var cpk in CLEAN_PATHS) PATH_TO_GROUP[CLEAN_PATHS[cpk]]=cpk; PATH_TO_GROUP['/enchantments']='enchant'; PATH_TO_GROUP['/builds']='builds'; PATH_TO_GROUP['/armory']='armory'; PATH_TO_GROUP['/crafting-recipes']='recipes'; PATH_TO_GROUP['/challenges']='bounties'; PATH_TO_GROUP['/bounties']='bounties'; if(/^\/(bounties|challenges)\/?$/.test(location.pathname)&&location.hash.length<2){ try{ history.replaceState(null,'','/bounties-and-challenges'+location.search); }catch(e){} } PATH_TO_GROUP['/factions']='world'; PATH_TO_GROUP['/factions-and-classes']='world'; if(/^\/(factions|factions-and-classes)\/?$/.test(location.pathname)&&location.hash.length<2){ try{ history.replaceState(null,'','/classes'+location.search); }catch(e){} }
   // Every URL this router writes is root-absolute ("/", "/cerim-builder", ...), which only
   // resolves correctly when the page is actually served from the domain root - true on the
@@ -11196,6 +11216,9 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     }
     if(c.id==='cerim-cores'){   // "New" tag on Cerim Cores for three weeks from launch (2026-12-22)
       if((Date.now()-Date.parse('2026-12-22T00:00:00'))/864e5<=21){ var ctag=document.createElement('span'); ctag.className='pg-new'; ctag.textContent='new'; b.appendChild(ctag); }
+    }
+    if(c.id==='research'){   // "New" tag on Research for three weeks from launch (2026-12-26)
+      if((Date.now()-Date.parse('2026-12-26T00:00:00'))/864e5<=21){ var rtag=document.createElement('span'); rtag.className='pg-new'; rtag.textContent='new'; b.appendChild(rtag); }
     }
     if(c.id==='building-projects'){   // "New" tag on Building Projects for three weeks from launch (2026-12-26)
       if((Date.now()-Date.parse('2026-12-26T00:00:00'))/864e5<=21){ var ptag=document.createElement('span'); ptag.className='pg-new'; ptag.textContent='new'; b.appendChild(ptag); }
@@ -13568,4 +13591,145 @@ lock(true); var n=0,t=setInterval(function(){ if(window.__cbAcct&&window.__cbAcc
   new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
   fix();
 })();
-</script></body></html>
+</script><style>
+/* Research screen: measured from the in-game Scribe Table; --u is one game pixel */
+html body #research{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);padding:0;--u:.72px}
+.rs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rs-screen{position:relative;display:flex;flex-direction:column;height:calc(1366*var(--u));overflow:hidden;background:#0d0d12;color:#d3d2d0;font-family:'Arcon',sans-serif;-webkit-user-select:none;user-select:none}
+.rs-bg{position:absolute;left:0;right:0;top:calc(228*var(--u));bottom:0;background:url(img/research/bg.webp) left center/cover no-repeat}
+.rs button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;letter-spacing:normal;text-transform:none}
+.rs-top{position:relative;flex:none;height:calc(228*var(--u));background:rgba(14,13,19,.9);border-bottom:1px solid #3c3a40;box-shadow:0 2px 0 rgba(0,0,0,.6)}
+.rs-paper{position:absolute;left:calc(108*var(--u));top:calc(88*var(--u));display:flex;align-items:center;gap:calc(5*var(--u));font-size:calc(29*var(--u));line-height:1}
+.rs-paper img{width:calc(28*var(--u));height:auto}
+.rs-paper b{font-weight:400}
+.rs-title{position:absolute;left:0;right:0;top:calc(80*var(--u));text-align:center;font:calc(33*var(--u))/1.2 'Marcellus',serif;letter-spacing:.07em;text-transform:uppercase;color:#e9dcab}
+.rs-tabrow{position:absolute;left:0;right:0;top:calc(150*var(--u));display:flex;justify-content:center;align-items:center;gap:calc(30*var(--u))}
+.rs-tabs{display:flex;gap:calc(38*var(--u));align-items:center}
+.rs .rs-tabs button{display:flex;align-items:center;gap:calc(10*var(--u));font:calc(28*var(--u))/1.4 'Marcellus',serif;text-transform:uppercase;white-space:nowrap;border-bottom:2px solid transparent;color:#cfcdca}
+.rs-tabs button i{width:calc(46*var(--u));height:calc(44*var(--u));background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;zoom:.95}
+.rs .rs-tabs button:hover{color:#fff}
+.rs .rs-tabs button[aria-selected="true"]{color:#f1e3a4;border-bottom-color:#b59c55}
+.rs .rs-key{display:inline-flex;align-items:center;justify-content:center;min-width:calc(34*var(--u));height:calc(34*var(--u));padding:0 calc(5*var(--u));box-sizing:border-box;border:2px solid #b9b6b0;border-radius:calc(7*var(--u)) calc(4*var(--u)) calc(8*var(--u)) calc(3*var(--u));font:700 calc(18*var(--u))/1 'Arcon',sans-serif;text-transform:uppercase;font-style:normal;color:#e8e6e1}
+.rs-body{position:relative;flex:1;min-height:0;display:flex;padding:calc(10*var(--u)) 0 calc(10*var(--u)) calc(108*var(--u))}
+.rs-list,.rs-grid{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6b6450 transparent}
+.rs-list{flex:none;width:calc(690*var(--u));margin-right:calc(34*var(--u));border-right:1px solid #6d6647}
+.rs-list:empty{display:none}
+.rs .rs-list button{position:relative;display:block;width:calc(636*var(--u));margin-left:calc(32*var(--u));height:calc(50.6*var(--u));text-align:left;font-size:calc(29*var(--u));line-height:calc(50*var(--u));white-space:nowrap;border-bottom:1px solid rgba(190,186,176,.28)}
+.rs .rs-list button:hover{color:#fff;border-bottom-color:rgba(220,214,196,.6)}
+.rs .rs-list button[aria-current="true"]{color:#f3e7ad;border-bottom-color:#c9b66f}
+.rs-list button[aria-current="true"]::before{content:"";position:absolute;left:calc(-52*var(--u));top:calc(8*var(--u));width:calc(48*var(--u));height:calc(34*var(--u));background:#e7d99c;-webkit-mask:url(img/research/arrow.png) center/contain no-repeat;mask:url(img/research/arrow.png) center/contain no-repeat}
+.rs-head{position:relative;height:calc(66*var(--u));margin-top:calc(14*var(--u));padding-left:calc(32*var(--u));font:calc(28*var(--u))/calc(40*var(--u)) 'Marcellus SC','Marcellus',serif;text-transform:uppercase;color:#d8d3c4}
+.rs-head::after{content:"";position:absolute;left:0;top:calc(36*var(--u));width:calc(700*var(--u));height:calc(28*var(--u));background:url(img/research/line.webp) left top/100% 100% no-repeat;opacity:.55}
+.rs-head:first-child{margin-top:0}
+.rs-grid{flex:none;width:calc(580*var(--u));display:grid;grid-template-columns:repeat(5,calc(93*var(--u)));grid-auto-rows:calc(93*var(--u));gap:calc(26*var(--u)) calc(17*var(--u));align-content:start;padding:calc(12*var(--u)) calc(4*var(--u))}
+.rs-grid.solo{margin-left:calc(62*var(--u));border-right:1px solid #6d6647;width:calc(610*var(--u))}
+.rs-grid .rs-tile{position:relative;width:calc(93*var(--u));height:calc(93*var(--u));background:rgba(255,255,255,.018);outline:0}
+.rs-tile.hot::after,.rs-tile:hover::after,.rs-tile:focus-visible::after{content:"";position:absolute;inset:calc(-2*var(--u));background:url(img/research/sel.webp) center/100% 100% no-repeat;pointer-events:none}
+.rs-ic{position:absolute;inset:calc(3*var(--u));background-image:url(img/items-sheet.webp?v=1224z);background-repeat:no-repeat}
+.rs-tier{position:absolute;top:calc(-3*var(--u));right:calc(3*var(--u));width:calc(16*var(--u));height:auto}
+.rs-lv{position:absolute;left:calc(61*var(--u));top:calc(71*var(--u));width:calc(31*var(--u));height:calc(31*var(--u));box-sizing:border-box;border:1px solid #8d8a84;background:#141319;transform:rotate(45deg);display:flex;align-items:center;justify-content:center}
+.rs-lv b{transform:rotate(-45deg);font:400 calc(23*var(--u))/1 'Marcellus',serif;color:#d9d6cf}
+.rs-foot{position:relative;flex:none;display:flex;align-items:center;gap:calc(34*var(--u));height:calc(128*var(--u));padding:0 calc(108*var(--u));background:linear-gradient(90deg,rgba(9,8,12,.85),rgba(9,8,12,.35))}
+.rs .rs-foot button{display:flex;align-items:center;gap:calc(12*var(--u));font-size:calc(27*var(--u));text-transform:uppercase;white-space:nowrap}
+.rs .rs-foot button:hover{color:#fff}
+@media (max-width:760px){
+  html body #research{--u:calc((100vw - 34px)/560)}
+  .rs-screen{height:auto!important}
+  .rs-top{height:auto;padding:10px 0 8px}
+  .rs-paper{left:14px;top:10px;font-size:17px}.rs-paper img{width:18px}
+  .rs-title{position:static;padding:30px 10px 8px;font-size:17px}
+  .rs-tabrow{position:static;gap:0}.rs-tabrow>.rs-key{display:none}
+  .rs-tabs{overflow-x:auto;gap:18px;padding:0 14px;scrollbar-width:none}
+  .rs .rs-tabs button{font-size:15px;gap:6px}.rs-tabs button i{width:22px;height:22px}
+  .rs-body{flex-direction:column;padding:10px 17px}
+  .rs-list{width:100%;max-height:250px;margin:0 0 12px;border-right:0;border-bottom:1px solid #6d6647}
+  .rs .rs-list button{width:calc(100% - 30px);margin-left:28px;height:38px;line-height:38px;font-size:17px}
+  .rs-list button[aria-current="true"]::before{left:-27px;top:13px;width:22px;height:12px}
+  .rs-head{height:36px;margin-top:6px;padding-left:28px;font-size:16px;line-height:26px}.rs-head::after{left:0;top:24px;width:100%;height:12px}
+  .rs-grid,.rs-grid.solo{width:100%;margin:0;border:0;max-height:62vh;justify-content:center}
+  .rs-foot{height:auto;flex-wrap:wrap;gap:16px;padding:14px 17px}
+  .rs .rs-foot button{font-size:15px;min-height:32px}.rs-foot button .rs-key{display:none}
+}
+</style>
+<script>
+/* Research page: the Scribe Table screen with every item that has a recipe */
+(function(){
+  var root=document.getElementById('research'); if(!root) return;
+  var $=function(s){ return root.querySelector(s); };
+  var screen=$('.rs-screen'), tabsEl=$('.rs-tabs'), list=$('.rs-list'), grid=$('.rs-grid');
+  var TABICON={weapons:'weapons','off-hands':'offhands',armors:'armors',tools:'tools','quick-items':'quick',food:'farming',structures:'structures'};
+  var data=null, cards=null, tab=0, sel={}, started=false;
+  function on(){ return root.classList.contains('pg-on'); }
+  function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+  function fit(){
+    if(!on()) return;
+    if(innerWidth<761){ root.style.removeProperty('--u'); screen.style.height=''; }
+    else{
+      var top=Math.max(0,root.getBoundingClientRect().top+scrollY), h=Math.max(600,innerHeight-top);
+      var u=Math.max(.5,Math.min(h/1080,innerWidth/1850));
+      root.style.setProperty('--u',u+'px'); screen.style.height=h+'px';
+    }
+    if(data) paintGrid();
+  }
+  function paintTabs(){
+    tabsEl.innerHTML='';
+    data.forEach(function(t,i){ var b=el('button','', '<i style="--m:url(img/research/tab-'+TABICON[t.id]+'.png)"></i>'+t.name); b.type='button'; b.setAttribute('role','tab'); b.setAttribute('aria-selected',i===tab?'true':'false'); b.onclick=function(){ go(i); }; tabsEl.appendChild(b); });
+  }
+  function paintList(){
+    var t=data[tab], keep=list.scrollTop; list.innerHTML='';
+    if(t.lists.length>1){
+      var head=null;
+      t.lists.forEach(function(l,i){
+        if(l.header&&l.header!==head){ head=l.header; list.appendChild(el('div','rs-head',head)); }
+        var b=el('button','',l.label); b.type='button'; b.setAttribute('aria-current',i===(sel[t.id]||0)?'true':'false');
+        b.onclick=function(){ sel[t.id]=i; paintList(); grid.scrollTop=0; paintGrid(); };
+        list.appendChild(b);
+      });
+    }
+    list.scrollTop=keep;
+    grid.classList.toggle('solo',t.lists.length<2);
+  }
+  function paintGrid(){
+    var t=data[tab], keep=grid.scrollTop; grid.innerHTML='';
+    var cols=getComputedStyle(grid).gridTemplateColumns, w=parseFloat(cols)||67, size=w*87/93;
+    t.lists[sel[t.id]||0].items.forEach(function(it){
+      var k=it[0], c=cards[k]; if(!c||!c.p) return;
+      var p=typeof c.p==='string'?JSON.parse(c.p):c.p, d=el('div','rs-tile'), ic=el('span','rs-ic');
+      ic.style.backgroundSize=(32*size)+'px auto'; ic.style.backgroundPosition=(-p[0]*size)+'px '+(-p[1]*size)+'px';
+      d.appendChild(ic); d.tabIndex=0; d.setAttribute('data-k',k); d.setAttribute('aria-label',c.n);
+      d.insertAdjacentHTML('beforeend',(it[2]?'<img class="rs-tier" src="img/research/t'+it[2]+'.webp" alt="Tier '+it[2]+'">':'')+(it[1]?'<span class="rs-lv"><b>'+it[1]+'</b></span>':''));
+      grid.appendChild(d);
+    });
+    grid.scrollTop=keep;
+  }
+  function go(i){ tab=(i+data.length)%data.length; list.scrollTop=0; grid.scrollTop=0; paintTabs(); paintList(); paintGrid(); }
+  function back(){ if(history.length>1) history.back(); else if(window.__pgGoto) window.__pgGoto('intro'); }
+  root.addEventListener('click',function(e){
+    if(e.target.closest('[data-act="back"]')){ back(); return; }
+    var s=e.target.closest('[data-step]'); if(s&&data) go(tab+Number(s.getAttribute('data-step')));
+  });
+  document.addEventListener('keydown',function(e){
+    if(!on()||!data||e.ctrlKey||e.metaKey||e.altKey) return;
+    if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+    var k=e.key.toLowerCase();
+    if(k==='1'||k==='q') go(tab-1);
+    else if(k==='3'||k==='e') go(tab+1);
+    else if(k==='escape'){ if(!document.querySelector('.tt.on')) back(); }
+  },true);
+  function start(){
+    if(!on()) return;
+    if(!started){
+      started=true;
+      Promise.all([fetch('data/research.json').then(function(r){ return r.json(); }), (window.__ttLoad?window.__ttLoad():fetch('data/cards.json').then(function(r){ return r.json(); }))])
+        .then(function(v){ data=v[0]; cards=v[1]; paintTabs(); paintList(); fit(); })
+        .catch(function(){ started=false; });
+    }
+    fit(); setTimeout(fit,400);
+  }
+  var was=false;
+  new MutationObserver(function(){ var v=on(); if(v!==was){ was=v; if(v) start(); } }).observe(root,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',fit);
+  was=on(); start();
+})();
+</script>
+</body></html>
