@@ -4136,11 +4136,11 @@ body:not(.on-home) footer .footer-bg{display:block!important;position:fixed;left
 .qs-b:hover{color:#fff}
 .qs-b{padding:11px 26px 11px 34px}.qs-b:hover,.qs-b.on{color:#fff;background:url(img/gm/row-select.webp) center/100% 100% no-repeat}.qs-nav:has(.qs-b:hover) .qs-b.on:not(:hover){background:none;color:rgba(255,255,255,.78)}
 .qs-body{flex:1 1 auto;min-width:0;padding:30px 40px 14px;border:0;box-shadow:0 14px 26px -10px rgba(0,0,0,.7)}
-.qs-p{display:none}.qs-p.on{display:block}
+.qs-p{display:none}.qs-p.on{display:block}.qs-body{position:relative}.qs-p.on::before{content:"Quest Guide Coming Soon";position:absolute;top:40px;right:40px;font-size:.95rem;font-style:italic;letter-spacing:.04em;color:rgba(255,255,255,.6)}
 .qs-t{font-size:2rem;color:var(--gold,#c8a04a);margin:0 0 24px;font-weight:400}
 .qs-p p{color:rgba(255,255,255,.9);font-size:17px;line-height:1.7;margin:0 0 20px}
 .qs-d{height:3px;margin:22px 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35) 12%,rgba(255,255,255,.35) 88%,transparent)}
-@media (max-width:760px){.qs-wrap{flex-direction:column;gap:24px}.qs-nav{position:static;flex:none;width:100%}}
+@media (max-width:760px){.qs-wrap{flex-direction:column;gap:24px}.qs-p.on::before{position:static;display:block;margin:0 0 10px}.qs-nav{position:static;flex:none;width:100%}}
 body.on-armory .header-bg{position:fixed;top:0;left:0;width:100%;margin-left:0!important}
 body.on-armory footer{z-index:auto}
 body.on-armory footer .footer-bg{display:block!important;position:fixed;left:0;bottom:0;width:100%;margin-left:0!important;height:min(810px,100vh)}
