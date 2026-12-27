@@ -10783,7 +10783,14 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // lazily-loaded item database instead of fetching data/cards.json a second time.
   window.__ttLoad=load;
   function el(){ if(!tip){ tip=document.createElement('div'); tip.className='tt'; document.body.appendChild(tip);} return tip; }
-  function place(x,y){ var t=el(), W=innerWidth, H=innerHeight, left=x+18, top=y+18; t.style.zoom=''; var r=t.getBoundingClientRect(); if(r.height>H-24){ t.style.zoom=((H-24)/r.height).toFixed(3); r=t.getBoundingClientRect(); }
+  // Research page: the card sits in the open space to the right of the item grid instead of on the item
+  function dock(t){ var a=tipAnchor; if(!a||innerWidth<761||!a.closest||!a.closest('#research')) return false;
+    var sec=document.getElementById('research'), g=sec.querySelector('.rs-grid').getBoundingClientRect(), b=sec.querySelector('.rs-body').getBoundingClientRect();
+    t.style.zoom=''; var r=t.getBoundingClientRect(), top=Math.max(12,b.top+12), room=innerWidth-g.right-48, high=innerHeight-top-12;
+    var z=Math.min(1,room/r.width,high/r.height); if(!(z>=.55)) return false;
+    var left=g.right+24+(room-r.width*z)/2, y=top+Math.max(0,(Math.min(b.bottom,innerHeight)-top-r.height*z)/2);
+    t.style.zoom=z<1?z.toFixed(3):''; t.style.left=(left/z)+'px'; t.style.top=(y/z)+'px'; return true; }
+  function place(x,y){ if(dock(el())) return; var t=el(), W=innerWidth, H=innerHeight, left=x+18, top=y+18; t.style.zoom=''; var r=t.getBoundingClientRect(); if(r.height>H-24){ t.style.zoom=((H-24)/r.height).toFixed(3); r=t.getBoundingClientRect(); }
     if(left+r.width>W-12) left=Math.max(12,x-r.width-18); if(top+r.height>H-12) top=Math.max(12,H-12-r.height); t.style.left=left+'px'; t.style.top=top+'px'; }
   var tipAnchor=null;
   ['pointerover','click','touchstart'].forEach(function(n){ document.addEventListener(n,function(e){ var a=e.target.closest&&e.target.closest('[data-k]'); if(a) tipAnchor=a; },true); });
@@ -10849,7 +10856,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // the matching synthetic click lands - so the tap misses and the card is left stuck open, covering
   // whatever's underneath it. Pointer events let touch skip this path entirely.
   function over(e){ if(e.pointerType&&e.pointerType!=='mouse') return; var a=e.target.closest&&e.target.closest('[data-k]'); if(!a) return; var k=a.getAttribute('data-k'); if(k===cur) return; cur=k; clearTimeout(timer);
-    load(); timer=setTimeout(function(){ render(k,e.clientX,e.clientY) },450); }
+    load(); timer=setTimeout(function(){ render(k,e.clientX,e.clientY) },a.closest('#research')?60:450); }
   function move(e){ if(e.pointerType&&e.pointerType!=='mouse') return; if(tip&&tip.classList.contains('on')) place(e.clientX,e.clientY); }
   function out(e){ if(e.pointerType&&e.pointerType!=='mouse') return; var a=e.target.closest&&e.target.closest('[data-k]'); if(!a) return; var to=e.relatedTarget; if(to&&a.contains(to)) return; cur=null; clearTimeout(timer); if(tip) tip.classList.remove('on'); }
   document.addEventListener('click',function(e){ if(window.__holdActive){ e.preventDefault(); return; }
