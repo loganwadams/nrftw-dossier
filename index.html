@@ -4015,7 +4015,7 @@ body.on-home .home-cards{display:flex;position:fixed;right:0;top:0;height:100vh;
 .home-cards .home-card:hover::before,.home-cards .home-card:focus-visible::before{filter:none}
 }
 @media (max-width:760px){
-body.on-home .home-cards{--rh:clamp(34px,calc((100vh - 405px) / 10),44px);--rh:clamp(34px,calc((100svh - 405px) / 10),44px);top:190px;bottom:210px;height:auto;padding:0;justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+body.on-home .home-cards{--rh:clamp(34px,calc((100vh - 285px) / 10),44px);--rh:clamp(34px,calc((100svh - 285px) / 10),44px);top:70px;bottom:210px;height:auto;padding:0;justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
 body .home-cards .home-card{flex:none;width:calc(var(--rh) * 7.17);height:var(--rh);padding-right:22px}
 body .home-cards .home-card:first-child{margin-top:auto}
 body .home-cards .home-card:last-child{margin-bottom:auto}
@@ -5083,18 +5083,6 @@ body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
       <span class="hero-slide"><video muted playsinline preload="none"><source src="video/clip6-shot020.mp4" type="video/mp4"></video></span>
       <span class="hero-slide"><video muted playsinline preload="none"><source src="video/clip7-shot080.mp4" type="video/mp4"></video></span>
     </div>
-    <div class="hero-note" id="heroNote">
-      <button type="button" class="hero-note-x" id="heroNoteX" aria-label="Close announcement"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 11L16 8Q34 27 53 50L49 55Q31 34 12 11Z"/><path d="M52 10L55 14Q37 31 17 54L11 50Q33 30 52 10Z"/><circle cx="20" cy="22" r="1.2"/><circle cx="46" cy="40" r="1"/></svg></button>
-      <p class="hero-note-kicker"><span class="hero-note-word">Announcement</span></p>
-      <p class="hero-sub">With the Beta release on December 17th, the site will see major updates across the board as the class system is introduced. This will eventually impact the Cerim Builder.</p>
-    </div>
-    <script>
-    (function(){
-      var KEY='wd-announce-beta-dec17', n=document.getElementById('heroNote'), x=document.getElementById('heroNoteX');
-      try{ if(localStorage.getItem(KEY)==='1'){ n.hidden=true; } }catch(e){}
-      x.addEventListener('click',function(){ n.hidden=true; try{ localStorage.setItem(KEY,'1'); }catch(e){} });
-    })();
-    </script>
     <div class="hero-text">
       <h2 class="hero-title"><span>The King is dead.</span> <span>The Pestilence has returned.</span></h2>
     </div>
