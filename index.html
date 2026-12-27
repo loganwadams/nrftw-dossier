@@ -11060,7 +11060,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   var CHAP_NAV_ALIAS={infusions:'gear',enchantments:'gear',catalog:'gear',recipes:'gear',armory:'gear','item-page':'gear',systems:'factions','community-builds':'cerim-hub','cerim-builder':'cerim-hub'};
   function syncNavTg(){ if(!navTg) return; var m=document.body.classList.contains('nav-min'); navTg.setAttribute('aria-label',m?'Show menu':'Hide menu'); navTg.setAttribute('aria-expanded',m?'false':'true'); }
   function show(group,chap){ current=group; currentChap=chap;
-    document.querySelectorAll('[data-page]').forEach(function(el){ el.classList.toggle('pg-on', el.getAttribute('data-page')===group); }); var wasMap=document.body.classList.contains('on-map'), isMap=group==='map'; if(isMap&&!wasMap){ window.scrollTo(0,0) } document.body.classList.toggle('on-map',isMap); syncNavTg(); document.body.classList.toggle('on-home',group==='home'); document.body.classList.toggle('on-archive',group==='archive'); document.body.classList.toggle('on-media',group==='vid'); document.body.classList.toggle('on-cerim',group==='cerim'||group==='builds'||group==='cerimhub'||group==='cores'); document.body.classList.toggle('on-builds',group==='builds'); document.body.classList.toggle('on-armory',group==='armory'||group==='quests'); document.body.classList.toggle('on-vend',group==='vend'); document.body.classList.toggle('on-arch',['archive','vend','projects','gear','enchant','cat','recipes','armory','quests','itempage'].indexOf(group)>-1); document.body.classList.toggle('on-profile',group==='profile'); document.body.classList.toggle('on-bounties',group==='bounties'); if(group==='archive'&&!document.body.classList.contains('ar-preview')) window.scrollTo(0,0);
+    document.querySelectorAll('[data-page]').forEach(function(el){ el.classList.toggle('pg-on', el.getAttribute('data-page')===group); }); var wasMap=document.body.classList.contains('on-map'), isMap=group==='map'; if(isMap&&!wasMap){ window.scrollTo(0,0) } document.body.classList.toggle('on-map',isMap); syncNavTg(); document.body.classList.toggle('on-home',group==='home'); document.body.classList.toggle('on-archive',group==='archive'); document.body.classList.toggle('on-media',group==='vid'); document.body.classList.toggle('on-cerim',group==='cerim'||group==='builds'||group==='cerimhub'||group==='cores'); document.body.classList.toggle('on-builds',group==='builds'); document.body.classList.toggle('on-armory',group==='armory'||group==='quests'); document.body.classList.toggle('on-vend',group==='vend'); document.body.classList.toggle('on-arch',['archive','vend','projects','gear','enchant','cat','recipes','armory','quests','itempage'].indexOf(group)>-1); document.body.classList.toggle('on-profile',group==='profile'); document.body.classList.toggle('on-bounties',group==='bounties'); if(group==='research'&&!document.body.classList.contains('on-research')) window.scrollTo(0,0); document.body.classList.toggle('on-research',group==='research'); if(group==='archive'&&!document.body.classList.contains('ar-preview')) window.scrollTo(0,0);
     var navId=CHAP_NAV_ALIAS[chap]||chap;
     bar.querySelectorAll('button[data-chap]').forEach(function(b){ if(b.dataset.chap===navId) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
     var label=CHAP_TITLE[chap];
@@ -13606,6 +13606,8 @@ html body #research{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);pad
 .rs-cost.on{display:flex}
 .rs-cost img{height:34px;width:auto}
 .rs-cost b{font-weight:400}
+html:has(body.on-research),body.on-research{overflow:hidden;overscroll-behavior:none}
+body.on-research footer{display:none!important}
 .rs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .rs-screen{position:relative;display:flex;flex-direction:column;height:calc(1366*var(--u));overflow:hidden;background:#0d0d12;color:#d3d2d0;font-family:'Arcon',sans-serif;-webkit-user-select:none;user-select:none}
 .rs-bg{position:absolute;left:0;right:0;top:calc(112*var(--u));bottom:0;background:url(img/research/bg-cave-bw2.webp) center top/cover no-repeat}
@@ -13653,17 +13655,16 @@ html body #research{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);pad
 }
 @media (max-width:760px){
   html body #research{--u:calc((100vw - 34px)/560)}
-  .rs-screen{height:auto!important}
   .rs-top{height:auto;padding:10px 0 8px}
     .rs-tabrow{position:static;gap:0}
   .rs-tabs{overflow-x:auto;gap:18px;padding:0 14px;scrollbar-width:none}
   .rs .rs-tabs button{font-size:15px;gap:6px}.rs-tabs button i{width:22px;height:22px}
   .rs-body{flex-direction:column;padding:10px 17px}
-  .rs-list{width:100%;max-height:250px;margin:0 0 12px;border-width:0 0 1px;border-image:none;border-color:#6d6647}
+  .rs-list{flex:0 1 auto;width:100%;max-height:36%;margin:0 0 12px;border-width:0 0 1px;border-image:none;border-color:#6d6647}
   .rs .rs-list button{width:calc(100% - 30px);margin-left:28px;height:38px;line-height:38px;font-size:15.2px}
   .rs-list button[aria-current="true"]::before{left:-28px;top:14px;width:26px;height:10px}
   .rs-head{height:36px;margin-top:6px;padding-left:28px;font-size:16px;line-height:26px}.rs-head::after{left:0;top:26px;width:100%;height:8px}
-  .rs-grid,.rs-grid.solo{width:100%;margin:0;border:0;max-height:62vh;justify-content:center}
+  .rs-grid,.rs-grid.solo{width:100%;margin:0;border:0;flex:1;justify-content:center}
 }
 </style>
 <script>
@@ -13679,12 +13680,10 @@ html body #research{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);pad
   function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
   function fit(){
     if(!on()) return;
-    if(innerWidth<761){ root.style.removeProperty('--u'); screen.style.height=''; }
-    else{
-      var top=Math.max(0,root.getBoundingClientRect().top+scrollY), h=Math.max(600,innerHeight-top);
-      var u=Math.max(.5,Math.min(h/1080,innerWidth/1850));
-      root.style.setProperty('--u',u+'px'); screen.style.height=h+'px';
-    }
+    var top=Math.max(0,root.getBoundingClientRect().top+scrollY), h=Math.max(200,innerHeight-top);
+    if(innerWidth<761) root.style.removeProperty('--u');
+    else root.style.setProperty('--u',Math.max(.5,Math.min(h/1080,innerWidth/1850))+'px');
+    screen.style.height=h+'px';
     if(data) paintGrid();
   }
   function paintTabs(){
