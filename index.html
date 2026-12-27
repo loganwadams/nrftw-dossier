@@ -3992,6 +3992,18 @@ body.on-home .home-cards{display:flex;position:fixed;right:0;top:0;height:100vh;
 .home-cards .home-card-vendors::before{background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.45) 30%,rgba(0,0,0,0) 62%),url(img/home-card-vendors.png) 0 0/100% 100% no-repeat}
 .home-cards .home-card-bounties{width:358.5px;height:50px;box-sizing:border-box;padding:0 38px 0 0;display:flex;align-items:center;justify-content:flex-end}
 .home-cards .home-card-bounties::before{background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.45) 30%,rgba(0,0,0,0) 62%),url(img/home-card-bounties.png) 0 0/100% 100% no-repeat}
+.home-cards .home-card{pointer-events:none}
+.home-cards .home-card::after{content:"";position:absolute;top:0;bottom:0;right:0;width:var(--hit);pointer-events:auto;cursor:pointer}
+.home-cards .home-card-archive{--hit:44.9%}
+.home-cards .home-card-map{--hit:58.4%}
+.home-cards .home-card-cerim-hub{--hit:72.0%}
+.home-cards .home-card-factions{--hit:66.2%}
+.home-cards .home-card-cerim-cores{--hit:71.4%}
+.home-cards .home-card-building-projects{--hit:88.7%}
+.home-cards .home-card-research{--hit:65.6%}
+.home-cards .home-card-quests{--hit:43.9%}
+.home-cards .home-card-vendors{--hit:60.0%}
+.home-cards .home-card-bounties{--hit:85.4%}
 .home-cards .home-card:hover,.home-cards .home-card:focus-visible{color:var(--gold)}
 .home-cards .home-card:hover::before,.home-cards .home-card:focus-visible::before{filter:none}
 }
