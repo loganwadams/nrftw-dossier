@@ -13768,10 +13768,10 @@ body.on-research footer{display:none!important}
 .rs-grid{flex:none;width:calc(596*var(--u));display:grid;grid-template-columns:repeat(5,calc(93*var(--u)));grid-auto-rows:calc(93*var(--u));gap:calc(26*var(--u)) calc(17*var(--u));align-content:start;padding:calc(12*var(--u)) calc(4*var(--u))}
 .rs-grid.solo{margin-left:calc(62*var(--u))}
 .rs-grid .rs-tile{position:relative;width:calc(93*var(--u));height:calc(93*var(--u));background:url(img/research/slot.webp) center/100% 100% no-repeat;outline:0}
-.rs-tile.hot::after,.rs-tile:hover::after,.rs-tile:focus-visible::after{content:"";position:absolute;inset:calc(-2*var(--u));background:url(img/research/sel.webp) center/100% 100% no-repeat;pointer-events:none}
+.rs-tile.hot::after,.rs-tile:hover::after,.rs-tile:focus-visible::after{content:"";position:absolute;z-index:1;inset:calc(1*var(--u));background:url(img/research/sel.webp) center/100% 100% no-repeat;pointer-events:none}
 .rs-ic{position:absolute;inset:calc(3*var(--u));background-image:url(img/items-sheet.webp?v=1224z);background-repeat:no-repeat}
-.rs-tier{position:absolute;top:calc(-3*var(--u));right:calc(3*var(--u));width:calc(16*var(--u));height:auto}
-.rs-lv{position:absolute;left:calc(64*var(--u));top:calc(71*var(--u));width:calc(26*var(--u));height:calc(26*var(--u));box-sizing:border-box;border:1px solid #8d8a84;background:#141319;transform:rotate(45deg);display:flex;align-items:center;justify-content:center}
+.rs-tier{position:absolute;z-index:2;top:calc(-3*var(--u));right:calc(3*var(--u));width:calc(16*var(--u));height:auto}
+.rs-lv{position:absolute;z-index:2;left:calc(64*var(--u));top:calc(71*var(--u));width:calc(26*var(--u));height:calc(26*var(--u));box-sizing:border-box;border:1px solid #8d8a84;background:#141319;transform:rotate(45deg);display:flex;align-items:center;justify-content:center}
 .rs-lv b{transform:rotate(-45deg);font:400 calc(17*var(--u))/1 'Marcellus',serif;color:#d9d6cf}
 @supports selector(::-webkit-scrollbar){
   .rs-list,.rs-grid{scrollbar-width:auto;scrollbar-color:auto}
