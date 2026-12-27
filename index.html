@@ -3983,6 +3983,11 @@ html body.on-home .pgbar-right .nav-acct-menu:not(.nav-pmenu){position:absolute;
 @media (max-width:760px){
 html body .pgbar .pgbar-panel .pgbar-row button:not(.pgbar-plus),html body .pgbar .nav-connect,html body .pgbar .nav-connect span,html body .pgbar .nav-acct>button,html body .pgbar .nav-uname,html body .pgbar .nav-acct-menu button{font-family:var(--display);font-size:15px;font-weight:400;letter-spacing:.05em;text-transform:none}
 }
+@media (max-width:760px){
+html body .pgbar.menu-open .pgbar-plus{font-size:0!important}
+html body .pgbar.menu-open .pgbar-plus::after{content:"";width:11px;height:11px;background:var(--gold-dim);-webkit-mask:url(img/toc-caret.png) center/contain no-repeat;mask:url(img/toc-caret.png) center/contain no-repeat;transition:transform .15s}
+html body .pgbar.menu-open .pgbar-item.open .pgbar-plus::after{transform:rotate(180deg);background:var(--gold)}
+}
 .home-cards{display:none}
 @media all{
 body.on-home .home-cards{display:flex;position:fixed;right:0;top:0;height:100vh;z-index:40;flex-direction:column;align-items:flex-end;justify-content:center;gap:0;padding:24px 0;pointer-events:none}
