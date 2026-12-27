@@ -5825,16 +5825,12 @@ ui();
     <div class="rs-screen">
       <div class="rs-bg" aria-hidden="true"></div>
       <div class="rs-top">
-        <div class="rs-paper" title="Research Paper"><img src="img/research/paper.webp" alt="Research Paper"><b>25</b></div>
         <div class="rs-title">Research - Adept Scribe Table</div>
-        <div class="rs-tabrow"><button type="button" class="rs-key" data-step="-1" aria-label="Previous tab">1</button><div class="rs-tabs" role="tablist"></div><button type="button" class="rs-key" data-step="1" aria-label="Next tab">3</button></div>
+        <div class="rs-tabrow"><div class="rs-tabs" role="tablist"></div></div>
       </div>
       <div class="rs-body">
         <div class="rs-list"></div>
         <div class="rs-grid"></div>
-      </div>
-      <div class="rs-foot">
-        <button type="button" data-act="back"><i class="rs-key">Esc</i>Back</button>
       </div>
     </div>
   </section>
@@ -13599,9 +13595,6 @@ html body #research{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);pad
 .rs-bg{position:absolute;left:0;right:0;top:calc(176*var(--u));bottom:0;background:url(img/research/bg.webp) left center/cover no-repeat}
 .rs button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;letter-spacing:normal;text-transform:none}
 .rs-top{position:relative;flex:none;height:calc(176*var(--u));background:rgba(14,13,19,.9);border-bottom:1px solid #3c3a40;box-shadow:0 2px 0 rgba(0,0,0,.6)}
-.rs-paper{position:absolute;left:calc(108*var(--u));top:calc(52*var(--u));display:flex;align-items:center;gap:calc(5*var(--u));font-size:calc(21*var(--u));line-height:1}
-.rs-paper img{width:calc(22*var(--u));height:auto}
-.rs-paper b{font-weight:400}
 .rs-title{position:absolute;left:0;right:0;top:calc(48*var(--u));text-align:center;font:calc(25*var(--u))/1.2 'Marcellus',serif;letter-spacing:.07em;text-transform:uppercase;color:#e9dcab}
 .rs-tabrow{position:absolute;left:0;right:0;top:calc(110*var(--u));display:flex;justify-content:center;align-items:center;gap:calc(30*var(--u))}
 .rs-tabs{display:flex;gap:calc(34*var(--u));align-items:center}
@@ -13609,7 +13602,6 @@ html body #research{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);pad
 .rs-tabs button i{width:calc(30*var(--u));height:calc(29*var(--u));background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;zoom:.95}
 .rs .rs-tabs button:hover{color:#fff}
 .rs .rs-tabs button[aria-selected="true"]{color:#f1e3a4;border-bottom-color:#b59c55}
-.rs .rs-key{display:inline-flex;align-items:center;justify-content:center;min-width:calc(27*var(--u));height:calc(27*var(--u));padding:0 calc(5*var(--u));box-sizing:border-box;border:2px solid #b9b6b0;border-radius:calc(7*var(--u)) calc(4*var(--u)) calc(8*var(--u)) calc(3*var(--u));font:700 calc(14*var(--u))/1 'Arcon',sans-serif;text-transform:uppercase;font-style:normal;color:#e8e6e1}
 .rs-body{position:relative;flex:1;min-height:0;display:flex;padding:calc(10*var(--u)) 0 calc(10*var(--u)) calc(108*var(--u))}
 .rs-list,.rs-grid{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6b6450 transparent}
 .rs-list{flex:none;width:calc(500*var(--u));margin-right:calc(34*var(--u));border-right:1px solid #6d6647}
@@ -13629,16 +13621,12 @@ html body #research{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);pad
 .rs-tier{position:absolute;top:calc(-3*var(--u));right:calc(3*var(--u));width:calc(16*var(--u));height:auto}
 .rs-lv{position:absolute;left:calc(64*var(--u));top:calc(71*var(--u));width:calc(26*var(--u));height:calc(26*var(--u));box-sizing:border-box;border:1px solid #8d8a84;background:#141319;transform:rotate(45deg);display:flex;align-items:center;justify-content:center}
 .rs-lv b{transform:rotate(-45deg);font:400 calc(17*var(--u))/1 'Marcellus',serif;color:#d9d6cf}
-.rs-foot{position:relative;flex:none;display:flex;align-items:center;gap:calc(34*var(--u));height:calc(88*var(--u));padding:0 calc(108*var(--u));background:linear-gradient(90deg,rgba(9,8,12,.85),rgba(9,8,12,.35))}
-.rs .rs-foot button{display:flex;align-items:center;gap:calc(10*var(--u));font-size:calc(19*var(--u));text-transform:uppercase;white-space:nowrap}
-.rs .rs-foot button:hover{color:#fff}
 @media (max-width:760px){
   html body #research{--u:calc((100vw - 34px)/560)}
   .rs-screen{height:auto!important}
   .rs-top{height:auto;padding:10px 0 8px}
-  .rs-paper{left:14px;top:10px;font-size:17px}.rs-paper img{width:18px}
   .rs-title{position:static;padding:30px 10px 8px;font-size:17px}
-  .rs-tabrow{position:static;gap:0}.rs-tabrow>.rs-key{display:none}
+  .rs-tabrow{position:static;gap:0}
   .rs-tabs{overflow-x:auto;gap:18px;padding:0 14px;scrollbar-width:none}
   .rs .rs-tabs button{font-size:15px;gap:6px}.rs-tabs button i{width:22px;height:22px}
   .rs-body{flex-direction:column;padding:10px 17px}
@@ -13647,8 +13635,6 @@ html body #research{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);pad
   .rs-list button[aria-current="true"]::before{left:-27px;top:13px;width:22px;height:12px}
   .rs-head{height:36px;margin-top:6px;padding-left:28px;font-size:16px;line-height:26px}.rs-head::after{left:0;top:24px;width:100%;height:12px}
   .rs-grid,.rs-grid.solo{width:100%;margin:0;border:0;max-height:62vh;justify-content:center}
-  .rs-foot{height:auto;flex-wrap:wrap;gap:16px;padding:14px 17px}
-  .rs .rs-foot button{font-size:15px;min-height:32px}.rs-foot button .rs-key{display:none}
 }
 </style>
 <script>
@@ -13704,10 +13690,6 @@ html body #research{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);pad
   }
   function go(i){ tab=(i+data.length)%data.length; list.scrollTop=0; grid.scrollTop=0; paintTabs(); paintList(); paintGrid(); }
   function back(){ if(history.length>1) history.back(); else if(window.__pgGoto) window.__pgGoto('intro'); }
-  root.addEventListener('click',function(e){
-    if(e.target.closest('[data-act="back"]')){ back(); return; }
-    var s=e.target.closest('[data-step]'); if(s&&data) go(tab+Number(s.getAttribute('data-step')));
-  });
   document.addEventListener('keydown',function(e){
     if(!on()||!data||e.ctrlKey||e.metaKey||e.altKey) return;
     if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable="true"]')) return;
