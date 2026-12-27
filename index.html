@@ -3980,6 +3980,9 @@ html body.on-home .pgbar .pgbar-right{display:flex;align-items:center;gap:2px;ma
 html body.on-home .pgbar-right .nav-acct{width:auto;flex-direction:row;align-items:center;position:relative}
 html body.on-home .pgbar-right .nav-acct-menu:not(.nav-pmenu){position:absolute;right:0;top:100%;min-width:170px;padding:8px 6px;background:#0a0a0c;box-shadow:0 14px 26px -8px rgba(0,0,0,.8);z-index:60}
 }
+@media (max-width:760px){
+html body .pgbar .pgbar-panel .pgbar-row button:not(.pgbar-plus),html body .pgbar .nav-connect,html body .pgbar .nav-connect span,html body .pgbar .nav-acct>button,html body .pgbar .nav-uname,html body .pgbar .nav-acct-menu button{font-family:var(--display);font-size:15px;font-weight:400;letter-spacing:.05em;text-transform:none}
+}
 .home-cards{display:none}
 @media all{
 body.on-home .home-cards{display:flex;position:fixed;right:0;top:0;height:100vh;z-index:40;flex-direction:column;align-items:flex-end;justify-content:center;gap:0;padding:24px 0;pointer-events:none}
