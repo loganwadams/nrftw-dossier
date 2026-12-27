@@ -5118,7 +5118,7 @@ body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
   (function(){
     // Homepage-only left-edge nav: stands in for the top chapter bar on the homepage, same
     // targets as the top nav but listed flat rather than grouped under the dropdowns.
-    var HOME_CARDS=[['archive','Archive'],['factions','Classes'],['cerim-cores','Cerim Cores'],['research','Research'],['vendors','Vendors'],['building-projects','Building Projects'],['bounties','Bounties & Challenges'],['quests','Quests'],['map','Map'],['cerim-hub','Cerim Builds']];
+    var HOME_CARDS=[['archive','Archive'],['factions','Classes'],['cerim-cores','Cerim Cores'],['research','Scribe Table'],['vendors','Vendors'],['building-projects','Building Projects'],['bounties','Bounties & Challenges'],['quests','Quests'],['map','Map'],['cerim-hub','Cerim Builds']];
     var nav=document.querySelector('.home-cards'); if(!nav) return;
     HOME_CARDS.forEach(function(pair){
       var a=document.createElement('a'); a.className='home-card home-card-'+pair[0]; a.href='#'+pair[0]; a.textContent=pair[1];
@@ -5913,7 +5913,7 @@ ui();
     </div>
   </section>
   <section id="research" class="rs">
-    <h2 class="rs-sr">Research</h2>
+    <h2 class="rs-sr">Scribe Table</h2>
     <div class="rs-screen">
       <div class="rs-bg" aria-hidden="true"></div>
       <div class="rs-top">
@@ -11086,7 +11086,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     {id:'chardev', num:'', label:'Character Development', group:'chardev', target:'factions', tag:[], drop:true, noNav:true, aria:'Character Development'},
     {id:'factions',     num:'02', label:'Classes',                     group:'world', target:'factions', tag:['factions'], hidden:true},
     {id:'cerim-cores', num:'', label:'Cerim Cores', group:'cores', target:'cerim-cores', tag:['cerim-cores'], aria:'Cerim Cores', hidden:true},
-    {id:'research', num:'', label:'Research', group:'research', target:'research', tag:['research'], aria:'Research', hidden:true},
+    {id:'research', num:'', label:'Scribe Table', group:'research', target:'research', tag:['research'], aria:'Scribe Table', hidden:true},
     {id:'systems',      num:'03', label:'Systems',            group:'world', target:'systems', tag:['systems'], cls:'pg-hide', hidden:true},
     {id:'lore',         num:'',   label:'Codex',              group:'world', target:'factions', tag:[], drop:true, hidden:true}, // Codex dropdown retired: Classes is its own tab
     {id:'vendors',      num:'06', label:'Vendors',           group:'vend',  target:'vendors', tag:['vendors']},
@@ -11114,8 +11114,8 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // Every top-level section gets a clean path. A group's first chapter is the bare path
   // (/factions, /items = Infusions); later chapters in a shared page hang a hash off it
   // (/items#enchantments). Old /#factions and /#infusions links still resolve via the hash.
-  var CLEAN_PATHS={world:'/classes', gear:'/items', enchant:'/archive/enchantments', archive:'/archive', vend:'/vendors', projects:'/building-projects', bosses:'/bosses', bounties:'/bounties-and-challenges', map:'/map', cat:'/trove', recipes:'/archive/crafting-recipes', armory:'/archive/armory', quests:'/quests', vid:'/media', cerim:'/cerim-builder', builds:'/community-builds', cerimhub:'/cerim-builds', cores:'/cerim-cores', research:'/research', forum:'/forum'};
-  var PATH_TO_GROUP={}; for(var cpk in CLEAN_PATHS) PATH_TO_GROUP[CLEAN_PATHS[cpk]]=cpk; PATH_TO_GROUP['/enchantments']='enchant'; PATH_TO_GROUP['/builds']='builds'; PATH_TO_GROUP['/armory']='armory'; PATH_TO_GROUP['/crafting-recipes']='recipes'; PATH_TO_GROUP['/challenges']='bounties'; PATH_TO_GROUP['/bounties']='bounties'; if(/^\/(bounties|challenges)\/?$/.test(location.pathname)&&location.hash.length<2){ try{ history.replaceState(null,'','/bounties-and-challenges'+location.search); }catch(e){} } PATH_TO_GROUP['/factions']='world'; PATH_TO_GROUP['/factions-and-classes']='world'; if(/^\/(factions|factions-and-classes)\/?$/.test(location.pathname)&&location.hash.length<2){ try{ history.replaceState(null,'','/classes'+location.search); }catch(e){} }
+  var CLEAN_PATHS={world:'/classes', gear:'/items', enchant:'/archive/enchantments', archive:'/archive', vend:'/vendors', projects:'/building-projects', bosses:'/bosses', bounties:'/bounties-and-challenges', map:'/map', cat:'/trove', recipes:'/archive/crafting-recipes', armory:'/archive/armory', quests:'/quests', vid:'/media', cerim:'/cerim-builder', builds:'/community-builds', cerimhub:'/cerim-builds', cores:'/cerim-cores', research:'/scribe-table', forum:'/forum'};
+  var PATH_TO_GROUP={}; for(var cpk in CLEAN_PATHS) PATH_TO_GROUP[CLEAN_PATHS[cpk]]=cpk; PATH_TO_GROUP['/enchantments']='enchant'; PATH_TO_GROUP['/builds']='builds'; PATH_TO_GROUP['/armory']='armory'; PATH_TO_GROUP['/crafting-recipes']='recipes'; PATH_TO_GROUP['/challenges']='bounties'; PATH_TO_GROUP['/bounties']='bounties'; if(/^\/(bounties|challenges)\/?$/.test(location.pathname)&&location.hash.length<2){ try{ history.replaceState(null,'','/bounties-and-challenges'+location.search); }catch(e){} } PATH_TO_GROUP['/factions']='world'; PATH_TO_GROUP['/research']='research'; if(/^\/research\/?$/.test(location.pathname)&&location.hash.length<2){ try{ history.replaceState(null,'','/scribe-table'+location.search); }catch(e){} } PATH_TO_GROUP['/factions-and-classes']='world'; if(/^\/(factions|factions-and-classes)\/?$/.test(location.pathname)&&location.hash.length<2){ try{ history.replaceState(null,'','/classes'+location.search); }catch(e){} }
   // Every URL this router writes is root-absolute ("/", "/cerim-builder", ...), which only
   // resolves correctly when the page is actually served from the domain root - true on the
   // live site, but not inside the sandboxed preview, which serves this same page from a
@@ -11266,7 +11266,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     // Classes, Cerim Cores, and Research folded under one "Character Development" tab to save
     // room on the bar. Same static two/three-link pattern as Gear below.
     chardev:function(){ var ul=document.createElement('ul'); ul.className='toc-drop';
-      [['factions','Classes'],['cerim-cores','Cerim Cores'],['research','Research']].forEach(function(pair){
+      [['factions','Classes'],['cerim-cores','Cerim Cores'],['research','Scribe Table']].forEach(function(pair){
         var li=document.createElement('li'); var row=document.createElement('div'); row.className='toc-drop-row';
         var a=document.createElement('a'); a.href='#'+pair[0]; a.textContent=pair[1];
         navLink(a,pair[0]);
