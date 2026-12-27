@@ -376,8 +376,10 @@ body.on-home .masthead{display:none}
 .sro .sro-x,.sro .sro-chips button{color:#cfcfcf!important;border-color:rgba(255,255,255,.18)!important}
 .sro .sro-chips button.on{background:none!important;color:#fff!important;border-color:#fff!important}
 .sro .sro-field{background:url(img/ui-underline.webp) 50% 100%/100% 4px no-repeat!important}
-.sro .sro-chips button{border:0!important;background:url(img/ui-underline-dim.webp) 50% 100%/100% 4px no-repeat!important}
-.sro .sro-chips button:hover,.sro .sro-chips button.on{background:url(img/ui-underline.webp) 50% 100%/100% 4px no-repeat!important}
+.sro .sro-chips button{position:relative;border:0!important;background:none!important}
+.sro .sro-chips button::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-3px;height:12px;background:url(img/ui-underline.webp) 50% 50%/948px 12px no-repeat;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);opacity:0;transition:opacity .2s}
+.sro .sro-chips button:hover::after{opacity:.5}
+.sro .sro-chips button.on::after{opacity:1}
 .sro .sro-list .sr-item{border-bottom:0;background:url(img/ui-underline-dim.webp) 50% 100%/100% 4px no-repeat}
 .sro .sro-list .sr-item:hover,.sro .sro-list .sr-item.sel{background-color:rgba(255,255,255,.05)}
 .sro .sr-item b,.sro .sr-item span,.sro .sr-empty{color:#fff!important}.sro .sr-item em,.sro .sr-snip{color:#b5b5b5!important}
