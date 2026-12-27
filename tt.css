@@ -511,3 +511,5 @@
 .tt:not(.ip-tt) .wd-card .wd-cols:has(.wd-sl)>.wd-row>.wd-ic[data-ic="StatArmor"],.tt:not(.ip-tt) .wd-card .wd-cols:has(.wd-sl)>.wd-row>.wd-ic[data-ic="StatPoiseDefense"]{background-size:contain}
 .tt:not(.ip-tt) .wd-card .wd-sl{font-size:13.5px;letter-spacing:.01em;overflow:visible;text-overflow:clip}
 .tt:not(.ip-tt) .wd-card .wd-cols:has(.wd-sl)>.wd-row>.wd-num{font-size:21px}
+
+.wd-station{color:#e08a2e}
