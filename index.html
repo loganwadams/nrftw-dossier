@@ -10783,13 +10783,12 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // lazily-loaded item database instead of fetching data/cards.json a second time.
   window.__ttLoad=load;
   function el(){ if(!tip){ tip=document.createElement('div'); tip.className='tt'; document.body.appendChild(tip);} return tip; }
-  // Research page: the card sits in the open space to the right of the item grid instead of on the item
-  function dock(t){ var a=tipAnchor; if(!a||innerWidth<761||!a.closest||!a.closest('#research')) return false;
-    var sec=document.getElementById('research'), g=sec.querySelector('.rs-grid').getBoundingClientRect(), b=sec.querySelector('.rs-body').getBoundingClientRect();
-    t.style.zoom=''; var r=t.getBoundingClientRect(), top=Math.max(12,b.top+12), room=innerWidth-g.right-48, high=innerHeight-top-12;
-    var z=Math.min(1,room/r.width,high/r.height); if(!(z>=.55)) return false;
-    var left=g.right+24+(room-r.width*z)/2, y=top+Math.max(0,(Math.min(b.bottom,innerHeight)-top-r.height*z)/2);
-    t.style.zoom=z<1?z.toFixed(3):''; t.style.left=(left/z)+'px'; t.style.top=(y/z)+'px'; return true; }
+  // Research page: the card sits at the top left of the space right of the item grid, level with the first row
+  function dock(t){ t.classList.remove('tt-dock'); var a=tipAnchor; if(!a||innerWidth<761||!a.closest||!a.closest('#research')) return false;
+    var grid=document.querySelector('#research .rs-grid'), g=grid.getBoundingClientRect(), top=Math.max(12,g.top+(parseFloat(getComputedStyle(grid).paddingTop)||0));
+    t.style.zoom=''; var r=t.getBoundingClientRect(), left=g.right+24;
+    var z=Math.min(1,(innerWidth-left-24)/r.width,(innerHeight-top-12)/r.height); if(!(z>=.55)) return false;
+    t.style.zoom=z<1?z.toFixed(3):''; t.style.left=(left/z)+'px'; t.style.top=(top/z)+'px'; t.classList.add('tt-dock'); return true; }
   function place(x,y){ if(dock(el())) return; var t=el(), W=innerWidth, H=innerHeight, left=x+18, top=y+18; t.style.zoom=''; var r=t.getBoundingClientRect(); if(r.height>H-24){ t.style.zoom=((H-24)/r.height).toFixed(3); r=t.getBoundingClientRect(); }
     if(left+r.width>W-12) left=Math.max(12,x-r.width-18); if(top+r.height>H-12) top=Math.max(12,H-12-r.height); t.style.left=left+'px'; t.style.top=top+'px'; }
   var tipAnchor=null;
@@ -13596,6 +13595,7 @@ lock(true); var n=0,t=setInterval(function(){ if(window.__cbAcct&&window.__cbAcc
 </script><style>
 /* Research screen: measured from the in-game Scribe Table; --u is one game pixel */
 html body #research{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);padding:0;--u:.72px}
+.tt.tt-dock{box-shadow:none!important}
 .rs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .rs-screen{position:relative;display:flex;flex-direction:column;height:calc(1366*var(--u));overflow:hidden;background:#0d0d12;color:#d3d2d0;font-family:'Arcon',sans-serif;-webkit-user-select:none;user-select:none}
 .rs-bg{position:absolute;left:0;right:0;top:calc(112*var(--u));bottom:0;background:url(img/research/bg.webp) left center/cover no-repeat}
