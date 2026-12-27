@@ -3991,19 +3991,14 @@ html body .pgbar.menu-open .pgbar-item.open .pgbar-plus::after{transform:rotate(
 @media (max-width:760px){html body .pgbar .nav-acct>button.has-avatar .nav-uname{display:none}}
 #community-builds:has(#cmPfEdit:not([hidden])) .cb-hub-back{display:none!important}
 .ar-card:not(.vd-card){will-change:transform}
-/* one scrollbar everywhere: the game's rail and handle from the Research screen */
-@supports selector(::-webkit-scrollbar){
-*{scrollbar-color:auto!important}
-#building-projects .bp-panel{scrollbar-width:auto}
-::-webkit-scrollbar{width:12px!important;height:12px!important}
-::-webkit-scrollbar-track{background:url(img/research/bar.webp) center/100% 100% no-repeat!important}
-::-webkit-scrollbar-thumb{background:url(img/research/handle.webp) center/4px 100% no-repeat!important;border:0!important;border-radius:0!important;min-height:48px;min-width:48px}
-::-webkit-scrollbar-track:horizontal{background:url(img/research/bar-h.webp) center/100% 100% no-repeat!important}
-::-webkit-scrollbar-thumb:horizontal{background:url(img/research/handle-h.webp) center/100% 4px no-repeat!important}
-::-webkit-scrollbar-button{display:none;width:0;height:0}
-::-webkit-scrollbar-corner{background:transparent}
-}
-@supports (-moz-appearance:none){*{scrollbar-color:#6b6450 transparent!important}}
+/* one scrollbar everywhere, drawn by the page so every browser gets the same art */
+html.sb-on,html.sb-on *{scrollbar-width:none!important}
+html.sb-on::-webkit-scrollbar,html.sb-on *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.sb{position:fixed;z-index:2147483000;width:12px;background:url(img/research/bar.webp) center/100% 100% no-repeat;touch-action:none;-webkit-user-select:none;user-select:none}
+.sb i{position:absolute;left:0;top:0;width:100%;background:url(img/research/handle.webp) center/4px 100% no-repeat}
+.sb.sb-x{width:auto;height:12px;background-image:url(img/research/bar-h.webp)}
+.sb.sb-x i{width:auto;height:100%;background-image:url(img/research/handle-h.webp);background-size:100% 4px}
+@media print{.sb{display:none}}
 .home-cards{display:none}
 @media all{
 body.on-home .home-cards{display:flex;position:fixed;right:0;top:0;height:100vh;z-index:40;flex-direction:column;align-items:flex-end;justify-content:center;gap:0;padding:24px 0;pointer-events:none}
@@ -13875,6 +13870,125 @@ body.on-research footer{display:none!important}
   new MutationObserver(function(){ var v=on(); if(v!==was){ was=v; if(v) start(); } }).observe(root,{attributes:true,attributeFilter:['class']});
   window.addEventListener('resize',fit);
   was=on(); start();
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement, SKIP='.sro-chips,.home-cards,.rs-tabs,.sb', items=new Map(), queued=false, timer=0;
+  root.classList.add('sb-on');
+  function page(el){return el===root;}
+  function scrolls(el,axis){
+    var size=axis==='y'?el.scrollHeight-el.clientHeight:el.scrollWidth-el.clientWidth;
+    var o=getComputedStyle(el)[axis==='y'?'overflowY':'overflowX'];
+    if(page(el)){
+      var bo=getComputedStyle(document.body)[axis==='y'?'overflowY':'overflowX'];
+      return size>4 && !/hidden|clip/.test(o) && !/hidden|clip/.test(bo);
+    }
+    if(o==='scroll') return el.clientHeight>0;
+    return o==='auto' && size>4;
+  }
+  function make(el,axis){
+    var bar=document.createElement('div'), thumb=document.createElement('i');
+    bar.className='sb sb-'+axis; bar.setAttribute('aria-hidden','true'); bar.appendChild(thumb);
+    var k={bar:bar,thumb:thumb,axis:axis}, y=axis==='y', from=null;
+    bar.addEventListener('pointerdown',function(e){
+      e.preventDefault(); e.stopPropagation();
+      var r=thumb.getBoundingClientRect(), p=y?e.clientY:e.clientX;
+      if(e.target!==thumb){
+        var step=(y?el.clientHeight:el.clientWidth)*0.9*(p<(y?r.top:r.left)?-1:1);
+        el.scrollBy(y?{top:step}:{left:step}); return;
+      }
+      from={p:p,s:y?el.scrollTop:el.scrollLeft}; bar.setPointerCapture(e.pointerId);
+    });
+    bar.addEventListener('pointermove',function(e){
+      if(!from) return;
+      var v=from.s+((y?e.clientY:e.clientX)-from.p)*k.ratio;
+      el.scrollTo(y?{top:v,behavior:'instant'}:{left:v,behavior:'instant'});
+    });
+    bar.addEventListener('pointerup',function(){from=null;});
+    bar.addEventListener('pointercancel',function(){from=null;});
+    bar.addEventListener('click',function(e){e.stopPropagation();});
+    bar.addEventListener('wheel',function(e){e.preventDefault(); el.scrollBy(e.deltaX,e.deltaY);},{passive:false});
+    return k;
+  }
+  function add(el){
+    if(!el || el.nodeType!==1 || el===document.body || el.matches(SKIP)) return;
+    var set=items.get(el)||{};
+    ['y','x'].forEach(function(a){ if(!set[a] && scrolls(el,a)) set[a]=make(el,a); });
+    if(set.x||set.y) items.set(el,set);
+  }
+  function clip(el){
+    var c={l:0,t:0,r:root.clientWidth,b:window.innerHeight};
+    if(page(el)) return c;
+    for(var p=el.parentElement;p && p!==document.body && p!==root;p=p.parentElement){
+      var st=getComputedStyle(p);
+      if(st.overflowX==='visible' && st.overflowY==='visible') continue;
+      var r=p.getBoundingClientRect();
+      c.l=Math.max(c.l,r.left); c.t=Math.max(c.t,r.top); c.r=Math.min(c.r,r.right); c.b=Math.min(c.b,r.bottom);
+    }
+    return c;
+  }
+  function covered(el,x,y){
+    var hit=document.elementsFromPoint(x,y);
+    for(var i=0;i<hit.length;i++){ if(!hit[i].closest('.sb')) return !el.contains(hit[i]); }
+    return false;
+  }
+  function place(el,k){
+    var y=k.axis==='y', bar=k.bar;
+    var r=page(el)?{left:0,top:0,right:root.clientWidth,bottom:window.innerHeight,width:root.clientWidth,height:window.innerHeight}:el.getBoundingClientRect();
+    var view=y?el.clientHeight:el.clientWidth, full=y?el.scrollHeight:el.scrollWidth, pos=y?el.scrollTop:el.scrollLeft;
+    var c=clip(el);
+    var box=y?{l:r.right-12,t:r.top,w:12,h:r.height}:{l:r.left,t:r.bottom-12,w:r.width,h:12};
+    var l=Math.max(box.l,c.l), t=Math.max(box.t,c.t), w=Math.min(box.l+box.w,c.r)-l, h=Math.min(box.t+box.h,c.b)-t;
+    var shown=w>4 && h>4 && (!el.checkVisibility || el.checkVisibility({visibilityProperty:true,opacityProperty:true}))
+      && (page(el) || !covered(el,l+w/2,t+h/2));
+    var host=(!page(el) && el.closest('dialog[open]'))||document.body;
+    if(bar.parentNode!==host) host.appendChild(bar);
+    bar.style.display=shown?'':'none';
+    if(!shown) return;
+    bar.style.left=l+'px'; bar.style.top=t+'px';
+    bar.style[y?'height':'width']=(y?h:w)+'px';
+    var now=bar.getBoundingClientRect();
+    if(Math.abs(now.left-l)>1 || Math.abs(now.top-t)>1){ bar.style.left=(2*l-now.left)+'px'; bar.style.top=(2*t-now.top)+'px'; }
+    var len=y?h:w, size=Math.min(len,Math.max(48,len*view/full)), move=len-size, max=full-view;
+    k.ratio=move>0?max/move:0;
+    k.thumb.style[y?'height':'width']=size+'px';
+    k.thumb.style.transform='translate'+(y?'Y':'X')+'('+(max>0?move*pos/max:0)+'px)';
+  }
+  function draw(){
+    queued=false;
+    items.forEach(function(set,el){
+      ['y','x'].forEach(function(a){
+        var k=set[a]; if(!k) return;
+        if(!el.isConnected || !scrolls(el,a)){ k.bar.remove(); delete set[a]; }
+        else place(el,k);
+      });
+      if(!set.x && !set.y) items.delete(el);
+    });
+  }
+  function queue(){ if(!queued){ queued=true; requestAnimationFrame(draw); } }
+  function scan(){
+    timer=0; add(root);
+    var all=document.body.getElementsByTagName('*');
+    for(var i=0;i<all.length;i++){
+      var el=all[i];
+      if((el.clientHeight && el.scrollHeight>el.clientHeight+1) || (el.clientWidth && el.scrollWidth>el.clientWidth+1) || el.classList.contains('rs-grid')) add(el);
+    }
+    queue();
+  }
+  function later(){ if(!timer) timer=setTimeout(scan,250); }
+  document.addEventListener('scroll',function(e){ add(e.target===document?root:e.target); queue(); },{capture:true,passive:true});
+  window.addEventListener('resize',function(){queue(); later();});
+  ['load','transitionend','animationend','click','input','keyup'].forEach(function(n){ document.addEventListener(n,later,true); });
+  new MutationObserver(function(list){
+    for(var i=0;i<list.length;i++){
+      var t=list[i].target;
+      if(t.nodeType===1 && !t.closest('.sb,.hm-rail')){ later(); return; }
+    }
+  }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden','open']});
+  if(window.ResizeObserver) new ResizeObserver(later).observe(document.body);
+  window.addEventListener('load',later);
+  later();
 })();
 </script>
 </body></html>
