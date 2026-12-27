@@ -3991,6 +3991,19 @@ html body .pgbar.menu-open .pgbar-item.open .pgbar-plus::after{transform:rotate(
 @media (max-width:760px){html body .pgbar .nav-acct>button.has-avatar .nav-uname{display:none}}
 #community-builds:has(#cmPfEdit:not([hidden])) .cb-hub-back{display:none!important}
 .ar-card:not(.vd-card){will-change:transform}
+/* one scrollbar everywhere: the game's rail and handle from the Research screen */
+@supports selector(::-webkit-scrollbar){
+*{scrollbar-color:auto!important}
+#building-projects .bp-panel{scrollbar-width:auto}
+::-webkit-scrollbar{width:12px!important;height:12px!important}
+::-webkit-scrollbar-track{background:url(img/research/bar.webp) center/100% 100% no-repeat!important}
+::-webkit-scrollbar-thumb{background:url(img/research/handle.webp) center/4px 100% no-repeat!important;border:0!important;border-radius:0!important;min-height:48px;min-width:48px}
+::-webkit-scrollbar-track:horizontal{background:url(img/research/bar-h.webp) center/100% 100% no-repeat!important}
+::-webkit-scrollbar-thumb:horizontal{background:url(img/research/handle-h.webp) center/100% 4px no-repeat!important}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-corner{background:transparent}
+}
+@supports (-moz-appearance:none){*{scrollbar-color:#6b6450 transparent!important}}
 .home-cards{display:none}
 @media all{
 body.on-home .home-cards{display:flex;position:fixed;right:0;top:0;height:100vh;z-index:40;flex-direction:column;align-items:flex-end;justify-content:center;gap:0;padding:24px 0;pointer-events:none}
