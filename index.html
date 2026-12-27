@@ -13601,6 +13601,7 @@ lock(true); var n=0,t=setInterval(function(){ if(window.__cbAcct&&window.__cbAcc
 /* Research screen: measured from the in-game Scribe Table; --u is one game pixel */
 html body #research{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);padding:0;--u:.72px}
 .tt.tt-dock{box-shadow:none!important}
+.tt.tt-dock .shade{display:none!important}
 .rs-cost{position:fixed;z-index:9999;display:none;align-items:center;gap:8px;pointer-events:none;font:26px/1 'Marcellus',serif;color:#e9e4d6;text-shadow:0 1px 3px #000}
 .rs-cost.on{display:flex}
 .rs-cost img{height:34px;width:auto}
@@ -13624,7 +13625,7 @@ html body #research{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);pad
 .rs-list,.rs-grid{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6b6450 transparent}
 .rs-list{flex:none;width:calc(500*var(--u));margin-right:calc(34*var(--u));border-style:solid;border-width:0 calc(12*var(--u)) 0 0;border-image:url(img/research/bar.webp) 0 100% 0 0 / 0 calc(12*var(--u)) 0 0 stretch}
 .rs-list:empty{display:none}
-.rs .rs-list button{position:relative;display:block;width:calc(446*var(--u));margin-left:calc(32*var(--u));height:calc(36*var(--u));text-align:left;font-size:calc(19*var(--u));line-height:calc(36*var(--u));white-space:nowrap}
+.rs .rs-list button{position:relative;display:block;width:calc(446*var(--u));margin-left:calc(32*var(--u));height:calc(36*var(--u));text-align:left;font-size:15.2px;letter-spacing:.01em;line-height:calc(36*var(--u));white-space:nowrap}
 .rs .rs-list button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:max(1px,calc(4*var(--u)));background:rgba(190,186,176,.38);-webkit-mask:url(img/research/underline.webp) center/100% 100% no-repeat;mask:url(img/research/underline.webp) center/100% 100% no-repeat}
 .rs .rs-list button:hover{color:#fff}
 .rs .rs-list button:hover::after{background:rgba(220,214,196,.75)}
@@ -13659,7 +13660,7 @@ html body #research{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);pad
   .rs .rs-tabs button{font-size:15px;gap:6px}.rs-tabs button i{width:22px;height:22px}
   .rs-body{flex-direction:column;padding:10px 17px}
   .rs-list{width:100%;max-height:250px;margin:0 0 12px;border-width:0 0 1px;border-image:none;border-color:#6d6647}
-  .rs .rs-list button{width:calc(100% - 30px);margin-left:28px;height:38px;line-height:38px;font-size:17px}
+  .rs .rs-list button{width:calc(100% - 30px);margin-left:28px;height:38px;line-height:38px;font-size:15.2px}
   .rs-list button[aria-current="true"]::before{left:-28px;top:14px;width:26px;height:10px}
   .rs-head{height:36px;margin-top:6px;padding-left:28px;font-size:16px;line-height:26px}.rs-head::after{left:0;top:26px;width:100%;height:8px}
   .rs-grid,.rs-grid.solo{width:100%;margin:0;border:0;max-height:62vh;justify-content:center}
