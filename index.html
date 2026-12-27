@@ -13751,6 +13751,7 @@ body.on-research footer{display:none!important}
 .rs-tabs button[aria-selected="true"] i{background-image:var(--on);filter:none}
 .rs-tabs button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:max(2px,calc(5*var(--u)));background:#f2e6bd;-webkit-mask:url(img/research/underline.webp) center/100% 100% no-repeat;mask:url(img/research/underline.webp) center/100% 100% no-repeat}
 .rs-body{position:relative;flex:1;min-height:0;display:flex;padding:calc(10*var(--u)) 0 calc(10*var(--u)) calc(108*var(--u))}
+.rs-grid{overflow-y:scroll!important}
 .rs-list,.rs-grid{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6b6450 transparent}
 .rs-list{flex:none;width:calc(500*var(--u));margin-right:calc(34*var(--u));border-style:solid;border-width:0 calc(12*var(--u)) 0 0;border-image:url(img/research/bar.webp) 0 100% 0 0 / 0 calc(12*var(--u)) 0 0 stretch}
 .rs-list:empty{display:none}
@@ -13776,7 +13777,7 @@ body.on-research footer{display:none!important}
   .rs-list,.rs-grid{scrollbar-width:auto;scrollbar-color:auto}
   .rs-list::-webkit-scrollbar{width:calc(10*var(--u))}
   .rs-grid::-webkit-scrollbar{width:max(8px,calc(12*var(--u)))}
-  .rs-grid{overflow-y:scroll}
+
   .rs-grid::-webkit-scrollbar-track{background:url(img/research/bar.webp) center/100% 100% no-repeat}
   .rs-list::-webkit-scrollbar-thumb,.rs-grid::-webkit-scrollbar-thumb{background:url(img/research/handle.webp) center/max(2px,calc(4*var(--u))) 100% no-repeat}
 }
@@ -13884,7 +13885,7 @@ body.on-research footer{display:none!important}
       var bo=getComputedStyle(document.body)[axis==='y'?'overflowY':'overflowX'];
       return size>4 && !/hidden|clip/.test(o) && !/hidden|clip/.test(bo);
     }
-    if(o==='scroll') return el.clientHeight>0;
+    if(o==='scroll') return (axis==='y'?el.clientHeight:el.clientWidth)>0;
     return o==='auto' && size>4;
   }
   function make(el,axis){
@@ -13952,6 +13953,7 @@ body.on-research footer{display:none!important}
     if(Math.abs(now.left-l)>1 || Math.abs(now.top-t)>1){ bar.style.left=(2*l-now.left)+'px'; bar.style.top=(2*t-now.top)+'px'; }
     var len=y?h:w, size=Math.min(len,Math.max(48,len*view/full)), move=len-size, max=full-view;
     k.ratio=move>0?max/move:0;
+    k.thumb.style.display=max>4?'':'none';
     k.thumb.style[y?'height':'width']=size+'px';
     k.thumb.style.transform='translate'+(y?'Y':'X')+'('+(max>0?move*pos/max:0)+'px)';
   }
