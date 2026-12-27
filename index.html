@@ -3971,6 +3971,7 @@ body.on-home .pgbar-item{display:none}
 @media (min-width:761px){
 body.on-home .home-cards{display:flex;position:fixed;left:0;top:0;height:100vh;z-index:65;flex-direction:column;justify-content:center;gap:10px;padding:24px 18px;pointer-events:none}
 .home-cards .home-card{pointer-events:auto;display:block;padding:14px 20px;background:rgba(10,8,7,.75);border:1px solid var(--edge);color:#fff;font-family:var(--display);font-size:14px;letter-spacing:.05em;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.home-cards .home-card-map{background:linear-gradient(rgba(10,8,7,.55),rgba(10,8,7,.55)),url(img/home-card-map.jpg) center/cover;text-shadow:0 1px 4px rgba(0,0,0,.9)}
 .home-cards .home-card:hover{background:rgba(10,8,7,.92);color:var(--gold)}
 }
 /* mobile home: the nav bar itself (background, text colors) matches every other page -
@@ -5060,7 +5061,7 @@ body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
     var HOME_CARDS=[['archive','Archive'],['factions','Classes'],['cerim-cores','Cerim Cores'],['research','Research'],['vendors','Vendors'],['building-projects','Building Projects'],['bounties','Bounties & Challenges'],['quests','Quests'],['map','Map'],['cerim-hub','Cerim Builds']];
     var nav=document.querySelector('.home-cards'); if(!nav) return;
     HOME_CARDS.forEach(function(pair){
-      var a=document.createElement('a'); a.className='home-card'; a.href='#'+pair[0]; a.textContent=pair[1];
+      var a=document.createElement('a'); a.className='home-card home-card-'+pair[0]; a.href='#'+pair[0]; a.textContent=pair[1];
       a.addEventListener('click',function(e){ if(window.__pgGoto && window.__pgGoto(pair[0])) e.preventDefault(); });
       nav.appendChild(a);
     });
