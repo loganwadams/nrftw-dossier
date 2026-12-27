@@ -3962,6 +3962,16 @@ body.on-home .pgbar-search,body.on-home .pgbar-search *{opacity:1!important}
 body.on-home .pgbar-search::before,body.on-home .pgbar-search:hover::before,body.on-home .pgbar-search:focus-visible::before{color:#fff!important}
 body.on-home .pgbar-search,body.on-home .pgbar-search *,body.on-home .nav-connect,body.on-home .nav-connect *{color:#fff!important}
 body.on-home .pgbar-right,body.on-home .pgbar-right *{color:#fff!important}
+/* left-edge card nav stands in for the chapter buttons on the homepage only; logo and the
+   search/account cluster on the right stay put in the top bar. Desktop/tablet only - phones
+   keep the usual burger menu since a fixed left column has nowhere to go on a narrow screen. */
+body.on-home .pgbar-item{display:none}
+}
+.home-cards{display:none}
+@media (min-width:761px){
+body.on-home .home-cards{display:flex;position:fixed;left:0;top:0;height:100vh;z-index:65;flex-direction:column;justify-content:center;gap:10px;padding:24px 18px;pointer-events:none}
+.home-cards .home-card{pointer-events:auto;display:block;padding:14px 20px;background:rgba(10,8,7,.75);border:1px solid var(--edge);color:#fff;font-family:var(--display);font-size:14px;letter-spacing:.05em;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.home-cards .home-card:hover{background:rgba(10,8,7,.92);color:var(--gold)}
 }
 /* mobile home: the nav bar itself (background, text colors) matches every other page -
    only the hero/footer below it keep the full-bleed home treatment. */
@@ -5041,6 +5051,21 @@ body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
       <h2 class="hero-title"><span>The King is dead.</span> <span>The Pestilence has returned.</span></h2>
     </div>
   </section>
+
+  <nav class="home-cards" aria-label="Browse the dossier"></nav>
+  <script>
+  (function(){
+    // Homepage-only left-edge nav: stands in for the top chapter bar on the homepage, same
+    // targets as the top nav but listed flat rather than grouped under the dropdowns.
+    var HOME_CARDS=[['archive','Archive'],['factions','Classes'],['cerim-cores','Cerim Cores'],['research','Research'],['vendors','Vendors'],['building-projects','Building Projects'],['bounties','Bounties & Challenges'],['quests','Quests'],['map','Map'],['cerim-hub','Cerim Builds']];
+    var nav=document.querySelector('.home-cards'); if(!nav) return;
+    HOME_CARDS.forEach(function(pair){
+      var a=document.createElement('a'); a.className='home-card'; a.href='#'+pair[0]; a.textContent=pair[1];
+      a.addEventListener('click',function(e){ if(window.__pgGoto && window.__pgGoto(pair[0])) e.preventDefault(); });
+      nav.appendChild(a);
+    });
+  })();
+  </script>
   <script>
   (function(){
     var slides=document.querySelectorAll('#hero .hero-slide'); if(slides.length<2) return;
