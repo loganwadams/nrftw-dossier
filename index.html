@@ -13861,7 +13861,7 @@ body.on-research footer{display:none!important}
     if(!on()) return;
     if(!started){
       started=true;
-      Promise.all([fetch('data/research.json').then(function(r){ return r.json(); }), (window.__ttLoad?window.__ttLoad():fetch('data/cards.json').then(function(r){ return r.json(); }))])
+      Promise.all([fetch('data/research.json?v=1227a').then(function(r){ return r.json(); }), (window.__ttLoad?window.__ttLoad():fetch('data/cards.json').then(function(r){ return r.json(); }))])
         .then(function(v){ data=v[0]; cards=v[1]; paintTabs(); paintList(); fit(); })
         .catch(function(){ started=false; });
     }
