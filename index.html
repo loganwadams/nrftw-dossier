@@ -10784,11 +10784,16 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   window.__ttLoad=load;
   function el(){ if(!tip){ tip=document.createElement('div'); tip.className='tt'; document.body.appendChild(tip);} return tip; }
   // Research page: the card sits at the top left of the space right of the item grid, level with the first row
+  var costEl=null;
+  function cost(){ if(!costEl){ costEl=document.createElement('div'); costEl.className='rs-cost'; costEl.innerHTML='<img src="img/research/paper.webp" alt="Research Paper"><b></b>'; document.body.appendChild(costEl);
+      var t=el(); new MutationObserver(function(){ costEl.classList.toggle('on',t.classList.contains('on')&&t.classList.contains('tt-dock')); }).observe(t,{attributes:true,attributeFilter:['class']}); }
+    return costEl; }
   function dock(t){ t.classList.remove('tt-dock'); var a=tipAnchor; if(!a||innerWidth<761||!a.closest||!a.closest('#research')) return false;
     var grid=document.querySelector('#research .rs-grid'), g=grid.getBoundingClientRect(), top=Math.max(12,g.top+(parseFloat(getComputedStyle(grid).paddingTop)||0));
     t.style.zoom=''; var r=t.getBoundingClientRect(), left=g.right+24;
-    var z=Math.min(1,(innerWidth-left-24)/r.width,(innerHeight-top-12)/r.height); if(!(z>=.55)) return false;
-    t.style.zoom=z<1?z.toFixed(3):''; t.style.left=(left/z)+'px'; t.style.top=(top/z)+'px'; t.classList.add('tt-dock'); return true; }
+    var c=cost(), cw=72, z=Math.min(1,(innerWidth-left-12-cw)/r.width,(innerHeight-top-12)/r.height); if(!(z>=.55)) return false;
+    t.style.zoom=z<1?z.toFixed(3):''; t.style.left=(left/z)+'px'; t.style.top=(top/z)+'px'; t.classList.add('tt-dock');
+    c.querySelector('b').textContent=a.getAttribute('data-rp')||'3'; c.style.left=(left+r.width*z+18)+'px'; c.style.top=top+'px'; c.classList.add('on'); return true; }
   function place(x,y){ if(dock(el())) return; var t=el(), W=innerWidth, H=innerHeight, left=x+18, top=y+18; t.style.zoom=''; var r=t.getBoundingClientRect(); if(r.height>H-24){ t.style.zoom=((H-24)/r.height).toFixed(3); r=t.getBoundingClientRect(); }
     if(left+r.width>W-12) left=Math.max(12,x-r.width-18); if(top+r.height>H-12) top=Math.max(12,H-12-r.height); t.style.left=left+'px'; t.style.top=top+'px'; }
   var tipAnchor=null;
@@ -13596,6 +13601,10 @@ lock(true); var n=0,t=setInterval(function(){ if(window.__cbAcct&&window.__cbAcc
 /* Research screen: measured from the in-game Scribe Table; --u is one game pixel */
 html body #research{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);padding:0;--u:.72px}
 .tt.tt-dock{box-shadow:none!important}
+.rs-cost{position:fixed;z-index:9999;display:none;align-items:center;gap:8px;pointer-events:none;font:26px/1 'Marcellus',serif;color:#e9e4d6;text-shadow:0 1px 3px #000}
+.rs-cost.on{display:flex}
+.rs-cost img{height:34px;width:auto}
+.rs-cost b{font-weight:400}
 .rs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .rs-screen{position:relative;display:flex;flex-direction:column;height:calc(1366*var(--u));overflow:hidden;background:#0d0d12;color:#d3d2d0;font-family:'Arcon',sans-serif;-webkit-user-select:none;user-select:none}
 .rs-bg{position:absolute;left:0;right:0;top:calc(112*var(--u));bottom:0;background:url(img/research/bg.webp) left center/cover no-repeat}
@@ -13702,7 +13711,9 @@ html body #research{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);pad
       var k=it[0], c=cards[k]; if(!c||!c.p) return;
       var p=typeof c.p==='string'?JSON.parse(c.p):c.p, d=el('div','rs-tile'), ic=el('span','rs-ic');
       ic.style.backgroundSize=(32*size)+'px auto'; ic.style.backgroundPosition=(-p[0]*size)+'px '+(-p[1]*size)+'px';
-      d.appendChild(ic); d.tabIndex=0; d.setAttribute('data-k',k); d.setAttribute('aria-label',c.n);
+      d.appendChild(ic); d.tabIndex=0; d.setAttribute('data-k',k);
+      // Structures carry their own research cost; everything else is the Scribe Table's random research
+      var own=(c.s||[]).filter(function(b){ return b.k==='research'; })[0]; d.setAttribute('data-rp',own?own.n:3); d.setAttribute('aria-label',c.n);
       d.insertAdjacentHTML('beforeend',(it[2]?'<img class="rs-tier" src="img/research/t'+it[2]+'.webp" alt="Tier '+it[2]+'">':'')+(it[1]?'<span class="rs-lv"><b>'+it[1]+'</b></span>':''));
       grid.appendChild(d);
     });
