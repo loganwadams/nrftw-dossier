@@ -1369,7 +1369,7 @@ body .cb-sh-head:after{height:12px;background:url(img/ui-underline.webp) var(--u
 .ar-card.vd-card>.vd-bd{position:absolute;inset:0;max-width:none;z-index:4;pointer-events:none;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 100%/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/2px 100% no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 100% 0/2px 100% no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 2px no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 2px no-repeat,url(img/ui-border-v.webp) 0 var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,url(img/ui-border-v.webp) 100% var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat}
 /* Archive cards: the four-edge line border, drawn on the existing dark overlay layer */
 @property --ar-ov{syntax:"<number>";inherits:false;initial-value:.4}
-.ar-card:not(.vd-card)::before{opacity:1!important;--ar-ov:.4;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 100%/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/2px 100% no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 100% 0/2px 100% no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 2px no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 2px no-repeat,url(img/ui-border-v.webp) 0 var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,url(img/ui-border-v.webp) 100% var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,linear-gradient(rgba(0,0,0,var(--ar-ov)),rgba(0,0,0,var(--ar-ov)))!important;transition:--ar-ov .3s}
+.ar-card:not(.vd-card)::before{opacity:1!important;--ar-ov:.4;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 100%/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/2px 100% no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 100% 0/2px 100% no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 2px no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 2px no-repeat,url(img/ui-border-v.webp) 0 var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,url(img/ui-border-v.webp) 100% var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,linear-gradient(rgba(0,0,0,var(--ar-ov)),rgba(0,0,0,var(--ar-ov)))!important}
 .ar-card:not(.vd-card):hover::before,.ar-card:not(.vd-card):focus-visible::before{--ar-ov:.05}
 /* Cerim Builder: same boxes and lines as the Community Builds page */
 #cerim-builder .cb-panel:not(#cbShTop>*),#cerim-builder .cb-picker{border:0;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 100%/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/2px 100% no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 100% 0/2px 100% no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 2px no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 2px no-repeat,url(img/ui-border-v.webp) 0 var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,url(img/ui-border-v.webp) 100% var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,#0b0c0e url(img/frame/bg-tile-seam.webp) 50% 0/2400px auto repeat-y}
@@ -3990,6 +3990,7 @@ html body .pgbar.menu-open .pgbar-item.open .pgbar-plus::after{transform:rotate(
 }
 @media (max-width:760px){html body .pgbar .nav-acct>button.has-avatar .nav-uname{display:none}}
 #community-builds:has(#cmPfEdit:not([hidden])) .cb-hub-back{display:none!important}
+.ar-card:not(.vd-card){will-change:transform}
 .home-cards{display:none}
 @media all{
 body.on-home .home-cards{display:flex;position:fixed;right:0;top:0;height:100vh;z-index:40;flex-direction:column;align-items:flex-end;justify-content:center;gap:0;padding:24px 0;pointer-events:none}
@@ -5167,10 +5168,12 @@ body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
       function shown(){ return hero && hero.getClientRects().length>0 }
       function begin(){ started=true; if(vids[0]) vids[0].preload='auto'; setTimeout(function(){ loadNext(1); }, 6000); playCurrent(); }
       if(shown()) begin();
+      // the rotation only needs to run while the homepage is on screen
+      new MutationObserver(function(){ if(!document.body.classList.contains('on-home')) vids.forEach(function(v){ if(v&&!v.paused) v.pause(); }); }).observe(document.body,{attributes:true,attributeFilter:['class']});
       document.addEventListener('visibilitychange',function(){
         paused = document.hidden;
         var v=vids[i]; if(!v||!started) return;
-        if(paused){ v.pause(); } else { playCurrent(); }
+        if(paused){ v.pause(); } else if(shown()){ playCurrent(); }
       });
       // Called whenever the page router lands on Home, since the one-time play() above can
       // land on a hidden/inactive hero (e.g. a direct link to another section) and nothing
