@@ -8095,9 +8095,11 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var wt=witem?String(witem.t||'').replace(/^(One-Handed|Two-Handed|Dual Wielding) /,''):'', wlv=+wm.level||(witem&&+witem.lv)||1;
       var hr=(.2+of('Health Regeneration'))*(1+o('Health Regeneration')+P(133))*K(133), hreg=hr<=0?'0/s':(hr<1?'1/'+(Math.round(100/hr)/100)+'s':(Math.round(hr*100)/100)+'/s');
       var sreg=N((35+B(41))*(1+P(41)+o('Stamina Recovery'))*K(41)*cs.cls.rec)+'/s';
-      var acost=null; if(cost!=null&&!(P(31)||o('Stamina Cost'))){ var rw=WEAPON_COST[wt]?9*WEAPON_COST[wt]:cost; if(Math.abs(rw-cost)>.5) rw=cost; acost=N(rw*(1+P(111)+o('Attack Stamina Cost'))*K(111)); }
-      var pcost=(P(31)||o('Stamina Cost'))?D:N(15*(1+P(95)+o('Parry Stamina Cost'))*K(95));
-      var dcost=(P(31)||o('Stamina Cost')||P(37)||o('Dodge Stamina Cost'))?D:cs.cls.roll+2;
+      // Stamina costs: each one adds its own bonuses to the general Stamina Cost bonuses before they are applied.
+      var stc=function(b,ids,n){ var p=1+P(31)+o('Stamina Cost')+o(n), k=K(31); ids.forEach(function(i){ b+=B(i); p+=P(i); k*=K(i); }); return N(Math.max(0,(b+B(31))*p*k)); };
+      var acost=null; if(cost!=null){ var rw=WEAPON_COST[wt]?9*WEAPON_COST[wt]:cost; if(Math.abs(rw-cost)>.5) rw=cost; acost=stc(rw,[111,38],'Attack Stamina Cost'); }
+      var pcost=stc(15,[95],'Parry Stamina Cost');
+      var dcost=stc(cs.cls.roll+2,[37,18],'Dodge Stamina Cost');
       var pdmg=poise==null?null:poise*(1+P(12)+o('Poise Damage'))*K(12), sdmg=pdmg==null?null:CBEngine.curve(STAGGER_DMG,pdmg/10)*(1+P(65)+o('Stagger Damage'))*K(65);
       var bstab=WEAPON_BACK[wt]?40*WEAPON_BACK[wt]*(1+CBEngine.curve([[1,0],[12,2.2],[25,6.1],[36,10.5],[39,12],[40,13]],wlv))*(1+P(10))*K(10):null;
       var pdef=((cs.poise||0)+B(55))*(1+P(55)+o('Poise Defense'))*K(55), sres=CBEngine.curve(STAGGER_RES,pdef/10);
