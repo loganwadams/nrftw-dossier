@@ -5057,6 +5057,11 @@ footer li{color:#6f665b}
 #cbReport #cbDmg .cb-dmg-table td.cb-dmg-derived,#cbReport #cbDmg .cb-dmg-table thead th.cb-dmg-derived{background:none!important}
 #cbReport #cbDmg .cb-dmg-table td{color:#e9e4d6!important;font-size:16px;border-color:transparent!important}
 #cbReport #cbDmg .cb-dmg-name{font:italic 400 17px/1.2 "Marcellus",var(--display);letter-spacing:.03em;color:#e9e4d6}
+#cbReport #cbDmg .cb-dmg-table{min-width:0}
+#cbReport #cbDmg .cb-dmg-table .cb-dmg-sec th{text-align:left;padding:20px 14px 8px;font:400 14px/1.2 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#e9e4d6;background:none}
+#cbReport #cbDmg .cb-dmg-x{color:#a9a597;font-size:14px;white-space:nowrap}
+#cbReport #cbDmg .cb-dmg-note{margin:18px 14px 0;font-size:13px;line-height:1.5;color:#a9a597}
+@media (max-width:640px){#cbReport #cbDmg .panel{padding:0 8px!important}#cbReport #cbDmg .cb-dmg-table td,#cbReport #cbDmg .cb-dmg-table thead th{padding:8px 5px}#cbReport #cbDmg .cb-dmg-table .cb-dmg-sec th{padding:16px 5px 6px}#cbReport #cbDmg .cb-dmg-w{min-width:0}#cbReport #cbDmg .cb-dmg-final{min-width:0}#cbReport #cbDmg .cb-dmg-name{font-size:15px}#cbReport #cbDmg .cb-dmg-x{display:block}#cbReport #cbDmg .cb-dmg-tl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#cbReport #cbDmg .cb-dmg-type{position:relative}#cbReport #cbDmg .cb-dmg-table thead th{font-size:13px!important}#cbReport #cbDmg .cb-dmg-big{font-size:17px}}
 #cbReport #cbDmg .cb-dmg-empty{color:#8d897c!important;font-style:italic}
 
 /* Community Builds view of someone else's build, in the game's character-screen style */
@@ -5135,7 +5140,7 @@ body:not(.cb-shared) #cerim-builder .cb-reset-wrap{margin-top:63px!important}
 html body #cerim-builder>.sect-head .cb-reset-wrap{margin:0 0 0 auto!important;padding:0!important;flex:none}
 body.paged #cerim-builder .cb-wrap{margin-top:60px;padding-bottom:30px}
 /* shared build: the builder's own layout, view only, with the build's name as the heading */
-body.cb-shared #cerim-builder>.sect-head,body.cb-shared #cbLevel,body.cb-shared .cb-slot-plus,body.cb-shared .cb-core-slot:not(.filled),body.cb-shared #cbDmg{display:none!important}
+body.cb-shared #cerim-builder>.sect-head,body.cb-shared #cbLevel,body.cb-shared .cb-slot-plus,body.cb-shared .cb-core-slot:not(.filled){display:none!important}
 body:not(.cb-shared) #cbShHead{display:none}
 #cbShHead .cb-shh{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;width:100%}
 #cbShHead .cb-shh[hidden]{display:none}
@@ -6286,33 +6291,21 @@ ui();
       <div class="cb-dmg" id="cbDmg" hidden>
         <h3>Damage Output</h3>
         <div class="panel">
-        <label class="cb-dmg-cond"><input type="checkbox" id="cbDmgCond"> Count conditional damage bonuses as if their condition is always met (full health, full focus, large enemies and similar)</label>
-        <div class="cb-dmg-util" id="cbDmgUtil" hidden></div>
-        <div class="cb-dmg-shield" id="cbDmgShield" hidden></div>
         <div class="cb-dmg-scroll">
           <table class="cb-dmg-table">
             <thead>
               <tr>
-                <th>Weapon</th>
-                <th style="text-align:left">School</th>
-                <th>Listed<br>Damage</th>
-                <th>Stat<br>Scaling</th>
-                <th>Weapon<br>Bonus</th>
-                <th class="cb-dmg-derived">Weapon<br>Total</th>
-                <th>Build<br>Bonus</th>
+                <th>Attack</th>
+                <th style="text-align:left">Damage Type</th>
+                <th>Attack %</th>
                 <th class="cb-dmg-derived">Damage<br>Per Hit</th>
+                <th class="cb-dmg-derived">Critical<br>Hit</th>
               </tr>
             </thead>
             <tbody id="cbDmgBody"></tbody>
           </table>
         </div>
-        <div class="cb-dmg-key" id="cbDmgKey" hidden>
-          <span style="--k:#8f7bff">Listed</span><span style="--k:#f2dc4b">Stat scaling</span><span style="--k:#33d6ff">Bonuses</span>
-        </div>
-        <details class="cb-dmg-notes" id="cbDmgNotes" hidden>
-          <summary>Details</summary>
-          <div id="cbDmgNotesBody"></div>
-        </details>
+        <p class="cb-dmg-note" id="cbDmgNote" hidden></p>
         </div>
       </div>
     </div>
@@ -7933,6 +7926,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     }
     // Listed weapon damage is rounded, so level changes start from the exact weapon-type multiplier when it matches the card.
     var WEAPON_DMG={'Axe':1.4,'Club':1.2,'Curved Sword':1.6,'Hammer':2,'Knife':.8,'Mace':1.6,'Rapier':1,'Spear':1.4,'Straight Sword':1.4,'Wakizashi':1.3,'Wand':1,'Bow':1,'Curved Greatsword':3,'Great Axe':2.4,'Great Club':2.8,'Great Hammer':3,'Great Sword':2.8,'Halberd':2.4,'Scythe':2.4,'Staff':1.2,'Double Dagger':1.1,'Gauntlet':1};
+    var RUNE_DMG={'Bow':1,'Wand':1,'Staff':1,'Gauntlet':1,'Double Dagger':1,'Halberd':2.5,'Scythe':2.5,'Curved Greatsword':2.5,'Great Axe':2.5,'Great Club':2.5,'Great Hammer':2.5,'Great Sword':2.5,'Axe':1.25,'Club':1.25,'Curved Sword':1.25,'Hammer':1.25,'Knife':1.25,'Mace':1.25,'Rapier':1.25,'Spear':1.25,'Straight Sword':1.25,'Wakizashi':1.25};
     function weaponAtLevel(item,d,L){
       var lv=+item.lv||1, m=WEAPON_DMG[String(item.t||'').replace(/^(One-Handed|Two-Handed|Dual Wielding) /,'')];
       return m&&Math.abs(CBEngine.weaponDamage(m,lv)-d)<=.51?CBEngine.weaponDamage(m,L):CBEngine.scaleWeapon(d,lv,L);
@@ -8020,9 +8014,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var cs=computeCharStats(), lv=+document.getElementById('cbLevel').value, hs=CBEngine.heroStats(lv);
       var wid=bindingIds('weapon')[0], witem=wid&&cards[equipped[wid]], wm=wid&&itemMeta[wid]||{};
       var atk=null, poise=null, cost=null, gain=null;
+      var hdmg=null, hlv=1;
       if(witem){
         try{
-          var d=cardNum(witem,'StatDamage'), wl=+wm.level||+witem.lv||1;
+          var d=cardNum(witem,'StatDamage'), wl=+wm.level||+witem.lv||1; hlv=wl; if(d!=null) hdmg=weaponAtLevel(witem,d,wl);
           if(d!=null){ var cm9=cs.coreMods||{base:{},pct:{},comp:{}}; atk=Math.round(weaponAtLevel(witem,d,wl)*(hs.power+(cm9.base[9]||0))*(1+(cm9.pct[9]||0))*(cm9.comp[9]==null?1:cm9.comp[9])); }
           poise=cardNum(witem,'PoiseDamage');
           var st=WDCARD.facts(witem).stats; cost=parseFloat(st['Stamina:Cost']); gain=parseFloat(st['Focus:Gain']!=null?st['Focus:Gain']:st['Focus']);
@@ -8057,6 +8052,9 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var over=0; try{ var cu=0; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) cu+=coreCost(c); }); over=Math.max(0,cu-coreLimits(coreUnlocked()).cap); }catch(x){}
       var dt=P(33)+over*.1; res=function(k){ return R((cs.res[k]||0)-dt*100,'%'); };
       var bon=[['StatPhysicalDamage','Physical Bonus',P(61)+ln('physical damage')],['StatFireDamage','Fire Bonus',P(34)+ln('fire damage')],['StatColdDamage','Ice Bonus',P(35)+ln('ice damage')],['StatLightningDamage','Lightning Bonus',P(58)+ln('lightning damage')],['StatPlagueDamage','Plague Bonus',P(59)+ln('plague damage')],['StatSkillDamage','Rune Skill Bonus',P(121)+o('Skill Damage')],['StatSpellDamage','Spell Bonus',P(122)+o('Spell Damage')]].filter(function(b){ return Math.abs(b[2])>.0005; }).map(function(b){ return row(b[0],b[1],PC(b[2])); });
+      hitCtx=hdmg==null?null:{item:witem,key:equipped[wid],level:hlv,dmg:hdmg,power:(hs.power+B(9))*(1+P(9))*K(9),school:DMG_SCHOOL_LABEL[WDCARD.facts(witem).school]?WDCARD.facts(witem).school:'physical',
+        bonus:{physical:P(61)+ln('physical damage'),fire:P(34)+ln('fire damage'),ice:P(35)+ln('ice damage'),lightning:P(58)+ln('lightning damage'),plague:P(59)+ln('plague damage')},
+        skill:P(121)+o('Skill Damage'),spell:P(122)+o('Spell Damage'),charged:o('Charged Attack Damage'),critDamage:hs.critDamage+B(21)+ln('critical damage'),runes:wm.runes||[]};
       var vit=grp([row('StatHealth','Health',R(cs.health)),row('StatHealthRegen','Health Regen',hreg),row('StatMaxHealth','Healing Efficiency',PC(P(43)+o('Healing'))),row('StatLifesteal','Lifesteal',PC(B(5)+ln('lifesteal'))),row('StatMaxHealth','Retribution',PC(B(28)+ln('retaliation damage'))),row('StatBarrier','Barrier Gain',PC(P(109)+o('Barrier Gain')))])
         +grp([row('StatFocus','Focus',R(cs.focus)),row('StatFocusRegen','Innate Focus',of('Innate Focus')?D:PC(B(134)+o('Innate Focus'))),row('StatFocusGain','Focus Gain on Attack',R(gain)),row('StatFocusGain','Focus Gain on Block',oitem&&/Shield/.test(oitem.t||'')?D:'0'),row('StatFocusGain','Focus Gain on Parry',P(47)||P(62)||o('Focus Gain')?D:N(50+B(62)))])
         +grp([row('StatMaxStamina','Stamina',R(cs.stamina)),row('StatStaminaRegen','Stamina Regen',sreg),row('StatStamina','Attack Cost',R(acost)),row('StatStamina','Parry Cost',pcost),row('StatStamina','Dodge Cost',dcost)]);
@@ -8070,6 +8068,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     }
     function renderProfile(){
       try{ renderStats(); }catch(x){}
+      try{ renderHits(); }catch(x){}
       var wrap=document.getElementById('cbProfileBars');
       if(!wrap) return;
       var result={mismatch:null,warnGroups:[]};
@@ -8343,268 +8342,56 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       }
       return null;
     }
-    function newDmgBucket(){ return {pct:0,critChance:0,critMult:0,poisePct:0,poiseFlat:0,armorPen:0,parts:[],notes:[]}; }
-    function dmgAssumeCond(){ var c=document.getElementById('cbDmgCond'); return !!(c&&c.checked); }
-    function applyDmgEnchant(p,bucket,st,src,wname){
-      var tag=src+': “'+p.text+'”';
-      if(p.kind==='flat'){
-        if(p.type && p.type!==st.school){ bucket.notes.push(tag+' is '+p.type+' damage, but '+wname+' deals '+st.schoolLabel+', so it is left out of the per-hit figure (how element bonuses apply to other damage types isn’t confirmed).'); return; }
-        bucket.pct+=p.pct; bucket.parts.push(src+': '+p.text);
-      } else if(p.kind==='critChance'){ bucket.critChance+=p.pct/100; bucket.parts.push(src+': '+p.text); }
-      else if(p.kind==='critMult'){ bucket.critMult+=p.pct/100; bucket.parts.push(src+': '+p.text); }
-      else if(p.kind==='armorPen'){ bucket.armorPen+=p.pct; bucket.parts.push(src+': '+p.text); }
-      else if(p.kind==='range'){ bucket.notes.push(tag+' is a range — type the value you rolled to count it.'); }
-      else if(p.pct && dmgAssumeCond()){
-        if(p.type && p.type!==st.school){ bucket.notes.push(tag+' is '+p.type+' damage, but '+wname+' deals '+st.schoolLabel+', so it is left out of the per-hit figure (how element bonuses apply to other damage types isn’t confirmed).'); return; }
-        bucket.pct+=p.pct; bucket.parts.push(src+': '+p.text+' (assumed active)');
-      }
-      else { bucket.notes.push(tag+' is conditional — not counted in the per-hit figure.'); }
-    }
     function slotOrder(a,b){
       var pa=/^r(\d+)c(\d+)$/.exec(a)||[0,99,99], pb=/^r(\d+)c(\d+)$/.exec(b)||[0,99,99];
       return (+pa[1]-+pb[1])||(+pa[2]-+pb[2]);
     }
-    // Utility runes that change damage: the Enchantment runes (60s infusion) and Damage Surge (+20% overall damage dealt for 120s).
-    // Each can be switched on or off under the Damage Output table; none count until ticked.
-    var UTIL_DMG={'cold enchantment':{inf:'ice',txt:'Ice infusion for 60 seconds'},'electric enchantment':{inf:'lightning',txt:'Lightning infusion for 60 seconds'},'heat enchantment':{inf:'fire',txt:'Fire infusion for 60 seconds'},'plague enchantment':{inf:'plague',txt:'Plague infusion for 60 seconds'},'damage surge':{pct:20,txt:'+20% overall damage dealt for 120 seconds'}};
-    var utilPick;   // key of the infusion rune the player ticked; nothing counts until they tick it
-    var utilOnMap={};
-    function resetUtilRunes(){ utilPick=null; utilOnMap={}; }
-    (function(){ var was=true; function chk(){ var r=document.getElementById('cerim-builder'); var vis=!!(r&&r.offsetParent); if(was&&!vis) resetUtilRunes(); was=vis; }
-      ['hashchange','popstate'].forEach(function(ev){ window.addEventListener(ev,function(){ setTimeout(chk,60); }); });
-      document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('a')) setTimeout(chk,120); }); })();
-    var utilForGrade=false;   // the grade is worked out as if the best-fitting infusion rune were active, whatever is ticked
-    var ELEM_WORDS={fire:/fire|flame|burn|inferno|heat|ember|blaze|scorch|magma|molten/i,ice:/\bice\b|cold|frost|frigid|chill|freez|glacial/i,lightning:/lightning|electric|shock|thunder|storm|static|spark/i,plague:/plague|poison|toxic|rot\b|pestilen|venom/i};
-    function elemLean(){
-      var sc={fire:0,ice:0,lightning:0,plague:0};
-      Object.keys(equipped).forEach(function(id){ var m=itemMeta[id]; if(!m) return;
-        (m.enchants||[]).concat(m.gems||[],m.runes||[],m.facet?[m.facet]:[]).forEach(function(t){ t=String(t||''); if(/resist/i.test(t)) return; Object.keys(sc).forEach(function(k){ if(ELEM_WORDS[k].test(t)) sc[k]++; }); }); });
-      return sc;
-    }
-    function utilRunes(){
-      var out=[]; ['u0','u1','u2','u3'].forEach(function(uid){ var uk=equipped[uid], uc=uk&&cards[uk]; if(!uc) return; var n=dmgNorm(uc.n), d=UTIL_DMG[n]; if(!d) return;
-        if(out.some(function(o){ return o.key===n; })) return;
-        out.push({name:uc.n,key:n,inf:d.inf||null,pct:d.pct||0,txt:d.txt,on:utilForGrade?false:(d.inf?utilPick===n:!!utilOnMap[n])}); });
-      if(utilForGrade){
-        var infs=out.filter(function(o){ return o.inf; });
-        if(infs.length){ var sc=elemLean(), best=-1, bk=null; infs.forEach(function(o){ if(sc[o.inf]>best){ best=sc[o.inf]; bk=o.key; } });
-          infs.forEach(function(o){ o.on=(best>0||infs.length===1)&&o.key===bk; }); }
+    // Damage per hit before the target's armor: weapon damage (Rune Damage for rune attacks) x Power x the attack's own percentage x the bonus for its damage type.
+    // Attack percentages are each weapon's own; rune percentages are the ones the rune's text gives.
+    var HIT_DATA=null, hitCtx=null;
+    try{ fetch('data/hit-data.json?v=1').then(function(r){ return r.json(); }).then(function(j){ HIT_DATA=j; renderHits(); }).catch(function(){}); }catch(x){}
+    function hitRows(){
+      var c=hitCtx, out={weapon:[],runes:[],none:[]}; if(!c||!HIT_DATA) return out;
+      var wt=String(c.item.t||'').replace(/^(One-Handed|Two-Handed|Dual Wielding) /,'');
+      var L=HIT_DATA.w[String(c.key).split('/').pop()]||[];
+      var hit=function(base,pct,school){ return base*c.power*pct/100*(1+(c.bonus[school]||0)); };
+      var add=function(to,name,pct,school,base,hits,rune){ var h=hit(base,pct,school); to.push({n:name,pct:pct,school:school,d:h,crit:h*(1+c.critDamage),hits:hits||1,rune:rune||null}); };
+      var B=L.filter(function(a){ return a[0]==='Basic'; });
+      var same=function(i){ return B.every(function(a){ return a[i]===B[0][i]; }); };
+      if(B.length){
+        if(same(2)) add(out.weapon,'Basic attack',B[0][2],c.school,c.dmg);
+        else B.forEach(function(a){ add(out.weapon,'Basic attack '+a[1],a[2],c.school,c.dmg); });
+        var C=B.filter(function(a){ return a[3]!=null; });
+        C.forEach(function(a){ add(out.weapon,'Charged attack'+(C.length>1?' '+a[1]:''),a[3],c.school,c.dmg*(1+c.charged)); });
       }
+      var mv=[]; ['Running','Quickstep','Roll'].forEach(function(t){ var a=L.filter(function(x){ return x[0]===t; })[0]; if(!a) return; var m=mv.filter(function(x){ return x.p===a[2]; })[0]; if(m) m.t.push(t); else mv.push({p:a[2],t:[t]}); });
+      mv.forEach(function(m){ var t=m.t.map(function(x,i){ return i?x.toLowerCase():x; }); add(out.weapon,(t.length>1?t.slice(0,-1).join(', ')+' and '+t[t.length-1]:t[0])+' attack'+(t.length>1?'s':''),m.p,c.school,c.dmg); });
+      L.filter(function(a){ return a[0]==='Plunge'; }).forEach(function(a){ add(out.weapon,'Plunge attack',a[2],c.school,c.dmg); });
+      var rm=RUNE_DMG[wt], seen={};
+      (c.runes||[]).forEach(function(r){
+        if(!r||seen[r]) return; seen[r]=1;
+        var R=HIT_DATA.r[String(r).toLowerCase()], g=runeIndex()[String(r).toLowerCase()];
+        if(!R||!rm){ out.none.push(r); return; }
+        var cat=g&&cards[g.k]?(/Category (Skill|Spell)/.exec(WDCARD.text(cards[g.k]))||[])[1]:'';
+        var base=CBEngine.weaponDamage(rm,c.level)*(1+(cat==='Skill'?c.skill:cat==='Spell'?c.spell:0));
+        R.forEach(function(x){ add(out.runes,r,x[0],x[1]||c.school,base,x[2],r); });
+      });
       return out;
     }
-    function computeDamage(forGrade){
-      var prevG=utilForGrade; utilForGrade=!!forGrade; try{ return computeDamageInner(); } finally{ utilForGrade=prevG; }
-    }
-    function computeDamageInner(){
-      var res={rows:[],shields:0,shieldRows:[],totals:{lifesteal:0,thorns:0,armorPen:0},powerNotes:[]};
-      var armorEnch=[];
-      var armorEntries=armorSlotEntries();
-      armorEntries.concat(slotEntriesOfCat(['ring'])).forEach(function(e){
-        var m=itemMeta[e.id]; if(!m) return;
-        // an armor piece with exactly one elemental gem (a Mottled one) gets +25% Enchantment Power
-        var isArmor=armorEntries.indexOf(e)>-1, power=1;
-        if(isArmor){
-          var els=(m.gems||[]).map(dmgNorm).filter(function(n){ return n && (GEM_DMG[n]&&GEM_DMG[n][0]!=='physical' || GEM_INFUSE[n]&&GEM_INFUSE[n]!=='Bleed'); });
-          if(els.length===1 && GEM_DMG[els[0]]){ power=1.25; res.powerNotes.push(e.item.n+': '+(m.gems||[]).filter(function(g){ return dmgNorm(g)===els[0]; })[0].trim()+' is its only elemental gem, so its enchantments are 25% stronger.'); }
-        }
-        (m.enchants||[]).forEach(function(t){
-          var p=parseDmgEnchant(t);
-          if(p){
-            if(power!==1 && p.pct){ p=Object.assign({},p,{pct:Math.round(p.pct*power*100)/100,text:t+' ×1.25 (Enchantment Power)'}); }
-            armorEnch.push({p:p,src:e.item.n});
-          }
-        });
-      });
-      // build-wide totals from plain, unconditional "Gain __%" lines on every equipped item
-      Object.keys(equipped).forEach(function(id){
-        var m=itemMeta[id]; if(!m) return;
-        (m.enchants||[]).concat(gemFxLines(id,m)).forEach(function(t){
-          var mm=String(t).replace(/\s+/g,' ').trim().match(/^Gain (\d+(?:\.\d+)?)\s*% (Lifesteal|Thorns)$/i);
-          if(mm) res.totals[mm[2].toLowerCase()]+=+mm[1];
-        });
-      });
-      Object.keys(equipped).filter(function(id){
-        var meta=slotEls[id]; return meta && (meta.cat==='weapon'||meta.cat==='offhand');
-      }).sort(slotOrder).forEach(function(id){
-        var meta=slotEls[id], key=equipped[id], item=cards&&cards[key]; if(!item) return;
-        if((key.split('/')[2]||'')==='shield'){
-          res.shields++;
-          var sst=weaponStats(key), sm=itemMeta[id]||defaultItemMeta(meta.cat,item.lv);
-          if(sst && sst.armor){
-            var sLv=Math.max(1,Math.min(15,+(sm.level||item.lv)||1)), sCard=+item.lv||sLv, sCr=Math.max(1,Math.min(sLv,+(sm.creation||sCard)||sCard));
-            var sReq=(sst.req||[]).map(function(r){ return {attr:r.attr,n:sCr!==sCard?reqAtLevel(sst.req.length,sCr):r.n}; });
-            var sShort=sReq.filter(function(r){ return (attrVals[r.attr.toLowerCase()]||10)<r.n; });
-            var sArm=armorAtLevel(item,sst.armor,sLv);
-            res.shieldRows.push({name:item.n,armor:sArm,eff:sArm*(sShort.length?REQ_PENALTY_MULT:1),
-              txt:sShort.map(function(r){ return DMG_ATTR_ABBR[r.attr]+' '+(attrVals[r.attr.toLowerCase()]||10)+'/'+r.n; }).join(', ')});
-          }
-          return;
-        }
-        var st0=weaponStats(key); if(!st0) return;
-        var m=itemMeta[id]||defaultItemMeta(meta.cat,item.lv);
-        var st=Object.assign({},st0);
-        var lvNow=Math.max(1,Math.min(16,+(m.level||item.lv)||1));
-        if(st.base>0 && lvNow!==(+item.lv||lvNow)){
-          var b2=dmgBaseAtLevel(st.folder,lvNow); if(b2!=null) st.base=b2;
-        }
-
-        var attrPts=0, attrTxt=[], attrFrac=0;
-        st.scales.forEach(function(n){
-          var v=attrVals[n.toLowerCase()]||10;
-          attrPts+=Math.max(0,v-10);
-          if(st.scales.length!==2) attrFrac+=dmgAttrFrac(Math.max(0,v-10));
-          attrTxt.push(DMG_ATTR_ABBR[n]+' '+v);
-        });
-        // two scaling attributes: points above 10 combine as (p1+p2)^2 / (2*max(p1,p2)) before the curve (confirmed in game on Demon's Key, STR 45: Faith 10 -> 85 before the penalty, Faith 13 -> 92 and 64 after it; also fits 8 readings from another planner:
-        // one attribute alone counts half; equal points count in full; in between it blends)
-        if(st.scales.length===2){
-          var p1=Math.max(0,(attrVals[st.scales[0].toLowerCase()]||10)-10), p2=Math.max(0,(attrVals[st.scales[1].toLowerCase()]||10)-10), pm2=Math.max(p1,p2);
-          attrFrac=pm2>0?dmgAttrFrac((p1+p2)*(p1+p2)/(2*pm2)):0;
-        }
-        var attrBonus=st.base*attrFrac;
-
-        var cardLv=+item.lv||lvNow, crLv=Math.max(1,Math.min(lvNow,+(m.creation||cardLv)||cardLv));
-        var reqList=(st.req||[]).map(function(r){ return {attr:r.attr,n:crLv!==cardLv?reqAtLevel(st.req.length,crLv):r.n}; });
-        var reqShort=reqList.filter(function(r){ return (attrVals[r.attr.toLowerCase()]||10)<r.n; });
-        var pm=1, reqPen=reqShort.length&&st.base>0?0.8*(DMG_BASE_AT_L1[st.folder]||0)*(st.base+attrBonus)/st.base:0;
-        attrBonus-=reqPen;
-        var reqTxt=reqShort.map(function(r){ return DMG_ATTR_ABBR[r.attr]+' '+(attrVals[r.attr.toLowerCase()]||10)+'/'+r.n; }).join(', ');
-
-        // an infusion gem overrides the weapon's damage type (the game's damage-school override); only one applies at a time
-        var infEl=null; (m.gems||[]).forEach(function(g){ var n=dmgNorm(g); if(n&&GEM_INFUSE[n]) infEl=GEM_INFUSE[n].toLowerCase(); });
-        if(infEl && DMG_SCHOOL_LABEL[infEl] && infEl!==st.school){ st.school=infEl; st.schoolLabel=DMG_SCHOOL_LABEL[infEl]+' (infused)'; }
-        // an Enchantment utility rune gives the same infusion for 60 seconds once cast; counted when no gem already infuses
-        if(!infEl){ var rel=null;
-          utilRunes().forEach(function(u){ if(u.inf&&u.on) rel=u.inf; });
-          if(rel && rel!==st.school){ st.school=rel; st.schoolLabel=DMG_SCHOOL_LABEL[rel]+' (rune infused)'; } }
-        var L=newDmgBucket();
-        if(reqPen>0) L.parts.push('Below requirement ('+reqTxt+'): −'+dmgFmt(reqPen)+' damage');
-        (m.gems||[]).forEach(function(g){
-          var n=dmgNorm(g); if(!n) return;
-          if(GEM_DMG[n]){
-            var gd=GEM_DMG[n];
-            if(gd[0]===st.school){ L.pct+=gd[1]; L.parts.push(g.trim()+': +'+gd[1]+'% '+DMG_SCHOOL_LABEL[gd[0]]+' damage'); }
-            else L.notes.push(g.trim()+' adds +'+gd[1]+'% '+DMG_SCHOOL_LABEL[gd[0]]+' damage, but '+item.n+' deals '+st.schoolLabel+', so it is left out of the per-hit figure (how element bonuses apply to other damage types isn’t confirmed).');
-          } else if(GEM_INFUSE[n]){
-            L.notes.push(g.trim()+' infuses the weapon: its hits count as '+GEM_INFUSE[n]+' damage, so '+GEM_INFUSE[n]+' bonuses apply and other elements’ bonuses don’t. The infusion’s own damage amount isn’t published, so it isn’t added.');
-          } else if(GEM_POISE[n]){
-            L.poiseFlat+=GEM_POISE[n]; L.parts.push(g.trim()+': +'+GEM_POISE[n]+' poise damage');
-          }
-        });
-        m.facet=''; var fx=null;
-        if(fx){
-          L.pct+=fx.dmg||0; L.critChance+=fx.critChance||0; L.critMult+=fx.critMult||0; L.poisePct+=fx.poisePct||0;
-          L.parts.push('Facet '+m.facet.trim()+': '+fx.note);
-        } else if(m.facet && m.facet.trim()){
-          L.notes.push('Facet '+m.facet.trim()+' has no damage effect counted here.');
-        }
-        (m.enchants||[]).forEach(function(t){ var p=parseDmgEnchant(t); if(p) applyDmgEnchant(p,L,st,item.n+' enchantment',item.n); });
-
-        var G=newDmgBucket();
-        armorEnch.forEach(function(a){ applyDmgEnchant(a.p,G,st,a.src,item.n); });
-        utilRunes().forEach(function(u){ if(u.pct&&u.on){ G.pct+=u.pct; G.runePct=(G.runePct||0)+u.pct; G.parts.push(u.name+' rune: '+u.txt); } });
-
-        // weapon-local bonuses add to the upgrade bonus (+20% per upgrade level) instead of multiplying it
-        var upPct=(lvNow-1)*20, locMul=(1+(upPct+L.pct)/100)/(1+upPct/100);
-        var weaponDmg=Math.max(0,st.base+attrBonus)*locMul*pm;
-        var Lpct=(locMul*pm-1)*100;
-        var attackDmg=weaponDmg*(1+G.pct/100);
-        var cc=Math.max(0,Math.min(1,st.critChance+L.critChance+G.critChance));
-        var cm=st.critMult+L.critMult+G.critMult;
-        res.rows.push({
-          id:id,key:key,item:item,st:st,slot:(meta.label||'Weapon')+(meta.ord?' '+meta.ord:''),
-          attrPts:attrPts,attrTxt:attrTxt,attrBonus:attrBonus,reqPen:reqPen,L:L,G:G,Lpct:Lpct,reqTxt:reqTxt,pm:pm,
-          weaponDmg:weaponDmg,attackDmg:attackDmg,cc:cc,cm:cm,ap:L.armorPen+G.armorPen,
-          avg:attackDmg*(1+cc*(cm-1)),
-          poise:st.poise*(1+(L.poisePct+G.poisePct)/100)+L.poiseFlat
-        });
-      });
-      return res;
-    }
-    (function(){ var c=document.getElementById('cbDmgCond'); if(c) c.addEventListener('change',function(){ scheduleReport(); }); })();
-    function renderDamageBreakdown(show){
-      var box=document.getElementById('cbDmg'); if(!box) return;
-      box.hidden=!show; if(!show) return;
-      var body=document.getElementById('cbDmgBody');
-      var keyEl=document.getElementById('cbDmgKey');
-      var notesEl=document.getElementById('cbDmgNotes');
-      var res=computeDamage();
-      var utEl=document.getElementById('cbDmgUtil'), uList=utilRunes();
-      if(utEl){
-        utEl.hidden=!uList.length;
-        utEl.innerHTML=uList.length?('<div class="cb-dmg-util-h">Utility runes</div>'+uList.map(function(u){ return '<label class="cb-dmg-util-row"><input type="checkbox" data-rune="'+dmgEsc(u.key)+'"'+(u.on?' checked':'')+'> <b>'+dmgEsc(u.name)+'</b> <span>'+dmgEsc(u.txt)+' &mdash; '+(u.on?'counted in the table':'not counted')+'</span></label>'; }).join('')):'';
-        if(!utEl._wired){ utEl._wired=true; utEl.addEventListener('change',function(ev){ var cb=ev.target; if(cb&&cb.dataset&&cb.dataset.rune){ if(UTIL_DMG[cb.dataset.rune]&&UTIL_DMG[cb.dataset.rune].inf) utilPick=cb.checked?cb.dataset.rune:null; else utilOnMap[cb.dataset.rune]=cb.checked; scheduleReport(); } }); }
-      }
-      var shEl=document.getElementById('cbDmgShield');
-      if(shEl){
-        shEl.innerHTML=res.shieldRows.map(function(r){
-          return r.txt ? '<span class="cb-dmg-warn">'+dmgEsc(r.name)+' &mdash; under its requirement ('+dmgEsc(r.txt)+'): shield armor '+r.armor+' &rarr; '+(Math.round(r.eff*10)/10)+' (&minus;80%)</span>'
-                       : '';
-        }).filter(Boolean).map(function(t){ return '<div>'+t+'</div>'; }).join('');
-        shEl.hidden=!shEl.innerHTML;
-      }
-      if(!res.rows.length){
-        body.innerHTML='<tr><td colspan="8" class="cb-dmg-empty">No weapons selected'+(res.shields?' &mdash; a shield adds blocking, not attack damage.':'')+'</td></tr>';
-        keyEl.hidden=true; notesEl.hidden=true;
-        return;
-      }
-      // utility items (a torch, say) sit in weapon slots but carry no damage stat at all
-      var dealers=res.rows.filter(function(r){ return r.st.base>0; });
-      var max=Math.max.apply(null,dealers.map(function(r){ return Math.max(r.attackDmg,r.st.base+r.attrBonus); }))||1;
-      var topId=dealers.length>1?dealers.slice().sort(function(a,b){ return b.attackDmg-a.attackDmg; })[0].id:null;
-      body.innerHTML=res.rows.map(function(r){
-        var it=r.item, st=r.st;
-        var rarity=(itemMeta[r.id]&&itemMeta[r.id].rarity)||it.r||'standard';
-        var icon='<span class="cb-dmg-icw'+(rarity==='unique'?' cb-glow-uniq':(rarity==='plagued'?' cb-glow-plag':(rarity==='magical'?' cb-glow-mag':'')))+'"><span class="m-ic" style="background-position:-'+(it.p?it.p[0]*48:0)+'px -'+(it.p?it.p[1]*48:0)+'px"></span></span>';
-        if(!(st.base>0)){
-          var dash='<span class="cb-dmg-none">&mdash;</span>';
-          return '<tr class="cb-dmg-row">'+
-            '<td class="cb-dmg-w"><div class="cb-dmg-wrap">'+icon+'<div class="cb-dmg-wtxt">'+
-              '<span class="cb-dmg-name r-'+rarity+'" data-k="'+dmgEsc(r.key)+'">'+dmgEsc(it.n)+'</span>'+
-              '<small>'+dmgEsc(r.slot)+' · '+dmgEsc(it.t||'')+(((itemMeta[r.id]&&itemMeta[r.id].level)||it.lv)?' · Upgrade '+dmgEsc((itemMeta[r.id]&&itemMeta[r.id].level)||it.lv):'')+'</small>'+
-              '<small>No damage stat &mdash; a utility item</small></div></div></td>'+
-            '<td class="cb-dmg-t">'+dash+'</td><td>'+dash+'</td><td>'+dash+'</td><td>'+dash+'</td>'+
-            '<td class="cb-dmg-derived">'+dash+'</td><td>'+dash+'</td><td class="cb-dmg-derived cb-dmg-final">'+dash+'</td></tr>';
-        }
-        var critTxt='Crit '+dmgFmt(r.cc*100)+'% ×'+dmgFmt(r.cm)+' · Poise '+dmgFmt(r.poise)+(r.ap?' · Armor pen '+dmgFmt(r.ap)+'%':'');
-        var baseW=st.base/max*100, attrW=Math.max(0,r.attrBonus)/max*100, modW=Math.max(0,r.attackDmg-st.base-r.attrBonus)/max*100;
-        var avgTxt='avg with crit '+dmgFmt(r.avg);
-        return '<tr class="cb-dmg-row'+(r.id===topId?' cb-dmg-top':'')+'">'+
-          '<td class="cb-dmg-w"><div class="cb-dmg-wrap">'+icon+'<div class="cb-dmg-wtxt">'+
-            '<span class="cb-dmg-name r-'+rarity+'" data-k="'+dmgEsc(r.key)+'">'+dmgEsc(it.n)+'</span>'+
-            '<small>'+dmgEsc(r.slot)+' · '+dmgEsc(it.t||'')+(((itemMeta[r.id]&&itemMeta[r.id].level)||it.lv)?' · Upgrade '+dmgEsc((itemMeta[r.id]&&itemMeta[r.id].level)||it.lv):'')+'</small>'+
-            '<small>'+critTxt+'</small>'+(r.reqTxt?'<small class="cb-dmg-warn">Under its requirement ('+dmgEsc(r.reqTxt)+') &mdash; damage reduced by a flat '+dmgFmt(r.reqPen||0)+'</small>':'')+'</div></div></td>'+
-          '<td class="cb-dmg-t"><span class="cb-dmg-type t-'+dmgEsc(st.school)+'"><img class="cb-dmg-ic" src="img/dmg/'+dmgEsc(st.school)+'.webp" alt="" onerror="this.remove()" loading="lazy" decoding="async">'+dmgEsc(st.schoolLabel)+'</span></td>'+
-          '<td>'+dmgFmt(st.base)+'</td>'+
-          '<td>'+(r.attrBonus>0?'<span class="cb-dmg-gain">+'+dmgFmt(r.attrBonus)+'</span>':r.attrBonus<0?'<span class="cb-dmg-loss">&minus;'+dmgFmt(-r.attrBonus)+'</span>':'<span class="cb-dmg-none">&mdash;</span>')+
-            (r.attrTxt.length?'<small>'+dmgEsc(r.attrTxt.join(' · '))+'</small>':'<small>no scaling</small>')+'</td>'+
-          '<td title="'+dmgEsc(r.L.parts.join('; '))+'">'+dmgPctCell(r.Lpct)+'</td>'+
-          '<td class="cb-dmg-derived"><span class="cb-dmg-big">'+dmgFmt(r.weaponDmg)+'</span></td>'+
-          '<td title="'+dmgEsc(r.G.parts.join('; '))+'">'+dmgPctCell(r.G.pct)+'</td>'+
-          '<td class="cb-dmg-derived cb-dmg-final"><span class="cb-dmg-big">'+dmgFmt(r.attackDmg)+'</span><small>'+avgTxt+'</small>'+
-            '<span class="cb-dmg-bar" aria-hidden="true"><i class="b" style="width:'+baseW.toFixed(1)+'%"></i><i class="a" style="width:'+attrW.toFixed(1)+'%"></i><i class="m" style="width:'+modW.toFixed(1)+'%"></i></span></td>'+
-          '</tr>';
-      }).join('');
-      keyEl.hidden=false;
-
-      var counted=[], notes=[], seen={};
-      res.rows.forEach(function(r){
-        if(!(r.st.base>0)) return;
-        var segs=[];
-        if(r.L.parts.length) segs.push('Weapon bonus &mdash; '+r.L.parts.map(dmgEsc).join('; '));
-        if(r.G.parts.length) segs.push('Build bonus &mdash; '+r.G.parts.map(dmgEsc).join('; '));
-        if(segs.length) counted.push('<li><b>'+dmgEsc(r.item.n)+'</b><br>'+segs.join('<br>')+'</li>');
-        r.L.notes.concat(r.G.notes).forEach(function(n){ if(!seen[n]){ seen[n]=1; notes.push('<li>'+dmgEsc(n)+'</li>'); } });
-      });
-      var h='<h4>Formula</h4><p><b>Listed</b> is the damage printed on the weapon’s own card. <b>Stat Scaling</b> is Listed damage times the game’s own scaling curve, applied to the points you have above 10 (+65% of Listed at 10 points, +115% at 20, +143% at 27, +355% at 80). Checked against an in-game readout for a Strength weapon; weapons that scale with two attributes combine their points as (sum of the two)&sup2; &divide; (2 &times; the larger) before the curve, so one attribute alone counts at half strength and two equal ones count in full. That formula was fitted to eight readings taken on another planner (a Dex/Faith rapier), not read from the game’s data. <b>Listed</b> follows the item level you set (levels 1&ndash;16). <b>Weapon bonuses</b> include a 80% cut when you are under any of the weapon’s attribute requirements, and otherwise come from that weapon’s own gems, facet and enchantments; <b>Build bonuses</b> come from armor enchantments and apply to every weapon.</p>';
-      h+='<h4>Counted</h4>'+(counted.length?'<ul>'+counted.join('')+'</ul>':'<p>No gems, facets or enchantments that change damage yet. Click an item in the Equipment board and add some under Rarity, Gems or Facet.</p>');
-      var tt=res.totals, tl=[];
-      if(tt.lifesteal) tl.push('Lifesteal '+dmgFmt(tt.lifesteal)+'%');
-      if(tt.thorns) tl.push('Thorns '+dmgFmt(tt.thorns)+'%');
-      if(tl.length || res.powerNotes.length) h+='<h4>Build totals</h4><ul>'+(tl.length?'<li>'+tl.join(' · ')+' &mdash; plain enchantment lines only; conditional ones (for example “while Tainted”) and unrolled ranges are not added.</li>':'')+res.powerNotes.map(function(n){ return '<li>'+dmgEsc(n)+'</li>'; }).join('')+'</ul>';
-      h+='<h4>Not counted</h4><ul>'+notes.join('')+'<li>Class traits, rings and rune attacks.</li><li>Enemy armor and resistances, combo and charge multipliers, and any “Enchantment Power” from gems other than a lone Mottled elemental gem on armor.</li></ul>';
-      document.getElementById('cbDmgNotesBody').innerHTML=h;
-      notesEl.hidden=false;
+    function renderHits(){
+      var body=document.getElementById('cbDmgBody'), note=document.getElementById('cbDmgNote'); if(!body) return;
+      var empty=function(t){ body.innerHTML='<tr><td colspan="5" class="cb-dmg-empty">'+t+'</td></tr>'; if(note) note.hidden=true; };
+      if(!hitCtx){ empty('No weapon selected'); return; }
+      var H=hitRows(); if(!H.weapon.length&&!H.runes.length){ empty('Damage for this weapon isn\u2019t worked out yet'); return; }
+      var tr=function(r){
+        return '<tr class="cb-dmg-row"><td class="cb-dmg-w"><span class="cb-dmg-name"'+(r.rune?' data-rune="'+dmgEsc(r.rune)+'"':'')+'>'+dmgEsc(r.n)+'</span></td>'+
+          '<td class="cb-dmg-t"><span class="cb-dmg-type t-'+r.school+'"><img class="cb-dmg-ic" src="img/dmg/'+r.school+'.webp" alt="" loading="lazy" decoding="async" title="'+DMG_SCHOOL_LABEL[r.school]+'"><span class="cb-dmg-tl">'+DMG_SCHOOL_LABEL[r.school]+'</span></span></td>'+
+          '<td>'+dmgFmt(r.pct)+'%</td><td class="cb-dmg-derived cb-dmg-final"><span class="cb-dmg-big">'+Math.round(r.d)+'</span>'+(r.hits>1?' <span class="cb-dmg-x">\u00d7 '+r.hits+' hits</span>':'')+'</td>'+
+          '<td class="cb-dmg-derived"><span class="cb-dmg-big">'+Math.round(r.crit)+'</span></td></tr>';
+      };
+      var hd=function(t){ return '<tr class="cb-dmg-sec"><th colspan="5" scope="colgroup">'+dmgEsc(t)+'</th></tr>'; };
+      body.innerHTML=hd(hitCtx.item.n)+(H.weapon.length?H.weapon.map(tr).join(''):'<tr><td colspan="5" class="cb-dmg-empty">Attacks for this weapon type aren\u2019t worked out yet</td></tr>')+(H.runes.length?hd('Runes')+H.runes.map(tr).join(''):'');
+      if(note){ note.hidden=false; note.textContent='Damage before the enemy\u2019s armor and resistances. Charged attacks are fully charged. Bonuses that only apply in certain situations, trait effects and Fusion Links are not included yet.'+(H.none.length?' No damage number for: '+H.none.join(', ')+'.':''); }
     }
 
     // The analysis is written to the builder's owner ("your gear", "fill your slots"). On a shared
@@ -8643,7 +8430,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var box=document.getElementById('cbReport');
       box.hidden=false;
       // the damage table is its own section; a fault in it must never break the page
-      try{ renderDamageBreakdown(true); }
+      try{ document.getElementById('cbDmg').hidden=false; renderHits(); }
       catch(err){ var dbox=document.getElementById('cbDmg'); if(dbox) dbox.hidden=true; if(window.console) console.error('Damage breakdown failed',err); }
       if(CB_SHARED) sharedVoice();
     }
@@ -8858,7 +8645,6 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       },500);
     }
     function applyBuild(o){
-      resetUtilRunes();
       cbRestoring=true; CB_CREDIT=(o&&o.cr&&o.cr.a)?{n:String(o.cr.n||'').slice(0,60),a:String(o.cr.a).slice(0,40)}:null; showCreditNote();
       try{
         Object.keys(equipped).forEach(function(id){ setSlotEmpty(id); });
@@ -13182,7 +12968,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     var root=document.getElementById('cerim-builder'); if(!root) return;
     var box=document.getElementById('cbMegaBox'); if(!box){ box=document.createElement('div'); box.id='cbMegaBox'; root.insertBefore(box,root.firstChild); }
     function place(){
-      var top=root.querySelector('.cb-wrap'), dmg=document.getElementById(document.body.classList.contains('cb-shared')?'cbStatBox':'cbDmg'), rep=document.getElementById('cbReport');
+      var top=root.querySelector('.cb-wrap'), dmg=document.getElementById('cbDmg'), rep=document.getElementById('cbReport');
       if(!top||!dmg||dmg.hidden||!rep||rep.hidden||!root.offsetParent||!dmg.offsetHeight){ box.classList.remove('on'); return; }
       var r=root.getBoundingClientRect(), t=top.getBoundingClientRect(), d=dmg.getBoundingClientRect(), p=rep.getBoundingClientRect();
       var padX=44, padT=34, padB=34;
