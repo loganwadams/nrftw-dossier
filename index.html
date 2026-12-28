@@ -5177,6 +5177,7 @@ body:not(.cb-shared) #cbShHead{display:none}
 #cbShHead #cbSharedSave{display:none}
 #cbShHead .cb-shared-btns .cb-tool{width:auto;flex:none;margin:0;padding:6px;background:none;border:0;box-shadow:none;color:#e9e4d6}
 #cbShHead .cb-shared-btns .cb-tool svg{width:26px;height:26px;margin:0}
+#cbShHead #cbSharedCopy svg{width:28px;height:28px;stroke-width:1.5}
 #cbShHead .cb-shared-btns .cb-tool:hover{color:#fff}
 #cbShHead .cb-sh-like{display:inline-flex;align-items:center;gap:7px;font:400 17px/1 "Marcellus",var(--display)!important;letter-spacing:.02em}
 #cbShHead .cb-sh-like:disabled{cursor:default;opacity:.45;pointer-events:none}
@@ -8764,7 +8765,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var mainId=Object.keys(equipped).filter(function(id){ return cards&&cards[equipped[id]]; }).sort(slotOrder)[0];
       var item=mainId?cards[equipped[mainId]]:null;
       hero.innerHTML='<div class="cb-shh-t"><h2 class="cb-sh-title">'+(item?escH(item.n)+' build':'Cerim build')+'</h2><div class="cb-sh-user">Shared build</div></div>'+
-        '<div class="cb-shared-btns"><button type="button" class="cb-tool primary" id="cbSharedSave" title="Save build" aria-label="Save build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 -1v22l6-4 6 4V-1"/></svg></button><button type="button" class="cb-tool share" id="cbSharedCopy" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg></button><span class="cb-share-msg" id="cbSharedMsg" role="status" aria-live="polite"></span></div>';
+        '<div class="cb-shared-btns"><button type="button" class="cb-tool primary" id="cbSharedSave" title="Save build" aria-label="Save build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 -1v22l6-4 6 4V-1"/></svg></button><button type="button" class="cb-tool share" id="cbSharedCopy" title="Copy link" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button><span class="cb-share-msg" id="cbSharedMsg" role="status" aria-live="polite"></span></div>';
       hero.hidden=false;
       if(o.cr&&o.cr.a){ var cl=document.createElement('p'); cl.className='cb-sh-community cb-credit-line'; cl.textContent=creditLine(o.cr); var row0=hero.querySelector('.cb-shh-t'); if(row0) row0.appendChild(cl); }
       // Opened from Community Builds: swap in the listing's own title, author and description.
@@ -9293,7 +9294,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var MB_IC={
         ren:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
         desc:'<path d="M4 6h16M4 11h16M4 16h10"/>',
-        link:'<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/>',
+        link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
         pub:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
         unpub:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/><path d="M4 4l16 16"/>',
         del:'<path d="M3.5 6.5h17"/><path d="M9 6.5V4h6v2.5"/><path d="M5.5 6.5l1 14h11l1-14"/><path d="M10 10.5v6M14 10.5v6"/>'
