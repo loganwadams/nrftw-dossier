@@ -1418,19 +1418,23 @@ body.cb-shared #cbShareBuild,body.cb-shared #cbShareMsg,#cbShareMsg:empty{displa
 @media (prefers-reduced-motion:reduce){.cm-art{transition:none}.cm-card:hover .cm-art{--ah:1}}
 #cmArtBtn{position:fixed;right:18px;bottom:18px;z-index:90;display:none;padding:10px 16px;border:1px solid var(--edge);background:rgba(10,10,10,.94);color:#fff;font:400 14px var(--display);cursor:pointer}
 html.wd-own #community-builds.pg-on #cmArtBtn{display:block}
-#cmArtPanel{position:fixed;right:18px;bottom:68px;z-index:91;width:min(300px,calc(100vw - 36px));box-sizing:border-box;padding:16px 18px;border:1px solid var(--edge);background:rgba(10,10,10,.97);color:#fff;font:400 14px "Arcon","Marcellus",sans-serif}
-#cmArtPanel[hidden]{display:none}
-#cmArtPanel h4{margin:0 0 4px;font:400 19px var(--display);color:#fff}
-#cmArtPanel p{margin:0 0 10px;color:#c9c9c9;font-size:13px;line-height:1.4}
-#cmArtPanel label{display:grid;grid-template-columns:70px 1fr 46px;gap:8px;align-items:center;margin:8px 0}
+#cmArtStage{position:fixed;inset:0;z-index:2000;display:flex;background:#060606;color:#fff}
+#cmArtStage[hidden]{display:none}
+#cmArtGrid{flex:1;min-width:0;display:grid;gap:10px;place-content:center;overflow:auto;padding:12px;box-sizing:border-box}
+#cmArtGrid .cm-card,#cmArtBig .cm-card{width:300px}
+#cmArtPanel{flex:none;width:332px;box-sizing:border-box;padding:14px 16px;overflow:auto;border-left:1px solid var(--edge);background:#0d0d0d;color:#fff;font:400 14px "Arcon","Marcellus",sans-serif}
+#cmArtBig{display:flex;justify-content:center;margin:0 0 14px}
+#cmArtPanel p{margin:0 0 8px;color:#c9c9c9;font-size:13px;line-height:1.4}
+#cmArtPanel label{display:grid;grid-template-columns:74px 1fr 48px;gap:8px;align-items:center;margin:7px 0}
 #cmArtPanel input{width:100%;min-width:0}
-#cmArtPanel .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#cmArtPanel .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 #cmArtPanel button{padding:6px 11px;border:1px solid var(--edge);background:#1c1c1c;color:#fff;font:inherit;cursor:pointer}
-#cmArtPanel textarea{width:100%;height:54px;box-sizing:border-box;margin-top:10px;background:#000;color:#ddd;border:1px solid var(--edge);font-size:11px}
-body.cm-art-edit #cmList .cm-card{cursor:grab;touch-action:none;user-select:none;transform:none!important}
-body.cm-art-edit #cmList .cm-art{transition:none;--ah:1!important}
-body.cm-art-edit #cmList .cm-card.sel{outline:2px solid #fff;outline-offset:3px}
-body.cm-art-edit #cmBoards,body.cm-art-edit #community-builds .cm-tools{display:none!important}
+#cmArtPanel textarea{width:100%;height:44px;box-sizing:border-box;margin-top:10px;background:#000;color:#ddd;border:1px solid var(--edge);font-size:11px}
+#cmArtStage .cm-card{cursor:grab;touch-action:none;user-select:none;transform:none!important}
+#cmArtStage .cm-art{transition:none;--ah:1!important}
+#cmArtGrid .cm-card.sel{outline:6px solid #fff;outline-offset:2px}
+body.cm-art-edit{overflow:hidden!important}
+@media (max-width:760px){#cmArtStage{flex-direction:column}#cmArtPanel{width:100%;border-left:0;border-top:1px solid var(--edge)}#cmArtBig,#cmArtPanel p,#cmArtPanel textarea{display:none}}
 .cm-board,.qs-nav,.qs-body,.hero-note{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 100%/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/2px 100% no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 100% 0/2px 100% no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 2px no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 2px no-repeat,url(img/ui-border-v.webp) 0 var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,url(img/ui-border-v.webp) 100% var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,rgba(2,2,3,.88) url(img/frame/bg-big-gray.webp) var(--ul-x,50%) var(--ul-x,50%)/2400px auto no-repeat}
 /* Shared build page: same four-edge line on the hero, stats, analysis, damage and notes cards */
 body.cb-shared #cbShTop>.cb-sh-hero,body.cb-shared #cbShTop>.cb-panel{background:url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 4px no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 4px no-repeat,url(img/ui-border-v.webp) 0 var(--ul-x,50%)/4px var(--ul-s,100%) no-repeat,url(img/ui-border-v.webp) 100% var(--ul-x,50%)/4px var(--ul-s,100%) no-repeat,#0b0c0e url(img/frame/bg.webp) center top/max(100%,588px) auto repeat-y!important}
@@ -9697,8 +9701,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         var CM_ART={}, artCur={}; try{ artCur=JSON.parse(localStorage.getItem('wd-cm-art')||'{}')||{}; }catch(e){}
         function artVal(k){ var o=(document.documentElement.classList.contains('wd-own')&&artCur[k])||CM_ART[k]||{}; return {x:+o.x||0,y:+o.y||0,z:+o.z||1.08}; }
         function artVars(k){ var v=artVal(k); return '--ax:'+v.x+'%;--ay:'+v.y+'%;--az:'+v.z; }
-        var artEdit=false;
-        function cardClass(sm){ var c=sm.wkey?WEAPON_CLASS[String(sm.wkey).split('/').pop()]:''; if(!c) return null; var nm=''; Object.keys(CB_CLASSES||{}).forEach(function(k){ if(k.replace(/-/g,'').toLowerCase()===c) nm=CB_CLASSES[k].name; }); return {k:c,n:nm,art:c==='frostmage'?'frost-mage':c,glyph:c==='frostmage'?'frostMage':c,hex:FACTION[c]||''}; }
+                function cardClass(sm){ var c=sm.wkey?WEAPON_CLASS[String(sm.wkey).split('/').pop()]:''; if(!c) return null; var nm=''; Object.keys(CB_CLASSES||{}).forEach(function(k){ if(k.replace(/-/g,'').toLowerCase()===c) nm=CB_CLASSES[k].name; }); return {k:c,n:nm,art:c==='frostmage'?'frost-mage':c,glyph:c==='frostmage'?'frostMage':c,hex:FACTION[c]||''}; }
         function cmIcon(it,cls){ return '<span class="cm-ic '+(cls||'')+'" title="'+escH(it.n)+'">'+(it.p?'<span class="m-ic" style="background-position:-'+(it.p[0]*48)+'px -'+(it.p[1]*48)+'px"></span>':'')+'</span>'; }
         function cmRune(nm){ var n=String(nm).toLowerCase().replace(/ \([^)]*\)$/,''), sq=n.replace(/[^a-z0-9]/g,''), art=RUNE_ART[n]||(RUNE_FILES[sq]?sq:''), g=null; if(art) return '<img class="cm-rn" src="img/runeart/'+art+'.webp" alt="'+escH(nm)+'" title="'+escH(nm)+'" loading="lazy" decoding="async">'; Object.keys(cards||{}).some(function(k){ if(cards[k].t==='Rune'&&String(cards[k].n).toLowerCase()===n){ g=cards[k]; return true; } return false; }); return g?cmIcon(g,'cm-rn'):''; }
         function loadoutHtml(sm){
@@ -9711,7 +9714,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
                 '<button type="button" class="cm-like'+(liked[r.id]?' on':'')+(own?' cm-like-own':'')+'"'+(own?' disabled':'')+' data-a="like" aria-pressed="'+(liked[r.id]?'true':'false')+'" title="'+(own?'You can&rsquo;t like your own build':'Like this build')+'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>'+r.likes+'</span></button></div>'; }
         function norm(t){ return (t||'').toLowerCase(); }
         function render(){
-          if(!rows||artEdit){ return; }
+          if(!rows){ return; }
           var q=norm(qEl.value.trim()), srt=sortEl.value;
           var out=rows.filter(function(r){
             var sm=summarize(r);
@@ -9810,40 +9813,39 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         window.__cmUserChanged=function(){ if(!rows) return; loadLiked().then(function(){ render(); if(curProfile) renderProfileList(); }); };
         window.__cmRefresh=function(){ rows=null; if(sec.classList.contains('pg-on')) load(true); };
         window.__cmRender=function(){ try{ render(); }catch(e){} };
-        // Owner-only editor for the class art on the cards.
+        // Owner-only editor for the class art on the cards: every class on one screen, with a large preview of the picked one.
         (function(){
           var btn=document.createElement('button'); btn.type='button'; btn.id='cmArtBtn'; btn.textContent='Edit characters'; sec.appendChild(btn);
-          var pn=document.createElement('div'); pn.id='cmArtPanel'; pn.hidden=true;
-          pn.innerHTML='<h4></h4><p>Click a card, then drag the character or use the sliders. Arrow keys nudge it.</p>'+[['x','Left / right',-80,80,.5],['y','Up / down',-80,80,.5],['z','Size',.5,3,.02]].map(function(a){ return '<label>'+a[1]+'<input type="range" data-k="'+a[0]+'" min="'+a[2]+'" max="'+a[3]+'" step="'+a[4]+'"><span></span></label>'; }).join('')+'<div class="r"><button type="button" data-b="one">Reset this one</button><button type="button" data-b="all">Reset all</button><button type="button" data-b="copy">Copy settings</button></div><textarea readonly spellcheck="false" aria-label="Settings"></textarea>';
-          sec.appendChild(pn);
-          var sel=null, drag=null, inp=pn.querySelectorAll('input');
+          var st=document.createElement('div'); st.id='cmArtStage'; st.hidden=true;
+          st.innerHTML='<div id="cmArtGrid"></div><div id="cmArtPanel"><div id="cmArtBig"></div><p>Click a class, then drag it here or in the grid, or use the sliders. Arrow keys nudge it.</p>'+[['x','Left / right',-80,80,.5],['y','Up / down',-80,80,.5],['z','Size',.5,3,.02]].map(function(a){ return '<label>'+a[1]+'<input type="range" data-k="'+a[0]+'" min="'+a[2]+'" max="'+a[3]+'" step="'+a[4]+'"><span></span></label>'; }).join('')+'<div class="r"><button type="button" data-b="one">Reset this one</button><button type="button" data-b="all">Reset all</button><button type="button" data-b="copy">Copy settings</button><button type="button" data-b="done">Done</button></div><textarea readonly spellcheck="false" aria-label="Settings"></textarea></div>';
+          document.body.appendChild(st);
+          var grid=st.querySelector('#cmArtGrid'), big=st.querySelector('#cmArtBig'), pn=st.querySelector('#cmArtPanel'), inp=pn.querySelectorAll('input'), sel='', drag=null;
           function key(c){ var a=c&&c.querySelector('.cm-art'); return a?a.getAttribute('data-k'):''; }
           function keep(){ try{ localStorage.setItem('wd-cm-art',JSON.stringify(artCur)); }catch(e){} }
-          function paint(){ list.querySelectorAll('.cm-art').forEach(function(a){ var v=artVal(a.getAttribute('data-k')); a.style.setProperty('--ax',v.x+'%'); a.style.setProperty('--ay',v.y+'%'); a.style.setProperty('--az',v.z); });
+          function paint(){ st.querySelectorAll('.cm-art').forEach(function(a){ var v=artVal(a.getAttribute('data-k')); a.style.setProperty('--ax',v.x+'%'); a.style.setProperty('--ay',v.y+'%'); a.style.setProperty('--az',v.z); });
             var o={}; Object.keys(FACTION).forEach(function(k){ var v=artVal(k); o[k]={x:+v.x.toFixed(1),y:+v.y.toFixed(1),z:+v.z.toFixed(2)}; }); pn.querySelector('textarea').value=JSON.stringify(o);
-            if(!sel) return; var v=artVal(key(sel)); pn.querySelector('h4').textContent=sel.querySelector('.cm-name').textContent; inp.forEach(function(i){ var k=i.dataset.k; i.value=v[k]; i.nextSibling.textContent=k==='z'?v.z.toFixed(2)+'x':v[k].toFixed(1)+'%'; }); }
-          function pick(c){ if(sel) sel.classList.remove('sel'); sel=c; if(c) c.classList.add('sel'); paint(); }
-          function set(o){ var k=key(sel); if(!k) return; var v=artVal(k), L=function(n,a,b){ return Math.max(a,Math.min(b,n)); }; if('x' in o) v.x=L(+o.x,-80,80); if('y' in o) v.y=L(+o.y,-80,80); if('z' in o) v.z=L(+o.z,.5,3); artCur[k]=v; keep(); paint(); }
+            if(!sel) return; var v=artVal(sel); inp.forEach(function(i){ var k=i.dataset.k; i.value=v[k]; i.nextSibling.textContent=k==='z'?v.z.toFixed(2)+'x':v[k].toFixed(1)+'%'; }); }
+          function pick(k){ if(k!==sel||!big.firstChild){ sel=k; grid.querySelectorAll('.cm-card').forEach(function(c){ var on=key(c)===k; c.classList.toggle('sel',on); if(on){ big.textContent=''; var n=c.cloneNode(true); n.classList.remove('sel'); big.appendChild(n); } }); } paint(); }
+          function set(o){ if(!sel) return; var v=artVal(sel), L=function(n,a,b){ return Math.max(a,Math.min(b,n)); }; if('x' in o) v.x=L(+o.x,-80,80); if('y' in o) v.y=L(+o.y,-80,80); if('z' in o) v.z=L(+o.z,.5,3); artCur[sel]=v; keep(); paint(); }
+          function fit(){ if(st.hidden) return; big.style.zoom=Math.max(.45,Math.min(1,(window.innerHeight-330)/420)); var n=grid.children.length, W=grid.clientWidth-24, H=grid.clientHeight-24, best=0, bc=1; for(var c=1;c<=n;c++){ var r=Math.ceil(n/c), w=Math.min((W-10*(c-1))/c,((H-10*(r-1))/r)*5/7); if(w>best){ best=w; bc=c; } } grid.style.gridTemplateColumns='repeat('+bc+',max-content)'; [].forEach.call(grid.children,function(x){ x.style.zoom=Math.min(1,Math.floor(best)/300); }); }
           function samples(){
-            var best=null; (rows||[]).forEach(function(r){ var m=summarize(r); if(!best||m.gear.length>best.gear.length) best=m; });
+            var best=null; (rows||[]).forEach(function(r){ var m=summarize(r); if(!best||m.gear.length+(m.runes||[]).length>best.gear.length+(best.runes||[]).length) best=m; });
             var by={}; Object.keys(cards||{}).forEach(function(k){ var c=WEAPON_CLASS[k.split('/').pop()]; if(c&&!by[c]) by[c]=k; });
             return Object.keys(FACTION).filter(function(k){ return by[k]; }).map(function(k){ var it=cards[by[k]], sm={main:it,type:it.t,types:[it.t],attrs:[],wid:'w',wkey:by[k],runes:(best&&best.runes)||[],gear:[{id:'w',k:by[k],n:it.n,p:it.p,c:'weapon'}].concat(best?best.gear.filter(function(g){ return g.c!=='weapon'; }):[])};
               return cardHtml({id:'art-'+k,name:cardClass(sm).n||k,author_name:'Sample',likes:0,published_at:new Date().toISOString(),_sum:sm}); }).join('');
           }
-          btn.addEventListener('click',function(){
-            if(artEdit){ artEdit=false; document.body.classList.remove('cm-art-edit'); pn.hidden=true; sel=null; btn.textContent='Edit characters'; render(); return; }
-            loadCards().then(function(){ var h=samples(); if(!h) return; artEdit=true; document.body.classList.add('cm-art-edit'); btn.textContent='Done editing'; list.innerHTML=h; pn.hidden=false; pick(list.querySelector('.cm-card')); });
-          });
+          function shut(){ st.hidden=true; document.body.classList.remove('cm-art-edit'); grid.textContent=''; big.textContent=''; sel=''; render(); if(curProfile) renderProfileList(); }
+          btn.addEventListener('click',function(){ loadCards().then(function(){ var h=samples(); if(!h) return; grid.innerHTML=h; st.hidden=false; document.body.classList.add('cm-art-edit'); btn.blur(); fit(); pick(key(grid.querySelector('.cm-card'))); }); });
+          window.addEventListener('resize',fit);
           inp.forEach(function(i){ i.addEventListener('input',function(){ var o={}; o[i.dataset.k]=i.value; set(o); }); });
-          pn.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
-            if(b.dataset.b==='one'){ delete artCur[key(sel)]; keep(); paint(); } else if(b.dataset.b==='all'){ artCur={}; keep(); paint(); }
+          st.addEventListener('click',function(e){ if(e.target.closest('.cm-card')){ e.preventDefault(); e.stopPropagation(); return; } var b=e.target.closest('button[data-b]'); if(!b) return;
+            if(b.dataset.b==='one'){ delete artCur[sel]; keep(); paint(); } else if(b.dataset.b==='all'){ artCur={}; keep(); paint(); } else if(b.dataset.b==='done') shut();
             else { var t=pn.querySelector('textarea'); t.select(); try{ if(navigator.clipboard) navigator.clipboard.writeText(t.value).catch(function(){}); else document.execCommand('copy'); }catch(x){} b.textContent='Copied'; setTimeout(function(){ b.textContent='Copy settings'; },1400); } });
-          list.addEventListener('click',function(e){ if(artEdit){ e.preventDefault(); e.stopImmediatePropagation(); } },true);
-          list.addEventListener('dragstart',function(e){ if(artEdit) e.preventDefault(); });
-          list.addEventListener('pointerdown',function(e){ if(!artEdit) return; var c=e.target.closest('.cm-card'); if(!c) return; e.preventDefault(); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); pick(c); var v=artVal(key(c)), r=c.getBoundingClientRect(); drag={x:e.clientX,y:e.clientY,ax:v.x,ay:v.y,w:r.width,h:r.height}; try{ c.setPointerCapture(e.pointerId); }catch(x){} });
-          list.addEventListener('pointermove',function(e){ if(drag) set({x:drag.ax+(e.clientX-drag.x)/drag.w*100,y:drag.ay+(e.clientY-drag.y)/drag.h*100}); });
-          ['pointerup','pointercancel'].forEach(function(n){ list.addEventListener(n,function(){ drag=null; }); });
-          document.addEventListener('keydown',function(e){ if(!artEdit||!sel||/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')) return; var d={ArrowLeft:['x',-.5],ArrowRight:['x',.5],ArrowUp:['y',-.5],ArrowDown:['y',.5]}[e.key]; if(!d) return; e.preventDefault(); var o={}; o[d[0]]=artVal(key(sel))[d[0]]+d[1]; set(o); });
+          st.addEventListener('dragstart',function(e){ e.preventDefault(); });
+          st.addEventListener('pointerdown',function(e){ var c=e.target.closest('.cm-card'); if(!c) return; e.preventDefault(); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); pick(key(c)); var v=artVal(sel), r=c.getBoundingClientRect(); drag={x:e.clientX,y:e.clientY,ax:v.x,ay:v.y,w:r.width,h:r.height}; try{ c.setPointerCapture(e.pointerId); }catch(x){} });
+          st.addEventListener('pointermove',function(e){ if(drag) set({x:drag.ax+(e.clientX-drag.x)/drag.w*100,y:drag.ay+(e.clientY-drag.y)/drag.h*100}); });
+          ['pointerup','pointercancel'].forEach(function(n){ st.addEventListener(n,function(){ drag=null; }); });
+          document.addEventListener('keydown',function(e){ if(st.hidden||!sel) return; if(e.key==='Escape'){ shut(); return; } if(/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')) return; var d={ArrowLeft:['x',-.5],ArrowRight:['x',.5],ArrowUp:['y',-.5],ArrowDown:['y',.5]}[e.key]; if(!d) return; e.preventDefault(); var o={}; o[d[0]]=artVal(sel)[d[0]]+d[1]; set(o); });
         })();
         window.__cmCardHtml=function(r){ r.likes=+r.likes||0; return cardHtml(r); };
         window.__cmCardsReady=function(){ return loadCards(); };
