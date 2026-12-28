@@ -2933,6 +2933,15 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-core-opt .cc-ic{flex:none;width:52px;height:52px}
 .cb-core-opt .cb-core-t{flex:1;min-width:0}
 .cb-core-warn{display:block;margin:.35em 0 0;font:400 15px/1.19 Arcon,Marcellus,sans-serif;letter-spacing:0;text-transform:none;color:#f15e4b;-webkit-text-stroke:.011em}
+#cerim-builder .cb-load{margin-top:26px;max-width:305px;font:400 16px/1.2 Arcon,Marcellus,sans-serif;color:#a9a597}
+.cb-load-h{display:flex;align-items:center;gap:8px}
+.cb-load-h b,.cb-load-r b{font-weight:400;color:#f1ede2}
+.cb-load-h span{margin-left:auto;color:#f1ede2}
+.cb-load .cb-stat-ic{width:22px;height:22px;flex:none;object-fit:contain}
+.cb-load-bar{position:relative;height:11px;margin:9px 0 12px;background:linear-gradient(#3a3831,#3a3831) 0 50%/100% 1px no-repeat}
+.cb-load-bar i{position:absolute;left:0;top:4px;height:3px;background:#d9b866}
+.cb-load-bar em{position:absolute;top:0;width:1px;height:11px;background:#77736a}
+.cb-load-r{display:flex;align-items:center;gap:8px;margin-top:9px}
 .cb-rune-warn{margin:2px 0 12px 118px;max-width:348px;font:400 15px/1.3 Arcon,Marcellus,sans-serif;color:#f15e4b}
 .cb-rune-warn b{font-weight:400;color:#fff}
 @media (max-width:760px){.cb-rune-warn{margin-left:0}}
@@ -6280,6 +6289,7 @@ ui();
           <h3>Equipment</h3>
           <p class="cb-hold-hint">Tap an item for its details. Press and hold it to edit, change or remove it.</p>
           <div class="cb-rows" id="cbRows"></div>
+          <div class="cb-load" id="cbLoadBox"></div>
         </div>
 
       </div>
@@ -8089,6 +8099,18 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var over=0; try{ var cu=0; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) cu+=coreCost(c); }); over=Math.max(0,cu-coreLimits(coreUnlocked()).cap); }catch(x){}
       var dt=P(33)+over*.1; res=function(k){ return R((cs.res[k]||0)-dt*100,'%'); };
       var bon=[['StatPhysicalDamage','Physical Bonus',P(61)+ln('physical damage')],['StatFireDamage','Fire Bonus',P(34)+ln('fire damage')],['StatColdDamage','Ice Bonus',P(35)+ln('ice damage')],['StatLightningDamage','Lightning Bonus',P(58)+ln('lightning damage')],['StatPlagueDamage','Plague Bonus',P(59)+ln('plague damage')],['StatSkillDamage','Rune Skill Bonus',P(121)+o('Skill Damage')],['StatSpellDamage','Spell Bonus',P(122)+o('Spell Damage')]].filter(function(b){ return Math.abs(b[2])>.0005; }).map(function(b){ return row(b[0],b[1],PC(b[2])); });
+      // Equip load panel under the gear, laid out like the one on the game's equipment screen.
+      (function(){
+        var el=document.getElementById('cbLoadBox'); if(!el) return;
+        var sg=function(m){ var n=Math.round((m-1)*100); return (n>0?'+':n<0?'\u2212':'')+Math.abs(n)+'%'; };
+        var lr=function(i,l,v){ return '<div class="cb-load-r">'+ico(i)+'<span>'+l+'</span><b>'+v+'</b></div>'; };
+        el.innerHTML='<div class="cb-load-h">'+ico('StatWeight')+'<b>'+(Math.round(cs.weight*10)/10)+' / '+Math.round(cs.capacity*Math.min(1,cs.cls.max))+'</b><span>'+cs.cls.name+'</span></div>'+
+          '<div class="cb-load-bar" aria-hidden="true"><i style="width:'+Math.min(100,cs.ratio*100).toFixed(1)+'%"></i>'+LOAD_CLASSES.slice(0,-1).map(function(c){ return '<em style="left:'+c.max*100+'%"></em>'; }).join('')+'</div>'+
+          lr('StatArmor','Armor',R(cs.armor))+lr('StatPoiseDefense','Poise Defense',N(pdef))+
+          lr('StatMovementSpeed','Movement Speed',sg(cs.cls.mv*(1+B(45)+P(45)+o('Movement Speed'))*K(45)))+
+          lr('StatStaminaRegen','Stamina Regen',sg(cs.cls.rec*(1+P(41)+o('Stamina Recovery'))*K(41)))+
+          lr('StatStamina','Dodge Cost',dcost);
+      })();
       renderRuneWarn(cs.focus,(1+P(4)+o('Focus Cost'))*K(4));
       hitCtx=hdmg==null?null:{item:witem,key:equipped[wid],level:hlv,dmg:hdmg,power:(hs.power+B(9))*(1+P(9))*K(9),school:DMG_SCHOOL_LABEL[WDCARD.facts(witem).school]?WDCARD.facts(witem).school:'physical',
         bonus:{physical:P(61)+ln('physical damage'),fire:P(34)+ln('fire damage'),ice:P(35)+ln('ice damage'),lightning:P(58)+ln('lightning damage'),plague:P(59)+ln('plague damage')},
