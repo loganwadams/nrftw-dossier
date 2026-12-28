@@ -7387,6 +7387,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         el.classList.toggle('on',!!nm); el.removeAttribute('title');
         el.innerHTML=nm?'<img class="cb-trait-glyph" src="img/cb-class-'+(traitCls[k]||CB_CLASS)+'.webp" alt=""><span class="cb-trait-nm">'+dmgEsc(nm)+'</span>':'';
       });
+      try{ renderHits(); }catch(x){}
     }
     window.cbSelectedTraits=function(){ return Object.keys(traitSel).map(function(k){ return traitSel[k]; }).filter(Boolean); };
     (function(){
@@ -9199,6 +9200,19 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
   function go(){
           var name=inp.value.trim(); if(!name){ msg('Give the build a name.',1); return; }
           msg('Saving…');
+          // Same name as one of their own builds: offer to replace it, keeping its link and likes.
+          client().then(function(c){ return c.from('builds').select('id,name,is_public').eq('user_id',user.id).eq('name',name).order('updated_at',{ascending:false}).limit(1); })
+            .then(function(r){ if(r.error) throw r.error; var old=r.data&&r.data[0]; if(!old){ insertNew(name); return; }
+              openModal('Replace build?','<p>You already have a build named <strong>'+escH(old.name)+'</strong>.'+(old.is_public?' Replacing it also updates it in Community Builds. The link and likes stay the same.':'')+'</p><div class="cb-prov"><button type="button" class="cb-mbtn" id="cbSaveRep">Replace it</button><button type="button" class="cb-mbtn" id="cbSaveNew">Save as a new build</button></div><div class="cb-mmsg" role="status"></div>');
+              $('cbSaveNew').addEventListener('click',function(){ msg('Saving…'); insertNew(name); });
+              $('cbSaveRep').addEventListener('click',function(){ msg('Saving…');
+                client().then(function(c){ return c.from('builds').update({code:encodeBuild(b),updated_at:new Date().toISOString()}).eq('id',old.id).select('id'); })
+                  .then(function(u){ if(u.error) throw u.error; if(!u.data||!u.data.length) throw new Error('Could not replace the build.'); openModal('Saved','<p><strong>'+escH(old.name)+'</strong> is updated.</p>'); })
+                  .catch(function(e){ msg(cleanErr(e),1); });
+              });
+            }).catch(function(e){ msg(cleanErr(e),1); });
+        }
+        function insertNew(name){
           client().then(function(c){ return c.from('builds').insert({name:name,code:encodeBuild(b)}).select('id,name,description,author_name').single(); })
             .then(function(r){ if(r.error) throw r.error;
               // Saved - offer to publish it straight away rather than making them find it in My Builds.
