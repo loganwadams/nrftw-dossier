@@ -1416,6 +1416,17 @@ body.cb-shared #cbShareBuild,body.cb-shared #cbShareMsg,#cbShareMsg:empty{displa
 .cm-body .cm-foot-row{margin-top:14px!important;padding-top:12px;flex-wrap:nowrap}
 .cm-body .cm-actbar{flex:none}.cm-body .cm-actbar .cm-like{padding:4px 0 4px 8px}
 @media (prefers-reduced-motion:reduce){.cm-art{transition:none}.cm-card:hover .cm-art{--ah:1}}
+.cm-actbar{gap:4px}
+.cm-actbar .cm-del{appearance:none;border:0;background:none;padding:4px 6px;color:rgba(255,255,255,.75);cursor:pointer;line-height:0;transition:color .15s}
+.cm-actbar .cm-del svg{width:19px;height:19px;display:block}
+.cm-actbar .cm-del:hover,.cm-actbar .cm-del:focus-visible{color:#fff}
+#cmPfList .cm-del,#cmPfLiked .cm-del{display:none}
+#cmPfList .mb-card .cb-bl-act{gap:0;justify-content:space-between;max-width:300px}
+#cmPfList .mb-card .cb-bl-act button:not(.mb-toggle){padding:8px 4px!important;gap:5px}
+#cmPfList .mb-card .cb-bl-act .mb-lab,#cmPfList .mb-card .cb-bl-act .mb-toggle{letter-spacing:.05em!important}
+#cmPfList .mb-card .cb-bl-act .mb-toggle{gap:7px!important;margin-left:0!important}
+#cmPfList .mb-card .cb-bl-act button:not(.mb-toggle) svg{width:17px;height:17px}
+#cbSharedDel{order:4}#cbSharedDel[hidden]{display:none!important}
 #cmArtBtn{position:fixed;right:18px;bottom:18px;z-index:90;display:none;padding:10px 16px;border:1px solid var(--edge);background:rgba(10,10,10,.94);color:#fff;font:400 14px var(--display);cursor:pointer}
 html.wd-own #community-builds.pg-on #cmArtBtn{display:block}
 #cmArtStage{position:fixed;inset:0;z-index:2000;display:flex;background:#060606;color:#fff}
@@ -3079,7 +3090,7 @@ body.cb-shared .cb-trait-slot:after,body.cb-shared .cb-bind-slot i:after,body.cb
 .cb-trait-glyph{width:46px;height:auto;opacity:.95;pointer-events:none}
 .cb-trait-nm{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;font:400 11px/1.1 "Marcellus",var(--display);letter-spacing:.04em;color:#d8d2c0;pointer-events:none}
 .cb-trait-group{margin-bottom:20px}
-#cerim-builder .cb-panel.cb-statbox{margin-top:0;padding:30px 26px 22px!important;border:0!important;box-shadow:none!important;background:linear-gradient(180deg,rgba(8,10,14,.82),rgba(8,10,14,.6))!important;position:relative}
+#cerim-builder .cb-panel.cb-statbox{margin-top:0;padding:30px 26px 22px!important;border:0!important;box-shadow:none!important;background:none!important;position:relative}
 .cb-statgrid{display:grid;grid-template-columns:1.25fr 1.1fr 1fr 1fr;column-gap:56px;row-gap:10px}
 .cb-stat-col h4{margin:0 0 12px;font:400 18px/1 "Marcellus SC","Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#f0ece0}
 .cb-stat-col h4.cb-stat-h2{margin-top:34px}
@@ -8515,7 +8526,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var H=hitRows(); if(!H.weapon.length&&!H.runes.length){ empty('Damage for this weapon isn\u2019t worked out yet'); return; }
       var tr=function(r){
         return '<tr class="cb-dmg-row"><td class="cb-dmg-w"><span class="cb-dmg-lead">'+hitIcon(r)+'<span class="cb-dmg-name"'+(r.rune?' data-rune="'+dmgEsc(r.rune)+'"':'')+'>'+dmgEsc(r.n)+(r.lab?'<small>'+dmgEsc(r.lab)+'</small>':'')+'</span></span></td>'+
-          '<td class="cb-dmg-t"><span class="cb-dmg-type t-'+r.school+'"><img class="cb-dmg-ic" src="img/dmg/'+r.school+'.webp" alt="" loading="lazy" decoding="async" title="'+DMG_SCHOOL_LABEL[r.school]+'"><span class="cb-dmg-tl">'+DMG_SCHOOL_LABEL[r.school]+'</span></span></td>'+
+          '<td class="cb-dmg-t"><span class="cb-dmg-type t-'+r.school+'"><img class="cb-dmg-ic" src="img/stat/'+({physical:'StatPhysicalDamage',fire:'StatFireDamage',ice:'StatColdDamage',lightning:'StatLightningDamage',plague:'StatPlagueDamage',bleed:'StatBleed'}[r.school]||'StatPhysicalDamage')+'.webp" alt="" loading="lazy" decoding="async" title="'+DMG_SCHOOL_LABEL[r.school]+'"><span class="cb-dmg-tl">'+DMG_SCHOOL_LABEL[r.school]+'</span></span></td>'+
           '<td>'+dmgFmt(r.pct)+'%</td><td class="cb-dmg-derived cb-dmg-final"><span class="cb-dmg-big">'+Math.round(r.d)+'</span>'+(r.hits>1?' <span class="cb-dmg-x">\u00d7 '+r.hits+' hits</span>':'')+(r.aim?'<span class="cb-dmg-x cb-dmg-far">up to '+Math.round(r.d*1.3)+'</span>':'')+'</td>'+
           '<td class="cb-dmg-derived"><span class="cb-dmg-big">'+Math.round(r.crit)+'</span>'+(r.aim?'<span class="cb-dmg-x cb-dmg-far">up to '+Math.round(r.crit*1.3)+'</span>':'')+'</td></tr>';
       };
@@ -8838,10 +8849,14 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           var hb=document.createElement('button'); hb.type='button'; hb.className='cb-tool cb-sh-like'; hb.id='cbSharedLike'; hb.title='Like this build'; hb.setAttribute('aria-label','Like this build');
           hb.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>0</span>';
           cp.insertAdjacentElement('beforebegin',hb);
+          var db=document.createElement('button'); db.type='button'; db.className='cb-tool cb-sh-del'; db.id='cbSharedDel'; db.hidden=true; db.title='Delete this build'; db.setAttribute('aria-label','Delete this build');
+          db.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5h17"/><path d="M9 6.5V4h6v2.5"/><path d="M5.5 6.5l1 14h11l1-14"/><path d="M10 10.5v6M14 10.5v6"/></svg>';
+          cp.insertAdjacentElement('afterend',db);
+          db.addEventListener('click',function(){ if(db.disabled) return; db.disabled=true; window.__cbDeleteBuild(cbId,info.name||'This build').then(function(ok){ if(ok){ location.href=location.origin+'/community-builds'; return; } db.disabled=false; }).catch(function(e){ db.disabled=false; window.siteConfirm('Couldn\u2019t delete that',String(e&&e.message||'Try again in a moment.'),'OK'); }); });
           var n=0, on=false, busy=false;
           function paint(){ hb.classList.toggle('on',on); hb.setAttribute('aria-pressed',on?'true':'false'); hb.querySelector('span').textContent=n; }
           function load(){ window.__cbLikes.info(cbId).then(function(r){ if(r){ n=r.likes; on=r.liked; paint(); } }); }
-          function ownCheck(){ var uid=window.__cbAcct&&window.__cbAcct.userId&&window.__cbAcct.userId(); var own=!!(uid&&info.user_id&&uid===info.user_id); hb.disabled=own; hb.classList.toggle('cm-like-own',own); hb.title=own?'You can\u2019t like your own build':'Like this build'; }
+          function ownCheck(){ var uid=window.__cbAcct&&window.__cbAcct.userId&&window.__cbAcct.userId(); var own=!!(uid&&info.user_id&&uid===info.user_id); hb.disabled=own; db.hidden=!own; hb.classList.toggle('cm-like-own',own); hb.title=own?'You can\u2019t like your own build':'Like this build'; }
           function nowUser(){ var id=window.__cbAcct&&window.__cbAcct.userId&&window.__cbAcct.userId(); return id?{id:id}:null; }
           ownCheck(nowUser());
           load(); if(window.__cbAcct&&window.__cbAcct.onUser) window.__cbAcct.onUser(function(u){ ownCheck(u||nowUser()); if(u) load(); });
@@ -9369,6 +9384,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         document.addEventListener('keydown',kd,true); document.body.appendChild(m); m.querySelector('.cb-mbtn').focus();
       }); }
       window.siteConfirm=siteConfirm;
+      // Delete one of the signed-in user's own builds, after asking. Resolves true once it is really gone.
+      function deleteOwnBuild(id,name){ return siteConfirm('Delete this build?','\u201c'+name+'\u201d will be removed from My Builds and Community Builds, along with its likes and comments. This cannot be undone.','Delete').then(function(y){ if(!y) return false;
+        return client().then(function(c){ return c.from('builds').delete().eq('id',id).eq('user_id',user.id).select('id'); }).then(function(x){ if(x.error) throw x.error; if(!x.data||!x.data.length) throw new Error('That build could not be found on your account.'); return true; }); }); }
+      window.__cbDeleteBuild=deleteOwnBuild;
 var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       function mbBtn(a,cls,pid){ return '<button type="button" data-a="'+a+'"'+(cls?' class="'+cls+'"':'')+(pid!=null?' data-pid="'+escH(String(pid))+'"':'')+' title="'+MB_TT[a]+'" aria-label="'+MB_TT[a]+'"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+MB_IC[a]+'</svg><span class="mb-lab">'+MB_LB[a]+'</span></button>'; }
       function mbActs(r){ return mbBtn('ren')+mbBtn('link')+mbBtn('del','danger'); }
@@ -9710,7 +9729,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
           return (w?'<div class="cm-wp">'+cmIcon(w,'cm-ic-w')+'<span class="cm-rns'+(rn.length>4?' many':'')+'">'+rn.map(cmRune).join('')+'</span></div>':'')+(rest.length?'<div class="cm-gr">'+rest.map(function(x){ return cmIcon(x,''); }).join('')+'</div>':'');
         }
         function footHtml(r,acts){ return '<div class="cm-foot-row"><span class="cm-who">'+(function(){ var av=r.user_id&&avatarCache[r.user_id], nm=r.author_name||'Anonymous'; if(user&&r.user_id&&r.user_id===user.id) return '<span class="cm-who-t"><span class="cm-by"><em class="cm-own">You created this build.</em></span><span class="cm-date">'+escH(fmtDate(r.published_at||r.updated_at))+'</span></span>'; return (av?'<img class="cm-who-av" src="'+escH(av)+'" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async">':'<span class="cm-who-av cm-who-ini">'+escH(nm.charAt(0).toUpperCase())+'</span>')+'<span class="cm-who-t"><span class="cm-by">'+((user&&r.user_id&&r.user_id===user.id)?'<em class="cm-own">You created this build.</em>':'by <b>'+authorHtml(r)+'</b>')+'</span><span class="cm-date">'+escH(fmtDate(r.published_at||r.updated_at))+'</span></span>'; })()+'</span>'+(acts||'')+'</div>'; }
-        function actsHtml(r){ var own=!!(user&&r.user_id&&r.user_id===user.id); return '<div class="cm-actbar">'+
+        function actsHtml(r){ var own=!!(user&&r.user_id&&r.user_id===user.id); return '<div class="cm-actbar">'+(own?'<button type="button" class="cm-del" data-a="delb" title="Delete this build" aria-label="Delete this build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+MB_IC.del+'</svg></button>':'')+
                 '<button type="button" class="cm-like'+(liked[r.id]?' on':'')+(own?' cm-like-own':'')+'"'+(own?' disabled':'')+' data-a="like" aria-pressed="'+(liked[r.id]?'true':'false')+'" title="'+(own?'You can&rsquo;t like your own build':'Like this build')+'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>'+r.likes+'</span></button></div>'; }
         function norm(t){ return (t||'').toLowerCase(); }
         function render(){
@@ -9751,7 +9770,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
           var isOwner=!!(user&&user.id&&curUid&&user.id===curUid);
           pfList.innerHTML=mine.length?mine.map(isOwner?function(r){
             var pub=pfLocalPub.hasOwnProperty(r.id)?pfLocalPub[r.id]:true;
-            return '<div class="mb-card">'+cardHtml(r)+'<div class="cb-bl-act">'+mbBtn('ren',null,r.id)+mbBtn('link',null,r.id)+
+            return '<div class="mb-card">'+cardHtml(r)+'<div class="cb-bl-act">'+mbBtn('ren',null,r.id)+mbBtn('link',null,r.id)+mbBtn('del','danger',r.id)+
               '<button type="button" role="switch" aria-checked="'+(pub?'true':'false')+'" data-a="'+(pub?'unpub':'pub')+'" data-pid="'+escH(String(r.id))+'" class="mb-toggle'+(pub?' on':'')+'" title="'+(pub?'Listed on Community Builds - click to unpublish':'Not listed - click to publish to Community Builds')+'"><span class="mb-sw"><i></i></span><span class="mb-sw-l">Public</span></button>'+
               '</div></div>';
           }:cardHtml).join(''):'';
@@ -9867,10 +9886,12 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
             e.stopPropagation();
             var pid=pb.dataset.pid, pr=null; for(var pi=0;pi<(rows||[]).length;pi++) if(String(rows[pi].id)===pid) pr=rows[pi];
             if(!pr) return;
-            if(pb.dataset.a==='ren'){
+            if(pb.dataset.a==='del'){ removeBuild(pr); }
+            else if(pb.dataset.a==='ren'){
               siteEdit(pr).then(function(v){ if(!v) return;
-                client().then(function(c){ return c.from('builds').update({name:v.name,description:v.description||null}).eq('id',pr.id); })
-                  .then(function(x){ if(x.error) throw x.error; pr.name=v.name; pr.description=v.description||null; if(window.__cmRefresh) window.__cmRefresh(); else renderProfileList(); })
+                if(v.load){ var o1=decodeBuild(pr.code); if(o1){ applyBuild(o1); saveBuildSoon(); if(window.__pgGoto) window.__pgGoto('cerim-builder'); } return; }
+                client().then(function(c){ return c.from('builds').update({name:v.name,description:v.desc||null}).eq('id',pr.id); })
+                  .then(function(x){ if(x.error) throw x.error; pr.name=v.name; pr.description=v.desc||null; if(window.__cmRefresh) window.__cmRefresh(); else renderProfileList(); })
                   .catch(function(err){ openModal('Edit build',"<p>Couldn&rsquo;t save that. "+escH(cleanErr(err))+'</p>'); });
               });
             } else if(pb.dataset.a==='link'){
@@ -9894,6 +9915,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
           if(!b){ open(r); return; }
           e.stopPropagation();
           if(!user){ chooseSignIn(); return; }
+          if(b.dataset.a==='delb'){ removeBuild(r); return; }
           if(b.dataset.a==='like'){
             if(r.user_id&&r.user_id===user.id) return;
             var on=!!liked[r.id];
@@ -9918,6 +9940,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
           tag.textContent=n; tag.hidden=false; try{ if(navigator.clipboard) navigator.clipboard.writeText(n); }catch(x){}
         });
         list.addEventListener('click',onListClick); pfList.addEventListener('click',onListClick); if(pfLiked) pfLiked.addEventListener('click',onListClick);
+        function removeBuild(r){ deleteOwnBuild(r.id,r.name).then(function(ok){ if(!ok) return; rows=(rows||[]).filter(function(x){ return x!==r; }); render(); renderBoards(); if(curProfile) renderProfileList(); }).catch(function(err){ openModal('Delete build',"<p>Couldn&rsquo;t delete that. "+escH(cleanErr(err))+'</p>'); }); }
         function onListKey(e){ if(e.key!=='Enter') return; var card=e.target.closest('.cm-card'); if(card&&e.target===card) card.click(); }
         list.addEventListener('keydown',onListKey); pfList.addEventListener('keydown',onListKey); if(pfLiked) pfLiked.addEventListener('keydown',onListKey);
 
