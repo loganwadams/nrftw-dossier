@@ -13821,11 +13821,11 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   function mIc(n){ return 'img/map/pins/'+(MYIC.some(function(a){ return a[0]===n })?n:'quest')+'.webp?v=7' }
   try{ HID=JSON.parse(localStorage.getItem('wm-mycats')||'{}')||{} }catch(e){ HID={} }
   function cKey(c){ return String(c||'').trim().toLowerCase() }
-  function mShow(p){ return !HID[cKey(p.cat)] }
+  function mShow(p){ var c=cKey(p.cat); return !HID[c]||(!c&&!MY.some(function(q){ return q.map===p.map&&cKey(q.cat) })) }
   function mHide(c,off){ if(off) HID[c]=1; else delete HID[c]; try{ localStorage.setItem('wm-mycats',JSON.stringify(HID)) }catch(e){} }
   /* categories in use, A to Z, pins without one last: [key, name, pins] */
   function mCats(l){ var o={}, a=[]; l.forEach(function(p){ var c=cKey(p.cat); if(!o[c]) a.push(o[c]=[c,p.cat||'No category',[]]); o[c][2].push(p) }); return a.sort(function(x,y){ return !x[0]?1:!y[0]?-1:x[1].localeCompare(y[1]) }) }
-  function mSync(){ var c=mCats(MY.filter(function(p){ return p.map===cm })), on=c.filter(function(v){ return !HID[v[0]] }).length, m=myBox.querySelector('.wm-master[data-my]'); if(m){ m.checked=!c.length||on===c.length; m.indeterminate=on>0&&on<c.length } Array.prototype.forEach.call(myBox.querySelectorAll('input[data-cat]'),function(i){ i.checked=!HID[i.dataset.cat] }) }
+  function mSync(){ Array.prototype.forEach.call(myBox.querySelectorAll('input[data-cat]'),function(i){ i.checked=!HID[i.dataset.cat] }) }
   function mGet(id){ return MY.filter(function(p){ return p.id===id })[0] }
   function mCl(){ return window.__cbAcct.client() }
   function mWhy(e){ var m=String(e&&e.message||e||''), c=e&&e.code||''; return /PGRST205|42P01/.test(c)||/schema cache|does not exist/i.test(m)?'Saving pins isn\'t switched on yet. Please check back soon.':/limit of 200/.test(m)?m:'That didn\'t save. Check your connection and try again.' }
@@ -13843,7 +13843,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   function mNorm(p){ return {id:p.id,map:p.map,x:+p.x,y:+p.y,icon:p.icon,name:p.name,note:p.note||'',cat:p.category||''} }
   function mF(){ return 'id,map,x,y,icon,name,note'+(catOk?',category':'') }
   function mBox(){ if(!myBox) return; var ls0=myBox.querySelector('.wm-mlist'), sc=ls0?ls0.scrollTop:0; myBox.textContent=''; var mineHere=MY.filter(function(p){ return p.map===cm }), h=mk('h3','wm-hd'), hb=mk('button','wm-sec'); hb.setAttribute('aria-expanded',myOpen?'true':'false'); hb.innerHTML='<i class="wm-crt" aria-hidden="true"></i><span>My pins</span>'; hb.onclick=function(){ myOpen=!myOpen; mBox() };
-    if(myState==='in'&&!dr){ var ck=mk('input','wm-master'); ck.type='checkbox'; ck.dataset.my=1; ck.setAttribute('aria-label','Show my pins on the map'); ck.onchange=function(){ var on=ck.checked; mCats(MY.filter(function(p){ return p.map===cm })).forEach(function(v){ mHide(v[0],!on) }); mSync(); if(!MY.length) ck.checked=true; drawMine() }; h.appendChild(ck) } h.appendChild(hb); myBox.appendChild(h); mSync(); if(!myOpen) return; var bd=mk('div','wm-mbody'), ac=mk('div','wm-bulk'); myBox.appendChild(bd);
+    h.appendChild(hb); myBox.appendChild(h); if(!myOpen) return; var bd=mk('div','wm-mbody'), ac=mk('div','wm-bulk'); myBox.appendChild(bd);
     if(myState==='out'){ bd.appendChild(mk('p','','Login to add your own pins to the map. Only you can see them.')); var lg=mk('button','','Login / Register'); lg.onclick=function(){ if(window.__cbAcct) window.__cbAcct.chooseSignIn() }; ac.appendChild(lg); bd.appendChild(ac); return }
     if(dr){ var g=mk('div','wm-mgrid'), cr=mk('div','wm-mcols'), ch=mk('div','wm-msub'), old=mG(dr.icon)?null:dr.icon; g.setAttribute('role','radiogroup'); g.setAttribute('aria-label','Pin'); cr.setAttribute('role','radiogroup'); cr.setAttribute('aria-label','Color');
       var fill=function(){ var q=mG(dr.icon), c=q?q.c[0]:mLast, hc=MYC.filter(function(v){ return v[0]===c })[0]; g.style.setProperty('--gc',hc[2]); ch.textContent='Color: '+hc[1]; ch.hidden=cr.hidden=!q; Array.prototype.forEach.call(g.children,function(b){ b.setAttribute('aria-checked',(b.dataset.o?!q:q&&q.s===b.dataset.s)?'true':'false') }); Array.prototype.forEach.call(cr.children,function(b){ b.setAttribute('aria-checked',b.dataset.c===c?'true':'false') }) };
