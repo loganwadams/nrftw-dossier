@@ -7052,14 +7052,15 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       if(/^Two-Handed/.test(t)) return 'Two-Handed Weapons';
       return null;
     }
-    function runeFits(r,cls){
-      if(r.utility||r.applies==='–'||!r.applies) return false;
-      if(!cls) return true;
-      if(/^All Weapons/.test(r.applies)) return cls!=='Bow';
-      return r.applies===cls;
+    // Which weapon classes each rune fits, from the game's own lists. A list of just 0 means every weapon.
+    var RUNE_FIT=null;
+    try{ fetch('data/rune-fit.json?v=1').then(function(r){ return r.json(); }).then(function(j){ RUNE_FIT=j; }).catch(function(){}); }catch(x){}
+    function runeFits(r,wc){
+      var l=RUNE_FIT&&RUNE_FIT.r[r.n.toLowerCase()]; if(!l) return !RUNE_FIT;
+      return wc==null||l[0]===0||l.indexOf(wc)>-1;
     }
     function compatibleRunes(id){
-      var idx=runeIndex(), cls=weaponRuneClass(id);
+      var idx=runeIndex(), key=String(equipped[id]||''), cls=RUNE_FIT&&key.indexOf('/item/weapon/')===0?RUNE_FIT.w[key.split('/').pop()]:null;
       return Object.keys(idx).map(function(k){ return idx[k]; }).filter(function(r){ return runeFits(r,cls); }).sort(function(a,b){ return a.n<b.n?-1:1; });
     }
     // Search box for weapon runes: icon, name and what the attack does; only runes this weapon can take.
@@ -8247,7 +8248,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         var fx=WDCARD.facts(c), adj={stat:{}};
         if(lv!==cardLv){
           ['StatArmor','iconItemShieldArmor'].forEach(function(ic){ var v0=fx.stats[ic]; if(v0!=null&&!Array.isArray(v0)&&!isNaN(parseFloat(v0))) adj.stat[ic]=String(armorAtLevel(c,parseFloat(v0),lv)); });
-          if(!isShield){ var b=dmgBaseAtLevel(folder,lv); if(b!=null&&fx.stats.StatDamage!=null) adj.stat.StatDamage=String(b); }
+          if(!isShield){ var b=parseFloat(fx.stats.StatDamage); if(b>0) adj.stat.StatDamage=String(Math.round(weaponAtLevel(c,b,lv))); }
         }
         var cr=Math.max(1,Math.min(lv,+(m.creation||cardLv)||cardLv));
         if(cr!==cardLv) adj.req=function(n,i){ return reqAtLevel(n,cr); };
