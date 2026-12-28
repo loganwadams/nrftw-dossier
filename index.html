@@ -7872,10 +7872,15 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     var CS_STAMINA=[[10,50],[15,70],[25,100],[100,250]];
     var CS_FOCUS=[[10,100],[12,140],[16,200],[81,850],[100,900]];
     var CS_LOAD=[[10,100],[50,500],[100,800]];
+    // Roll tiers: share of total equip load, stamina regen, movement speed and dodge roll cost
     var LOAD_CLASSES=[
-      {max:.35,name:'Fast',rec:1.2},{max:.6,name:'Normal',rec:1.0},
-      {max:1.0,name:'Heavy',rec:.8},{max:Infinity,name:'Overencumbered',rec:.6}
+      {max:.3,name:'Featherweight',rec:1,mv:1.1,roll:8},{max:.45,name:'Light',rec:.85,mv:1.05,roll:10},{max:.6,name:'Medium',rec:.7,mv:1,roll:12},
+      {max:.75,name:'Heavy',rec:.6,mv:.95,roll:14},{max:.9,name:'Encumbered',rec:.5,mv:.95,roll:16},{max:Infinity,name:'Overloaded',rec:.4,mv:.9,roll:18}
     ];
+    // Per weapon type: attack stamina cost multiplier (x9) and backstab damage multiplier (x40)
+    var WEAPON_COST={'Axe':1.5,'Club':1.5,'Curved Sword':1.5,'Hammer':1.5,'Knife':1,'Mace':1.5,'Rapier':1,'Spear':1.5,'Straight Sword':1.5,'Wakizashi':1.25,'Wand':1,'Curved Greatsword':2,'Great Axe':2,'Great Club':2.5,'Great Hammer':2.5,'Great Sword':2.25,'Halberd':2,'Scythe':2.4,'Staff':1.5,'Double Dagger':1.5,'Gauntlet':1.5};
+    var WEAPON_BACK={'Knife':1.5,'Rapier':1.5,'Wakizashi':1.5,'Double Dagger':1.5,'Bow':.75,'Wand':.75,'Curved Greatsword':1.25,'Great Axe':1.25,'Great Club':1.25,'Great Hammer':1.25,'Great Sword':1.25,'Halberd':1.25,'Scythe':1.25,'Axe':1,'Club':1,'Curved Sword':1,'Hammer':1,'Mace':1,'Spear':1,'Straight Sword':1,'Staff':1,'Gauntlet':1};
+    var STAGGER_DMG=[[0,0],[1,10],[2,25],[3,50],[4,80],[5,120]], STAGGER_RES=[[0,0],[1,.1],[2,.2],[3,.35],[4,.5],[5,.7]];
     function csCurve(c,x){
       if(x<=c[0][0]) return c[0][1];
       for(var i=1;i<c.length;i++){
@@ -7890,13 +7895,17 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Facets / gems that move weight or armor (Bulky is read off in-game tooltips: +5 armor, +5 weight).
     var GEM_WEIGHT_PCT={'mottled feather':30};
     var RES_NAMES={fire:'Fire',cold:'Ice',ice:'Ice',lightning:'Lightning',plague:'Plague',physical:'Physical'};
-    // Armor and shield values grow by 20% of their level-1 value per upgrade level (checked against every armor
-    // piece and shield in the data). Level-1 values per type keep the rounding exact.
-    var ARMOR_L1={"Light Shield":50,"Medium Shield":100,"Great Shield":200,"Cloth Helmet":13,"Plate Body":100,"Plate Gloves":25,"Plate Pants":75,"Plate Helmet":50,"Leather Helmet":25,"Mesh Helmet":38,"Mesh Gloves":19,"Mesh Body":75,"Leather Gloves":13,"Leather Pants":38,"Leather Body":50};
+    // An armor piece is its own multiplier x (60 + 20 x level). Shields block the same share at every level.
     function armorAtLevel(item,cardVal,L){
-      var cardLv=+item.lv||1, A=ARMOR_L1[item.t];
-      if(!(A&&Math.floor(A*(1+0.2*(cardLv-1))+1e-6)===cardVal)) A=cardVal/(1+0.2*(cardLv-1));
-      return Math.floor(A*(1+0.2*(L-1))+1e-6);
+      if(/Shield/.test(item.t||'')) return cardVal;
+      var m=Math.round(cardVal/(60+20*(+item.lv||1))*100)/100;
+      return Math.round(m*(60+20*L));
+    }
+    // Listed weapon damage is rounded, so level changes start from the exact weapon-type multiplier when it matches the card.
+    var WEAPON_DMG={'Axe':1.4,'Club':1.2,'Curved Sword':1.6,'Hammer':2,'Knife':.8,'Mace':1.6,'Rapier':1,'Spear':1.4,'Straight Sword':1.4,'Wakizashi':1.3,'Wand':1,'Bow':1,'Curved Greatsword':3,'Great Axe':2.4,'Great Club':2.8,'Great Hammer':3,'Great Sword':2.8,'Halberd':2.4,'Scythe':2.4,'Staff':1.2,'Double Dagger':1.1,'Gauntlet':1};
+    function weaponAtLevel(item,d,L){
+      var lv=+item.lv||1, m=WEAPON_DMG[String(item.t||'').replace(/^(One-Handed|Two-Handed|Dual Wielding) /,'')];
+      return m&&Math.abs(CBEngine.weaponDamage(m,lv)-d)<=.51?CBEngine.weaponDamage(m,L):CBEngine.scaleWeapon(d,lv,L);
     }
     var CORE_MODS=null;
     var GEAR_BONUS=null;
@@ -7933,7 +7942,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           var cardArmor=cardNum(item,'StatArmor'), cardLv=+item.lv||1, L=m.level||cardLv;
           if(cardArmor!=null){
             var v=armorAtLevel(item,cardArmor,L)+facetFlat(m.facet,enchPoolFor(id),5);
-            out.armor+=v; out.armorParts.push({id:id,name:item.n,v:v});
+            out.armor+=v; out.poise=(out.poise||0)+(cardNum(item,'StatPoiseDefense')||0); out.armorParts.push({id:id,name:item.n,v:v});
           }
         }
         (m.gems||[]).forEach(function(g){
@@ -7948,6 +7957,9 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         (m.resists||[]).forEach(function(r){ var rv=parseFloat(r&&r.v); if(r&&r.k&&rv>0) out.res[r.k]=(out.res[r.k]||0)+rv; });
         (m.enchants||[]).concat(gemFxLines(id,m)).forEach(function(e){
           var t=String(e||''), mm;
+          // Whole-line bonuses the Stats rows use, kept by name
+          if((mm=/^(Critical Damage|Critical Hit Chance|Attack Speed|Parry Window|Dodge Window|Retaliation Damage|(?:Fire|Cold|Ice|Lightning|Plague|Physical) Damage) (increased|reduced) by (\d+(?:\.\d+)?)%\s*$/i.exec(t.trim()))){ var lk=mm[1].toLowerCase().replace('cold','ice'); out.line=out.line||{}; out.line[lk]=(out.line[lk]||0)+(/reduced/i.test(mm[2])?-1:1)*parseFloat(mm[3]); }
+          if((mm=/^Gain (\d+(?:\.\d+)?)% Lifesteal\s*$/i.exec(t.trim()))){ out.line=out.line||{}; out.line.lifesteal=(out.line.lifesteal||0)+parseFloat(mm[1]); }
           // Equip Load and Max Health / Stamina / Focus lines, bonuses and drawbacks alike, move the stat by their percentage
           if((mm=/^Equip Load (increased|reduced) by (\d+(?:\.\d+)?)%\s*$/i.exec(t.trim()))) out.loadBonus=(out.loadBonus||0)+(/reduced/i.test(mm[1])?-1:1)*parseFloat(mm[2]);
           if((mm=/^Elemental Resistance increased by (\d+(?:\.\d+)?)%\s*$/i.exec(t.trim()))) ['fire','cold','lightning','plague'].forEach(function(k){ out.res[k]=(out.res[k]||0)+parseFloat(mm[1]); });
@@ -7966,10 +7978,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var sp=out.statPct||{};
       var cmod=coreStatMods(), CSID={health:0,stamina:1,focus:2,armor:108}; out.coreMods=cmod;
       if(GEAR_BONUS) Object.keys(equipped).forEach(function(sl){ var gk=equipped[sl]&&String(equipped[sl]).split('/').pop(); (gk&&GEAR_BONUS[gk]||[]).forEach(function(e){ var t=e[1]===0?cmod.base:cmod.pct; t[e[0]]=(t[e[0]]||0)+e[2]; }); });
-      ['health','stamina','focus','armor'].forEach(function(k){ var id=CSID[k]; out[k]=Math.round((out[k]+((out.statFlat||{})[k]||0)+(cmod.base[id]||0))*(1+(sp[k]||0)/100+(cmod.pct[id]||0))*(cmod.comp[id]==null?1:cmod.comp[id])); });
-      out.capacity=(70+csCurve(CS_LOAD,a.equipload))*(1+out.loadBonus/100);
+      ['health','stamina','focus','armor'].forEach(function(k){ var id=CSID[k]; out[k]=(k==='health'?function(n){ return Math.ceil(n-1e-6); }:Math.round)((out[k]+((out.statFlat||{})[k]||0)+(cmod.base[id]||0))*(1+(sp[k]||0)/100+(cmod.pct[id]||0))*(cmod.comp[id]==null?1:cmod.comp[id])); });
+      out.capacity=200*(1+out.loadBonus/100);
       out.ratio=out.capacity?out.weight/out.capacity:0;
-      out.cls=LOAD_CLASSES.filter(function(c){ return out.ratio<c.max; })[0];
+      out.cls=LOAD_CLASSES.filter(function(c){ return out.ratio<=c.max; })[0];
       return out;
     }
     // Stats screen (Vitals / Offense / Defense / Utility), laid out like the game's. Only numbers the game data supports are shown; a dash means not modelled yet.
@@ -7981,7 +7993,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       if(witem){
         try{
           var d=cardNum(witem,'StatDamage'), wl=+wm.level||+witem.lv||1;
-          if(d!=null){ var cm9=cs.coreMods||{base:{},pct:{},comp:{}}; atk=Math.round(CBEngine.scaleWeapon(d,+witem.lv||1,wl)*(hs.power+(cm9.base[9]||0))*(1+(cm9.pct[9]||0))*(cm9.comp[9]==null?1:cm9.comp[9])); }
+          if(d!=null){ var cm9=cs.coreMods||{base:{},pct:{},comp:{}}; atk=Math.round(weaponAtLevel(witem,d,wl)*(hs.power+(cm9.base[9]||0))*(1+(cm9.pct[9]||0))*(cm9.comp[9]==null?1:cm9.comp[9])); }
           poise=cardNum(witem,'PoiseDamage');
           var st=WDCARD.facts(witem).stats; cost=parseFloat(st['Stamina:Cost']); gain=parseFloat(st['Focus:Gain']!=null?st['Focus:Gain']:st['Focus']);
           if(isNaN(cost)) cost=null; if(isNaN(gain)) gain=null;
@@ -7999,16 +8011,32 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var grp=function(rows){ return '<div class="cb-stat-grp">'+rows.join('')+'</div>'; };
       var wimg=function(it){ return it&&it.p?'<span class="cb-stat-wimg" style="background-position:-'+(it.p[0]*48)+'px -'+(it.p[1]*48)+'px"></span>':''; };
       var head=function(it,n,t){ return '<div class="cb-stat-wh">'+(it?'<div class="cb-stat-wn">'+dmgEsc(it.n)+'</div><div class="cb-stat-wr">Runes '+n+'/'+t+'</div>'+wimg(it):'')+'</div>'; };
-      var vit=grp([row('StatHealth','Health',R(cs.health)),row('StatHealthRegen','Health Regen',D),row('StatMaxHealth','Healing Efficiency',D),row('StatLifesteal','Lifesteal',D),row('StatMaxHealth','Retribution',D),row('StatBarrier','Barrier Gain',D)])
-        +grp([row('StatFocus','Focus',R(cs.focus)),row('StatFocusRegen','Innate Focus',D),row('StatFocusGain','Focus Gain on Attack',R(gain)),row('StatFocusGain','Focus Gain on Block',D),row('StatFocusGain','Focus Gain on Parry',D)])
-        +grp([row('StatMaxStamina','Stamina',R(cs.stamina)),row('StatStaminaRegen','Stamina Regen',D),row('StatStamina','Attack Cost',R(cost)),row('StatStamina','Parry Cost',D)]);
+      var M=cs.coreMods||{base:{},pct:{},comp:{}}, O=cs.other||{}, L=cs.line||{};
+      var P=function(id){ return M.pct[id]||0; }, B=function(id){ return M.base[id]||0; }, K=function(id){ return M.comp[id]==null?1:M.comp[id]; };
+      var o=function(n){ return (O[n]||0)/100; }, of=function(n){ return O[n+' (flat)']||0; }, ln=function(n){ return (L[n]||0)/100; };
+      var N=function(v){ return Math.round(v-.001); }, PC=function(v){ return N(v*100+.002)+'%'; };
+      var wt=witem?String(witem.t||'').replace(/^(One-Handed|Two-Handed|Dual Wielding) /,''):'', wlv=+wm.level||(witem&&+witem.lv)||1;
+      var hr=(.2+of('Health Regeneration'))*(1+o('Health Regeneration')+P(133))*K(133), hreg=hr<=0?'0/s':(hr<1?'1/'+(Math.round(100/hr)/100)+'s':(Math.round(hr*100)/100)+'/s');
+      var sreg=N((35+B(41))*(1+P(41)+o('Stamina Recovery'))*K(41)*cs.cls.rec)+'/s';
+      var acost=null; if(cost!=null&&!(P(31)||o('Stamina Cost'))){ var rw=WEAPON_COST[wt]?9*WEAPON_COST[wt]:cost; if(Math.abs(rw-cost)>.5) rw=cost; acost=N(rw*(1+P(111)+o('Attack Stamina Cost'))*K(111)); }
+      var pcost=(P(31)||o('Stamina Cost'))?D:N(15*(1+P(95)+o('Parry Stamina Cost'))*K(95));
+      var dcost=(P(31)||o('Stamina Cost')||P(37)||o('Dodge Stamina Cost'))?D:cs.cls.roll+2;
+      var pdmg=poise==null?null:poise*(1+P(12)+o('Poise Damage'))*K(12), sdmg=pdmg==null?null:CBEngine.curve(STAGGER_DMG,pdmg/10)*(1+P(65)+o('Stagger Damage'))*K(65);
+      var bstab=WEAPON_BACK[wt]?40*WEAPON_BACK[wt]*(1+CBEngine.curve([[1,0],[12,2.2],[25,6.1],[36,10.5],[39,12],[40,13]],wlv))*(1+P(10))*K(10):null;
+      var pdef=((cs.poise||0)+B(55))*(1+P(55)+o('Poise Defense'))*K(55), sres=CBEngine.curve(STAGGER_RES,pdef/10);
+      var over=0; try{ var cu=0; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) cu+=coreCost(c); }); over=Math.max(0,cu-coreLimits(coreUnlocked()).cap); }catch(x){}
+      var dt=P(33)+over*.1; res=function(k){ return R((cs.res[k]||0)-dt*100,'%'); };
+      var bon=[['StatPhysicalDamage','Physical Bonus',P(61)+ln('physical damage')],['StatFireDamage','Fire Bonus',P(34)+ln('fire damage')],['StatColdDamage','Ice Bonus',P(35)+ln('ice damage')],['StatLightningDamage','Lightning Bonus',P(58)+ln('lightning damage')],['StatPlagueDamage','Plague Bonus',P(59)+ln('plague damage')],['StatSkillDamage','Rune Skill Bonus',P(121)+o('Skill Damage')],['StatSpellDamage','Spell Bonus',P(122)+o('Spell Damage')]].filter(function(b){ return Math.abs(b[2])>.0005; }).map(function(b){ return row(b[0],b[1],PC(b[2])); });
+      var vit=grp([row('StatHealth','Health',R(cs.health)),row('StatHealthRegen','Health Regen',hreg),row('StatMaxHealth','Healing Efficiency',PC(P(43)+o('Healing'))),row('StatLifesteal','Lifesteal',PC(B(5)+ln('lifesteal'))),row('StatMaxHealth','Retribution',PC(B(28)+ln('retaliation damage'))),row('StatBarrier','Barrier Gain',PC(P(109)+o('Barrier Gain')))])
+        +grp([row('StatFocus','Focus',R(cs.focus)),row('StatFocusRegen','Innate Focus',of('Innate Focus')?D:PC(B(134)+o('Innate Focus'))),row('StatFocusGain','Focus Gain on Attack',R(gain)),row('StatFocusGain','Focus Gain on Block',oitem?D:'0'),row('StatFocusGain','Focus Gain on Parry',P(47)||P(62)||o('Focus Gain')?D:N(50+B(62)))])
+        +grp([row('StatMaxStamina','Stamina',R(cs.stamina)),row('StatStaminaRegen','Stamina Regen',sreg),row('StatStamina','Attack Cost',R(acost)),row('StatStamina','Parry Cost',pcost),row('StatStamina','Dodge Cost',dcost)]);
       var pw=(hs.power+((cs.coreMods&&cs.coreMods.base[9])||0))*(1+((cs.coreMods&&cs.coreMods.pct[9])||0))*((cs.coreMods&&cs.coreMods.comp[9]!=null)?cs.coreMods.comp[9]:1); var off=row('StatPower','Power',R(Math.round(pw*100)))+head(witem,runes,rtot)
-        +grp([row('StatMovementSpeed','Attack Speed',D),row('StatDamage','Attack Damage',R(atk)),row('PoiseDamage','Poise Damage',R(poise)),row('StatStaggerDamage','Stagger Damage',D),row('IconSkull','Backstab Damage',D),row('StatCritical','Critical Chance',R(hs.critChance*100,'%')),row('StatCritical','Critical Damage',R(hs.critDamage*100,'%')),row('StatLightningDamage','Lightning Bonus',D),row('StatPhysicalDamage','Physical Bonus',D)]);
+        +grp([row('StatMovementSpeed','Attack Speed',PC(P(72)+ln('attack speed'))),row('StatDamage','Attack Damage',R(atk)),row('PoiseDamage','Poise Damage',pdmg==null?D:N(pdmg)),row('StatStaggerDamage','Stagger Damage',sdmg==null?D:N(sdmg)),row('IconSkull','Backstab Damage',bstab==null?D:N(bstab)),row('StatCritical','Critical Chance',PC(hs.critChance+B(23)+ln('critical hit chance'))),row('StatCritical','Critical Damage',PC(hs.critDamage+B(21)+ln('critical damage')))].concat(bon));
       var offh=head(oitem,oruns,otot)+(oitem?grp([row('StatPoiseonBlock','Block Poise',D)]):'');
-      var def=grp([row('StatArmor','Armor',R(cs.armor)),row('StatPoiseDefense','Poise Defense',D),row('StatStaggerResistance','Stagger Resistance',D),row('StatFireArmor','Fire Resistance Bonus',res('fire')),row('StatColdArmor','Ice Resistance Bonus',res('cold')),row('StatLightningArmor','Lightning Resistance Bonus',res('lightning')),row('StatPlagueArmor','Plague Resistance Bonus',res('plague'))]);
-      var utl=grp([row('StatMovementSpeed','Movement Speed',D),row('StatExperience','Experience Gain Bonus',D),row('StatParry','Parry Window Bonus',D),row('StatDodge','Dodge Window Bonus',D)]);
+      var def=grp([row('StatArmor','Armor',R(cs.armor)),row('StatPoiseDefense','Poise Defense',N(pdef)),row('StatStaggerResistance','Stagger Resistance',o('Stagger Resistance')||P(44)?D:PC(sres)),row('StatFireArmor','Fire Resistance Bonus',res('fire')),row('StatColdArmor','Ice Resistance Bonus',res('cold')),row('StatLightningArmor','Lightning Resistance Bonus',res('lightning')),row('StatPlagueArmor','Plague Resistance Bonus',res('plague'))]);
+      var utl=grp([row('StatMovementSpeed','Movement Speed',PC(cs.cls.mv*(1+B(45)+P(45)+o('Movement Speed'))*K(45))),row('StatExperience','Experience Gain Bonus',PC(P(57)+o('Experience Gain'))),row('StatParry','Parry Window Bonus',PC(B(8)+ln('parry window'))),row('StatDodge','Dodge Window Bonus',PC(B(123)+ln('dodge window')))]);
       g.innerHTML='<div class="cb-stat-col"><h4>Vitals</h4>'+vit+'</div><div class="cb-stat-col"><h4>Offense</h4>'+off+'</div><div class="cb-stat-col"><h4 class="cb-stat-h-empty">&nbsp;</h4>'+offh+'</div><div class="cb-stat-col"><h4>Defense</h4>'+def+'<h4 class="cb-stat-h2">Utility</h4>'+utl+'</div>'
-        +'<p class="cb-stat-note">A dash means that number isn\u2019t calculated yet. Health, Power, Attack Damage and Critical stats are worked out from your level and weapon. Health, Stamina, Focus, Armor and Power include your Cerim Cores. Core effects on other rows, and stat caps, are not included yet.</p>';
+        +'<p class="cb-stat-note">A dash means that number isn\u2019t calculated yet. Numbers are for standing out of combat, with bonuses that only apply in certain situations left out. Trait effects, Fusion Links and stat caps are not included yet.</p>';
     }
     function renderProfile(){
       try{ renderStats(); }catch(x){}
@@ -8025,7 +8053,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var h=rows.map(function(r){ return '<div class="attr" style="--accent:'+r[3]+'"><span>'+r[0]+'</span><span></span><b>'+r[1]+'</b></div>'; }).join('');
       var pct=Math.min(100,Math.round(cs.ratio*100));
       var loadColor=cs.ratio>=1?'var(--rust)':(cs.ratio>=.6?'var(--gold)':'var(--verdigris)');
-      h+='<div class="attr cb-wide" style="--accent:'+loadColor+'"><span>Equip Load</span><span class="meter"><i style="width:'+pct+'%"></i></span><b>'+(Math.round(cs.weight*10)/10)+' / '+Math.round(cs.capacity)+'</b></div>';
+      h+='<div class="attr cb-wide" style="--accent:'+loadColor+'"><span>Equip Load</span><span class="meter"><i style="width:'+pct+'%"></i></span><b>'+(Math.round(cs.weight*10)/10)+' / '+Math.round(cs.capacity*Math.min(1,cs.cls.max))+'</b></div>';
       h+='<div class="attr cb-wide" style="--accent:'+loadColor+'"><span>Weight Class</span><span></span><b>'+cs.cls.name+' ('+Math.round(cs.ratio*100)+'%) &middot; Stamina Recovery &times;'+cs.cls.rec+'</b></div>';
       var hBefore=h.length;
       var ok=Object.keys(cs.other||{}).filter(function(k){ return cs.other[k]; });
@@ -8045,7 +8073,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         function gr(l,v,x){ return '<div class="gm-row"><span>'+l+'</span><b'+(x?' class="'+x+'"':'')+'>'+v+'</b></div>'; }
         var gen=gr('Hit Points',cs.health)+gr('Stamina Points',cs.stamina)+gr('Focus Points',cs.focus)+gr('Armor',cs.armor);
         var def=resKeys.length?resKeys.map(function(k){ return gr((RN[k]||(k.charAt(0).toUpperCase()+k.slice(1)))+' Resistance',fmt(cs.res[k])+'%'); }).join(''):'<div class="gm-none">No resistances yet</div>';
-        var wgt=gr('Equip Load',fmt(cs.capacity))+gr('Current Weight',fmt(cs.weight))+gr('Weight Class',cs.cls.name+' ('+Math.round(cs.ratio*100)+'%)','gm-gold')+'<div class="gm-bar"><i style="width:'+pct+'%"></i></div>';
+        var wgt=gr(cs.cls.name+' Limit',fmt(cs.capacity*Math.min(1,cs.cls.max)))+gr('Current Weight',fmt(cs.weight))+gr('Weight Class',cs.cls.name+' ('+Math.round(cs.ratio*100)+'%)','gm-gold')+'<div class="gm-bar"><i style="width:'+pct+'%"></i></div>';
         wrap.className='attrs cb-gmstats';
         wrap.innerHTML='<div class="gm-cols"><section><h4>General</h4>'+gen+'</section><section><h4>Defense</h4>'+def+'</section><section><h4>Weight</h4>'+wgt+'</section></div>'+(otherH?'<div class="gm-other">'+otherH+'</div>':'');
       }
