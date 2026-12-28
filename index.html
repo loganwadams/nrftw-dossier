@@ -6476,10 +6476,19 @@ ui();
     // 6 weapon rune slots: 4 for the main hand and 2 for the off-hand. A weapon that takes both hands
     // uses all 6, unless a quiver is equipped. Quivers, off-hand trinkets and hooks take none.
     function takesRunes(key){ return /^\/item\/(weapon\/(?!offhandtrinket\/|hook\/)|shield\/)/.test(String(key||'')); }
+    function mainWeapon(){ return cards&&cards[equipped[bindingIds('weapon')[0]]]||null; }
+    function takesBothHands(c){ return !!c&&c.n!=='Unarmed'&&/^(Two-Handed|Dual Wielding) /.test(c.t||''); }
+    // A weapon that takes both hands leaves the off-hand unusable, except for a lantern (worn on the hip)
+    // and off-hand trinkets. A quiver only works with a bow.
+    function offhandFits(key){
+      var c=mainWeapon(), o=cards&&cards[key]; if(!c||!o||c.n==='Unarmed') return true;
+      if(/^\/item\/quiver\//.test(key)) return /Bow$/.test(c.t||'');
+      return !takesBothHands(c)||/^\/item\/weapon\/offhandtrinket\//.test(key)||(/^\/item\/weapon\/light\//.test(key)&&o.n!=='Simple Torch');
+    }
     function runeSlotCount(cat,key){
-      var c=cards&&cards[equipped[bindingIds('weapon')[0]]], both=!!c&&c.n!=='Unarmed'&&/^(Two-Handed|Dual Wielding) /.test(c.t||'');
+      var both=takesBothHands(mainWeapon()), off=equipped[bindingIds('offhand')[0]]||'';
       if(cat==='offhand') return both||(key&&!takesRunes(key))?0:2;
-      return both&&!/^\/item\/quiver\//.test(equipped[bindingIds('offhand')[0]]||'')?6:4;
+      return both&&!(/^\/item\/quiver\//.test(off)&&offhandFits(off))?6:4;
     }
     function syncRuneSlots(){
       WEAPON_DETAIL_CATS.forEach(function(cat){ bindingIds(cat).forEach(function(id){
@@ -8410,7 +8419,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     }
     // Runes that cost more Focus than the build's Max Focus can never be used.
     function renderRuneWarn(focus,mult){
-      var el=document.getElementById('cbRuneWarn'); if(!el) return; var h='', seen={};
+      var el=document.getElementById('cbRuneWarn'); if(!el) return; var h='', seen={}, ok=equipped[bindingIds('offhand')[0]];
+      if(ok&&!offhandFits(ok)) h='<div><b>'+dmgEsc(cards[ok].n)+'</b> can\u2019t be used with '+dmgEsc(mainWeapon().n)+'.</div>';
       ['weapon','offhand'].forEach(function(cat){ var id=bindingIds(cat)[0], m=id&&itemMeta[id];
         (m&&m.runes||[]).forEach(function(r){
           var k=String(r||'').toLowerCase(), g=r&&runeIndex()[k], c=g&&cards[g.k]; if(!c||seen[k]) return; seen[k]=1;
@@ -10211,7 +10221,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       var oldNav=body.querySelector('.cb-pk-nav'), navTop=oldNav?oldNav.scrollTop:0;
       body.innerHTML='';
       loadCards().then(function(){
-        var pool=allItems.filter(function(it){ return slotFilter(it,cat)&&it.n!=='Unarmed'; });
+        var pool=allItems.filter(function(it){ return slotFilter(it,cat)&&it.n!=='Unarmed'&&(cat!=='offhand'||offhandFits(it.k)); });
         if(q) pool=pool.filter(function(it){ return it.n.toLowerCase().indexOf(q.toLowerCase())>-1; });
         if(!pool.length){ body.innerHTML='<p class="cb-picker-empty">No items match.</p>'; return; }
         var groups={}, order=[];
