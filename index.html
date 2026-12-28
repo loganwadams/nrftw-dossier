@@ -546,7 +546,7 @@ body.on-cerim .totop:hover,body.on-cerim .totop:focus-visible{color:#c8a04a}
 #ipMore{grid-column:1;grid-row:3;min-width:0}
 #ipMore:empty{display:none}
 #ipMore .ip-craft{max-width:none;margin:28px 0 0;padding:24px 18px}
-#ipMore .ip-upt tr{grid-template-columns:minmax(0,1fr) 84px;column-gap:10px}
+#ipMore .ip-upt tr{grid-template-columns:minmax(0,1fr) 118px;column-gap:10px}
 #ipMore .ip-upt.ip-x4 tr{grid-template-columns:minmax(0,1fr) 62px 62px 62px}
 #ipMore .ip-upt th+th,#ipMore .ip-upt td+td{text-align:right;white-space:nowrap}
 #ipMore .ip-upt td:first-child{white-space:normal}
@@ -8386,7 +8386,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Damage per hit before the target's armor: weapon damage (Rune Damage for rune attacks) x Power x the attack's own percentage x the bonus for its damage type.
     // Attack percentages are each weapon's own; rune percentages are the ones the rune's text gives.
     var HIT_DATA=null, hitCtx=null;
-    try{ fetch('data/hit-data.json?v=1').then(function(r){ return r.json(); }).then(function(j){ HIT_DATA=j; renderHits(); }).catch(function(){}); }catch(x){}
+    try{ fetch('data/hit-data.json?v=2').then(function(r){ return r.json(); }).then(function(j){ HIT_DATA=j; renderHits(); }).catch(function(){}); }catch(x){}
     function hitRows(){
       var c=hitCtx, out={weapon:[],runes:[],none:[]}; if(!c||!HIT_DATA) return out;
       var tr=Object.keys(traitSel).map(function(k){ return traitSel[k]; }), far=tr.indexOf('Distance Discipline')>-1;
@@ -8398,14 +8398,14 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var B=L.filter(function(a){ return a[0]==='Basic'; });
       var same=function(i){ return B.every(function(a){ return a[i]===B[0][i]; }); };
       if(B.length){
-        if(same(2)) add(out.weapon,'Basic attack',B[0][2],school,c.dmg);
-        else B.forEach(function(a){ add(out.weapon,'Basic attack '+a[1],a[2],school,c.dmg); });
+        if(same(2)&&same(4)) add(out.weapon,'Basic attack',B[0][2],school,c.dmg,B[0][4]);
+        else B.forEach(function(a){ add(out.weapon,'Basic attack '+a[1],a[2],school,c.dmg,a[4]); });
         var C=B.filter(function(a){ return a[3]!=null; });
-        C.forEach(function(a){ add(out.weapon,'Charged attack'+(C.length>1?' '+a[1]:''),a[3],school,c.dmg*(1+c.charged)); });
+        C.forEach(function(a){ add(out.weapon,'Charged attack'+(C.length>1?' '+a[1]:''),a[3],school,c.dmg*(1+c.charged),a[5]); });
       }
-      var mv=[]; ['Running','Quickstep','Roll'].forEach(function(t){ var a=L.filter(function(x){ return x[0]===t; })[0]; if(!a) return; var m=mv.filter(function(x){ return x.p===a[2]; })[0]; if(m) m.t.push(t); else mv.push({p:a[2],t:[t]}); });
-      mv.forEach(function(m){ var t=m.t.map(function(x,i){ return i?x.toLowerCase():x; }); add(out.weapon,(t.length>1?t.slice(0,-1).join(', ')+' and '+t[t.length-1]:t[0])+' attack'+(t.length>1?'s':''),m.p,school,c.dmg); });
-      L.filter(function(a){ return a[0]==='Plunge'; }).forEach(function(a){ add(out.weapon,'Plunge attack',a[2],school,c.dmg); });
+      var mv=[]; ['Running','Quickstep','Roll'].forEach(function(t){ var a=L.filter(function(x){ return x[0]===t; })[0]; if(!a) return; var m=mv.filter(function(x){ return x.p===a[2]&&x.h===(a[4]||1); })[0]; if(m) m.t.push(t); else mv.push({p:a[2],h:a[4]||1,t:[t]}); });
+      mv.forEach(function(m){ var t=m.t.map(function(x,i){ return i?x.toLowerCase():x; }); add(out.weapon,(t.length>1?t.slice(0,-1).join(', ')+' and '+t[t.length-1]:t[0])+' attack'+(t.length>1?'s':''),m.p,school,c.dmg,m.h); });
+      L.filter(function(a){ return a[0]==='Plunge'; }).forEach(function(a){ add(out.weapon,'Plunge attack',a[2],school,c.dmg,a[4]); });
       var rm=RUNE_DMG[wt], seen={};
       (c.runes||[]).forEach(function(r){
         if(!r||seen[r]) return; seen[r]=1;
@@ -11441,7 +11441,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   // Attacks on a weapon and gathering yields on a material, read from the game's own records
   // (data/attacks.json, data/gather.json).
   var ipxLoading={};
-  function ipxLoad(f){ if(!ipxLoading[f]) ipxLoading[f]=fetch('data/'+f+'.json?v=1225b').then(function(r){return r.json()}).catch(function(){ return {}; }); return ipxLoading[f]; }
+  function ipxLoad(f){ if(!ipxLoading[f]) ipxLoading[f]=fetch('data/'+f+'.json?v=1228').then(function(r){return r.json()}).catch(function(){ return {}; }); return ipxLoading[f]; }
   function ipxTbl(cls,head,rows){ return '<table class="ip-upt'+cls+'"><thead><tr>'+head.map(function(h){ return '<th>'+h+'</th>'; }).join('')+'</tr></thead><tbody>'+rows.map(function(r){ return '<tr>'+r.map(function(c){ return '<td>'+c+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table>'; }
   function ipMore(key,body){
     var isW=/^\/item\/weapon\//.test(key);
@@ -11450,7 +11450,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       var L=D&&D[key], h=''; if(!L) return;
       if(isW){
         var rows=[]; L.forEach(function(r){ rows.push([r[0],r[1]]); if(r[2]) rows.push([/^Basic Attack/.test(r[0])?r[0].replace('Basic','Charged'):r[0]+', charged',r[2]]); });
-        h='<div class="ip-craft"><h3>Attacks</h3><p class="ip-craft-station">Damage is a share of the weapon&rsquo;s Damage.</p>'+ipxTbl('',['Attack','Damage'],rows)+'</div>';
+        h='<div class="ip-craft"><h3>Attacks</h3><p class="ip-craft-station">Each hit deals this share of the weapon&rsquo;s Damage.</p>'+ipxTbl('',['Attack','Damage'],rows)+'</div>';
       } else {
         h='<div class="ip-craft"><h3>Gathering</h3><p class="ip-craft-station">From '+(/^[aeiou]/i.test(L.s)?'an ':'a ')+L.s+', once it is fully harvested. Columns are the average timing of every hit on it.</p>'+ipxTbl(' ip-x4',['Yield','Good','Great','Perfect'],L.r)+'</div>';
       }
