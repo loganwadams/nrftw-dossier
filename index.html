@@ -6473,13 +6473,11 @@ ui();
     // and (for weapons) runes - rings and utility runes don't get this sub-editor.
     var DETAIL_CATS=['weapon','offhand','helm','chest','legs','gloves','ring'];
     var WEAPON_DETAIL_CATS=['weapon','offhand'];
-    // 4 rune slots on the main hand and 2 on the off-hand. With a weapon that takes both hands there are
-    // only its 4. Quivers, off-hand trinkets and hooks take none.
+    // 4 rune slots on the main hand and 2 on the off-hand, whatever the main weapon is.
+    // Quivers, off-hand trinkets and hooks take none.
     function takesRunes(key){ return /^\/item\/(weapon\/(?!offhandtrinket\/|hook\/)|shield\/)/.test(String(key||'')); }
-    function bothHands(key){ var c=cards&&cards[key]; return !!c&&c.n!=='Unarmed'&&/^(Two-Handed|Dual Wielding) /.test(c.t||''); }
     function runeSlotCount(cat,key){
-      if(cat==='offhand') return bothHands(equipped[bindingIds('weapon')[0]])||(key&&!takesRunes(key))?0:2;
-      return 4;
+      return cat!=='offhand'?4:key&&!takesRunes(key)?0:2;
     }
     function syncRuneSlots(){
       WEAPON_DETAIL_CATS.forEach(function(cat){ bindingIds(cat).forEach(function(id){
