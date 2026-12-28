@@ -7091,6 +7091,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     })();
     // ---- weapon runes: which weapons each rune can be socketed into (from the rune card's "Applies To" line) ----
     var runeIdxCache=null;
+    // Two runes can share a name. These are the class versions that differ from the other one, so both can be picked.
+    var CLASS_VERSION={'4020307691023117766':'Guardian','2077687046274609429':'Stormbringer','894185318593530313':'Frost Mage'};
     function runeIndex(){
       if(runeIdxCache||!cards) return runeIdxCache||{};
       runeIdxCache={};
@@ -7099,8 +7101,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         var c=cards[k], t=WDCARD.text(c);
         var ap=/Applies To (.*?) (?:Sell Value|Source|$)/.exec(t), into=/Slot this Rune into (.*?) to gain/.exec(t);
         var d=/(?:Rune Attack|Technique|Spell)\. (.*?) (?:Type |$)/.exec(t);
-        var name=c.n; if(!name||runeIdxCache[name.toLowerCase()]) return;
-        runeIdxCache[name.toLowerCase()]={k:k,n:name,p:c.p,applies:ap?ap[1].trim():'',utility:/Utility Slot/.test(into?into[1]:''),desc:d?d[1].trim():''};
+        var name=c.n, cv=CLASS_VERSION[k.split('/').pop()]; if(!name) return;
+        if(cv){ var bl=name.toLowerCase(); name+=' ('+cv+')'; RUNE_ART[name.toLowerCase()]=RUNE_ART[bl]||bl.replace(/[^a-z0-9]/g,''); }
+        if(runeIdxCache[name.toLowerCase()]) return;
+        runeIdxCache[name.toLowerCase()]={k:k,n:name,bn:c.n,p:c.p,applies:ap?ap[1].trim():'',utility:/Utility Slot/.test(into?into[1]:''),desc:d?d[1].trim():''};
       });
       return runeIdxCache;
     }
@@ -7120,7 +7124,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     var RUNE_FIT=null;
     try{ fetch('data/rune-fit.json?v=1').then(function(r){ return r.json(); }).then(function(j){ RUNE_FIT=j; if(cards) renderManifest(); }).catch(function(){}); }catch(x){}
     function runeFits(r,wc){
-      var l=RUNE_FIT&&RUNE_FIT.r[r.n.toLowerCase()]; if(!l) return !RUNE_FIT;
+      var l=RUNE_FIT&&RUNE_FIT.r[(r.bn||r.n).toLowerCase()]; if(!l) return !RUNE_FIT;
       return wc==null||(l.length===1&&l[0]===0)||l.indexOf(wc)>-1;
     }
     var SHIELD_CLASS={light:38,medium:39,great:40};
@@ -8289,10 +8293,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       // runes
       var ri=s.findIndex(function(b){ return b.k==='runes'; });
       if(ri>-1 && m.runes){
-        var runeKeys={}; Object.keys(cards||{}).forEach(function(k){ if(k.indexOf('/item/rune/')===0) runeKeys[dmgNorm(cards[k].n)]=k; });
+        var ridx=runeIndex();
         var n=s[ri].slots.length;
         s[ri]=Object.assign({},s[ri],{slots:m.runes.map(function(sl){ var nm=String(sl||'').trim(); if(!nm) return null;
-          var k=runeKeys[dmgNorm(nm)], rc=k&&cards[k]; return rc?{key:k,name:rc.n,pos:rc.p?[-rc.p[0]*18,-rc.p[1]*18]:null,rar:rc.r}:{name:nm}; })});
+          var k=(ridx[nm.toLowerCase()]||{}).k, rc=k&&cards[k]; return rc?{key:k,name:nm,pos:rc.p?[-rc.p[0]*18,-rc.p[1]*18]:null,rar:rc.r}:{name:nm}; })});
       }
       // gems
       var gi=s.findIndex(function(b){ return b.k==='gems'; });
@@ -8410,7 +8414,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Damage per hit before the target's armor: weapon damage (Rune Damage for rune attacks) x Power x the attack's own percentage x the bonus for its damage type.
     // Attack percentages are each weapon's own; rune percentages are the ones the rune's text gives.
     var HIT_DATA=null, hitCtx=null;
-    try{ fetch('data/hit-data.json?v=3').then(function(r){ return r.json(); }).then(function(j){ HIT_DATA=j; renderHits(); }).catch(function(){}); }catch(x){}
+    try{ fetch('data/hit-data.json?v=4').then(function(r){ return r.json(); }).then(function(j){ HIT_DATA=j; renderHits(); }).catch(function(){}); }catch(x){}
     function hitRows(){
       var c=hitCtx, out={weapon:[],runes:[],none:[]}; if(!c||!HIT_DATA) return out;
       var tr=Object.keys(traitSel).map(function(k){ return traitSel[k]; }), far=tr.indexOf('Distance Discipline')>-1;
