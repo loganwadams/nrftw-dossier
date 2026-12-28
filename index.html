@@ -1478,10 +1478,10 @@ body.cb-shared #cbShTop>.cb-sh-hero,body.cb-shared #cbShTop>.cb-panel{background
 #cerim-builder .cb-wrap{grid-template-columns:minmax(300px,1fr) minmax(290px,.9fr) minmax(320px,1fr)!important;column-gap:72px!important}
 #cerim-builder .cb-wrap>.cb-col-equip{grid-column:2!important;grid-row:1/3!important}
 #cerim-builder .cb-wrap>.cb-stats-col{grid-column:3!important;grid-row:1/3!important;min-width:0}
-body:not(.cb-shared) #cerim-builder .cb-gmstats .gm-cols{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
-body:not(.cb-shared) #cerim-builder .cb-gmstats section,body:not(.cb-shared) #cerim-builder .cb-gmstats section+section{border-left:0!important;padding-left:22px!important}
+body.paged #cerim-builder .cb-gmstats .gm-cols{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
+body.paged #cerim-builder .cb-gmstats section,body.paged #cerim-builder .cb-gmstats section+section{border-left:0!important;padding-left:22px!important}
 }
-@media (min-width:1101px){body:not(.cb-shared) #cerim-builder .cb-gmstats section:before,body:not(.cb-shared) #cerim-builder .cb-gmstats section:after{display:none!important}}
+@media (min-width:1101px){body.paged #cerim-builder .cb-gmstats section:before,body.paged #cerim-builder .cb-gmstats section:after{display:none!important}}
 @media (min-width:1101px){#cerim-builder .cb-reset-wrap,#cerim-builder .cb-wrap,#cbReport #cbDmg{padding-left:48px;padding-right:48px;box-sizing:border-box}}
 @media (min-width:1101px){#cbReport #cbDmg{padding-left:12px!important;padding-right:12px!important}#cbReport #cbDmg>h3{padding:0 36px!important}#cbReport #cbDmg .panel{padding:0 36px!important}}
 @media (max-width:1100px){html body #cbReport #cbDmg>h3{padding:0 22px!important}}
@@ -1618,7 +1618,7 @@ body:not(.cb-shared) #cerim-builder .cb-gmstats section,body:not(.cb-shared) #ce
 #cerim-builder .cb-wrap>.cb-col-equip{grid-column:2!important;grid-row:1!important}
 #cerim-builder .cb-wrap>.cb-stats-col{grid-column:1/-1!important;grid-row:2!important}
 }
-@media (min-width:1440px){body:not(.cb-shared) #cerim-builder .cb-gmstats .cb-chips.cb-split{grid-template-columns:minmax(0,1fr)!important;gap:6px 0!important}body:not(.cb-shared) #cerim-builder .cb-gmstats .cb-split .cb-chip{white-space:normal}}
+@media (min-width:1440px){body.paged #cerim-builder .cb-gmstats .cb-chips.cb-split{grid-template-columns:minmax(0,1fr)!important;gap:6px 0!important}body.paged #cerim-builder .cb-gmstats .cb-split .cb-chip{white-space:normal}}
 @media (max-width:900px){
 #cerim-builder .cb-wrap{grid-template-columns:minmax(0,1fr)!important}
 #cerim-builder .cb-wrap>.cb-col-char,#cerim-builder .cb-wrap>.cb-col-equip,#cerim-builder .cb-wrap>.cb-stats-col{grid-column:1!important;grid-row:auto!important}
@@ -2022,7 +2022,7 @@ html body .rd-page.merchant:has(>.m-body>.vd-side)>.m-top,html body .rd-page.mer
 .rc-grid .ar-card[href="#recipes-armors"]{background:#050506 url(img/recipes-armor.webp) 23% 80%/150% auto no-repeat!important}
 .rc-grid .ar-card[href="#recipes-tools"]{background:#050506 url(img/recipes-tools.webp) 22% 25%/150% auto no-repeat!important}
 .rc-grid .ar-card[href="#recipes-food"]{background:#050506 url(img/recipes-food.webp) 0% 100%/155% auto no-repeat!important}
-@media (min-width:1101px){body:not(.cb-shared) #cerim-builder .cb-gmstats section+section:before{display:block!important;content:"";position:absolute;left:0;right:0;top:-14px;bottom:auto;width:100%;height:4px;transform:none;background:url(img/gm/divider.webp) center/100% 100% no-repeat}}
+@media (min-width:1101px){body.paged #cerim-builder .cb-gmstats section+section:before{display:block!important;content:"";position:absolute;left:0;right:0;top:-14px;bottom:auto;width:100%;height:4px;transform:none;background:url(img/gm/divider.webp) center/100% 100% no-repeat}}
 #map .wm-tabs button:hover,#map .wm-tabs button:focus-visible,#map .wm-side .wm-bulk button:hover,#map .wm-side .wm-bulk button:focus-visible{background:#c8a04a;color:#333;border-color:#c8a04a;filter:none;outline:none}#map .wm-zoom button:hover,#map .wm-zoom button:focus-visible,#map .wm-side-tg:hover,#map .wm-side-tg:focus-visible{background:#c8a04a;color:#333}
 html #cbShTop .cb-sh-hero .cb-sh-attrs,html .cb-sh-hero .cb-sh-attrs{display:none!important}
 </style>
@@ -2701,7 +2701,6 @@ section{padding-block:48px}
 .cb-sh-side #cbProfileNote{display:none}
 @media(max-width:900px){.cb-sh-hero{padding:26px 20px 22px}}
 body.cb-shared .cb-reset-wrap,body.cb-shared .cb-slot-clear,body.cb-shared .cb-slot-edit,body.cb-shared .cb-stepper button,body.cb-shared #cerim-builder .standfirst,body.cb-shared #cerim-builder .cb-notice,body.cb-shared #cerim-builder .cb-note,body.cb-shared .cb-panel:has(#cbClassDrop),body.cb-shared .coming-soon-badge{display:none!important}
-body.cb-shared .cb-wrap{display:none}
 body.cb-shared .cb-sh-side .cb-panel{display:block}
 body.cb-shared .cb-slot{cursor:default}
 body.cb-shared #cbLevel,body.cb-shared .cb-attr-input{pointer-events:none}
@@ -3038,7 +3037,7 @@ body.cb-shared .cb-trait-slot:after,body.cb-shared .cb-bind-slot i:after,body.cb
 .cb-stat-wr{margin-top:4px;font:400 13px/1.2 "Marcellus",var(--display);color:#a9a597}
 .cb-stat-wimg{position:absolute;right:6px;top:-4px;display:block;width:48px;height:48px;background:url(img/items-sheet.webp?v=1227i) no-repeat;background-size:1536px auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
 .cb-stat-note{grid-column:1/-1;margin:14px 0 0;font:400 12px/1.4 "Marcellus",var(--display);color:#8f8f8f}
-@media (max-width:1100px){.cb-statgrid{grid-template-columns:1fr 1fr;column-gap:32px}}
+@media (max-width:1400px){.cb-statgrid{grid-template-columns:1fr 1fr;column-gap:32px}}
 @media (max-width:640px){.cb-statgrid{grid-template-columns:1fr}}
 #cerim-builder .cb-wrap>.cb-stats-col{display:none!important}
 @media (min-width:1101px){body #cerim-builder .cb-wrap{grid-template-columns:minmax(300px,1fr) minmax(300px,1fr)!important}}
@@ -5046,8 +5045,8 @@ footer li{color:#6f665b}
 #cerim-builder .cb-gp .cb-slot:hover .cb-slot-plus,#cerim-builder .cb-gp .cb-slot:focus-visible .cb-slot-plus{opacity:1;filter:brightness(1.6)}
 #cerim-builder .cb-gp .cb-slot-plus{display:block;width:14px;height:14px;font-size:0;line-height:0;color:transparent;opacity:1;background:linear-gradient(#8a8a8a,#8a8a8a) center/100% 2px no-repeat,linear-gradient(#8a8a8a,#8a8a8a) center/2px 100% no-repeat}
 #cerim-builder .cb-gp .cb-row-icon img{filter:grayscale(1) brightness(1.15)}
-@media (min-width:1300px){body:not(.cb-shared) #cerim-builder .cb-wrap{grid-template-columns:466px max-content max-content!important}body:not(.cb-shared) #cerim-builder #cbLoadout .cb-bind-slots,body:not(.cb-shared) #cerim-builder #cbLoadout .cb-trait-pair{zoom:1.25}body:not(.cb-shared) #cerim-builder .cb-gm .cb-level-row{width:466px}body:not(.cb-shared) #cerim-builder .cb-core-fx{max-width:348px}body:not(.cb-shared) #cerim-builder .cb-core-row .cb-bind-name{padding-top:30px}}
-@media (min-width:1300px){body:not(.cb-shared) #cerim-builder .cb-gp .cb-slot{zoom:1.25}body:not(.cb-shared) #cerim-builder .cb-gp .cb-cells{gap:10px}body:not(.cb-shared) #cerim-builder .cb-gp .cb-cells-2up{width:156px}body:not(.cb-shared) #cerim-builder .cb-gp .cb-rows{gap:16px}body:not(.cb-shared) #cerim-builder .cb-gp .cb-row-icon{width:58px;height:58px}body:not(.cb-shared) #cerim-builder .cb-gp .cb-row-icon img{width:54px;height:54px}}
+@media (min-width:1300px){body.paged #cerim-builder .cb-wrap{grid-template-columns:466px max-content max-content!important}body.paged #cerim-builder #cbLoadout .cb-bind-slots,body.paged #cerim-builder #cbLoadout .cb-trait-pair{zoom:1.25}body.paged #cerim-builder .cb-gm .cb-level-row{width:466px}body.paged #cerim-builder .cb-core-fx{max-width:348px}body.paged #cerim-builder .cb-core-row .cb-bind-name{padding-top:30px}}
+@media (min-width:1300px){body.paged #cerim-builder .cb-gp .cb-slot{zoom:1.25}body.paged #cerim-builder .cb-gp .cb-cells{gap:10px}body.paged #cerim-builder .cb-gp .cb-cells-2up{width:156px}body.paged #cerim-builder .cb-gp .cb-rows{gap:16px}body.paged #cerim-builder .cb-gp .cb-row-icon{width:58px;height:58px}body.paged #cerim-builder .cb-gp .cb-row-icon img{width:54px;height:54px}}
 
 /* Damage Output as the game's weapon table: no panel, italic headers over a single hairline */
 #cbReport #cbDmg>h3{margin:0 0 14px;font:400 14px/1 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#e9e4d6}
@@ -5134,9 +5133,39 @@ body.cb-shared #cbShTop{padding:34px 48px 0!important;margin-top:61px;box-sizing
 body:not(.cb-shared) #cerim-builder .cb-reset-wrap{margin-top:63px!important}
 #cerim-builder>.sect-head{align-items:center;flex-wrap:wrap}
 html body #cerim-builder>.sect-head .cb-reset-wrap{margin:0 0 0 auto!important;padding:0!important;flex:none}
-body:not(.cb-shared) #cerim-builder .cb-wrap{margin-top:60px;padding-bottom:30px}
-body.cb-shared #cbShLayout{padding:0 48px!important;box-sizing:border-box}
-body.cb-shared #cbSharedList .cb-sh-head{padding-top:6px}
+body.paged #cerim-builder .cb-wrap{margin-top:60px;padding-bottom:30px}
+/* shared build: the builder's own layout, view only, with the build's name as the heading */
+body.cb-shared #cerim-builder>.sect-head,body.cb-shared #cbLevel,body.cb-shared .cb-slot-plus,body.cb-shared .cb-core-slot:not(.filled),body.cb-shared #cbDmg{display:none!important}
+body:not(.cb-shared) #cbShHead{display:none}
+#cbShHead .cb-shh{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;width:100%}
+#cbShHead .cb-shh[hidden]{display:none}
+#cbShHead .cb-shh-t{min-width:0;flex:1 1 0}
+#cbShHead .cb-sh-title{margin:0;overflow-wrap:anywhere;font-size:34px!important;line-height:1.15!important;color:#fff!important}
+@media (max-width:760px){#cbShHead .cb-sh-title{font-size:24px!important}}
+#cerim-builder:has(#cbShBack)>.cb-hub-back{display:none!important}
+#cbShHead .cb-sh-user{display:flex;align-items:center;gap:10px;margin-top:6px;font:400 16px/1.3 "Marcellus",var(--display);letter-spacing:.02em;color:#b9b5a6}
+#cbShHead .cb-sh-user a{color:inherit;text-decoration:none}
+#cbShHead .cb-sh-user a:hover{text-decoration:underline}
+#cbShHead .cb-sh-av{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;border:0}
+#cbShHead .cb-sh-av-i{display:inline-flex;align-items:center;justify-content:center;background:#2a2620;color:#e8dcc0;font-size:14px;line-height:1}
+#cbShHead .cb-sh-community{margin:8px 0 0;max-width:80ch}
+#cbShHead .cb-shared-btns{position:relative;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:14px;flex:none}
+#cbShHead #cbSharedSave{display:none}
+#cbShHead .cb-shared-btns .cb-tool{width:auto;flex:none;margin:0;padding:6px;background:none;border:0;box-shadow:none;color:#e9e4d6}
+#cbShHead .cb-shared-btns .cb-tool svg{width:26px;height:26px;margin:0}
+#cbShHead .cb-shared-btns .cb-tool:hover{color:#fff}
+#cbShHead .cb-sh-like{display:inline-flex;align-items:center;gap:7px;font:400 17px/1 "Marcellus",var(--display)!important;letter-spacing:.02em}
+#cbShHead .cb-sh-like:disabled{cursor:default;opacity:.45;pointer-events:none}
+#cbShHead .cb-sh-like svg{fill:transparent;stroke:currentColor;stroke-width:1.8}
+#cbShHead .cb-sh-like:hover svg,#cbShHead .cb-sh-like.on svg{fill:currentColor}
+#cbShHead .cb-sh-like.on{color:#e5604f}
+#cbShHead .cb-share-msg{position:absolute;right:0;top:100%;margin:8px 0 0;padding:5px 10px;white-space:nowrap;background:rgba(10,8,7,.95);border:1px solid var(--edge-hot);color:#e6e1d4;z-index:5;pointer-events:none}
+#cbShHead .cb-share-msg:empty{display:none}
+body.cb-shared #cerim-builder .cb-gp .cb-slot,body.cb-shared .cb-bind-slot,body.cb-shared .cb-trait-slot{cursor:default}
+body.cb-shared #cerim-builder .cb-gm .cb-level-row{justify-content:flex-start}
+@media (min-width:1101px){body.cb-shared #cerim-builder .cb-gm .cb-level-row label{width:104px}}
+body.cb-shared #cbCoreUnl{border:0!important;background:none!important;padding:0!important;width:auto;max-width:3ch;text-align:left;opacity:1;color:inherit;-webkit-text-fill-color:currentColor;-moz-appearance:textfield}
+body.cb-shared #cbCoreUnl::-webkit-inner-spin-button{display:none}
 @media (min-width:981px) and (max-width:1100px){html body .pgbar{column-gap:0}html body .pgbar-item>button,html body .pgbar-row>button{font-size:11.5px;padding:8px 2px}html body .pgbar-logo{padding-right:6px;margin-right:2px}}
 </style>
 
@@ -6197,7 +6226,7 @@ ui();
     <p class="standfirst">An interactive planner for building out a character &mdash; weapon, armor, infusions and rings, assembled on screen as you choose them, pulled from the same item data as the Archive.</p>
 
 
-    <div class="cb-sh-hero" id="cbSharedBar" hidden></div>
+    <div id="cbShHead"><div class="cb-shh" id="cbSharedBar" hidden></div></div>
 
     <div class="cb-wrap">
       <div class="cb-panel cb-class-wide">
@@ -6247,8 +6276,6 @@ ui();
     </div>
 
     <div class="cb-panel cb-statbox" id="cbStatBox"><div class="cb-statgrid" id="cbStatGrid"></div></div>
-
-    <div class="cb-sh-layout" id="cbShLayout" hidden><div class="cb-shared-list" id="cbSharedList"></div><aside class="cb-sh-side" id="cbShSide"></aside></div>
 
     <div class="cb-modal" id="cbModal" hidden role="dialog" aria-modal="true" aria-labelledby="cbModalT"><div class="cb-modal-card"><button type="button" class="cb-modal-x" id="cbModalX" aria-label="Close">&times;</button><h3 id="cbModalT"></h3><div id="cbModalB"></div></div>
     <div class="cb-modal" id="cbCoreModal" hidden role="dialog" aria-modal="true" aria-labelledby="cbCoreModalT"><div class="cb-modal-card cb-core-card"><button type="button" class="cb-modal-x" id="cbCoreModalX" aria-label="Close">&times;</button><h3 id="cbCoreModalT">Cerim Cores</h3><div id="cbCoreList"></div></div></div></div>
@@ -8865,55 +8892,15 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var t=creditLine(CB_CREDIT); el.hidden=!t;
       el.textContent=t?(t+'. If you publish this build, the listing will credit them as the original builder.'):'';
     }
-    var CB_RARITY_NAME={standard:'Common',magical:'Magical',plagued:'Plagued',unique:'Unique'};
-    function renderSharedList(){
-      var box=document.getElementById('cbSharedList'), lay=document.getElementById('cbShLayout'); if(!box) return;
-      var ids=Object.keys(equipped).filter(function(id){ return cards&&cards[equipped[id]]&&slotEls[id]; }).sort(slotOrder);
-      var html='<div class="cb-sh-head">Loadout</div>';
-      if(!ids.length) html+='<p class="note">No gear equipped in this build.</p>';
-      html+='<div class="cb-sh-grid">';
-      ids.forEach(function(id){
-        var key=equipped[id], item=cards[key], m=itemMeta[id], meta=slotEls[id];
-        var rar=m?m.rarity:(item.r||'standard');
-        var exd=!!(m&&(m.exalts||[]).some(function(n){ return n>0; }));
-        var req={}; try{ req=WDCARD.facts(item).req||{}; }catch(e){}
-        var rk=Object.keys(req);
-        var reqHtml='<span class="m-card-req'+(rk.length?'':' none')+'">'+rk.map(function(k){ return '<span class="rq">'+WDCARD.icon(k,true)+'<b>'+req[k]+'</b></span>'; }).join('')+'</span>';
-        html+='<div class="cb-sh-item sq'+(exd?' is-exalted':'')+'" data-slot="'+id+'"><span class="cb-sq-lbl">'+escH(({helm:'Head',chest:'Body',legs:'Legs',gloves:'Hands'}[meta.cat])||((meta.label||'')+(meta.ord?' '+meta.ord:'')))+'</span>'+
-          '<span class="cb-sq-frame">'+
-          '<span class="m-card'+(rar==='unique'?' m-card-uniq':'')+'" data-k="'+escH(key)+'" data-rar="'+rar+'" tabindex="0"><span class="m-ic" style="background-position:-'+(item.p?item.p[0]*48:0)+'px -'+(item.p?item.p[1]*48:0)+'px"></span>'+
-          '<span class="m-card-name">'+escH(item.n)+'</span><span class="m-card-lv lvd">'+(m?m.level:(item.lv||''))+'</span>'+reqHtml+'</span></span></div>';
-      });
-      box.innerHTML=html+'</div>';
-      var side=document.getElementById('cbShSide');
-      var stats=document.getElementById('cbProfileBars'); stats=stats&&stats.closest('.cb-panel');
-      if(side&&stats&&stats.parentNode!==side) side.appendChild(stats);
-      arrangeShTop();
-      if(lay) lay.hidden=false;
-    }
     var CB_SHARED_INFO=null;
-    function arrangeShTop(){
-      var hero=document.getElementById('cbSharedBar'), stats=document.getElementById('cbProfileBars'); stats=stats&&stats.closest('.cb-panel');
-      if(!hero||!stats) return;
-      var top=document.getElementById('cbShTop');
-      if(!top){ top=document.createElement('div'); top.id='cbShTop'; hero.parentNode.insertBefore(top,hero); }
-      if(hero.parentNode!==top) top.appendChild(hero);
-      if(stats.parentNode!==top) top.appendChild(stats);
-    }
     function renderSharedHero(o,shareId){
       var hero=document.getElementById('cbSharedBar'); if(!hero) return;
       var mainId=Object.keys(equipped).filter(function(id){ return cards&&cards[equipped[id]]; }).sort(slotOrder)[0];
-      var item=mainId?cards[equipped[mainId]]:null, m=mainId?itemMeta[mainId]:null;
-      var rar=m?m.rarity:'standard';
-      var lvl=+o.lv||1;
-      var at=ATTRS.map(function(a){ var v=attrVals[a.id]; return '<div class="cb-sh-attr'+(v>10?' hi':'')+'" title="'+escH(a.name)+'"><img src="'+a.icon+'" alt="" loading="lazy"><div><span>'+escH(a.name)+'</span><b>'+v+'</b></div></div>'; }).join('');
-      hero.innerHTML='<div class="cb-sh-eyebrow">Shared Cerim Build</div>'+
-        '<div class="cb-sh-titlerow">'+(item?'<span class="m-ic cb-sh-wic" style="background-position:-'+(item.p?item.p[0]*48:0)+'px -'+(item.p?item.p[1]*48:0)+'px"></span>':'')+'<span class="cb-sh-pt">'+(item?'<span class="m-ic" style="background-position:-'+(item.p?item.p[0]*48:0)+'px -'+(item.p?item.p[1]*48:0)+'px"></span>':'')+'<b>'+lvl+'</b></span><div><div class="cb-sh-user">Shared build</div><h2 class="cb-sh-title">'+(item?'<span class="r-'+rar+'">'+escH(item.n)+'</span> build':'Cerim build')+'</h2>'+
-        '<div class="cb-sh-sub">Level '+lvl+' &middot; view only</div></div></div>'+
-        '<div class="cb-sh-attrs">'+at+'</div>'+
+      var item=mainId?cards[equipped[mainId]]:null;
+      hero.innerHTML='<div class="cb-shh-t"><h2 class="cb-sh-title">'+(item?escH(item.n)+' build':'Cerim build')+'</h2><div class="cb-sh-user">Shared build</div></div>'+
         '<div class="cb-shared-btns"><button type="button" class="cb-tool primary" id="cbSharedSave" title="Save build" aria-label="Save build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 -1v22l6-4 6 4V-1"/></svg></button><button type="button" class="cb-tool share" id="cbSharedCopy" title="Share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg></button><span class="cb-share-msg" id="cbSharedMsg" role="status" aria-live="polite"></span></div>';
-      hero.hidden=false; arrangeShTop();
-      if(o.cr&&o.cr.a){ var cl=document.createElement('p'); cl.className='cb-sh-community cb-credit-line'; cl.textContent=creditLine(o.cr); var row0=hero.querySelector('.cb-sh-titlerow'); if(row0) row0.insertAdjacentElement('afterend',cl); }
+      hero.hidden=false;
+      if(o.cr&&o.cr.a){ var cl=document.createElement('p'); cl.className='cb-sh-community cb-credit-line'; cl.textContent=creditLine(o.cr); var row0=hero.querySelector('.cb-shh-t'); if(row0) row0.appendChild(cl); }
       // Opened from Community Builds: swap in the listing's own title, author and description.
       var cbId=shareId||null; try{ if(!cbId) cbId=new URLSearchParams(location.search).get('cb'); }catch(e){}
       // This page still is the Cerim Builder (the shared view lives in its markup), but a build
@@ -8929,7 +8916,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       if(cbId&&window.__cbCommunityInfo) window.__cbCommunityInfo(cbId).then(function(info){
         if(!info||!hero.isConnected) return;
         CB_SHARED_INFO=info;
-        var ey=hero.querySelector('.cb-sh-eyebrow'), ti=hero.querySelector('.cb-sh-title'), su=hero.querySelector('.cb-sh-sub');
+        var ti=hero.querySelector('.cb-sh-title');
         (function(){
           var cp=hero.querySelector('#cbSharedCopy'); if(!cp||!window.__cbLikes) return;
           var hb=document.createElement('button'); hb.type='button'; hb.className='cb-tool cb-sh-like'; hb.id='cbSharedLike'; hb.title='Like this build'; hb.setAttribute('aria-label','Like this build');
@@ -8946,12 +8933,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
             window.__cbLikes.toggle(cbId,on,function(ok){ busy=false; if(ok){ if(on){ on=false; n=Math.max(0,n-1); } else { on=true; n++; } paint(); } });
           });
         })();
-        if(ey) ey.style.display='none';
-        var topEl=document.getElementById('cbShTop');
+        var topEl=document.getElementById('cbShHead');
         if(topEl&&!document.getElementById('cbShBack')){ var bk=document.createElement('a'); bk.id='cbShBack'; bk.className='sect-back'; bk.href='/community-builds'; bk.innerHTML='&larr; Community Builds'; topEl.insertAdjacentElement('beforebegin',bk); }
         if(ti) ti.textContent=info.name||ti.textContent;
         var by=escH(info.author_name||'Anonymous'); if(info.user_id&&info.author_name) by='<a href="/profile/'+encodeURIComponent(info.author_name)+'">'+by+'</a>';
-        if(su) su.innerHTML='by '+by+' &middot; Level '+lvl+' &middot; view only';
         var us=hero.querySelector('.cb-sh-user'); if(us) us.innerHTML='<span class="cb-sh-name">'+by+'</span>';
         function ownBy(){ var uid=window.__cbAcct&&window.__cbAcct.userId&&window.__cbAcct.userId(); var nm=us&&us.querySelector('.cb-sh-name'); if(nm&&uid&&info.user_id&&uid===info.user_id){ nm.innerHTML='<em class="cb-sh-own">You created this build.</em>'; var pa=us.querySelector('.cb-sh-av'); if(pa) pa.remove(); us.classList.add('own'); } else { us.classList.remove('own'); } }
         ownBy(); if(window.__cbAcct&&window.__cbAcct.onUser) window.__cbAcct.onUser(function(){ ownBy(); });
@@ -8962,7 +8947,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           var photo=function(u){ if(!u||!us.isConnected||us.querySelector('.cb-sh-av')||us.classList.contains('own')) return; var im=document.createElement('img'); im.className='cb-sh-av'; im.alt=''; im.referrerPolicy='no-referrer'; im.onerror=function(){ im.remove(); letter(); }; im.src=u; us.insertBefore(im,us.firstChild); us.classList.add('has-av'); };
           (window.__cbProfiles?window.__cbProfiles('avatar_url',[info.user_id]):Promise.resolve([])).then(function(r){ var u=r&&r[0]&&r[0].avatar_url; if(u) photo(u); else letter(); }).catch(letter);
         }
-        if(info.description){ var d=document.createElement('p'); d.className='cb-sh-community'; d.textContent='\u201c'+info.description+'\u201d'; var row=hero.querySelector('.cb-sh-titlerow'); if(row) row.insertAdjacentElement('afterend',d); }
+        if(info.description){ var d=document.createElement('p'); d.className='cb-sh-community'; d.textContent='\u201c'+info.description+'\u201d'; var row=hero.querySelector('.cb-shh-t'); if(row) row.appendChild(d); }
         try{ document.title=(info.name||'Shared Cerim Build')+' \u2014 Community Builds \u2014 Wicked Dossier'; }catch(e){}
         renderComments(cbId,info.user_id||null);
       });
@@ -9033,7 +9018,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       Array.prototype.forEach.call(document.querySelectorAll('.cb-attr-input'),function(i){ i.readOnly=true; i.tabIndex=-1; });
       var lv=document.getElementById('cbLevel'); if(lv) lv.disabled=true;
       [['Your Numbers','Key Numbers'],['Needs Attention','Gaps'],['Recommended Changes','Where It Could Improve']].forEach(function(p){ Array.prototype.forEach.call(document.querySelectorAll('#cbReport h3'),function(h){ if(h.textContent.trim()===p[0]) h.textContent=p[1]; }); });
-      applyBuild(o); renderSharedList(); renderSharedHero(o,shareId);
+      applyBuild(o); renderSharedHero(o,shareId);
       try{ renderReport(); }catch(err){ if(window.console) console.error('Shared analysis failed',err); }
       var base=location.origin+(shareId?('/community-builds/'+encodeURIComponent(shareId)):location.href.split('#')[0].split('?')[0].slice(location.origin.length));
       var cp=document.getElementById('cbSharedCopy'), msg=document.getElementById('cbSharedMsg');
@@ -10478,7 +10463,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       var menu=null, timer=null, sx=0, sy=0, held=null, suppress=false, supT=null;
       function close(){ if(menu){ menu.remove(); menu=null; } if(held){ held.classList.remove('cb-held'); held=null; } setTimeout(function(){ if(!menu) window.__holdActive=false; },450); }
       function open(slotEl){
-        var id=slotEl.dataset.slot; if(!equipped[id]) return;
+        var id=slotEl.dataset.slot; if(CB_SHARED||!equipped[id]) return;
         close(); held=slotEl; slotEl.classList.add('cb-held'); window.__holdActive=true; try{ var tt=document.querySelector('.tt.on'); if(tt) tt.classList.remove('on'); }catch(x){} suppress=true; clearTimeout(supT); supT=setTimeout(function(){ suppress=false; },20000);
         try{ if(navigator.vibrate) navigator.vibrate(12); }catch(x){}
         menu=document.createElement('div'); menu.className='cb-hold';
@@ -13197,14 +13182,13 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     var root=document.getElementById('cerim-builder'); if(!root) return;
     var box=document.getElementById('cbMegaBox'); if(!box){ box=document.createElement('div'); box.id='cbMegaBox'; root.insertBefore(box,root.firstChild); }
     function place(){
-      var top=root.querySelector('.cb-wrap'), dmg=document.getElementById('cbDmg'), rep=document.getElementById('cbReport');
+      var top=root.querySelector('.cb-wrap'), dmg=document.getElementById(document.body.classList.contains('cb-shared')?'cbStatBox':'cbDmg'), rep=document.getElementById('cbReport');
       if(!top||!dmg||dmg.hidden||!rep||rep.hidden||!root.offsetParent||!dmg.offsetHeight){ box.classList.remove('on'); return; }
       var r=root.getBoundingClientRect(), t=top.getBoundingClientRect(), d=dmg.getBoundingClientRect(), p=rep.getBoundingClientRect();
       var padX=44, padT=34, padB=34;
       var left=p.left, right=p.right;
       
       box.style.left=(left-r.left)+'px'; box.style.width=Math.max(0,right-left)+'px';
-      var sh=document.body.classList.contains('cb-shared')&&document.getElementById('cbShTop'); if(sh) t=sh.getBoundingClientRect();
       box.style.top=(t.top-r.top-padT)+'px'; box.style.height=(d.bottom-t.top+padT+padB)+'px';
       box.classList.add('on');
     }
