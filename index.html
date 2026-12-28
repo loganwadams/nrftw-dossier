@@ -2631,6 +2631,10 @@ section{padding-block:48px}
 .cb-dmg-type{display:inline-flex;align-items:center;gap:9px;border:0;padding:0;font-size:13.5px;font-weight:500;letter-spacing:.05em}
 .cb-dmg-ic{width:26px;height:26px;object-fit:contain;flex:none}
 .cb-dmg-type.t-bleed{color:#ee7466}.cb-dmg-type.t-fire{color:#f2a266}.cb-dmg-type.t-ice{color:#a9dcf0}.cb-dmg-type.t-lightning{color:#f0de82}.cb-dmg-type.t-plague{color:#a496ff}.cb-dmg-type.t-physical{color:#ddd7c8}
+.cb-dmg-lead{display:flex;align-items:center;gap:12px}
+.cb-dmg-pic{flex:none;position:relative;width:44px;height:44px}
+.cb-dmg-pic .m-ic{display:block;position:absolute;left:-2px;top:-2px;transform:scale(.9167);background-color:transparent!important;border:0!important;box-shadow:none!important}
+.cb-dmg-art{display:block;width:44px;height:44px;background:center/contain no-repeat}
 .cb-dmg-none{color:var(--w3,#6f6758)}
 .cb-dmg-gain{color:var(--verdigris)}
 .cb-dmg-loss{color:#d0604f}
@@ -2978,7 +2982,8 @@ body.cb-shared .cb-core-slot{pointer-events:none}
 .m-card .m-rune-art{background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;background-color:transparent!important;border:0!important;box-shadow:none!important}
 .cb-class-val.none{font-size:13px;text-transform:none;letter-spacing:.04em;color:#8f8f8f}
 .cb-bind-name{width:84px;font:400 13px/1.2 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#a9a597}
-.cb-bind-slots{display:flex;gap:10px}
+.cb-bind-slots{display:flex;flex-wrap:wrap;gap:10px;max-width:280px}
+.cb-bind-row[hidden]{display:none!important}
 .cb-bind-slot{display:flex;flex-direction:column;align-items:center;gap:6px}
 .cb-loadout-h{margin-top:18px;text-align:center;font:400 14px/1 "Marcellus SC","Marcellus",var(--display);letter-spacing:.14em;text-transform:uppercase;color:#d8d2c0}
 .cb-bind-slot i{display:block;width:62px;height:67px;background:url(img/cb-rune-slot.webp) center/contain no-repeat}
@@ -6468,9 +6473,22 @@ ui();
     // and (for weapons) runes - rings and utility runes don't get this sub-editor.
     var DETAIL_CATS=['weapon','offhand','helm','chest','legs','gloves','ring'];
     var WEAPON_DETAIL_CATS=['weapon','offhand'];
-    // Only actual weapons carry rune slots. Shields and quivers sit in the off-hand slots too, but
-    // have nowhere to socket a rune, so they get (and keep) an empty rune list.
-    function takesRunes(key){ return String(key||'').indexOf('/item/weapon/')===0; }
+    // The game has 6 weapon rune slots: 4 for the main hand and 2 for the off-hand. A weapon that takes
+    // both hands uses all 6, unless a quiver is equipped. Quivers, off-hand trinkets and hooks take none.
+    function takesRunes(key){ return /^\/item\/(weapon\/(?!offhandtrinket\/|hook\/)|shield\/)/.test(String(key||'')); }
+    function bothHands(key){ var c=cards&&cards[key]; return !!c&&c.n!=='Unarmed'&&/^(Two-Handed|Dual Wielding) /.test(c.t||''); }
+    function runeSlotCount(cat,key){
+      var main=equipped[bindingIds('weapon')[0]], off=equipped[bindingIds('offhand')[0]];
+      if(cat==='offhand') return bothHands(main)||(key&&!takesRunes(key))?0:2;
+      return bothHands(key)&&!/^\/item\/quiver\//.test(off||'')?6:4;
+    }
+    function syncRuneSlots(){
+      WEAPON_DETAIL_CATS.forEach(function(cat){ bindingIds(cat).forEach(function(id){
+        var m=itemMeta[id]; if(!m) return; var n=runeSlotCount(cat,equipped[id]), r=(m.runes||[]).slice(0,n);
+        r=r.map(function(x){ var g=x&&RUNE_FIT&&runeIndex()[String(x).toLowerCase()]; return g&&!runeFits(g,runeItemClass(equipped[id]))?'':x; });
+        while(r.length<n) r.push(''); m.runes=r;
+      }); });
+    }
     var RARITIES=[
       {id:'standard',name:'Common'},
       {id:'magical',name:'Magical'},
@@ -7080,13 +7098,18 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     }
     // Which weapon classes each rune fits, from the game's own lists. A list of just 0 means every weapon.
     var RUNE_FIT=null;
-    try{ fetch('data/rune-fit.json?v=1').then(function(r){ return r.json(); }).then(function(j){ RUNE_FIT=j; }).catch(function(){}); }catch(x){}
+    try{ fetch('data/rune-fit.json?v=1').then(function(r){ return r.json(); }).then(function(j){ RUNE_FIT=j; if(cards) renderManifest(); }).catch(function(){}); }catch(x){}
     function runeFits(r,wc){
       var l=RUNE_FIT&&RUNE_FIT.r[r.n.toLowerCase()]; if(!l) return !RUNE_FIT;
-      return wc==null||l[0]===0||l.indexOf(wc)>-1;
+      return wc==null||(l.length===1&&l[0]===0)||l.indexOf(wc)>-1;
+    }
+    var SHIELD_CLASS={light:38,medium:39,great:40};
+    function runeItemClass(key){
+      var p=String(key||'').split('/'); if(p[2]==='shield') return SHIELD_CLASS[p[3]]||null;
+      return RUNE_FIT&&p[2]==='weapon'?RUNE_FIT.w[p[p.length-1]]:null;
     }
     function compatibleRunes(id){
-      var idx=runeIndex(), key=String(equipped[id]||''), cls=RUNE_FIT&&key.indexOf('/item/weapon/')===0?RUNE_FIT.w[key.split('/').pop()]:null;
+      var idx=runeIndex(), cls=runeItemClass(equipped[id]);
       return Object.keys(idx).map(function(k){ return idx[k]; }).filter(function(r){ return runeFits(r,cls); }).sort(function(a,b){ return a.n<b.n?-1:1; });
     }
     // Search box for weapon runes: icon, name and what the attack does; only runes this weapon can take.
@@ -7335,11 +7358,11 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         function refreshBindings(){
       var box=document.getElementById('cbLoadout'); if(!box) return;
       var idx=runeIndex();
-      [['weapon',4,'Main hand'],['offhand',2,'Off hand']].forEach(function(r){
+      [['weapon','Main hand'],['offhand','Off hand']].forEach(function(r){
         var row=box.querySelector('.cb-bind-row[data-cat="'+r[0]+'"]'); if(!row) return;
         var ids=bindingIds(r[0]), id=ids[0], m=id&&itemMeta[id], item=id&&cards[equipped[id]];
-        var n=(m&&m.runes&&takesRunes(equipped[id]))?m.runes.length:r[1];
-        var nameEl=row.querySelector('.cb-bind-name'); nameEl.textContent=item?item.n:r[2];
+        var n=runeSlotCount(r[0],id&&equipped[id]); row.hidden=!n;
+        var nameEl=row.querySelector('.cb-bind-name'); nameEl.textContent=item?item.n:r[1];
         var h='';
         for(var i=0;i<n;i++){
           var nm=m&&m.runes&&m.runes[i], g=nm&&idx[String(nm).toLowerCase()];
@@ -7421,7 +7444,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
     })();
     function renderManifest(){
-      refreshBindings(); try{ refreshClass(); }catch(x){}
+      syncRuneSlots(); refreshBindings(); try{ refreshClass(); }catch(x){}
       syncSlotGlow();
       var box=document.getElementById('cbManifest');
       var ids=Object.keys(equipped).filter(function(id){ return cards&&cards[equipped[id]]&&slotEls[id]; });
@@ -8030,12 +8053,12 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         }catch(x){}
       }
       var runes=0, rtot=0;
-      if(wid&&wm.runes){ rtot=wm.runes.length; wm.runes.forEach(function(r){ if(r) runes++; }); }
+      if(wid&&wm.runes){ rtot=bothHands(equipped[wid])?8:4; wm.runes.forEach(function(r){ if(r) runes++; }); }
       var R=function(v,u){ return v==null||isNaN(v)?'\u2014':(Math.round(v*10)/10)+(u||''); };
       var res=function(k){ return R(cs.res[k]||0,'%'); };
       var D='\u2014';
       var oid=bindingIds('offhand')[0], oitem=oid&&cards[equipped[oid]], om=oid&&itemMeta[oid]||{};
-      var oruns=0, otot=0; if(oid&&om.runes){ otot=om.runes.length; om.runes.forEach(function(r){ if(r) oruns++; }); }
+      var oruns=0, otot=0; if(oid&&om.runes){ otot=takesRunes(equipped[oid])?4:0; om.runes.forEach(function(r){ if(r) oruns++; }); }
       var ico=function(n){ return '<img class="cb-stat-ic" src="img/stat/'+n+'.webp" alt="" width="24" height="24">'; };
       var row=function(i,l,v){ return '<div class="cb-stat-row'+(v===D?' na':'')+'">'+ico(i)+'<span>'+l+'</span><b>'+dmgEsc(String(v))+'</b></div>'; };
       var grp=function(rows){ return '<div class="cb-stat-grp">'+rows.join('')+'</div>'; };
@@ -8398,13 +8421,18 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       });
       el.innerHTML=h; el.hidden=!h;
     }
+    function hitIcon(r){
+      var g=r.rune&&runeIndex()[String(r.rune).toLowerCase()], it=r.rune?g:hitCtx.item, art='';
+      if(r.rune){ var n=String(g&&g.n||r.rune).toLowerCase(), sq=n.replace(/[^a-z0-9]/g,''); art=RUNE_ART[n]||(RUNE_FILES[sq]?sq:''); }
+      return '<span class="cb-dmg-pic" aria-hidden="true">'+(art?'<span class="cb-dmg-art" style="background-image:url(img/runeart/'+art+'.webp)"></span>':(it&&it.p?'<span class="m-ic" style="background-position:-'+(it.p[0]*48)+'px -'+(it.p[1]*48)+'px"></span>':''))+'</span>';
+    }
     function renderHits(){
       var body=document.getElementById('cbDmgBody'), note=document.getElementById('cbDmgNote'); if(!body) return;
       var empty=function(t){ body.innerHTML='<tr><td colspan="5" class="cb-dmg-empty">'+t+'</td></tr>'; if(note) note.hidden=true; };
       if(!hitCtx){ empty('No weapon selected'); return; }
       var H=hitRows(); if(!H.weapon.length&&!H.runes.length){ empty('Damage for this weapon isn\u2019t worked out yet'); return; }
       var tr=function(r){
-        return '<tr class="cb-dmg-row"><td class="cb-dmg-w"><span class="cb-dmg-name"'+(r.rune?' data-rune="'+dmgEsc(r.rune)+'"':'')+'>'+dmgEsc(r.n)+'</span></td>'+
+        return '<tr class="cb-dmg-row"><td class="cb-dmg-w"><span class="cb-dmg-lead">'+hitIcon(r)+'<span class="cb-dmg-name"'+(r.rune?' data-rune="'+dmgEsc(r.rune)+'"':'')+'>'+dmgEsc(r.n)+'</span></span></td>'+
           '<td class="cb-dmg-t"><span class="cb-dmg-type t-'+r.school+'"><img class="cb-dmg-ic" src="img/dmg/'+r.school+'.webp" alt="" loading="lazy" decoding="async" title="'+DMG_SCHOOL_LABEL[r.school]+'"><span class="cb-dmg-tl">'+DMG_SCHOOL_LABEL[r.school]+'</span></span></td>'+
           '<td>'+dmgFmt(r.pct)+'%</td><td class="cb-dmg-derived cb-dmg-final"><span class="cb-dmg-big">'+Math.round(r.d)+'</span>'+(r.hits>1?' <span class="cb-dmg-x">\u00d7 '+r.hits+' hits</span>':'')+(r.aim?'<span class="cb-dmg-x cb-dmg-far">up to '+Math.round(r.d*1.3)+'</span>':'')+'</td>'+
           '<td class="cb-dmg-derived"><span class="cb-dmg-big">'+Math.round(r.crit)+'</span>'+(r.aim?'<span class="cb-dmg-x cb-dmg-far">up to '+Math.round(r.crit*1.3)+'</span>':'')+'</td></tr>';
