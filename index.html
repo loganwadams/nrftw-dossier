@@ -1392,6 +1392,45 @@ body.cb-shared #cbShareBuild,body.cb-shared #cbShareMsg,#cbShareMsg:empty{displa
 #cbReport .cb-dmg-notes:before{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;background:url(img/ui-underline.webp) var(--ul-x,50%) 50%/var(--ul-s,100%) 100% no-repeat;transform:scaleX(var(--ul-f,1));opacity:var(--ul-o,.45);pointer-events:none}
 /* Community Builds cards and boards: the game's thin bounty divider on all four edges */
 .cm-card .cm-face,.cm-card.g-red .cm-face,.cm-card.g-blue .cm-face,.cm-card.g-gold .cm-face{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 100%/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/2px 100% no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 100% 0/2px 100% no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 2px no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 2px no-repeat,url(img/ui-border-v.webp) 0 var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,url(img/ui-border-v.webp) 100% var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,rgba(2,2,3,.88) url(img/frame/bg-big-gray.webp) var(--ul-x,50%) var(--ul-x,50%)/2400px auto no-repeat!important}
+/* Community Builds cards: class art up top, weapon and runes, gear strip, faction-colored glow at the foot */
+.cm-card .cm-front{display:block!important;padding:0!important}
+.cm-face>.cm-art,.cm-face>.cm-shade{position:absolute!important;pointer-events:none}
+.cm-art{inset:0;z-index:1!important;background:50% 0/100% auto no-repeat;transform-origin:50% 0;transform:translate(var(--ax,0%),var(--ay,0%)) scale(calc(var(--az,1.08)*var(--ah,1)));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cm-card:hover .cm-art{--ah:1.04}
+.cm-shade{inset:0;z-index:2!important;background:linear-gradient(rgba(9,9,10,0) 24%,rgba(9,9,10,.84) 52%,#0b0b0c 66%)}
+.cm-front .cm-ember{z-index:2;opacity:1;background:radial-gradient(95% 44% at 50% 100%,var(--fac,#2b2b2b) 0%,var(--fac,#2b2b2b) 22%,transparent 100%)}
+.cm-face>.cm-body{position:absolute!important;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;padding:15px 16px 14px}
+.cm-body .cm-name{font-family:"MarcellusSC","Marcellus",serif!important;font-size:21px!important;color:#fff!important;text-shadow:0 2px 6px #000,0 0 14px rgba(0,0,0,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cm-cl{display:flex;align-items:center;gap:7px;margin-top:4px;font-size:14.5px;color:#d9d6cf;text-shadow:0 1px 4px #000}
+.cm-cl img{width:20px;height:20px;object-fit:contain}
+.cm-ic{display:block;flex:none;width:30px;height:30px;overflow:hidden;filter:drop-shadow(0 2px 3px #000)}
+.cm-ic .m-ic{display:block;margin:0;border:0;background-color:transparent;transform:scale(.625);transform-origin:0 0}
+.cm-ic.cm-ic-w{width:58px;height:58px}.cm-ic.cm-ic-w .m-ic{transform:scale(1.2083)}
+.cm-wp{display:flex;align-items:center;gap:10px;margin-top:10px}
+.cm-rns{display:flex;gap:6px;min-width:0}
+.cm-rn{display:block;flex:none;width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 2px 3px #000)}
+.cm-ic.cm-rn .m-ic{transform:scale(.75)}
+.cm-rns.many{gap:4px}.cm-rns.many .cm-rn{width:27px;height:27px}.cm-rns.many .cm-ic.cm-rn .m-ic{transform:scale(.5625)}
+.cm-gr{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}
+.cm-body .cm-desc{text-align:left;margin:8px 0 0;-webkit-line-clamp:2}
+.cm-body .cm-foot-row{margin-top:14px!important;padding-top:12px;flex-wrap:nowrap}
+.cm-body .cm-actbar{flex:none}.cm-body .cm-actbar .cm-like{padding:4px 0 4px 8px}
+@media (prefers-reduced-motion:reduce){.cm-art{transition:none}.cm-card:hover .cm-art{--ah:1}}
+#cmArtBtn{position:fixed;right:18px;bottom:18px;z-index:90;display:none;padding:10px 16px;border:1px solid var(--edge);background:rgba(10,10,10,.94);color:#fff;font:400 14px var(--display);cursor:pointer}
+html.wd-own #community-builds.pg-on #cmArtBtn{display:block}
+#cmArtPanel{position:fixed;right:18px;bottom:68px;z-index:91;width:min(300px,calc(100vw - 36px));box-sizing:border-box;padding:16px 18px;border:1px solid var(--edge);background:rgba(10,10,10,.97);color:#fff;font:400 14px "Arcon","Marcellus",sans-serif}
+#cmArtPanel[hidden]{display:none}
+#cmArtPanel h4{margin:0 0 4px;font:400 19px var(--display);color:#fff}
+#cmArtPanel p{margin:0 0 10px;color:#c9c9c9;font-size:13px;line-height:1.4}
+#cmArtPanel label{display:grid;grid-template-columns:70px 1fr 46px;gap:8px;align-items:center;margin:8px 0}
+#cmArtPanel input{width:100%;min-width:0}
+#cmArtPanel .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#cmArtPanel button{padding:6px 11px;border:1px solid var(--edge);background:#1c1c1c;color:#fff;font:inherit;cursor:pointer}
+#cmArtPanel textarea{width:100%;height:54px;box-sizing:border-box;margin-top:10px;background:#000;color:#ddd;border:1px solid var(--edge);font-size:11px}
+body.cm-art-edit #cmList .cm-card{cursor:grab;touch-action:none;user-select:none;transform:none!important}
+body.cm-art-edit #cmList .cm-art{transition:none;--ah:1!important}
+body.cm-art-edit #cmList .cm-card.sel{outline:2px solid #fff;outline-offset:3px}
+body.cm-art-edit #cmBoards,body.cm-art-edit #community-builds .cm-tools{display:none!important}
 .cm-board,.qs-nav,.qs-body,.hero-note{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 100%/100% 2px no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 0 0/2px 100% no-repeat,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)) 100% 0/2px 100% no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 2px no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 2px no-repeat,url(img/ui-border-v.webp) 0 var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,url(img/ui-border-v.webp) 100% var(--ul-x,50%)/2px var(--ul-s,100%) no-repeat,rgba(2,2,3,.88) url(img/frame/bg-big-gray.webp) var(--ul-x,50%) var(--ul-x,50%)/2400px auto no-repeat}
 /* Shared build page: same four-edge line on the hero, stats, analysis, damage and notes cards */
 body.cb-shared #cbShTop>.cb-sh-hero,body.cb-shared #cbShTop>.cb-panel{background:url(img/ui-border.webp) var(--ul-x,50%) 0/var(--ul-s,100%) 4px no-repeat,url(img/ui-border.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 4px no-repeat,url(img/ui-border-v.webp) 0 var(--ul-x,50%)/4px var(--ul-s,100%) no-repeat,url(img/ui-border-v.webp) 100% var(--ul-x,50%)/4px var(--ul-s,100%) no-repeat,#0b0c0e url(img/frame/bg.webp) center top/max(100%,588px) auto repeat-y!important}
@@ -7442,7 +7481,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       fetch('data/class-traits.json').then(function(r){ return r.json(); }).then(function(j){ CB_CLASSES=j; return fetch('data/classgear.json'); })
         .then(function(r){ return r.json(); }).then(function(g){
           Object.keys(g).forEach(function(ck){ (g[ck].w||[]).forEach(function(e){ if(e&&e[1]) WEAPON_CLASS[e[1]]=ck.replace(/-/g,'').toLowerCase(); }); });
-          refreshClass();
+          refreshClass(); if(window.__cmRender) window.__cmRender();
         }).catch(function(){});
       var pop=document.createElement('div'); pop.id='cbTraitPop'; pop.className='cb-trait-pop'; pop.hidden=true; document.body.appendChild(pop);
       var curEl=null;
@@ -9644,34 +9683,35 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
             sum.lv=+o.lv||0;
             var ids=Object.keys(o.e||{}).filter(function(id){ return cards&&cards[o.e[id]]; }).sort(slotOrder);
             sum.slots=ids.length;
-            sum.gear=ids.map(function(id){ var it=cards[o.e[id]]; return {k:o.e[id],n:it.n,p:it.p,c:(slotEls[id]&&slotEls[id].cat)||'',r:(o.m&&o.m[id]&&o.m[id].r)||'standard'}; });
+            sum.gear=ids.map(function(id){ var it=cards[o.e[id]]; return {id:id,k:o.e[id],n:it.n,p:it.p,c:(slotEls[id]&&slotEls[id].cat)||'',r:(o.m&&o.m[id]&&o.m[id].r)||'standard'}; });
             var wid=null; ids.forEach(function(id){ var it=cards[o.e[id]]; if(slotEls[id]&&slotEls[id].cat==='weapon'){ if(!wid) wid=id; if(sum.types.indexOf(it.t)<0) sum.types.push(it.t); } });
-            var mainId=wid||ids[0]; sum.main=cards[o.e[mainId]]; sum.type=wid?(sum.main.t||''):'';
+            var mainId=wid||ids[0]; sum.main=cards[o.e[mainId]]; sum.type=wid?(sum.main.t||''):''; sum.wid=wid; if(wid){ sum.wkey=o.e[wid]; sum.runes=((o.m&&o.m[wid]&&o.m[wid].u)||[]).filter(Boolean); }
             ATTRS.forEach(function(a){ var v=+(o.a&&o.a[a.id])||10; if(v>10) sum.attrs.push({n:a.name,v:v}); });
             sum.attrs.sort(function(a,b){ return b.v-a.v; });
           }
           return (r._sum=sum);
         }
-        // Front of the card: the build's equipped items laid out like the Cerim Builder (main hands, off hands, armor, rings).
+        // Front of the card: class art, then the main weapon with its runes, then the rest of the gear.
+        var FACTION={cleric:'#3f1110',crusader:'#3f1110',monk:'#3f1110',paladin:'#3f1110',archer:'#3b3614',barbarian:'#3b3614',berserker:'#3b3614',marauder:'#3b3614',dragoon:'#1b3e2a',guardian:'#1b3e2a',knight:'#1b3e2a',sentinel:'#1b3e2a',brute:'#173e41',cutthroat:'#173e41',fencer:'#173e41',warlord:'#173e41',assassin:'#320b0f',harbinger:'#320b0f',rogue:'#320b0f',wraith:'#320b0f',frostmage:'#192f49',plaguebearer:'#192f49',pyromancer:'#192f49',stormbringer:'#192f49'};
+        // Class art placement: x/y are % of the card and z is the size, so it looks the same at any card size.
+        var CM_ART={}, artCur={}; try{ artCur=JSON.parse(localStorage.getItem('wd-cm-art')||'{}')||{}; }catch(e){}
+        function artVal(k){ var o=(document.documentElement.classList.contains('wd-own')&&artCur[k])||CM_ART[k]||{}; return {x:+o.x||0,y:+o.y||0,z:+o.z||1.08}; }
+        function artVars(k){ var v=artVal(k); return '--ax:'+v.x+'%;--ay:'+v.y+'%;--az:'+v.z; }
+        var artEdit=false;
+        function cardClass(sm){ var c=sm.wkey?WEAPON_CLASS[String(sm.wkey).split('/').pop()]:''; if(!c) return null; var nm=''; Object.keys(CB_CLASSES||{}).forEach(function(k){ if(k.replace(/-/g,'').toLowerCase()===c) nm=CB_CLASSES[k].name; }); return {k:c,n:nm,art:c==='frostmage'?'frost-mage':c,glyph:c==='frostmage'?'frostMage':c,hex:FACTION[c]||''}; }
+        function cmIcon(it,cls){ return '<span class="cm-ic '+(cls||'')+'" title="'+escH(it.n)+'">'+(it.p?'<span class="m-ic" style="background-position:-'+(it.p[0]*48)+'px -'+(it.p[1]*48)+'px"></span>':'')+'</span>'; }
+        function cmRune(nm){ var n=String(nm).toLowerCase().replace(/ \([^)]*\)$/,''), sq=n.replace(/[^a-z0-9]/g,''), art=RUNE_ART[n]||(RUNE_FILES[sq]?sq:''), g=null; if(art) return '<img class="cm-rn" src="img/runeart/'+art+'.webp" alt="'+escH(nm)+'" title="'+escH(nm)+'" loading="lazy" decoding="async">'; Object.keys(cards||{}).some(function(k){ if(cards[k].t==='Rune'&&String(cards[k].n).toLowerCase()===n){ g=cards[k]; return true; } return false; }); return g?cmIcon(g,'cm-rn'):''; }
         function loadoutHtml(sm){
-          var ROWS=[['Main Hand',['weapon'],3,'weapon'],['Off Hand',['offhand'],3,'shield'],['Armor',['helm','chest','legs','gloves'],4,'armor'],['Rings',['ring'],3,'ring']];
-          var g=(sm&&sm.gear)||[];
-          return '<div class="cm-loadout">'+ROWS.map(function(row){
-            var cells=[];
-            if(row[1].length>1){ row[1].forEach(function(cat){ cells.push(g.filter(function(x){ return x.c===cat; })[0]||null); }); }
-            else { var list=g.filter(function(x){ return x.c===row[1][0]; }); for(var i=0;i<row[2];i++) cells.push(list[i]||null); }
-            return '<div class="cm-lo-row"><span class="cm-lo-lbl" title="'+row[0]+'"><img src="img/cb/icon-'+row[3]+'.webp" alt="'+row[0]+'" loading="lazy" decoding="async"></span><span class="cm-lo-cells">'+cells.map(function(it){
-              if(!it) return '<span class="cm-lo-cell empty"></span>';
-              return '<span class="cm-lo-cell r-'+escH(it.r||'standard')+'" title="'+escH(it.n)+'">'+(it.p?'<span class="m-ic" style="background-position:-'+(it.p[0]*48)+'px -'+(it.p[1]*48)+'px"></span>':'')+'</span>';
-            }).join('')+'</span></div>';
-          }).join('')+'</div>';
+          var g=(sm&&sm.gear)||[], ORD=['weapon','offhand','helm','chest','legs','gloves','ring'], w=g.filter(function(x){ return x.id===sm.wid; })[0], rn=(sm.runes||[]);
+          var rest=g.filter(function(x){ return x!==w&&ORD.indexOf(x.c)>=0; }).sort(function(a,b){ return ORD.indexOf(a.c)-ORD.indexOf(b.c); });
+          return (w?'<div class="cm-wp">'+cmIcon(w,'cm-ic-w')+'<span class="cm-rns'+(rn.length>4?' many':'')+'">'+rn.map(cmRune).join('')+'</span></div>':'')+(rest.length?'<div class="cm-gr">'+rest.map(function(x){ return cmIcon(x,''); }).join('')+'</div>':'');
         }
-        function footHtml(r){ return '<div class="cm-foot-row"><span class="cm-who">'+(function(){ var av=r.user_id&&avatarCache[r.user_id], nm=r.author_name||'Anonymous'; if(user&&r.user_id&&r.user_id===user.id) return '<span class="cm-who-t"><span class="cm-by"><em class="cm-own">You created this build.</em></span><span class="cm-date">'+escH(fmtDate(r.published_at||r.updated_at))+'</span></span>'; return (av?'<img class="cm-who-av" src="'+escH(av)+'" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async">':'<span class="cm-who-av cm-who-ini">'+escH(nm.charAt(0).toUpperCase())+'</span>')+'<span class="cm-who-t"><span class="cm-by">'+((user&&r.user_id&&r.user_id===user.id)?'<em class="cm-own">You created this build.</em>':'by <b>'+authorHtml(r)+'</b>')+'</span><span class="cm-date">'+escH(fmtDate(r.published_at||r.updated_at))+'</span></span>'; })()+'</span></div>'; }
+        function footHtml(r,acts){ return '<div class="cm-foot-row"><span class="cm-who">'+(function(){ var av=r.user_id&&avatarCache[r.user_id], nm=r.author_name||'Anonymous'; if(user&&r.user_id&&r.user_id===user.id) return '<span class="cm-who-t"><span class="cm-by"><em class="cm-own">You created this build.</em></span><span class="cm-date">'+escH(fmtDate(r.published_at||r.updated_at))+'</span></span>'; return (av?'<img class="cm-who-av" src="'+escH(av)+'" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async">':'<span class="cm-who-av cm-who-ini">'+escH(nm.charAt(0).toUpperCase())+'</span>')+'<span class="cm-who-t"><span class="cm-by">'+((user&&r.user_id&&r.user_id===user.id)?'<em class="cm-own">You created this build.</em>':'by <b>'+authorHtml(r)+'</b>')+'</span><span class="cm-date">'+escH(fmtDate(r.published_at||r.updated_at))+'</span></span>'; })()+'</span>'+(acts||'')+'</div>'; }
         function actsHtml(r){ var own=!!(user&&r.user_id&&r.user_id===user.id); return '<div class="cm-actbar">'+
                 '<button type="button" class="cm-like'+(liked[r.id]?' on':'')+(own?' cm-like-own':'')+'"'+(own?' disabled':'')+' data-a="like" aria-pressed="'+(liked[r.id]?'true':'false')+'" title="'+(own?'You can&rsquo;t like your own build':'Like this build')+'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>'+r.likes+'</span></button></div>'; }
         function norm(t){ return (t||'').toLowerCase(); }
         function render(){
-          if(!rows){ return; }
+          if(!rows||artEdit){ return; }
           var q=norm(qEl.value.trim()), srt=sortEl.value;
           var out=rows.filter(function(r){
             var sm=summarize(r);
@@ -9689,17 +9729,12 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
           if(curProfile) renderProfileList();
         }
         function cardHtml(r){
-            var sm=summarize(r), it=sm.main;
-            var ic=it?'<span class="m-ic" style="background-position:-'+(it.p?it.p[0]*48:0)+'px -'+(it.p?it.p[1]*48:0)+'px"></span>':'<span class="m-ic" style="background-image:none"></span>';
-            var attrs=sm.attrs.slice(0,3).map(function(a){ return '<span>'+escH(a.n)+' <b>'+a.v+'</b></span>'; }).join('');
-            return '<div class="cm-slot" data-id="'+escH(String(r.id))+'">'+actsHtml(r)+'<article class="cm-card" data-id="'+escH(String(r.id))+'" tabindex="0" role="link" aria-label="Open build '+escH(r.name)+'">'+
-              '<div class="cm-flip"><div class="cm-face cm-front">'+'<i class="cm-fog"></i><i class="cm-ember"></i>'+'<div class="cm-top">'+ic+'<div><div class="cm-name">'+escH(r.name)+'</div></div>'+'</div>'+loadoutHtml(sm)+
-              (r.description?'<p class="cm-desc">&ldquo;'+escH(r.description)+'&rdquo;</p>':'')+
-              (function(){ var od=decodeBuild(r.code); return od&&od.cr&&od.cr.a?'<p class="cm-credit">'+escH(creditLine(od.cr))+'</p>':''; })()+
-              '<div class="cm-midrow"><div class="cm-sum">Level '+sm.lv+(sm.types.length?' &middot; '+escH(sm.types.slice(0,2).join(', ')):'')+'</div></div>'+footHtml(r)+'</div>'+
+            var sm=summarize(r), cl=cardClass(sm);
+            return '<div class="cm-slot" data-id="'+escH(String(r.id))+'"><article class="cm-card" data-id="'+escH(String(r.id))+'" tabindex="0" role="link" aria-label="Open build '+escH(r.name)+'">'+
+              '<div class="cm-flip"><div class="cm-face cm-front"'+(cl&&cl.hex?' style="--fac:'+cl.hex+'"':'')+'>'+(cl?'<i class="cm-art" data-k="'+cl.k+'" style="background-image:url(img/class-'+cl.art+'.webp);'+artVars(cl.k)+'"></i>':'')+'<i class="cm-shade"></i><i class="cm-ember"></i>'+
+              '<div class="cm-body"><div class="cm-name">'+escH(r.name)+'</div>'+(cl?'<div class="cm-cl"><img src="img/cb-class-'+cl.glyph+'.webp" alt="">'+escH(cl.n)+'</div>':(sm.type?'<div class="cm-cl">'+escH(sm.type)+'</div>':''))+loadoutHtml(sm)+
+              (r.description?'<p class="cm-desc">&ldquo;'+escH(r.description)+'&rdquo;</p>':'')+footHtml(r,actsHtml(r))+'</div></div>'+
               '</div>'+
-              
-
               '</article></div>';
         }
         // ---- author profile page (hash u/<user id> on /builds): name + bio from profiles (if the
@@ -9774,6 +9809,42 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         }
         window.__cmUserChanged=function(){ if(!rows) return; loadLiked().then(function(){ render(); if(curProfile) renderProfileList(); }); };
         window.__cmRefresh=function(){ rows=null; if(sec.classList.contains('pg-on')) load(true); };
+        window.__cmRender=function(){ try{ render(); }catch(e){} };
+        // Owner-only editor for the class art on the cards.
+        (function(){
+          var btn=document.createElement('button'); btn.type='button'; btn.id='cmArtBtn'; btn.textContent='Edit characters'; sec.appendChild(btn);
+          var pn=document.createElement('div'); pn.id='cmArtPanel'; pn.hidden=true;
+          pn.innerHTML='<h4></h4><p>Click a card, then drag the character or use the sliders. Arrow keys nudge it.</p>'+[['x','Left / right',-80,80,.5],['y','Up / down',-80,80,.5],['z','Size',.5,3,.02]].map(function(a){ return '<label>'+a[1]+'<input type="range" data-k="'+a[0]+'" min="'+a[2]+'" max="'+a[3]+'" step="'+a[4]+'"><span></span></label>'; }).join('')+'<div class="r"><button type="button" data-b="one">Reset this one</button><button type="button" data-b="all">Reset all</button><button type="button" data-b="copy">Copy settings</button></div><textarea readonly spellcheck="false" aria-label="Settings"></textarea>';
+          sec.appendChild(pn);
+          var sel=null, drag=null, inp=pn.querySelectorAll('input');
+          function key(c){ var a=c&&c.querySelector('.cm-art'); return a?a.getAttribute('data-k'):''; }
+          function keep(){ try{ localStorage.setItem('wd-cm-art',JSON.stringify(artCur)); }catch(e){} }
+          function paint(){ list.querySelectorAll('.cm-art').forEach(function(a){ var v=artVal(a.getAttribute('data-k')); a.style.setProperty('--ax',v.x+'%'); a.style.setProperty('--ay',v.y+'%'); a.style.setProperty('--az',v.z); });
+            var o={}; Object.keys(FACTION).forEach(function(k){ var v=artVal(k); o[k]={x:+v.x.toFixed(1),y:+v.y.toFixed(1),z:+v.z.toFixed(2)}; }); pn.querySelector('textarea').value=JSON.stringify(o);
+            if(!sel) return; var v=artVal(key(sel)); pn.querySelector('h4').textContent=sel.querySelector('.cm-name').textContent; inp.forEach(function(i){ var k=i.dataset.k; i.value=v[k]; i.nextSibling.textContent=k==='z'?v.z.toFixed(2)+'x':v[k].toFixed(1)+'%'; }); }
+          function pick(c){ if(sel) sel.classList.remove('sel'); sel=c; if(c) c.classList.add('sel'); paint(); }
+          function set(o){ var k=key(sel); if(!k) return; var v=artVal(k), L=function(n,a,b){ return Math.max(a,Math.min(b,n)); }; if('x' in o) v.x=L(+o.x,-80,80); if('y' in o) v.y=L(+o.y,-80,80); if('z' in o) v.z=L(+o.z,.5,3); artCur[k]=v; keep(); paint(); }
+          function samples(){
+            var best=null; (rows||[]).forEach(function(r){ var m=summarize(r); if(!best||m.gear.length>best.gear.length) best=m; });
+            var by={}; Object.keys(cards||{}).forEach(function(k){ var c=WEAPON_CLASS[k.split('/').pop()]; if(c&&!by[c]) by[c]=k; });
+            return Object.keys(FACTION).filter(function(k){ return by[k]; }).map(function(k){ var it=cards[by[k]], sm={main:it,type:it.t,types:[it.t],attrs:[],wid:'w',wkey:by[k],runes:(best&&best.runes)||[],gear:[{id:'w',k:by[k],n:it.n,p:it.p,c:'weapon'}].concat(best?best.gear.filter(function(g){ return g.c!=='weapon'; }):[])};
+              return cardHtml({id:'art-'+k,name:cardClass(sm).n||k,author_name:'Sample',likes:0,published_at:new Date().toISOString(),_sum:sm}); }).join('');
+          }
+          btn.addEventListener('click',function(){
+            if(artEdit){ artEdit=false; document.body.classList.remove('cm-art-edit'); pn.hidden=true; sel=null; btn.textContent='Edit characters'; render(); return; }
+            loadCards().then(function(){ var h=samples(); if(!h) return; artEdit=true; document.body.classList.add('cm-art-edit'); btn.textContent='Done editing'; list.innerHTML=h; pn.hidden=false; pick(list.querySelector('.cm-card')); });
+          });
+          inp.forEach(function(i){ i.addEventListener('input',function(){ var o={}; o[i.dataset.k]=i.value; set(o); }); });
+          pn.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
+            if(b.dataset.b==='one'){ delete artCur[key(sel)]; keep(); paint(); } else if(b.dataset.b==='all'){ artCur={}; keep(); paint(); }
+            else { var t=pn.querySelector('textarea'); t.select(); try{ if(navigator.clipboard) navigator.clipboard.writeText(t.value).catch(function(){}); else document.execCommand('copy'); }catch(x){} b.textContent='Copied'; setTimeout(function(){ b.textContent='Copy settings'; },1400); } });
+          list.addEventListener('click',function(e){ if(artEdit){ e.preventDefault(); e.stopImmediatePropagation(); } },true);
+          list.addEventListener('dragstart',function(e){ if(artEdit) e.preventDefault(); });
+          list.addEventListener('pointerdown',function(e){ if(!artEdit) return; var c=e.target.closest('.cm-card'); if(!c) return; e.preventDefault(); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); pick(c); var v=artVal(key(c)), r=c.getBoundingClientRect(); drag={x:e.clientX,y:e.clientY,ax:v.x,ay:v.y,w:r.width,h:r.height}; try{ c.setPointerCapture(e.pointerId); }catch(x){} });
+          list.addEventListener('pointermove',function(e){ if(drag) set({x:drag.ax+(e.clientX-drag.x)/drag.w*100,y:drag.ay+(e.clientY-drag.y)/drag.h*100}); });
+          ['pointerup','pointercancel'].forEach(function(n){ list.addEventListener(n,function(){ drag=null; }); });
+          document.addEventListener('keydown',function(e){ if(!artEdit||!sel||/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')) return; var d={ArrowLeft:['x',-.5],ArrowRight:['x',.5],ArrowUp:['y',-.5],ArrowDown:['y',.5]}[e.key]; if(!d) return; e.preventDefault(); var o={}; o[d[0]]=artVal(key(sel))[d[0]]+d[1]; set(o); });
+        })();
         window.__cmCardHtml=function(r){ r.likes=+r.likes||0; return cardHtml(r); };
         window.__cmCardsReady=function(){ return loadCards(); };
         [qEl,sortEl].forEach(function(el){ el.addEventListener('input',render); el.addEventListener('change',render); });
