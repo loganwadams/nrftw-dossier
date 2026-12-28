@@ -8707,12 +8707,12 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         if(pc&&pc.req>lvNow){ var w=b.querySelector('.cb-core-warn'); if(!w){ w=document.createElement('span'); w.className='cb-core-warn'; b.querySelector('.cb-core-t').appendChild(w); } w.textContent='Requires '+pc.req+' unlocked cores. This build has '+lvNow+'.'; b.classList.add('locked'); return; }
         if(id) coreSel[coreAt]=id; else coreSel[coreAt]=''; 
         while(coreSel.length&&!coreSel[coreSel.length-1]) coreSel.pop();
-        close(); renderCores();
+        close(); renderCores(); saveBuildSoon();
       });
       document.getElementById('cbCoreSlots').addEventListener('click',function(e){
         var b=e.target.closest&&e.target.closest('.cb-core-slot'); if(!b||document.body.classList.contains('cb-shared')) return;
         var n=+b.getAttribute('data-i');
-        if(e.target.closest('.cb-slot-clear')){ e.stopPropagation(); coreSel[n]=''; while(coreSel.length&&!coreSel[coreSel.length-1]) coreSel.pop(); renderCores(); return; }
+        if(e.target.closest('.cb-slot-clear')){ e.stopPropagation(); coreSel[n]=''; while(coreSel.length&&!coreSel[coreSel.length-1]) coreSel.pop(); renderCores(); saveBuildSoon(); return; }
         openCorePick(n);
       });
       document.getElementById('cbCoreSlots').addEventListener('keydown',function(e){
@@ -8720,7 +8720,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         e.preventDefault(); openCorePick(+b.getAttribute('data-i'));
       });
       document.getElementById('cbLevel').addEventListener('input',renderCores);
-      document.getElementById('cbCoreUnl').addEventListener('change',function(){ var v=parseInt(this.value,10); coreUnl=isNaN(v)?null:Math.max(0,Math.min(54,v)); renderCores(); });
+      document.getElementById('cbCoreUnl').addEventListener('change',function(){ var v=parseInt(this.value,10); coreUnl=isNaN(v)?null:Math.max(0,Math.min(54,v)); renderCores(); saveBuildSoon(); });
       renderCores();
     })();
     function resetBuild(){
@@ -8799,10 +8799,11 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       });
       var out={v:1,lv:+document.getElementById('cbLevel').value,a:a,e:Object.assign({},equipped),m:m};
       var ks=coreSel.slice(); while(ks.length&&!ks[ks.length-1]) ks.pop(); if(ks.length) out.k=ks; if(coreUnl!=null) out.ku=coreUnl;
+      var tr={}; Object.keys(traitSel).forEach(function(k){ if(traitSel[k]) tr[k]=[traitSel[k],traitCls[k]||'']; }); if(Object.keys(tr).length) out.t=tr;
       if(CB_CREDIT) out.cr=CB_CREDIT;
       return out;
     }
-    function isDefaultBuild(b){ return !Object.keys(b.e).length && !Object.keys(b.a).length && b.lv===15 && !(b.k&&b.k.length); }
+    function isDefaultBuild(b){ return !Object.keys(b.e).length && !Object.keys(b.a).length && b.lv===15 && !(b.k&&b.k.length) && !b.t; }
     function encodeBuild(b){
       var j=JSON.stringify(b);
       return btoa(unescape(encodeURIComponent(j))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -8853,6 +8854,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         renderManifest(); refreshPoints();
         coreUnl=typeof o.ku==='number'?Math.max(0,Math.min(54,Math.round(o.ku))):((o.k&&o.k.length)?+document.getElementById('cbLevel').value:null);
         coreSel=(o.k||[]).map(function(id,n,a){ return (coreById(id)&&a.indexOf(id)===n)?id:''; }); renderCores();
+        traitSel={}; traitCls={}; Object.keys(o.t||{}).forEach(function(k){ var x=o.t[k]; if(!/^[A-Za-z]+\d$/.test(k)||!Array.isArray(x)||!x[0]) return; traitSel[k]=String(x[0]).slice(0,60); traitCls[k]=/^[A-Za-z]+$/.test(x[1]||'')?x[1]:''; }); renderTraitSlots();
       } finally { cbRestoring=false; }
     }
     function showCreditNote(){
@@ -10433,7 +10435,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       if(tc&&pickerTrait){
         e.preventDefault(); e.stopPropagation();
         var tk=pickerTrait.key; if(tc.dataset.trait){ traitSel[tk]=tc.dataset.trait; traitCls[tk]=tc.dataset.c||''; } else { delete traitSel[tk]; delete traitCls[tk]; }
-        closePicker(); renderTraitSlots(); try{ renderProfile(); }catch(err){}
+        closePicker(); renderTraitSlots(); saveBuildSoon(); try{ renderProfile(); }catch(err){}
         try{ var ts=document.querySelector('#cbLoadout .cb-lo-traits'); if(ts) ts.scrollIntoView({block:'center',inline:'nearest'}); }catch(err){}
         return;
       }
