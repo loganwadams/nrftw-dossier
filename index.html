@@ -2918,6 +2918,8 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-core-fx .cc-si{width:1.2em;height:1.2em}
 @media (max-width:620px){.cb-core-fx{margin-left:0}}
 .cb-core-cap.over,.cb-core-cap.over b{color:#f15e4b}
+.cb-core-unl{display:flex;align-items:center;gap:10px}.cb-core-unl+.cb-core-cap{margin-top:10px}
+#cbCoreUnl{width:58px;height:28px;box-sizing:border-box;padding:0 6px;text-align:center;font:400 15px/1 "Marcellus",var(--display);color:#f1ede2;background:rgba(0,0,0,.35);border:1px solid #4a4a4c;border-radius:0}#cbCoreUnl:focus-visible{outline:1px solid #c8a04a}#cbCoreUnl:disabled{opacity:1;border-color:transparent;background:none}
 .cb-core-card{max-width:560px}
 #cbCoreList{display:flex;flex-direction:column;gap:8px;max-height:62vh;overflow:auto;padding-right:6px}
 .cb-core-opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:10px 12px;background:url(img/ui-border.webp) 50% 0/100% 2px no-repeat,url(img/ui-border.webp) 50% 100%/100% 2px no-repeat,url(img/ui-border-v.webp) 0 50%/2px 100% no-repeat,url(img/ui-border-v.webp) 100% 50%/2px 100% no-repeat,rgba(255,255,255,.03);border:0;color:#d8d2c0;cursor:pointer;font:400 15px/1.3 "Marcellus",var(--display)}
@@ -6218,7 +6220,7 @@ ui();
           
           <div class="cb-lo-runes"><div class="cb-level-row"><label>Level</label><input type="range" id="cbLevel" min="1" max="30" value="15"><span id="cbLevelVal">15</span></div><div class="cb-bind-row cb-class-row"><span class="cb-bind-name">Class</span><span class="cb-class-val" id="cbClassVal"></span></div><div class="cb-bind-row" data-cat="weapon"><span class="cb-bind-name">Main hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
           <div class="cb-bind-row" data-cat="offhand"><span class="cb-bind-name">Off hand</span><div class="cb-bind-slots"><div class="cb-bind-slot"><i></i></div><div class="cb-bind-slot"><i></i></div></div></div>
-          <div class="cb-bind-row cb-core-row"><span class="cb-bind-name">Cerim cores</span><div class="cb-bind-slots cb-core-slots" id="cbCoreSlots"></div></div><div class="cb-core-cap" id="cbCoreCap"></div><div class="cb-core-fx" id="cbCoreFx"></div></div><div class="cb-lo-traits"><div class="cb-loadout-h">Traits</div>
+          <div class="cb-bind-row cb-core-row"><span class="cb-bind-name">Cerim cores</span><div class="cb-bind-slots cb-core-slots" id="cbCoreSlots"></div></div><div class="cb-core-cap cb-core-unl"><label for="cbCoreUnl">Unlocked cores</label><input type="number" inputmode="numeric" pattern="[0-9]*" id="cbCoreUnl" min="0" max="54" value="14"></div><div class="cb-core-cap" id="cbCoreCap"></div><div class="cb-core-fx" id="cbCoreFx"></div></div><div class="cb-lo-traits"><div class="cb-loadout-h">Traits</div>
           <div class="cb-trait-hint" id="cbTraitHint" hidden></div>
           <div class="cb-trait-group"><span class="cb-trait-label t-off">Offensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Offensive" data-i="0" style="--f:url(img/cb-trait-offensive.webp)"></div><div class="cb-trait-slot" data-type="Offensive" data-i="1" style="--f:url(img/cb-trait-offensive.webp)"></div></div></div>
           <div class="cb-trait-group"><span class="cb-trait-label t-def">Defensive</span><div class="cb-trait-pair"><div class="cb-trait-slot" data-type="Defensive" data-i="0" style="--f:url(img/cb-trait-defensive.webp)"></div><div class="cb-trait-slot" data-type="Defensive" data-i="1" style="--f:url(img/cb-trait-defensive.webp)"></div></div></div>
@@ -8608,7 +8610,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       meta.el.classList.remove('filled'); meta.el.classList.remove('cb-slot-uniq'); meta.el.classList.remove('cb-slot-plag'); meta.el.classList.remove('cb-slot-mag');
       meta.el.innerHTML='<span class="cb-slot-plus">+</span>';
     }
-    var CORES=null, coreSel=[], coreTiers=null, coreAt=-1;
+    var CORES=null, coreUnl=null, coreSel=[], coreTiers=null, coreAt=-1;
     function loadCores(){
       if(CORES) return CORES; CORES=[];
       var sec=document.getElementById('cerim-cores'); if(!sec) return CORES;
@@ -8635,9 +8637,11 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     }
     function coreCost(c){ if(c.id!=='unity') return c.cost; var n=0; coreSel.forEach(function(id){ var o=id&&coreById(id); if(o&&o.cost===1) n++; }); return Math.max(0,c.cost-n); }
     function coreIcon(c){ return '<span class="cc-ic"><span class="cc-rg"></span><img class="cc-art" style="'+c.st+'" src="'+c.src+'" alt="" width="104" height="104"></span>'; }
+    // Slots and capacity follow how many cores are unlocked. Each level after the first gives one unlock point, so that is the starting value until it is set by hand.
+    function coreUnlocked(){ return coreUnl!=null?coreUnl:Math.max(0,(+document.getElementById('cbLevel').value||1)-1); }
     function renderCores(){
       var box=document.getElementById('cbCoreSlots'); if(!box) return;
-      var lv=+document.getElementById('cbLevel').value, L=coreLimits(lv);
+      var lv=coreUnlocked(), L=coreLimits(lv), un=document.getElementById('cbCoreUnl'); if(un){ un.value=lv; un.disabled=document.body.classList.contains('cb-shared'); }
       if(coreSel.length>L.slots) coreSel.length=L.slots;
       var h='', cum=0;
       for(var i=0;i<L.slots;i++){
@@ -8651,7 +8655,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var used=0; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) used+=coreCost(c); });
       var cp=document.getElementById('cbCoreCap'), over=used-L.cap;
       var fx=document.getElementById('cbCoreFx');
-      if(fx){ var fh=''; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) fh+='<div class="cb-core-fxi"><span class="cb-core-fxn">'+c.name+'</span>'+(c.req>lv?'<span class="cb-core-warn">Requires level '+c.req+'</span>':'')+c.fx.replace(/<p class="cc-rl">[\s\S]*?<\/p>/g,'')+'</div>'; }); fx.innerHTML=fh; fx.hidden=!fh; }
+      if(fx){ var fh=''; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) fh+='<div class="cb-core-fxi"><span class="cb-core-fxn">'+c.name+'</span>'+(c.req>lv?'<span class="cb-core-warn">Requires '+c.req+' unlocked cores</span>':'')+c.fx.replace(/<p class="cc-rl">[\s\S]*?<\/p>/g,'')+'</div>'; }); fx.innerHTML=fh; fx.hidden=!fh; }
       cp.className='cb-core-cap'+(over>0?' over':''); try{ renderProfile(); }catch(x){}
       cp.innerHTML='Capacity <b>'+used+'</b> / '+L.cap+(over>0?' &mdash; over by '+over+': +'+(over*10)+'% damage taken':'');
     }
@@ -8670,8 +8674,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!md.hidden) close(); });
       document.getElementById('cbCoreList').addEventListener('click',function(e){
         var b=e.target.closest&&e.target.closest('.cb-core-opt'); if(!b) return;
-        var id=b.getAttribute('data-id'); var pc=id&&coreById(id), lvNow=+document.getElementById('cbLevel').value;
-        if(pc&&pc.req>lvNow){ var w=b.querySelector('.cb-core-warn'); if(!w){ w=document.createElement('span'); w.className='cb-core-warn'; b.querySelector('.cb-core-t').appendChild(w); } w.textContent='Requires level '+pc.req+'. Your build is level '+lvNow+'.'; b.classList.add('locked'); return; }
+        var id=b.getAttribute('data-id'); var pc=id&&coreById(id), lvNow=coreUnlocked();
+        if(pc&&pc.req>lvNow){ var w=b.querySelector('.cb-core-warn'); if(!w){ w=document.createElement('span'); w.className='cb-core-warn'; b.querySelector('.cb-core-t').appendChild(w); } w.textContent='Requires '+pc.req+' unlocked cores. This build has '+lvNow+'.'; b.classList.add('locked'); return; }
         if(id) coreSel[coreAt]=id; else coreSel[coreAt]=''; 
         while(coreSel.length&&!coreSel[coreSel.length-1]) coreSel.pop();
         close(); renderCores();
@@ -8687,10 +8691,11 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         e.preventDefault(); openCorePick(+b.getAttribute('data-i'));
       });
       document.getElementById('cbLevel').addEventListener('input',renderCores);
+      document.getElementById('cbCoreUnl').addEventListener('change',function(){ var v=parseInt(this.value,10); coreUnl=isNaN(v)?null:Math.max(0,Math.min(54,v)); renderCores(); });
       renderCores();
     })();
     function resetBuild(){
-      coreSel=[]; renderCores();
+      coreSel=[]; coreUnl=null; renderCores();
       try{ traitSel={}; traitCls={}; renderTraitSlots(); }catch(x){}
       // equipment + utility rune slots
       Object.keys(equipped).forEach(function(id){ setSlotEmpty(id); });
@@ -8764,7 +8769,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         if(v.exalts&&v.exalts.some(function(n){ return n>0; })){ m[id].xa=v.exalts.slice(0,5); m[id].xb=v.exBase||{}; }
       });
       var out={v:1,lv:+document.getElementById('cbLevel').value,a:a,e:Object.assign({},equipped),m:m};
-      var ks=coreSel.slice(); while(ks.length&&!ks[ks.length-1]) ks.pop(); if(ks.length) out.k=ks;
+      var ks=coreSel.slice(); while(ks.length&&!ks[ks.length-1]) ks.pop(); if(ks.length) out.k=ks; if(coreUnl!=null) out.ku=coreUnl;
       if(CB_CREDIT) out.cr=CB_CREDIT;
       return out;
     }
@@ -8817,6 +8822,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           var lb=slotEls[id].el.querySelector('.cb-slot-lv'); if(lb) lb.textContent=cur.level;
         });
         renderManifest(); refreshPoints();
+        coreUnl=typeof o.ku==='number'?Math.max(0,Math.min(54,Math.round(o.ku))):((o.k&&o.k.length)?+document.getElementById('cbLevel').value:null);
         coreSel=(o.k||[]).map(function(id,n,a){ return (coreById(id)&&a.indexOf(id)===n)?id:''; }); renderCores();
       } finally { cbRestoring=false; }
     }
