@@ -8353,7 +8353,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       out.weight=Math.max(0,out.weight-wFlat);
       out.loadBonus=out.loadBonus||0;
       var sp=out.statPct||{};
-      var cmod=coreStatMods(), CSID={health:0,stamina:1,focus:2,armor:108}; out.coreMods=cmod; Object.keys(out.statMods||{}).forEach(function(n){ cmod.pct[n]=(cmod.pct[n]||0)+out.statMods[n]; });
+      var cmod=coreStatMods(), CSID={health:0,stamina:1,focus:2,armor:108}; out.coreMods=cmod; Object.keys(out.statMods||{}).forEach(function(n){ cmod.pct[n]=(cmod.pct[n]||0)+out.statMods[n]; }); if(out.other&&out.other.Power){ cmod.pct[9]=(cmod.pct[9]||0)+out.other.Power/100; delete out.other.Power; }
       if(GEAR_BONUS) Object.keys(equipped).forEach(function(sl){ var gk=equipped[sl]&&String(equipped[sl]).split('/').pop(); (gk&&GEAR_BONUS[gk]||[]).forEach(function(e){ var t=e[1]===0?cmod.base:cmod.pct; t[e[0]]=(t[e[0]]||0)+e[2]; }); });
       out.weight=Math.max(0,(out.weight+(cmod.base[53]||0))*(1+(cmod.pct[53]||0))); // Feather and Hoarder Cores
       var fx=traitFx=out.fx=traitEffects(cmod,out.weight);
@@ -8401,7 +8401,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var hr=(.2+of('Health Regeneration'))*(1+o('Health Regeneration')+P(133))*K(133), hreg=hr<=0?'0/s':(hr<1?'1/'+(Math.round(100/hr)/100)+'s':(Math.round(hr*100)/100)+'/s');
       var sreg=N((35+B(41))*(1+P(41)+o('Stamina Recovery'))*K(41)*cs.cls.rec)+'/s';
       // Stamina costs: each one adds its own bonuses to the general Stamina Cost bonuses before they are applied.
-      var stc=function(b,ids,n){ var p=1+P(31)+o('Stamina Cost')+o(n), k=K(31); ids.forEach(function(i){ b+=B(i); p+=P(i); k*=K(i); }); return N(Math.max(0,(b+B(31))*p*k)); };
+      var stc=function(b,ids,n){ var p=1+P(31)+o('Stamina Cost')+o(n), k=K(31); ids.forEach(function(i){ b+=B(i); p+=P(i); k*=K(i); }); var v=Math.max(0,(b+B(31))*p*k), f=Math.floor(v); if(Math.abs(v-f-.5)<.002) v=f+(f%2); /* a half rounds to the even number, as in game: 13.5 shows 14, 10.5 shows 10 */ return N(v); };
       var acost=null; if(cost!=null){ var rw=WEAPON_COST[wt]?9*WEAPON_COST[wt]:cost; if(Math.abs(rw-cost)>.5) rw=cost; acost=stc(rw,[111,38],'Attack Stamina Cost'); }
       var pcost=stc(15,[95],'Parry Stamina Cost');
       var dcost=stc(cs.cls.roll+2,[37,18],'Dodge Stamina Cost');
