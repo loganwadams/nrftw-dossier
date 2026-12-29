@@ -2345,30 +2345,6 @@
       "arch": "Gap Closer",
       "d": "Glide forward in a low, controlled slide, loosing 3 rapid arrows mid-motion for <span class=\"tx-TraitDamage\">100% damage</span> each to pressure and punish foes in your path.",
       "v": 1
-     },
-     {
-      "n": "Skyburst Volley",
-      "id": "392280132282628150",
-      "ic": "skyburstvolley",
-      "c": 400,
-      "res": "StatFocus",
-      "rc": 100,
-      "type": "Spell",
-      "arch": "Combo",
-      "d": "Leap into the air and loose five arrows in a brilliant bursting spread, raining destruction across all caught beneath your descent.",
-      "v": 1
-     },
-     {
-      "n": "Cone Shot",
-      "id": "1099963329955884554",
-      "ic": "coneshot",
-      "c": 400,
-      "res": "StatFocus",
-      "rc": 100,
-      "type": "Spell",
-      "arch": "Power Strike",
-      "d": "Unleash a concentrated burst of arrows in a narrow cone, overwhelming a single target or any in close proximity with a powerful volley.",
-      "v": 1
      }
     ]
    }
