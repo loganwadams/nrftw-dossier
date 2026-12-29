@@ -8190,6 +8190,17 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Facets / gems that move weight or armor (Bulky is read off in-game tooltips: +5 armor, +5 weight).
     var RES_NAMES={fire:'Fire',cold:'Ice',ice:'Ice',lightning:'Lightning',plague:'Plague',physical:'Physical'};
     // An armor piece is its own multiplier x (60 + 20 x level). Shields block the same share at every level.
+    // Sell value the way the game works it out: base item value plus a share per enchantment and rune slot, 20% of that,
+    // then the upgrade tax for every level above the one the item drops at (all in the game's own fixed-point rounding).
+    var SELL=null; try{ fetch('data/sell.json?v=1').then(function(r){ return r.json(); }).then(function(j){ SELL=j.v; }).catch(function(){}); }catch(x){}
+    var SELL_TAX=[[1,1.1599],[4,1.5669],[7,1.8839],[10,2.1308],[13,2.3231],[16,2.4728]];
+    function sellAt(key,m,lv,kinds){
+      var d=SELL&&SELL[key]; if(!d) return null;
+      var R=65536, v=d[0]*R, x=v+Math.floor((d[1]-1)*v), up=lv-d[2], tax=R;
+      kinds.forEach(function(t){ var e=t===3?85197:(t===0||t===1)?72090:R; x+=Math.floor(((e-R)*v+32768)/R); });
+      if(up>0){ var a=SELL_TAX[0], y=a[1]; for(var i=1;i<SELL_TAX.length;i++){ var b=SELL_TAX[i]; if(up>=a[0]) y=a[1]+(b[1]-a[1])*(Math.min(up,b[0])-a[0])/(b[0]-a[0]); if(up<=b[0]) break; a=b; } tax=R+Math.floor((y-1)*d[3]*R); }
+      return Math.floor((Math.floor((x*13107+32768)/R)*tax+32768)/(R*R));
+    }
     function armorAtLevel(item,cardVal,L){
       if(/Shield/.test(item.t||'')) return cardVal;
       var m=Math.round(cardVal/(60+20*(+item.lv||1))*100)/100;
@@ -8646,6 +8657,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         if(durBase!=null){ var d2=durBase+facetFlat(m.facet,pool,12); (m.enchants||[]).forEach(function(e){ var dm=/^Durability increased by (\d+(?:\.\d+)?)\s*$/i.exec(String(e||'').trim()); if(dm) d2+=parseFloat(dm[1]); });
           if(d2!==durBase){ adj.statT={StatDurability:String(Math.round(d2))}; } }
         out.s=cbCardBlocks(c,id,m,key); 
+        var pl=enchantPlan(m.rarity,m.level), ek=[]; (m.enchants||[]).forEach(function(t,i){ t=String(t||'').trim(); if(t&&t.indexOf('__')<0) ek.push(m.rarity==='unique'?3:pl[i]?pl[i].type:0); });
+        if(m.rarity==='unique'&&!ek.length) (c.s||[]).forEach(function(b){ if(b.k==='ench') b.items.forEach(function(){ ek.push(3); }); });
+        var sv=sellAt(key,m,lv,ek);
+        if(sv!=null) out.s=out.s.map(function(b){ return b.k!=='info'?b:Object.assign({},b,{rows:b.rows.map(function(r){ return r.label!=='Sell Value'?r:Object.assign({},r,{parts:(sv>=100?[{ic:'moneySilver'},{t:String(Math.floor(sv/100))}]:[]).concat(sv%100||sv<100?[{ic:'moneyBronze'},{t:String(sv%100)}]:[])}); })}); });
         out.h=WDCARD.html(out,adj);
         if(out.mw){ out.t=String(out.t||'').replace(/^(Cloth|Leather|Mesh|Plate) (\w+)$/,function(x,a,b){ return a+' | '+(b==='Body'?'Body Armor':b); });
           out.h=out.h.replace(/(data-ic="StatDurability"[^>]*>(?:<span>[^<]*<\/span>)?<\/i>\s*)(<b[^>]*>)?(\d+)/,'$1$2$3/$3').replace(/stat\/Stat(?:MaxHealth|HealthRegen)\.webp/g,'stat/StatHealth.webp').replace(/stat\/StatStaminaRegen\.webp/g,'stat/StatStamina.webp').replace(/stat\/StatMaxFocus\.webp/g,'stat/StatFocus.webp'); }
