@@ -157,7 +157,8 @@ window.wdClsTag=function(c){ if(!c||!c.kc) return ''; var s=c.kc==='Storm Bringe
       if(adj&&adj.req&&/^Requirements/i.test(b.label||'')){
         var n=0; (b.parts||[]).forEach(function(p){ if('t' in p&&/^\d+$/.test(p.t)) n++; });
         var i=0; v=parts((b.parts||[]).map(function(p){ if('t' in p&&/^\d+$/.test(p.t)){ i++; return {t:String(adj.req(n,i))}; } return p; }),adj);
-      } else v=parts(b.parts,adj);
+      } else if(adj&&adj.lvReq&&b.label==='Required Level:') v=parts([{t:String(adj.lvReq)}],adj);
+      else v=parts(b.parts,adj);
     }
     return '<div class="wd-kv"><span class="wd-k">'+k+'</span><span class="wd-v">'+v+'</span></div>';
   }
@@ -5777,7 +5778,7 @@ ui();
       <div class="rule"><h3>Commit to one element</h3><p>An elemental gem grants no enchantment power if another elemental gem is already equipped anywhere on your gear. Mixing plague, lightning, fire and ice does not diversify a build, it disables most of it. Pick the element the class is named after and run it alone.</p></div>
       <div class="rule"><h3>Sockets follow rarity</h3><p>Common gear carries four gem slots; magical, plagued and unique carry one each. Plagued items add four upside slots and one mandatory downside. A fully socketed common piece is often stronger than a rare one.</p></div>
       <div class="rule"><h3>One enchantment per group</h3><p>Magical and plagued enchantments belong to groups, and an item cannot carry two from the same group. Miscellaneous is the exception. Plan an item's rolls as a set, not a wishlist.</p></div>
-      <div class="rule"><h3>Exalting caps at four</h3><p>Each exalt lifts one roll by 25% and can push past the normal maximum. In the game the Watcher picks which enchantment gets it at random; the builder lets you choose, so you can plan a result. Four is the ceiling per item, and the Watcher's material cost climbs steeply &mdash; the fourth needs two each of Torn Sinew, Torn Marrow and Torn Husk.</p></div>
+      <div class="rule"><h3>Exalting caps at three</h3><p>An item takes three exalts in total. One on an enchantment raises it by 20%, two by 50% and three by 100%, past its normal maximum. In the game each exalt lands on a random enchantment or gem; the builder lets you choose, so you can plan a result. There is no item level minimum at the Watcher, but every enchantment slot has to be filled first. The game only marks an item as exalted once it has all three.</p></div>
       <div class="rule"><h3>Runes are category-locked</h3><p>Every weapon has four rune slots, and a rune only fits weapons in its own category. Extracting a rune to move it destroys the weapon it came from. Unique weapons cannot be changed at all.</p></div>
       <div class="rule"><h3>Facets are always a trade</h3><p>A facet is one roll per item, fixed at the drop, and every one of them gives with one hand and takes with the other &mdash; <em>Heavy</em> is +20% damage for +25% stamina cost, <em>Mystic</em> is Focus Gain for stamina regen. Pick the facet whose cost lands on a stat the class does not use. <span class="tag t-rep">Reported</span></p></div>
       <div class="rule"><h3>Resistance facets scale with armor</h3><p><em>Fireproof</em>, <em>Frostwoven</em>, <em>Insulated</em> and <em>Purified</em> add an armor value toward one element rather than a flat percentage, and the value grows with your total armor &mdash; roughly 70&ndash;80 at 125 armor, far less below it. On a light-armor class they do little. <span class="tag t-rep">Reported</span></p></div>
@@ -6648,7 +6649,7 @@ ui();
     function loadCards(){
       if(cards) return Promise.resolve(cards);
       if(cardsLoading) return cardsLoading;
-      cardsLoading=fetch('data/cards.json?v=1228a').then(function(r){return r.json()}).then(function(j){
+      cardsLoading=fetch('data/cards.json?v=1228b').then(function(r){return r.json()}).then(function(j){
         cards=j; window.__cardsRef=j;
         allItems=Object.keys(j).map(function(k){
           var v=j[k], parts=k.split('/');
@@ -7302,7 +7303,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     }
     // Exalting: an item gets 3 exalt steps TOTAL, split however across its enchants.
     // A row's bonus depends on how many steps it holds: +20%, +50%, +100%.
-    var EXALT_MAX=3, EXALT_BONUS=[0,0.2,0.5,1], EXALT_MIN_LV=13;
+    var EXALT_MAX=3, EXALT_BONUS=[0,0.2,0.5,1];
+    // Enchantment value at step 0 and step 10. The game exalts the unrounded value, so 7.3% crit chance becomes 9%, not 8%.
+    var ENCH_STEP={"Attack Stamina Cost reduced by __%":[10,20],"Chance-based effects trigger __% more often":[20,50],"Critical Damage increased by __%":[10,20],"Critical Hit Chance increased by __%":[1,10],"Deal __% Damage on Staggering an Enemy":[20,30],"Gain __% Armor Penetration":[1,10],"Max Health increased by __%":[5,15],"Power increased by __%":[5,15],"Stagger Damage increased by __%":[10,20],"Armor increased by __%":[10,20],"Barrier Gain increased by __%":[10,20],"Elemental Resistance increased by __%":[5,15],"Healing increased by __%":[10,20],"Health Regeneration increased by __%":[50,100],"Stagger Resistance increased by __%":[10,20],"Focus Cost reduced by __%":[5,15],"Focus Gain increased by __%":[10,20],"Innate Focus increased by __%":[10,30],"Deal __% Damage on Damage Dodged":[15,25],"Dodge Stamina Cost reduced by __%":[15,25],"Stamina Recovery increased by __%":[5,15],"Deal __% Damage on Parry":[20,40],"Fire Damage increased by __%":[5,15],"Ice Damage increased by __%":[5,15],"Lightning Damage increased by __%":[5,15],"Parry Stamina Cost reduced by __%":[20,40],"Physical Damage increased by __%":[5,15],"Plague Damage increased by __%":[5,15],"Stamina Cost reduced by __%":[5,15],"Damage Resistance increased by __% while Blocking":[5,15],"Deal __% Damage on Block":[15,25],"Charged Attack Damage increased by __%":[5,15],"Skill Damage increased by __%":[5,15],"Burn Buildup increased by __%":[20,40],"Frost Buildup increased by __%":[20,40],"Infection Buildup increased by __%":[20,40],"Shock Buildup increased by __%":[20,40],"Spell Damage increased by __%":[5,15],"Damage Resistance increased by __% while Channeling":[20,40]};
+    function exactRoll(tpl,n){ var c=ENCH_STEP[tpl]; if(!c) return n; for(var l=0;l<=10;l++){ var v=c[0]+(c[1]-c[0])*l/10; if(Math.round(v)===n) return v; } return n; }
     // Rings, gems/runes and a Plagued item's downside
     // roll (etype 2) can't be exalted at all (both confirmed in game).
     function cbExaltTotal(mm){
@@ -7318,7 +7322,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var ex=(mm.exalts&&mm.exalts[i])||0, total=cbExaltTotal(mm);
       var pips='';
       for(var n=1;n<=EXALT_MAX;n++){
-        var on=n<=ex, canLight=on||((+mm.level||1)>=EXALT_MIN_LV&&total<EXALT_MAX);
+        var on=n<=ex, canLight=on||total<EXALT_MAX;
         pips+='<span class="cb-exalt-pip'+(on?' on':'')+(canLight?'':' locked')+'" data-n="'+n+'" role="button" tabindex="0" aria-label="Exalt step '+n+'"></span>';
       }
       return '<div class="cb-exalt" data-id="'+id+'" data-i="'+i+'"><span class="cb-exalt-lbl">Exalt</span><div class="cb-exalt-row"><div class="cb-exalt-pips">'+pips+'</div><span class="cb-exalt-boost'+(ex?' on':'')+'">'+(ex?('+'+Math.round((EXALT_BONUS[ex]||0)*100)+'%'):'&mdash;')+'</span></div></div>';
@@ -7828,7 +7832,6 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // the boost for the steps that row holds to its rolled value (past its normal max).
     function cbExaltApply(id,i,want){
       var m=itemMeta[id]; if(!m) return false;
-      if((+m.level||1)<EXALT_MIN_LV&&want>((m.exalts&&m.exalts[i])||0)) return false;
       if(!m.exalts) m.exalts=[];
       var cur=m.exalts[i]||0, total=cbExaltTotal(m), budgetLeft=EXALT_MAX-(total-cur);
       want=Math.max(0,Math.min(want,budgetLeft,EXALT_MAX));
@@ -7838,9 +7841,9 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       if(!m.exBase) m.exBase={};
       if(m.exBase[i]==null){
         var curNum=parseFloat(info.nums[0]); if(isNaN(curNum)) return false;
-        m.exBase[i]=curNum/(1+(EXALT_BONUS[cur]||0));
+        m.exBase[i]=cur?curNum/(1+(EXALT_BONUS[cur]||0)):curNum;
       }
-      var newNum=Math.round(m.exBase[i]*(1+(EXALT_BONUS[want]||0))*100)/100;
+      var newNum=want?Math.round(exactRoll(info.tpl,m.exBase[i])*(1+(EXALT_BONUS[want]||0))+1e-9):Math.round(m.exBase[i]*100)/100;
       var segs=info.tpl.split('__'), t=segs[0];
       for(var k=1;k<segs.length;k++){ var val=(k===1)?String(newNum):(info.nums[k-1]||''); t+=(val!==''?val:'__')+segs[k]; }
       m.enchants[i]=t; m.exalts[i]=want;
@@ -8251,6 +8254,9 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Attribute requirements grow with item level (game curves, item level -> points needed) for items with
     // one, two or three required attributes.
     var REQ_CURVE={1:[[1,10],[5,22],[9,36]],2:[[1,10],[5,16],[9,23]],3:[[1,10],[5,14],[9,19]]};
+    // Character level an item asks for, from the level it was created at (the game's own curve)
+    var LV_REQ=[[1,1],[2.03,1],[3,5],[4,8],[8,18],[13,28],[19,38],[26,48],[34,55]];
+    function levelReq(lv){ for(var i=1;i<LV_REQ.length;i++) if(lv<=LV_REQ[i][0]){ var a=LV_REQ[i-1],b=LV_REQ[i]; return Math.round(a[1]+(b[1]-a[1])*(lv-a[0])/(b[0]-a[0])); } return 55; }
     function reqAtLevel(count,lv){
       var c=REQ_CURVE[count]||REQ_CURVE[1]; lv=Math.max(1,lv);
       if(lv>=c[c.length-1][0]) return c[c.length-1][1];
@@ -8373,10 +8379,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var slot=anchor.closest&&anchor.closest('.cb-slot,.cb-sh-item'); if(!slot) return c;
       var id=slot.dataset.slot, m=itemMeta[id], key=equipped[id]; if(!m||!key) return c;
       var out=Object.assign({},c), lv=Math.max(1,Math.min(15,+m.level||+c.lv||1));
-      out.lv=lv; out.ex=(function(){ var t=0; (m.exalts||[]).forEach(function(n){ t+=n||0; }); return t>0; })(); out.r=m.rarity||c.r; out.cr=Math.max(1,Math.min(lv,+(m.creation||+c.lv)||+c.lv||lv)); if(/^(unique|legendary)$/.test(out.r)) out.cr=Math.max(out.cr,Math.min(lv,+c.lv||1));
+      out.lv=lv; out.ex=(function(){ var t=0; (m.exalts||[]).forEach(function(n){ t+=n||0; }); return t>=3; })(); out.r=m.rarity||c.r; out.cr=Math.max(1,Math.min(lv,+(m.creation||+c.lv)||+c.lv||lv)); if(/^(unique|legendary)$/.test(out.r)) out.cr=Math.max(out.cr,Math.min(lv,+c.lv||1));
       try{
         var cardLv=+c.lv||lv, folder=key.split('/')[3]||'', isShield=(key.split('/')[2]||'')==='shield';
-        var fx=WDCARD.facts(c), adj={stat:{}};
+        var fx=WDCARD.facts(c), adj={stat:{},lvReq:levelReq(out.cr)};
         if(lv!==cardLv){
           ['StatArmor','iconItemShieldArmor'].forEach(function(ic){ var v0=fx.stats[ic]; if(v0!=null&&!Array.isArray(v0)&&!isNaN(parseFloat(v0))) adj.stat[ic]=String(armorAtLevel(c,parseFloat(v0),lv)); });
           if(!isShield){ var b=parseFloat(fx.stats.StatDamage); if(b>0) adj.stat.StatDamage=String(Math.round(weaponAtLevel(c,b,lv))); }
@@ -10909,7 +10915,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
 (function(){
   var cards=null, loading=null, tip=null, timer=null, cur=null;
   function load(){ if(cards) return Promise.resolve(cards); if(loading) return loading;
-    loading=fetch('data/cards.json?v=1228a').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
+    loading=fetch('data/cards.json?v=1228b').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
   // Exposed so the Trove's own item-detail page (ITEMPAGE block, below) can reuse the same
   // lazily-loaded item database instead of fetching data/cards.json a second time.
   window.__ttLoad=load;
@@ -11942,7 +11948,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     return o; }
   function loadCards(cb){ if(cb){ if(cardText) cb(); else cardWaiters.push(cb); }
     if(cardText||cardsLoading) return; cardsLoading=true;
-    fetch('data/cards.json?v=1228a').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1228b').then(function(r){ return r.json(); }).then(function(j){
       cardText={}; cardNorm={}; info={}; typeWords={};
       Object.keys(j).forEach(function(k){ var c=j[k]; cardText[k]=WDCARD.text(c); cardNorm[k]=norm(cardText[k]); try{ info[k]=parseInfo(k,c); }catch(e){}
         (norm(c.t).split(/[\s-]+/)).forEach(function(w){ if(w.length>2) typeWords[w]=1; }); });
@@ -12665,7 +12671,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     el.style.backgroundColor='transparent';
   }
   function sweep(root){ var n=(root.querySelectorAll?root.querySelectorAll('.m-ic:not([data-slot])'):[]); for(var i=0;i<n.length;i++) paint(n[i]); if(root.matches&&root.matches('.m-ic')) paint(root); }
-  fetch('data/cards.json?v=1228a').then(function(r){return r.json()}).then(function(j){
+  fetch('data/cards.json?v=1228b').then(function(r){return r.json()}).then(function(j){
     C=j; sweep(document);
     new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(nd){ if(nd.nodeType===1) sweep(nd); }); }); }).observe(document.body,{childList:true,subtree:true});
   }).catch(function(){});
@@ -12709,7 +12715,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   var AB={Strength:'STR',Dexterity:'DEX',Intelligence:'INT',Faith:'FAI'};
   function run(){
     var cards=document.querySelectorAll('#catalog .m-card[data-k]'); if(!cards.length||!window.WDCARD) return;
-    fetch('data/cards.json?v=1228a').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1228b').then(function(r){ return r.json(); }).then(function(j){
       cards.forEach(function(el){
         if(el.querySelector('.m-card-req')) return;
         var c=j[el.getAttribute('data-k')]; if(!c) return;
