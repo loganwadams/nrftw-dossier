@@ -9832,7 +9832,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
         function loadOwn(){
           if(!isMe()) return; var uid=user.id;
           Promise.all([loadCards(),client().then(function(c){ return c.from('builds').select('id,name,code,updated_at,is_public,description,author_name,published_at').eq('user_id',uid).order('updated_at',{ascending:false}); })])
-            .then(function(x){ if(x[1].error) throw x[1].error; pfOwn=(x[1].data||[]).map(function(r){ r.user_id=uid; r.likes=0; if(!r.author_name) r.author_name=authorName(); return r; }); pfLocalPub={}; if(isMe()) renderProfileList(); }).catch(function(){});
+            .then(function(x){ if(x[1].error) throw x[1].error; pfOwn=(x[1].data||[]).map(function(r){ r.user_id=uid; r.likes=0; if(!r.author_name) r.author_name=authorName(); return r; }); pfLocalPub={}; if(isMe()) renderProfileList(); }).catch(function(e){ try{ console.warn('private builds',e); }catch(x){} });
         }
         function anyRow(id){ var a=(rows||[]).concat(isMe()&&pfOwn||[]); for(var i=0;i<a.length;i++) if(String(a[i].id)===String(id)) return a[i]; return null; }
         function renderProfileList(){
@@ -9899,11 +9899,11 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
           if(loading) return; if(rows&&!force) return;
           loading=true; if(!rows) list.innerHTML='<p class="ip-loading">Loading builds&hellip;</p>';
           Promise.all([loadCards(), client().then(function(c){ return c.from('community_builds').select('id,name,code,description,author_name,published_at,updated_at,likes,user_id'); }), loadLiked()])
-            .then(function(res){ var r=res[1]; if(r.error) throw r.error; rows=(r.data||[]); rows.forEach(function(x){ x.likes=+x.likes||0; }); render(); renderBoards(); if(curProfile){ renderProfileList(); if(pfOwn) loadOwn(); } })
+            .then(function(res){ var r=res[1]; if(r.error) throw r.error; rows=(r.data||[]); rows.forEach(function(x){ x.likes=+x.likes||0; }); render(); renderBoards(); if(curProfile){ renderProfileList(); loadOwn(); } })
             .catch(function(e){ list.innerHTML='<p class="cm-empty">Couldn&rsquo;t load the community builds. '+escH(cleanErr(e))+'</p>'; })
             .then(function(){ loading=false; });
         }
-        window.__cmUserChanged=function(){ if(!rows) return; pfOwn=null; loadLiked().then(function(){ render(); if(curProfile){ renderProfileList(); loadOwn(); } }); };
+        window.__cmUserChanged=function(){ pfOwn=null; if(curProfile) loadOwn(); if(!rows) return; loadLiked().then(function(){ render(); if(curProfile){ renderProfileList(); loadOwn(); } }); };
         window.__cmRefresh=function(){ rows=null; if(sec.classList.contains('pg-on')) load(true); };
         window.__cmRender=function(){ try{ render(); }catch(e){} };
         // Owner-only editor for the class art on the cards: every class on one screen, with a large preview of the picked one.
