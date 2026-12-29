@@ -6612,6 +6612,7 @@ ui();
     // enchantments of a given kind (0 magical, 1 plagued, 2 drawback, 3 unique) with a min and max count.
     // The planner offers the most an item of that rarity can carry (confirmed against the other planner, which
     // allows 4 plagued + 1 negative on a level 4 Plagued weapon), so the item level does not shrink the slots.
+    var GEAR_MAX_LV=14; // the highest gear level a level 30 character can wear
     var RARITY_RULES={
       standard:{groups:[]},
       magical:{groups:[{type:0,min:1,max:4,label:'Magical'}]},
@@ -6645,8 +6646,8 @@ ui();
       return {
         cat:cat,
         rarity:'standard',
-        level:Math.max(1,Math.min(15,+lv||1)), // upgrade level (1-15): sets damage and armor
-        creation:Math.max(1,Math.min(15,+lv||1)), // creation level (1-15, never above the upgrade level): sets attribute requirements
+        level:Math.max(1,Math.min(GEAR_MAX_LV,+lv||1)), // upgrade level: sets damage and armor
+        creation:Math.max(1,Math.min(GEAR_MAX_LV,+lv||1)), // creation level (never above the upgrade level): sets attribute requirements
         facet:'',
         gems:new Array(gemSlotsForRarity('standard')).fill(''),
         enchants:[],
@@ -7373,7 +7374,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Runes a weapon ships with are fixed: the game does not let you remove them.
     // A unique item always carries its own fixed enchantments; they come pre-filled and cannot be swapped.
     // A unique item is created at its listed level at the earliest, so neither creation nor upgrade can go below it.
-    function uniqFloor(id){ var m=itemMeta[id], c=cards[equipped[id]]; return (m&&m.rarity==='unique'&&UNIQ_BY_ITEM[equipped[id]]&&c)?(Math.max(1,Math.min(15,+c.lv||1))):1; }
+    function uniqFloor(id){ var m=itemMeta[id], c=cards[equipped[id]]; return (m&&m.rarity==='unique'&&UNIQ_BY_ITEM[equipped[id]]&&c)?(Math.max(1,Math.min(GEAR_MAX_LV,+c.lv||1))):1; }
     function clampUniqLv(id){ var m=itemMeta[id]; if(!m) return; var f=uniqFloor(id); if(f>1){ m.creation=Math.max(f,m.creation||0); m.level=Math.max(m.creation,m.level||f); } }
     function uniqueOwn(id){ var k=equipped[id], o=UNIQ_BY_ITEM[k]||RING_OWN[k]; return o&&o.length?o:null; }
     // Rings (magical and plagued) carry fixed enchantments of their own, listed on the card with a value range: the enchantment itself is
@@ -7490,8 +7491,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var html='<div class="cb-mf-detail" data-id="'+id+'">';
       if(uniqOk&&m.rarity==='unique') rarityOpts='<option value="unique" selected>Unique</option>'; // a unique item is always unique
       html+=detailFieldRow('Rarity','<select class="cb-detail-rarity" data-id="'+id+'"'+(uniqOk&&m.rarity==='unique'?' disabled title="Unique items are always Unique"':'')+'>'+rarityOpts+'</select>');
-      html+=detailFieldRow('Creation Level (1&ndash;15)','<input type="number" inputmode="numeric" pattern="[0-9]*" class="cb-detail-creation" data-id="'+id+'" min="'+uniqFloor(id)+'" max="15" value="'+Math.min(m.creation||m.level,m.level)+'"><small class="cb-detail-hint cb-rule">Upgrade level can\u2019t be lower than creation level, so raising creation raises upgrade too.</small>');
-      html+=detailFieldRow('Upgrade Level (1&ndash;15)','<input type="number" inputmode="numeric" pattern="[0-9]*" class="cb-detail-level" data-id="'+id+'" min="'+uniqFloor(id)+'" max="15" value="'+m.level+'">');
+      html+=detailFieldRow('Creation Level (1&ndash;14)','<input type="number" inputmode="numeric" pattern="[0-9]*" class="cb-detail-creation" data-id="'+id+'" min="'+uniqFloor(id)+'" max="'+GEAR_MAX_LV+'" value="'+Math.min(m.creation||m.level,m.level)+'"><small class="cb-detail-hint cb-rule">Upgrade level can\u2019t be lower than creation level, so raising creation raises upgrade too.</small>');
+      html+=detailFieldRow('Upgrade Level (1&ndash;14)','<input type="number" inputmode="numeric" pattern="[0-9]*" class="cb-detail-level" data-id="'+id+'" min="'+uniqFloor(id)+'" max="'+GEAR_MAX_LV+'" value="'+m.level+'">');
       
       if(m.gems.length) html+=detailFieldRow('Gems ('+m.gems.length+')'+(m.enchants.length?'':exaltBudgetHtml(m)),'<div class="cb-gemfx-box">'+gemPanel(id,m)+'</div><small class="cb-detail-hint cb-rule">'+gemRuleText(m.rarity)+'</small>');
       html+=m.enchants.length
@@ -7838,7 +7839,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       }
       if(e.target.classList.contains('cb-detail-creation')){
         // Upgrade level can never sit below creation level, so raising creation pulls upgrade up with it.
-        var cv=Math.max(uniqFloor(e.target.getAttribute('data-id')),Math.min(15,+e.target.value||1));
+        var cv=Math.max(uniqFloor(e.target.getAttribute('data-id')),Math.min(GEAR_MAX_LV,+e.target.value||1));
         m.creation=cv; e.target.value=cv;
         if((m.level||1)<cv){
           m.level=cv;
@@ -7851,7 +7852,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         return;
       }
       if(e.target.classList.contains('cb-detail-level')){
-        var v=Math.max(uniqFloor(e.target.getAttribute('data-id')),Math.min(15,+e.target.value||1));
+        var v=Math.max(uniqFloor(e.target.getAttribute('data-id')),Math.min(GEAR_MAX_LV,+e.target.value||1));
         m.level=v; e.target.value=v;
         if((m.creation||v)>v){ m.creation=v; var ce=e.target.closest('.cb-mf-detail'); ce=ce&&ce.querySelector('.cb-detail-creation'); if(ce) ce.value=v; }
         
@@ -8616,7 +8617,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     window.cbTipAdjust=function(anchor,c){
       var slot=anchor.closest&&anchor.closest('.cb-slot,.cb-sh-item'); if(!slot) return c;
       var id=slot.dataset.slot, m=itemMeta[id], key=equipped[id]; if(!m||!key) return c;
-      var out=Object.assign({},c), lv=Math.max(1,Math.min(15,+m.level||+c.lv||1));
+      var out=Object.assign({},c), lv=Math.max(1,Math.min(GEAR_MAX_LV,+m.level||+c.lv||1));
       out.lv=lv; out.ex=cbExaltTotal(m)>=EXALT_MAX; out.r=m.rarity||c.r; out.cr=Math.max(1,Math.min(lv,+(m.creation||+c.lv)||+c.lv||lv)); if(/^(unique|legendary)$/.test(out.r)) out.cr=Math.max(out.cr,Math.min(lv,+c.lv||1));
       try{
         var cardLv=+c.lv||lv, folder=key.split('/')[3]||'', isShield=(key.split('/')[2]||'')==='shield';
@@ -9073,7 +9074,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         });
         Object.keys(o.m||{}).forEach(function(id){
           var cur=itemMeta[id], sv=o.m[id]; if(!cur||!equipped[id]) return;
-          cur.rarity=sv.r||'standard'; cur.level=Math.max(1,Math.min(16,+sv.l||1)); cur.creation=Math.max(1,Math.min(cur.level,+sv.c||+sv.l||1)); cur.facet=sv.f||'';
+          cur.rarity=sv.r||'standard'; cur.level=Math.max(1,Math.min(GEAR_MAX_LV,+sv.l||1)); cur.creation=Math.max(1,Math.min(cur.level,+sv.c||+sv.l||1)); cur.facet=sv.f||'';
           cur.gems=(sv.g||[]).slice(); cur.enchants=(sv.e||[]).slice(); cur.eg=(sv.xg||[]).map(function(g){ return g&&gemEff(g)?g:''; }); cur.es=(sv.xs||[]).map(function(n,j){ n=+n||0; return n>gemStep(cur.eg[j])&&n<=7?n:null; }); cur.gx=[]; (sv.xh||[]).slice(0,4).forEach(function(n,j){ cur.gx[j]=Math.max(0,Math.min(EXALT_MAX,+n||0)); }); cur.links=sv.fl&&sv.r==='standard'?[!!sv.fl[0],!!sv.fl[1]]:null; cur.runes=takesRunes(equipped[id])?(sv.u||[]).slice():[]; if(sv.xa){ cur.exalts=sv.xa.slice(0,5); cur.exBase=sv.xb||{}; } if(cbExaltTotal(cur)>EXALT_MAX) cur.gx=[]; if(cur.cat==='ring'&&sv.x) cur.resists=sv.x.slice(0,2).map(function(r){ return {k:r&&r.k||'',v:r&&r.v||''}; });
           clampUniqLv(id); normalizeItemMeta(cur); reconcileOwn(id);
           var lb=slotEls[id].el.querySelector('.cb-slot-lv'); if(lb) lb.textContent=cur.level;
