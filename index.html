@@ -6654,7 +6654,7 @@ ui();
     function loadCards(){
       if(cards) return Promise.resolve(cards);
       if(cardsLoading) return cardsLoading;
-      cardsLoading=fetch('data/cards.json?v=1229a').then(function(r){return r.json()}).then(function(j){
+      cardsLoading=fetch('data/cards.json?v=1229b').then(function(r){return r.json()}).then(function(j){
         cards=j; window.__cardsRef=j;
         allItems=Object.keys(j).map(function(k){
           var v=j[k], parts=k.split('/');
@@ -8189,6 +8189,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var sp=out.statPct||{};
       var cmod=coreStatMods(), CSID={health:0,stamina:1,focus:2,armor:108}; out.coreMods=cmod;
       if(GEAR_BONUS) Object.keys(equipped).forEach(function(sl){ var gk=equipped[sl]&&String(equipped[sl]).split('/').pop(); (gk&&GEAR_BONUS[gk]||[]).forEach(function(e){ var t=e[1]===0?cmod.base:cmod.pct; t[e[0]]=(t[e[0]]||0)+e[2]; }); });
+      out.weight=Math.max(0,(out.weight+(cmod.base[53]||0))*(1+(cmod.pct[53]||0))); // Feather and Hoarder Cores
       ['health','stamina','focus','armor'].forEach(function(k){ var id=CSID[k]; out[k]=(k==='health'?function(n){ return Math.ceil(n-1e-6); }:Math.round)((out[k]+((out.statFlat||{})[k]||0)+(cmod.base[id]||0))*(1+(sp[k]||0)/100+(cmod.pct[id]||0))*(cmod.comp[id]==null?1:cmod.comp[id])); });
       out.capacity=200*(1+out.loadBonus/100);
       out.ratio=out.capacity?out.weight/out.capacity:0;
@@ -8246,11 +8247,11 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         var el=document.getElementById('cbLoadBox'); if(!el) return;
         var sg=function(m){ var n=Math.round((m-1)*100); return (n>0?'+':n<0?'\u2212':'')+Math.abs(n)+'%'; };
         var lr=function(i,l,v){ return '<div class="cb-load-r">'+ico(i)+'<span>'+l+'</span><b>'+v+'</b></div>'; };
-        el.innerHTML='<div class="cb-load-h">'+ico('StatWeight')+'<b>'+(Math.round(cs.weight*10)/10)+' / '+Math.round(cs.capacity*Math.min(1,cs.cls.max))+'</b><span>'+cs.cls.name+'</span></div>'+
+        el.innerHTML='<div class="cb-load-h">'+ico('StatWeight')+'<b>'+Math.floor(cs.weight+1e-6)+' / '+Math.floor(cs.capacity*Math.min(1,cs.cls.max)+1e-6)+'</b><span>'+cs.cls.name+'</span></div>'+
           '<div class="cb-load-bar" aria-hidden="true"><i style="width:'+Math.min(100,cs.ratio*100).toFixed(1)+'%"></i>'+LOAD_CLASSES.slice(0,-1).map(function(c){ return '<em style="left:'+c.max*100+'%"></em>'; }).join('')+'</div>'+
           lr('StatArmor','Armor',R(cs.armor))+lr('StatPoiseDefense','Poise Defense',N(pdef))+
           lr('StatMovementSpeed','Movement Speed',sg(cs.cls.mv*(1+B(45)+P(45)+o('Movement Speed'))*K(45)))+
-          lr('StatStaminaRegen','Stamina Regen',sg(cs.cls.rec*(1+P(41)+o('Stamina Recovery'))*K(41)))+
+          lr('StatStaminaRegen','Stamina Regen',sg(cs.cls.rec))+
           lr('StatStamina','Dodge Cost',dcost);
       })();
       renderRuneWarn(cs.focus,(1+P(4)+o('Focus Cost'))*K(4));
@@ -8284,7 +8285,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var h=rows.map(function(r){ return '<div class="attr" style="--accent:'+r[3]+'"><span>'+r[0]+'</span><span></span><b>'+r[1]+'</b></div>'; }).join('');
       var pct=Math.min(100,Math.round(cs.ratio*100));
       var loadColor=cs.ratio>=1?'var(--rust)':(cs.ratio>=.6?'var(--gold)':'var(--verdigris)');
-      h+='<div class="attr cb-wide" style="--accent:'+loadColor+'"><span>Equip Load</span><span class="meter"><i style="width:'+pct+'%"></i></span><b>'+(Math.round(cs.weight*10)/10)+' / '+Math.round(cs.capacity*Math.min(1,cs.cls.max))+'</b></div>';
+      h+='<div class="attr cb-wide" style="--accent:'+loadColor+'"><span>Equip Load</span><span class="meter"><i style="width:'+pct+'%"></i></span><b>'+Math.floor(cs.weight+1e-6)+' / '+Math.floor(cs.capacity*Math.min(1,cs.cls.max)+1e-6)+'</b></div>';
       h+='<div class="attr cb-wide" style="--accent:'+loadColor+'"><span>Weight Class</span><span></span><b>'+cs.cls.name+' ('+Math.round(cs.ratio*100)+'%) &middot; Stamina Recovery &times;'+cs.cls.rec+'</b></div>';
       var hBefore=h.length;
       var ok=Object.keys(cs.other||{}).filter(function(k){ return cs.other[k]; });
@@ -11072,7 +11073,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
 (function(){
   var cards=null, loading=null, tip=null, timer=null, cur=null;
   function load(){ if(cards) return Promise.resolve(cards); if(loading) return loading;
-    loading=fetch('data/cards.json?v=1229a').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
+    loading=fetch('data/cards.json?v=1229b').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
   // Exposed so the Trove's own item-detail page (ITEMPAGE block, below) can reuse the same
   // lazily-loaded item database instead of fetching data/cards.json a second time.
   window.__ttLoad=load;
@@ -12105,7 +12106,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     return o; }
   function loadCards(cb){ if(cb){ if(cardText) cb(); else cardWaiters.push(cb); }
     if(cardText||cardsLoading) return; cardsLoading=true;
-    fetch('data/cards.json?v=1229a').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1229b').then(function(r){ return r.json(); }).then(function(j){
       cardText={}; cardNorm={}; info={}; typeWords={};
       Object.keys(j).forEach(function(k){ var c=j[k]; cardText[k]=WDCARD.text(c); cardNorm[k]=norm(cardText[k]); try{ info[k]=parseInfo(k,c); }catch(e){}
         (norm(c.t).split(/[\s-]+/)).forEach(function(w){ if(w.length>2) typeWords[w]=1; }); });
@@ -12828,7 +12829,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     el.style.backgroundColor='transparent';
   }
   function sweep(root){ var n=(root.querySelectorAll?root.querySelectorAll('.m-ic:not([data-slot])'):[]); for(var i=0;i<n.length;i++) paint(n[i]); if(root.matches&&root.matches('.m-ic')) paint(root); }
-  fetch('data/cards.json?v=1229a').then(function(r){return r.json()}).then(function(j){
+  fetch('data/cards.json?v=1229b').then(function(r){return r.json()}).then(function(j){
     C=j; sweep(document);
     new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(nd){ if(nd.nodeType===1) sweep(nd); }); }); }).observe(document.body,{childList:true,subtree:true});
   }).catch(function(){});
@@ -12872,7 +12873,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   var AB={Strength:'STR',Dexterity:'DEX',Intelligence:'INT',Faith:'FAI'};
   function run(){
     var cards=document.querySelectorAll('#catalog .m-card[data-k]'); if(!cards.length||!window.WDCARD) return;
-    fetch('data/cards.json?v=1229a').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1229b').then(function(r){ return r.json(); }).then(function(j){
       cards.forEach(function(el){
         if(el.querySelector('.m-card-req')) return;
         var c=j[el.getAttribute('data-k')]; if(!c) return;
