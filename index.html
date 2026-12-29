@@ -8305,7 +8305,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       })();
       renderRuneWarn(cs.focus,(1+P(4)+o('Focus Cost'))*K(4));
       hitCtx=hdmg==null?null:{item:witem,key:equipped[wid],level:hlv,dmg:hdmg,power:dk*(hs.power+B(9))*(1+P(9))*K(9),school:DMG_SCHOOL_LABEL[WDCARD.facts(witem).school]?WDCARD.facts(witem).school:'physical',
-        bonus:{physical:P(61)+ln('physical damage'),fire:P(34)+ln('fire damage'),ice:P(35)+ln('ice damage'),lightning:P(58)+ln('lightning damage'),plague:P(59)+ln('plague damage')},
+        bonus:{physical:P(61)+ln('physical damage'),fire:P(34)+ln('fire damage'),ice:P(35)+ln('ice damage'),lightning:P(58)+ln('lightning damage'),plague:P(59)+ln('plague damage'),bleed:P(113)}, // Bleed hits use Bleed Damage only, never Physical Damage
+        infuse:gearInfusion(),
         skill:P(121)+o('Skill Damage'),spell:P(122)+o('Spell Damage'),charged:o('Charged Attack Damage'),critDamage:hs.critDamage+B(21)+ln('critical damage'),runes:wm.runes||[]};
       var vit=grp([row('StatHealth','Health',R(cs.health)),row('StatHealthRegen','Health Regen',hreg),row('StatMaxHealth','Healing Efficiency',PC(P(43)+o('Healing'))),row('StatLifesteal','Lifesteal',PC(B(5)+ln('lifesteal'))),row('StatMaxHealth','Retribution',PC(B(28)+ln('retaliation damage'))),row('StatBarrier','Barrier Gain',PC(P(109)+o('Barrier Gain')))])
         +grp([row('StatFocus','Focus',R(cs.focus)),row('StatFocusRegen','Innate Focus',of('Innate Focus')?D:PC(B(134)+o('Innate Focus'))),row('StatFocusGain','Focus Gain on Attack',R(gain)),row('StatFocusGain','Focus Gain on Block',oitem&&/Shield/.test(oitem.t||'')?D:'0'),row('StatFocusGain','Focus Gain on Parry',P(47)||P(62)||o('Focus Gain')?D:N(50+B(62)))])
@@ -8606,10 +8607,15 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Attack percentages are each weapon's own; rune percentages are the ones the rune's text gives.
     var HIT_DATA=null, hitCtx=null;
     try{ fetch('data/hit-data.json?v=4').then(function(r){ return r.json(); }).then(function(j){ HIT_DATA=j; renderHits(); }).catch(function(){}); }catch(x){}
+    // A linked fusion that gives an infusion changes the damage type of every weapon hit
+    function gearInfusion(){
+      var out=''; Object.keys(equipped).forEach(function(id){ var m=itemMeta[id]; if(!m||out) return; linkedFusions(id,m).forEach(function(f){ (f?f.fx:[]).forEach(function(x){ var t=/^Gain (Fire|Ice|Lightning|Plague|Bleed) Infusion$/.exec(x[0]); if(t&&!out) out=t[1].toLowerCase(); }); }); });
+      return out;
+    }
     function hitRows(){
       var c=hitCtx, out={weapon:[],runes:[],none:[]}; if(!c||!HIT_DATA) return out;
       var tr=Object.keys(traitSel).map(function(k){ return traitSel[k]; }), far=tr.indexOf('Distance Discipline')>-1;
-      var school=tr.indexOf('Thunder Veil')>-1?'lightning':c.school; out.veil=school!==c.school;
+      var school=tr.indexOf('Thunder Veil')>-1?'lightning':(c.infuse||c.school); out.veil=tr.indexOf('Thunder Veil')>-1&&school!==c.school; out.inf=!out.veil&&c.infuse||'';
       var wt=String(c.item.t||'').replace(/^(One-Handed|Two-Handed|Dual Wielding) /,'');
       var L=HIT_DATA.w[String(c.key).split('/').pop()]||[];
       var hit=function(base,pct,school){ return base*c.power*pct/100*(1+(c.bonus[school]||0)); };
@@ -8667,7 +8673,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       };
       var hd=function(t){ return '<tr class="cb-dmg-sec"><th colspan="5" scope="colgroup">'+dmgEsc(t)+'</th></tr>'; };
       body.innerHTML=hd(hitCtx.item.n)+(H.weapon.length?H.weapon.map(tr).join(''):'<tr><td colspan="5" class="cb-dmg-empty">Attacks for this weapon type aren\u2019t worked out yet</td></tr>')+(H.runes.length?hd('Runes')+H.runes.map(tr).join(''):'');
-      if(note){ note.hidden=false; note.textContent='Damage before the enemy\u2019s armor and resistances. Charged attacks are fully charged. '+(H.veil?'Thunder Veil is counted: weapon damage is Lightning while Spear\u2019s Reach is active. ':'')+(H.runes.some(function(r){ return r.aim; })?'Distance Discipline is counted: 5% more damage for each unit of distance to the target, up to 30% at 6 units. ':'')+'Other traits, Fusion Links and bonuses that only apply in certain situations are not included yet.'+(H.none.length?' No damage number for: '+H.none.join(', ')+'.':''); }
+      if(note){ note.hidden=false; note.textContent='Damage before the enemy\u2019s armor and resistances. Charged attacks are fully charged. '+(H.inf?'Your gem fusion turns weapon hits into '+DMG_SCHOOL_LABEL[H.inf]+' damage, so only '+DMG_SCHOOL_LABEL[H.inf]+' bonuses raise them. ':'')+(H.veil?'Thunder Veil is counted: weapon damage is Lightning while Spear\u2019s Reach is active. ':'')+(H.runes.some(function(r){ return r.aim; })?'Distance Discipline is counted: 5% more damage for each unit of distance to the target, up to 30% at 6 units. ':'')+'Other traits, Fusion Links and bonuses that only apply in certain situations are not included yet.'+(H.none.length?' No damage number for: '+H.none.join(', ')+'.':''); }
     }
 
     // The analysis is written to the builder's owner ("your gear", "fill your slots"). On a shared
