@@ -9841,7 +9841,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
           var isOwner=isMe(), isPub=function(r){ return pfLocalPub.hasOwnProperty(r.id)?pfLocalPub[r.id]:(r.is_public!==false); };
           if(isOwner&&pfOwn){ var lkN={}; (rows||[]).forEach(function(r){ lkN[r.id]=r.likes; }); mine=pfOwn; mine.forEach(function(r){ r.likes=lkN[r.id]||0; }); }
           var nPub=mine.filter(isPub).length, nPriv=mine.length-nPub;
-          pfCount.innerHTML=(nPub?('<b>'+nPub+'</b> public build'+(nPub===1?'':'s')):'No public builds yet')+(isOwner&&nPriv?', <b>'+nPriv+'</b> private (only you can see '+(nPriv===1?'it':'them')+')':'');
+          pfCount.innerHTML=(nPub?('<b>'+nPub+'</b> public build'+(nPub===1?'':'s')):'No public builds yet')+(isOwner&&nPriv?', <b>'+nPriv+'</b> private':'');
           pfList.innerHTML=mine.length?mine.map(isOwner?function(r){
             var pub=isPub(r);
             return '<div class="mb-card">'+cardHtml(r)+'<div class="cb-bl-act">'+mbBtn('ren',null,r.id)+mbBtn('link',null,r.id)+mbBtn('del','danger',r.id)+
