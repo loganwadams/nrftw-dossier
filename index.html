@@ -8290,7 +8290,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         statLines(id,m,share).forEach(function(e){
           var t=String(e||''), mm;
           if((mm=/^Weight reduced by (\d+(?:\.\d+)?)\s*$/i.exec(t.trim()))) wFlat+=parseFloat(mm[1]);
-          if((mm=/^Damage increased by (\d+(?:\.\d+)?)%\s*$/i.exec(t.trim()))) out.dmgPct=(out.dmgPct||0)+parseFloat(mm[1]);
+          if((mm=/^Damage(?: Dealt)? increased by (\d+(?:\.\d+)?)%\s*$/i.exec(t.trim()))) out.dmgPct=(out.dmgPct||0)+parseFloat(mm[1]); /* Damage Dealt is part of the Damage stat */
+          if((mm=/^(Rune Damage|Attack Damage|Damage Taken) (increased|reduced) by (\d+(?:\.\d+)?)%\s*$/i.exec(t.trim()))){ var sv=(/reduced/i.test(mm[2])?-1:1)*parseFloat(mm[3])/100; ({'rune damage':[121,122],'attack damage':[96],'damage taken':[33]})[mm[1].toLowerCase()].forEach(function(n){ out.statMods=out.statMods||{}; out.statMods[n]=(out.statMods[n]||0)+sv; }); }
           // Whole-line bonuses the Stats rows use, kept by name
           if((mm=/^(Critical Damage|Critical Hit Chance|Attack Speed|Parry Window|Dodge Window|Retaliation Damage|(?:Fire|Cold|Ice|Lightning|Plague|Physical) Damage) (increased|reduced) by (\d+(?:\.\d+)?)%\s*$/i.exec(t.trim()))){ var lk=mm[1].toLowerCase().replace('cold','ice'); out.line=out.line||{}; out.line[lk]=(out.line[lk]||0)+(/reduced/i.test(mm[2])?-1:1)*parseFloat(mm[3]); }
           if((mm=/^Gain (\d+(?:\.\d+)?)% Lifesteal\s*$/i.exec(t.trim()))){ out.line=out.line||{}; out.line.lifesteal=(out.line.lifesteal||0)+parseFloat(mm[1]); }
@@ -8311,7 +8312,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       out.weight=Math.max(0,out.weight-wFlat);
       out.loadBonus=out.loadBonus||0;
       var sp=out.statPct||{};
-      var cmod=coreStatMods(), CSID={health:0,stamina:1,focus:2,armor:108}; out.coreMods=cmod;
+      var cmod=coreStatMods(), CSID={health:0,stamina:1,focus:2,armor:108}; out.coreMods=cmod; Object.keys(out.statMods||{}).forEach(function(n){ cmod.pct[n]=(cmod.pct[n]||0)+out.statMods[n]; });
       if(GEAR_BONUS) Object.keys(equipped).forEach(function(sl){ var gk=equipped[sl]&&String(equipped[sl]).split('/').pop(); (gk&&GEAR_BONUS[gk]||[]).forEach(function(e){ var t=e[1]===0?cmod.base:cmod.pct; t[e[0]]=(t[e[0]]||0)+e[2]; }); });
       out.weight=Math.max(0,(out.weight+(cmod.base[53]||0))*(1+(cmod.pct[53]||0))); // Feather and Hoarder Cores
       var fx=traitFx=out.fx=traitEffects(cmod,out.weight);
@@ -8345,7 +8346,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var res=function(k){ return R(cs.res[k]||0,'%'); };
       var D='\u2014';
       var oid=bindingIds('offhand')[0], oitem=oid&&cards[equipped[oid]], om=oid&&itemMeta[oid]||{};
-      var oruns=0, otot=0; if(oid&&om.runes){ otot=takesRunes(equipped[oid])?4:0; om.runes.forEach(function(r){ if(r) oruns++; }); }
+      var oruns=0, otot=0; if(oid&&om.runes){ otot=om.runes.length; om.runes.forEach(function(r){ if(r) oruns++; }); }
       var ico=function(n){ return '<img class="cb-stat-ic" src="img/stat/'+n+'.webp" alt="" width="24" height="24">'; };
       var row=function(i,l,v){ return '<div class="cb-stat-row'+(v===D?' na':'')+'">'+ico(i)+'<span>'+l+'</span><b>'+dmgEsc(String(v))+'</b></div>'; };
       var grp=function(rows){ return '<div class="cb-stat-grp">'+rows.join('')+'</div>'; };
