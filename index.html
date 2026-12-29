@@ -6379,7 +6379,7 @@ ui();
       </div>
     </div>
 
-    <div class="cb-panel cb-buffbox" id="cbBuffBox" hidden></div>
+    <div class="cb-panel cb-buffbox" id="cbBuffBox" hidden><h3>Buffs</h3><div class="cb-buffs" id="cbBuffList"></div></div>
     <div class="cb-panel cb-statbox" id="cbStatBox"><div class="cb-statgrid" id="cbStatGrid"></div></div>
 
     <div class="cb-modal" id="cbModal" hidden role="dialog" aria-modal="true" aria-labelledby="cbModalT"><div class="cb-modal-card"><button type="button" class="cb-modal-x" id="cbModalX" aria-label="Close">&times;</button><h3 id="cbModalT"></h3><div id="cbModalB"></div></div>
@@ -8241,14 +8241,14 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       return fx;
     }
     function renderBuffs(){
-      var box=document.getElementById('cbBuffBox'); if(!box) return; var B=buildBuffs(), hp=usesHp(); box.hidden=!B.length&&!hp; if(box.hidden){ box.innerHTML=''; return; }
+      var box=document.getElementById('cbBuffBox'), list=document.getElementById('cbBuffList'); if(!box||!list) return; var B=buildBuffs(), hp=usesHp(); box.hidden=!B.length&&!hp; if(box.hidden){ list.innerHTML=''; return; }
       if(box.contains(document.activeElement)&&document.activeElement.id==='cbBuffHp') return;
       var f=document.activeElement&&box.contains(document.activeElement)?document.activeElement.getAttribute('data-f'):null;
-      box.innerHTML='<h3>Buffs</h3><div class="cb-buffs">'+(hp?'<label class="cb-buff'+(buffHp<100?' on':'')+'"><span>Your Health</span><span class="cb-buff-st"><input type="number" inputmode="numeric" id="cbBuffHp" min="1" max="100" value="'+buffHp+'"><b>%</b></span></label>':'')+B.map(function(b){
+      list.innerHTML=(hp?'<label class="cb-buff'+(buffHp<100?' on':'')+'"><span>Your Health</span><span class="cb-buff-st"><input type="number" inputmode="numeric" id="cbBuffHp" min="1" max="100" value="'+buffHp+'"><b>%</b></span></label>':'')+B.map(function(b){
         var n=buffN(b), nm=dmgEsc(b.n);
         if(b.max===1) return '<button type="button" class="cb-buff'+(n?' on':'')+'" data-b="'+b.id+'" data-f="'+b.id+'" aria-pressed="'+!!n+'"><span class="cb-buff-ck" aria-hidden="true">'+(n?'\u2713':'')+'</span><span>'+nm+'</span></button>';
         var st=b.step||1; return '<div class="cb-buff'+(n||b.labels?' on':'')+'"><span>'+nm+(b.unit?' <small>'+dmgEsc(b.unit)+'</small>':'')+'</span><span class="cb-buff-st"><button type="button" data-b="'+b.id+'" data-f="'+b.id+'-" data-d="-'+st+'" aria-label="Less '+nm+'"'+(n<=0?' disabled':'')+'>\u2212</button><b>'+(b.labels?b.labels[n]:n+'/'+b.max)+'</b><button type="button" data-b="'+b.id+'" data-f="'+b.id+'+" data-d="'+st+'" aria-label="More '+nm+'"'+(n>=b.max?' disabled':'')+'>+</button></span></div>';
-      }).join('')+'</div>';
+      }).join('');
       if(f){ var el=box.querySelector('[data-f="'+f+'"]'); if(el&&!el.disabled) el.focus({preventScroll:true}); }
     }
     (function(){
