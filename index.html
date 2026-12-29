@@ -14209,6 +14209,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   function init(){ sizeStage(); if(started||!rect().width) return; started=true; setMap('isola') }
   if(window.ResizeObserver) new ResizeObserver(function(){ sizeStage(); if(!started) init(); else fit() }).observe(st); else window.addEventListener('resize',function(){ if(!started) init(); else fit() });
   window.__wmFocus=function(n){ var t=0; (function go(){ if(!started) init(); if(!started){ if(++t<50) setTimeout(go,100); return } vis[n]=true; drawPins(); focusPin(n) })() };
+  try{ var wf=sessionStorage.getItem('wm-focus'); if(wf){ sessionStorage.removeItem('wm-focus'); window.__wmFocus(wf) } }catch(x){}
 })();</script>
 <script>(function(){var OWN=['4daa60af5340ac30dc88daff67c9995faad861bc23aee9f05bda35db880fe5de','9d6f92e986dc29f0f2a1c0a4f41757f252c4dbee6aeea99c950639614c19890e'],root=document.documentElement;
 // Marks the owner's own login, which shows the picture and icon editing buttons
@@ -14527,7 +14528,7 @@ body.on-research footer{display:none!important}
 (function(){
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[data-wm]'); if(!a) return;
-    var n=a.getAttribute('data-wm'); setTimeout(function(){ if(window.__wmFocus) window.__wmFocus(n) },150);
+    var n=a.getAttribute('data-wm'); try{ sessionStorage.setItem('wm-focus',n) }catch(x){} setTimeout(function(){ try{ sessionStorage.removeItem('wm-focus') }catch(x){} if(window.__wmFocus) window.__wmFocus(n) },150);
   });
 })();
 </script>
