@@ -7746,7 +7746,13 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var fmt=String(Math.round(v*100)/100);
       return String(text).slice(0,L.idx)+fmt+String(text).slice(L.idx+L.raw.length);
     }
+    // Redrawing the panel removes the focused box, and the browser then fires a second change for it. That one is stale, so it is skipped.
+    var detailBusy=false;
     function onDetailChange(e){
+      if(detailBusy) return; detailBusy=true;
+      try{ applyDetailChange(e); } finally { detailBusy=false; }
+    }
+    function applyDetailChange(e){
       var id=e.target.dataset.id; if(!id) return;
       var m=itemMeta[id]; if(!m) return;
       if(e.target.classList.contains('cb-detail-rarity')){
