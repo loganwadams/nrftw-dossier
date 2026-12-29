@@ -2985,7 +2985,8 @@
     "h": "1h",
     "type": "Spell",
     "arch": "Gap Closer / Buff",
-    "v": 1
+    "v": 1,
+    "d": "Leap and slam down for <span class=\"tx-TraitDamage\">55% Retaliation damage</span>. On landing, <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatRetaliation.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Retaliation</span></span><span class=\"tx-TraitStat\"> damage</span> is increased by 25% for 20 seconds."
    },
    {
     "n": "Barbed Edge",
