@@ -9228,7 +9228,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           return;
         }
         sb._busy=true;
-        if(window.__cbAcct&&window.__cbAcct.saveShared) window.__cbAcct.saveShared(encodeBuild(oo),((CB_SHARED_INFO&&CB_SHARED_INFO.name)||(ti&&ti.textContent)||'Saved build').slice(0,60),function(ok,err,id){ sb._busy=false;
+        if(window.__cbAcct&&window.__cbAcct.saveShared) window.__cbAcct.saveShared(encodeBuild(oo),((CB_SHARED_INFO&&CB_SHARED_INFO.name)||(ti&&ti.textContent)||'Saved build').slice(0,40).trim(),function(ok,err,id){ sb._busy=false;
           if(ok===null) return; if(ok){ sb.classList.add('is-on'); sb._id=id; pop('Bookmarked'); } else pop(err||'Could not save');
         });
       });
@@ -9582,14 +9582,14 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
 
       // ---- save
       function defaultName(){
-        try{ var en=sessionStorage.getItem('cbEditing'); if(en) return en; }catch(e){}
+        try{ var en=sessionStorage.getItem('cbEditing'); if(en) return en.slice(0,40).trim(); }catch(e){}
         var b=serializeBuild(), ids=Object.keys(b.e).sort(slotOrder), it=ids.length&&cards&&cards[b.e[ids[0]]];
-        return it?(it.n+' build'):'My build';
+        return it?(it.n.length>34?it.n.slice(0,40).trim():it.n+' build'):'My build';
       }
       $('cbAcctSave').addEventListener('click',function(){
         var b=serializeBuild();
         if(isDefaultBuild(b)){ openModal('Save build','<p>There is nothing to save yet &mdash; equip some gear or spend attribute points first.</p>'); return; }
-        openModal('Save build','<input type="text" id="cbSaveName" maxlength="60" aria-label="Build name" value="'+escH(defaultName())+'"><button type="button" class="cb-mbtn" id="cbSaveGo">Save</button><div class="cb-mmsg" role="status"></div>');
+        openModal('Save build','<input type="text" id="cbSaveName" maxlength="40" aria-label="Build name" value="'+escH(defaultName())+'"><button type="button" class="cb-mbtn" id="cbSaveGo">Save</button><div class="cb-mmsg" role="status"></div>');
         var inp=$('cbSaveName'); inp.focus(); inp.select();
       
   function layout(t){
@@ -9598,7 +9598,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
   }
   function watch(){ [].forEach.call(document.querySelectorAll('table.m-recipes'),function(t){ if(t.__rw) return; t.__rw=1; layout(t); if(window.ResizeObserver) new ResizeObserver(function(){ layout(t); }).observe(t); }); }
   function go(){
-          var name=inp.value.trim(); if(!name){ msg('Give the build a name.',1); return; }
+          var name=inp.value.slice(0,40).trim(); if(!name){ msg('Give the build a name.',1); return; }
           msg('Saving…');
           // Same name as one of their own builds: offer to replace it, keeping its link and likes.
           client().then(function(c){ return c.from('builds').select('id,name,is_public').eq('user_id',user.id).eq('name',name).order('updated_at',{ascending:false}).limit(1); })
@@ -9641,7 +9641,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var MB_TT={ren:'Edit name & description',desc:'Edit description',link:'Copy share link',pub:'Publish to Community',unpub:'Unpublish',del:'Delete'};
             function siteEdit(r){ return new Promise(function(res){
         var m=document.createElement('div'); m.className='cb-modal mb-confirm mb-editm'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
-        m.innerHTML='<div class="cb-modal-card"><h3>Edit build</h3><label>Name<input type="text" class="mb-in-name" maxlength="60"></label><label>Description <small>(optional, 160 characters)</small><input type="text" class="mb-in-desc" maxlength="160" placeholder="One line about the build"></label><div class="mb-cf-act"><button type="button" class="cb-mbtn" data-r="0">Cancel</button><button type="button" class="cb-mbtn" data-r="2">Edit in Builder</button><button type="button" class="cb-mbtn mb-cf-ok" data-r="1">Save</button></div></div>';
+        m.innerHTML='<div class="cb-modal-card"><h3>Edit build</h3><label>Name<input type="text" class="mb-in-name" maxlength="40"></label><label>Description <small>(optional, 160 characters)</small><input type="text" class="mb-in-desc" maxlength="160" placeholder="One line about the build"></label><div class="mb-cf-act"><button type="button" class="cb-mbtn" data-r="0">Cancel</button><button type="button" class="cb-mbtn" data-r="2">Edit in Builder</button><button type="button" class="cb-mbtn mb-cf-ok" data-r="1">Save</button></div></div>';
         var ni=m.querySelector('.mb-in-name'), di=m.querySelector('.mb-in-desc'); ni.value=r.name||''; di.value=r.description||'';
         function done(v){ document.removeEventListener('keydown',kd,true); m.remove(); res(v); }
         function save(){ var nv=ni.value.trim(); if(!nv){ ni.focus(); return; } done({name:nv,desc:di.value.trim()}); }
@@ -9720,7 +9720,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
             });
           }else if(a==='ren'){
             var nm=li.querySelector('.cb-bl-name');
-            nm.innerHTML='<input type="text" maxlength="60" value="'+escH(r.name)+'" aria-label="New name">';
+            nm.innerHTML='<input type="text" maxlength="40" value="'+escH(r.name)+'" aria-label="New name">';
             var inp=nm.querySelector('input'); inp.focus(); inp.select();
             var done=false;
             function commit(){
