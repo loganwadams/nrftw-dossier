@@ -11,7 +11,8 @@
     "h": "2h",
     "type": "Spell",
     "arch": "Gap Closer / Buff",
-    "v": 1
+    "v": 1,
+    "d": "Leap in and slam down for <span class=\"tx-TraitLightning\">100% Lightning damage</span>, plus <span class=\"tx-TraitLightning\">60% Lightning damage</span> to enemies around the impact. Gain <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatLightningDamage.webp\" alt=\"\"></span><span class=\"tx-TraitLightning\">Lightning</span></span> Infusion for 15 seconds."
    },
    {
     "n": "Anvil Strike",
@@ -24,7 +25,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "Power Strike",
-    "v": 1
+    "v": 1,
+    "d": "Strike for <span class=\"tx-TraitDamage\">80% damage</span>, then strike again for <span class=\"tx-TraitDamage\">120% damage</span> with <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatStaggerDamage.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Poise</span></span><span class=\"tx-TraitStat\"> Damage</span> increased by 75%. <span class=\"tx-TraitAction\">Staggering</span> an enemy with it creates 1 <span class=\"tx-Heavy\">Arc Charge</span>."
    },
    {
     "n": "Scatter the Storm",
@@ -37,7 +39,8 @@
     "rl": 21,
     "type": "Skill",
     "arch": "Exploit",
-    "v": 1
+    "v": 1,
+    "d": "Strike upward for <span class=\"tx-TraitLightning\">140% Lightning damage</span>.<br>After you <span class=\"tx-TraitAction\">Stagger</span> an enemy, its next use creates 2 <span class=\"tx-Heavy\">Arc Charges</span> near the first enemy hit."
    },
    {
     "n": "Stormsplitter",
@@ -50,7 +53,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "AoE",
-    "v": 1
+    "v": 1,
+    "d": "Strike for <span class=\"tx-TraitLightning\">100% Lightning damage</span>, then send out a shockwave for <span class=\"tx-TraitLightning\">200% Lightning damage</span> to <span class=\"tx-Heavy\">Nearby</span> enemies."
    }
   ],
   "m": [
@@ -112,7 +116,8 @@
     "h": "1h",
     "type": "Spell",
     "arch": "Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Throw your weapon for <span class=\"tx-TraitFire\">150% Fire damage</span>, up to <span class=\"tx-TraitFire\">179.99% Fire damage</span> against distant enemies. It hits again on the way back."
    },
    {
     "n": "Trinity Barrage",
@@ -182,7 +187,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Power Strike",
-      "v": 1
+      "v": 1,
+      "d": "Strike for <span class=\"tx-TraitDamage\">125% damage</span>. If the enemy has at least 50% <span class=\"tx-TraitFire\">Burn buildup</span> <span class=\"tr-si\"><img src=\"img/stat/StatFireDamage.webp\" alt=\"\"></span>, the hit consumes that much to release <span class=\"tx-Heavy\">Radiant Fire</span> around it."
      },
      {
       "n": "Whirlstep Strike",
@@ -207,7 +213,8 @@
       "h": "1h",
       "type": "Skill",
       "arch": "Combo",
-      "v": 1
+      "v": 1,
+      "d": "Spin, hitting enemies around you 2 times for <span class=\"tx-TraitDamage\">125% damage</span> each."
      }
     ]
    }
@@ -238,7 +245,8 @@
     "h": "spell",
     "type": "Spell",
     "arch": "Evasion / Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Jump and throw 3 ice shards for <span class=\"tx-TraitIce\">95% Ice damage</span> each.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 25 after you use 3 <span class=\"tx-TraitAction\">Skills</span>."
    },
    {
     "n": "Cold Enchantment",
@@ -249,7 +257,8 @@
     "rc": 50,
     "type": "Spell",
     "arch": "Buff",
-    "v": 1
+    "v": 1,
+    "d": "Gain <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatColdDamage.webp\" alt=\"\"></span><span class=\"tx-TraitIce\">Ice</span></span> Infusion for 60 seconds."
    },
    {
     "n": "Ice Sweep",
@@ -262,7 +271,8 @@
     "rl": 11,
     "type": "Skill",
     "arch": "AoE / Basic",
-    "v": 1
+    "v": 1,
+    "d": "Spin your weapon in a full circle for <span class=\"tx-TraitIce\">200% Ice damage</span> to enemies around you."
    },
    {
     "n": "Frigid Arc",
@@ -391,7 +401,8 @@
     "h": "spell",
     "type": "Spell",
     "arch": "Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Fire 3 bolts of lightning that pass through every enemy in their path for <span class=\"tx-TraitLightning\">95% Lightning damage</span> each.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 25 after you use 3 <span class=\"tx-TraitAction\">Skills</span>."
    },
    {
     "n": "Electric Enchantment",
@@ -402,7 +413,8 @@
     "rc": 50,
     "type": "Spell",
     "arch": "Buff",
-    "v": 1
+    "v": 1,
+    "d": "Gain <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatLightningDamage.webp\" alt=\"\"></span><span class=\"tx-TraitLightning\">Lightning</span></span> Infusion for 60 seconds."
    },
    {
     "n": "Lightning Sweep",
@@ -415,7 +427,8 @@
     "rl": 11,
     "type": "Skill",
     "arch": "AoE / Basic",
-    "v": 1
+    "v": 1,
+    "d": "Spin your weapon in a full circle for <span class=\"tx-TraitLightning\">200% Lightning damage</span> to enemies around you."
    },
    {
     "n": "Spark",
@@ -442,7 +455,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "AoE / Ranged / Aimed",
-    "v": 1
+    "v": 1,
+    "d": "Charge, then call down a bolt of lightning where you aim for <span class=\"tx-TraitLightning\">1200% Lightning damage</span>.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 100 after you use a <span class=\"tx-TraitAction\">Spell</span> with a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> of 100 or more."
    }
   ],
   "m": [
@@ -472,7 +486,8 @@
       "h": "spell",
       "type": "Spell",
       "arch": "AoE",
-      "v": 1
+      "v": 1,
+      "d": "Create a burst of lightning under your target for <span class=\"tx-DamageInstance\">280%</span> <span class=\"tx-Lightning\">Lightning</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatLightningDamage.webp\" alt=\"\"></span>.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 25 after you use 3 <span class=\"tx-TraitAction\">Skills</span>."
      },
      {
       "n": "Thunderstrike",
@@ -484,7 +499,8 @@
       "h": "spell",
       "type": "Spell",
       "arch": "Super",
-      "v": 1
+      "v": 1,
+      "d": "Aim at a spot, then leap up and slam down on it for <span class=\"tx-DamageInstance\">1100%</span> <span class=\"tx-Lightning\">Lightning</span> damage <span class=\"tr-si e\"><img src=\"img/stat/StatLightningDamage.webp\" alt=\"\"></span>  to enemies in a large radius."
      },
      {
       "n": "Lightning Storm",
@@ -522,7 +538,8 @@
       "h": "spell",
       "type": "Spell",
       "arch": "AoE",
-      "v": 1
+      "v": 1,
+      "d": "Leap high into the air, then slam down for <span class=\"tx-DamageInstance\">300%</span> <span class=\"tx-Lightning\">Lightning</span> damage <span class=\"tr-si e\"><img src=\"img/stat/StatLightningDamage.webp\" alt=\"\"></span>  to enemies around the impact."
      },
      {
       "n": "Lightning Barrage",
@@ -534,7 +551,8 @@
       "h": "spell",
       "type": "Spell",
       "arch": "Combo",
-      "v": 1
+      "v": 1,
+      "d": "Dash into your enemies and strike <span class=\"tx-SimpleNumber\">3</span> times, the first for <span class=\"tx-DamageInstance\">170%</span> <span class=\"tx-Lightning\">Lightning</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatLightningDamage.webp\" alt=\"\"></span>. Then fire a bolt of lightning for <span class=\"tx-DamageInstance\">200%</span>."
      }
     ]
    }
@@ -552,7 +570,8 @@
     "h": "2h",
     "type": "Spell",
     "arch": "Power Strike",
-    "v": 1
+    "v": 1,
+    "d": "Sweep for <span class=\"tx-TraitDamage\">100% damage</span>. If it hits, gain 1 <span class=\"tx-Heavy\">Spirit Blade</span>."
    },
    {
     "n": "Ember Shade",
@@ -565,7 +584,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "Power Strike",
-    "v": 1
+    "v": 1,
+    "d": "Strike for <span class=\"tx-TraitFire\">90% Fire damage</span>, joined by 2 spirit weapons for <span class=\"tx-TraitFire\">20% Fire damage</span> each.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 25 after you use 2 <span class=\"tx-TraitAction\">Spells</span>."
    },
    {
     "n": "Blight Shade",
@@ -578,7 +598,8 @@
     "rl": 17,
     "type": "Spell",
     "arch": "Combo",
-    "v": 1
+    "v": 1,
+    "d": "Strike 2 times for <span class=\"tx-TraitPlague\">95% Plague damage</span> each, joined by 2 spirit weapons for <span class=\"tx-TraitPlague\">30% Plague damage</span> each. While striking, <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatLifesteal.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Lifesteal</span></span> is increased by 30%."
    },
    {
     "n": "Storm Shade",
@@ -591,7 +612,8 @@
     "rl": 17,
     "type": "Spell",
     "arch": "Combo",
-    "v": 1
+    "v": 1,
+    "d": "Strike 4 times for <span class=\"tx-TraitLightning\">60% Lightning damage</span> each, joined by 2 spirit weapons for <span class=\"tx-TraitLightning\">30% Lightning damage</span> each."
    },
    {
     "n": "Frost Shade",
@@ -604,7 +626,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "AoE / Combo",
-    "v": 1
+    "v": 1,
+    "d": "Spin 5 times, hitting enemies around you for <span class=\"tx-TraitIce\">95% Ice damage</span> each.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 100 after you use a <span class=\"tx-TraitAction\">Spell</span> with a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> of 100 or more."
    },
    {
     "n": "Citadel",
@@ -617,7 +640,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "Buff",
-    "v": 1
+    "v": 1,
+    "d": "Slam the ground for <span class=\"tx-TraitDamage\">140% damage</span> to enemies within 5 units and raise a <span class=\"tx-Heavy\">Fortress</span> for 6 seconds.<br>Gain 1 <span class=\"tx-Heavy\">Spirit Blade</span> every 2 seconds for 6 seconds."
    }
   ],
   "m": [
@@ -647,7 +671,8 @@
       "h": "2h",
       "type": "Spell",
       "arch": "Power Strike",
-      "v": 1
+      "v": 1,
+      "d": "Sweep your weapon for <span class=\"tx-TraitDamage\">50% damage</span>, then strike downward for <span class=\"tx-TraitDamage\">50% damage</span>."
      },
      {
       "n": "Multi Spin",
@@ -678,7 +703,8 @@
     "h": "2h",
     "type": "Skill",
     "arch": "Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Launch a plague projectile for <span class=\"tx-TraitPlague\">100% Plague damage</span>.<br>Costs <span class=\"tx-TraitLoss\">8%</span> of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>."
    },
    {
     "n": "Blood Harvest",
@@ -691,7 +717,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "Power Strike",
-    "v": 1
+    "v": 1,
+    "d": "Strike for <span class=\"tx-TraitPlague\">180% Plague damage</span>. Each enemy hit restores 5% of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 25 after you use 3 <span class=\"tx-TraitAction\">Skills</span>."
    },
    {
     "n": "Pestilent Recoil",
@@ -704,7 +731,8 @@
     "rl": 17,
     "type": "Spell",
     "arch": "Combo / Evasion",
-    "v": 1
+    "v": 1,
+    "d": "Strike 2 times for <span class=\"tx-TraitPlague\">100% Plague damage</span> each, then leap back and send out a wave of plague for <span class=\"tx-TraitPlague\">100% Plague damage</span>.<br>Costs <span class=\"tx-TraitLoss\">10%</span> of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>."
    },
    {
     "n": "Grim Harvest",
@@ -717,7 +745,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "AoE / Gap Closer",
-    "v": 1
+    "v": 1,
+    "d": "Leap forward and crash down for <span class=\"tx-TraitPlague\">80% Plague damage</span>, then send out a shockwave for <span class=\"tx-TraitPlague\">120% Plague damage</span> to enemies within 4 units. If it hits, restore 10% of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>."
    },
    {
     "n": "Festering Cleave",
@@ -730,7 +759,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "Combo",
-    "v": 1
+    "v": 1,
+    "d": "Cleave 3 times for <span class=\"tx-TraitPlague\">130% Plague damage</span> each.<br>After you use a <span class=\"tx-TraitAction\">Spell</span> with a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> of 100 or more, it has <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatDamage.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Damage</span></span> increased by 25% and each hit restores 5% of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>."
    }
   ],
   "m": [
@@ -747,7 +777,8 @@
       "h": "2h",
       "type": "Spell",
       "arch": "Combo",
-      "v": 1
+      "v": 1,
+      "d": "Spin and strike 2 times for <span class=\"tx-TraitDamage\">150% damage</span> each, then slam for <span class=\"tx-TraitDamage\">200% damage</span>."
      },
      {
       "n": "Plague Crush",
@@ -803,7 +834,8 @@
     "rc": 75,
     "type": "Spell",
     "arch": "Buff",
-    "v": 1
+    "v": 1,
+    "d": "For 180 seconds, <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span> is increased by 20%. Also restore 20% of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>."
    },
    {
     "n": "Pirouette",
@@ -816,7 +848,8 @@
     "rl": 11,
     "type": "Skill",
     "arch": "AoE / Combo",
-    "v": 1
+    "v": 1,
+    "d": "Spin through 2 wide slashes for <span class=\"tx-TraitDamage\">100% damage</span> each."
    },
    {
     "n": "Strike Down",
@@ -829,7 +862,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "Block Breaker",
-    "v": 1
+    "v": 1,
+    "d": "Bring your sword down in an overhead strike for <span class=\"tx-TraitDamage\">180% damage</span> and <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatStaggerDamage.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Massive</span></span><span class=\"tx-TraitStat\"> Poise Damage</span>.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 25 after you <span class=\"tx-TraitAction\">Block</span>, <span class=\"tx-TraitAction\">Parry</span> or <span class=\"tx-TraitAction\">Perfect Dodge</span> 3 times."
    },
    {
     "n": "Sunlance",
@@ -856,7 +890,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "Combo",
-    "v": 1
+    "v": 1,
+    "d": "Advance through 6 strikes for <span class=\"tx-TraitDamage\">90% damage</span> each. While striking, gain <span class=\"tx-Heavy\">Strong Power Armor</span>.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 100 after you use a <span class=\"tx-TraitAction\">Spell</span> with a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> of 100 or more."
    }
   ],
   "m": [
@@ -899,7 +934,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Knockdown",
-      "v": 1
+      "v": 1,
+      "d": "Spin and strike for <span class=\"tx-TraitDamage\">120% damage</span>, then strike again for <span class=\"tx-TraitDamage\">100% damage</span>."
      },
      {
       "n": "Twin Cut",
@@ -911,7 +947,8 @@
       "h": "1h",
       "type": "Skill",
       "arch": "Block Breaker",
-      "v": 1
+      "v": 1,
+      "d": "Slash 2 times in quick succession for <span class=\"tx-TraitDamage\">200% damage</span> each."
      }
     ]
    }
@@ -942,7 +979,8 @@
     "h": "1h",
     "type": "Spell",
     "arch": "Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Hurl your weapon for <span class=\"tx-TraitIce\">160% Ice damage</span>, up to <span class=\"tx-TraitIce\">200% Ice damage</span> against enemies 8.5 or more units away. It hits again on the way back."
    },
    {
     "n": "Winter's Howl",
@@ -968,7 +1006,8 @@
     "rl": 17,
     "type": "Spell",
     "arch": "Exploit",
-    "v": 1
+    "v": 1,
+    "d": "Chop down for <span class=\"tx-TraitDamage\">265% damage</span>. <span class=\"tx-Heavy\">Shattering</span> an enemy with it creates 2 <span class=\"tx-Heavy\">Ice Shards</span>."
    },
    {
     "n": "Hailstorm",
@@ -981,7 +1020,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "Combo",
-    "v": 1
+    "v": 1,
+    "d": "Strike 5 times for <span class=\"tx-TraitIce\">40% Ice damage</span> each, then finish with a heavy blow for <span class=\"tx-TraitPhysical\">160% Physical damage</span>.<br>After you use a <span class=\"tx-TraitAction\">Spell</span> with a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> of 100 or more, the heavy blow deals <span class=\"tx-TraitPhysical\">250% Physical damage</span> instead."
    }
   ],
   "m": [
@@ -998,7 +1038,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Gap Closer",
-      "v": 1
+      "v": 1,
+      "d": "Dash and strike for <span class=\"tx-TraitIce\">90% Ice damage</span>. Counts as a <span class=\"tx-TraitAction\">Running Attack</span>.<br>If your weapon has <span class=\"tx-Heavy\">Winter's Bite</span>, spend 1 stack to deal double damage. While dashing, gain <span class=\"tx-Heavy\">Strong Power Armor</span>."
      },
      {
       "n": "Ice Whirl",
@@ -1023,7 +1064,7 @@
       "h": "1h",
       "type": "Skill",
       "arch": "Buff",
-      "d": "Imbue your weapon with frost power, delivering a chilling strike that freezes foes in their tracks.",
+      "d": "Chop for <span class=\"tx-TraitDamage\">100% damage</span>. If it hits, your weapon gains 2 <span class=\"tx-Heavy\">Winter's Bite</span>.",
       "v": 1
      },
      {
@@ -1036,7 +1077,8 @@
       "h": "1h",
       "type": "Skill",
       "arch": "Exploit",
-      "v": 1
+      "v": 1,
+      "d": "Spin and strike 2 times for <span class=\"tx-TraitDamage\">90% damage</span> each.<br>Can only be used within 10 seconds of <span class=\"tx-Heavy\">Shattering</span> an enemy."
      }
     ]
    }
@@ -1054,7 +1096,8 @@
     "h": "2h",
     "type": "Spell",
     "arch": "Gap Closer / Buff",
-    "v": 1
+    "v": 1,
+    "d": "Charge forward and strike for <span class=\"tx-TraitDamage\">100% damage</span>. If it hits, gain <span class=\"tx-Heavy\">Bastion</span> for 8 seconds. While charging, gain <span class=\"tx-Heavy\">Power Armor</span>."
    },
    {
     "n": "Sundering Thrust",
@@ -1067,7 +1110,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "Debuff",
-    "v": 1
+    "v": 1,
+    "d": "Thrust for <span class=\"tx-TraitDamage\">100% damage</span>. If it hits, apply <span class=\"tx-Heavy\">Vulnerability</span> to the target for 8 seconds."
    },
    {
     "n": "Advance",
@@ -1080,7 +1124,8 @@
     "rl": 17,
     "type": "Skill",
     "arch": "Power Strike",
-    "v": 1
+    "v": 1,
+    "d": "Walk while charging a heavy swing, then release it for up to <span class=\"tx-TraitDamage\">300% damage</span>. Counts as a <span class=\"tx-TraitAction\">Charged Attack</span> when fully charged.<br>While charging and swinging, gain <span class=\"tx-Heavy\">Power Armor</span>, and <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatDamageTaken.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Damage</span></span><span class=\"tx-TraitStat\"> Resistance</span> is increased by 40%."
    },
    {
     "n": "Earthbreaker",
@@ -1107,7 +1152,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "Combo",
-    "v": 1
+    "v": 1,
+    "d": "Swing 4 times for <span class=\"tx-TraitDamage\">100% damage</span> each. While swinging, gain <span class=\"tx-Heavy\">Power Armor</span>, and <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatDamageTaken.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Damage</span></span><span class=\"tx-TraitStat\"> Resistance</span> is increased by 40%.<br>After you use a <span class=\"tx-TraitAction\">Spell</span> with a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> of 100 or more, each swing deals <span class=\"tx-TraitDamage\">115% damage</span> and <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatDamageTaken.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Damage</span></span><span class=\"tx-TraitStat\"> Resistance</span> is increased by 60% instead."
    }
   ],
   "m": [
@@ -1195,7 +1241,8 @@
     "h": "spell",
     "type": "Spell",
     "arch": "AoE / Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Create an explosion of plague under your target for <span class=\"tx-TraitPlague\">280% Plague damage</span>. Enemies hit become <span class=\"tx-TraitPlague\">Infected</span>.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 25 after you use 3 <span class=\"tx-TraitAction\">Skills</span>."
    },
    {
     "n": "Plague Enchantment",
@@ -1206,7 +1253,8 @@
     "rc": 50,
     "type": "Spell",
     "arch": "Buff",
-    "v": 1
+    "v": 1,
+    "d": "Gain <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatPlagueDamage.webp\" alt=\"\"></span><span class=\"tx-TraitPlague\">Plague</span></span> Infusion for 60 seconds."
    },
    {
     "n": "Plague Sweep",
@@ -1219,7 +1267,8 @@
     "rl": 11,
     "type": "Skill",
     "arch": "AoE / Basic",
-    "v": 1
+    "v": 1,
+    "d": "Spin your weapon in a full circle for <span class=\"tx-TraitPlague\">200% Plague damage</span> to enemies around you."
    },
    {
     "n": "Plague Launch",
@@ -1246,7 +1295,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "AoE / Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Throw a plague bubble that explodes for <span class=\"tx-TraitPlague\">1200% Plague damage</span>.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 100 after you use a <span class=\"tx-TraitAction\">Spell</span> with a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> of 100 or more."
    }
   ],
   "m": [
@@ -1289,7 +1339,7 @@
       "h": "spell",
       "type": "Spell",
       "arch": "AoE",
-      "d": "Raise <span class=\"tx-SimpleNumber\">3</span> plague columns that fire at <span class=\"tx-TraitCondition\">Nearby</span> enemies for <span class=\"tx-DamageInstance\">80%</span> <span class=\"tx-Plague\">Plague</span> damage <span class=\"tr-si\"><img src=\"img/stat/StatPlagueDamage.webp\" alt=\"\"></span>  per bolt.",
+      "d": "Raise 3 plague columns that fire at <span class=\"tx-TraitCondition\">Nearby</span> enemies for <span class=\"tx-DamageInstance\">80%</span> base <span class=\"tx-Plague\">Plague</span> damage per bolt.",
       "v": 1
      },
      {
@@ -1386,7 +1436,8 @@
     "h": "1h",
     "type": "Skill",
     "arch": "Evasion",
-    "v": 1
+    "v": 1,
+    "d": "Step back and thrust for <span class=\"tx-TraitDamage\">100% damage</span>. Avoiding an attack during the step counts as a <span class=\"tx-TraitAction\">Perfect Dodge</span>."
    },
    {
     "n": "Stitch",
@@ -1399,7 +1450,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "Debuff",
-    "v": 1
+    "v": 1,
+    "d": "Step forward and thrust for <span class=\"tx-TraitDamage\">100% damage</span>. If it hits, apply 2 <span class=\"tx-Heavy\">Needle Thread</span> to the target."
    },
    {
     "n": "Lunge",
@@ -1412,7 +1464,8 @@
     "rl": 17,
     "type": "Spell",
     "arch": "Gap Closer / Debuff",
-    "v": 1
+    "v": 1,
+    "d": "Dash forward and thrust for <span class=\"tx-TraitDamage\">100% damage</span>. If it hits, apply <span class=\"tx-Heavy\">Vulnerability</span> to the target for 15 seconds. While dashing, gain <span class=\"tx-Heavy\">Strong Power Armor</span>."
    },
    {
     "n": "Unthread",
@@ -1425,7 +1478,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "Combo / Exploit",
-    "v": 1
+    "v": 1,
+    "d": "Stab 8 times for <span class=\"tx-TraitDamage\">25% damage</span> each. If the target has 5 <span class=\"tx-Heavy\">Needle Thread</span>, the last stab makes it explode for <span class=\"tx-TraitDamage\">100% base damage</span> without consuming it."
    },
    {
     "n": "Grand Riposte",
@@ -1438,7 +1492,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "Combo / Exploit",
-    "v": 1
+    "v": 1,
+    "d": "Strike the target 4 times from different angles for <span class=\"tx-TraitDamage\">100% damage</span> each.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 75 after you <span class=\"tx-TraitAction\">Parry</span>."
    }
   ],
   "m": [
@@ -1455,7 +1510,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Combo",
-      "v": 1
+      "v": 1,
+      "d": "Stab 8 times in quick succession, 3 times for <span class=\"tx-TraitDamage\">30% damage</span> and 5 times for <span class=\"tx-TraitDamage\">100% damage</span>."
      },
      {
       "n": "Shock Strike",
@@ -1620,7 +1676,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Combo",
-      "v": 1
+      "v": 1,
+      "d": "Stab 8 times in quick succession, 3 times for <span class=\"tx-TraitDamage\">30% damage</span> and 5 times for <span class=\"tx-TraitDamage\">100% damage</span>."
      },
      {
       "n": "Fierce Dash",
@@ -1632,7 +1689,7 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Gap Closer",
-      "d": "Throw yourself forward with ferocious speed, delivering a single stabbing blow that throws enemies back.",
+      "d": "Throw yourself forward with ferocious speed, delivering a single stabbing blow for <span class=\"tx-TraitDamage\">400% damage</span> that throws enemies back.",
       "v": 1
      },
      {
@@ -1676,7 +1733,8 @@
     "rl": 11,
     "type": "Skill",
     "arch": "AoE",
-    "v": 1
+    "v": 1,
+    "d": "Kick in a wide arc for <span class=\"tx-TraitDamage\">200% base damage</span> to enemies in front of you.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatStamina.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Stamina</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 15 after you use another <span class=\"tx-TraitAction\">Skill</span>."
    },
    {
     "n": "Dropkick",
@@ -1702,7 +1760,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "Combo",
-    "v": 1
+    "v": 1,
+    "d": "Spin through the air, then dive feet first, striking 2 times for <span class=\"tx-TraitDamage\">110% damage</span> each.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 25 after you use 3 <span class=\"tx-TraitAction\">Skills</span>."
    },
    {
     "n": "Turnback Kick",
@@ -1742,7 +1801,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "AoE",
-    "v": 1
+    "v": 1,
+    "d": "Throw a rising uppercut for <span class=\"tx-TraitDamage\">200% damage</span>, then crash down with your fist, sending out a shockwave for <span class=\"tx-TraitDamage\">300% damage</span> to <span class=\"tx-Heavy\">Nearby</span> enemies.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 100 after you use a <span class=\"tx-TraitAction\">Spell</span> with a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> of 100 or more."
    }
   ],
   "m": [
@@ -1759,7 +1819,7 @@
       "h": "dual",
       "type": "Spell",
       "arch": "Ranged",
-      "d": "Project a focused blast of inner energy from your fists, striking foes at range with pure force.",
+      "d": "Project a focused blast of inner energy from your fists, striking foes at range with pure force for <span class=\"tx-TraitLightning\">300% Lightning damage</span>.",
       "v": 1
      },
      {
@@ -1772,7 +1832,7 @@
       "h": "dual",
       "type": "Spell",
       "arch": "Ranged",
-      "d": "Deliver a ground-tearing punch that launches a tremor wave forward, then slide back and fire a second explosive strike.",
+      "d": "Deliver a ground-tearing punch for <span class=\"tx-TraitDamage\">175% damage</span> that launches a tremor wave forward, then slide back and fire a second explosive strike. Each wave deals <span class=\"tx-TraitDamage\">700% damage</span>.",
       "v": 1
      },
      {
@@ -1785,7 +1845,7 @@
       "h": "dual",
       "type": "Spell",
       "arch": "Combo",
-      "d": "Launch into a spinning aerial assault, striking multiple times with a whirlwind of kicks.",
+      "d": "Launch into a spinning aerial assault, striking 6 times for <span class=\"tx-TraitDamage\">100% damage</span> each with a whirlwind of kicks.",
       "v": 1
      },
      {
@@ -1811,7 +1871,7 @@
       "h": "dual",
       "type": "Spell",
       "arch": "Power Strike",
-      "d": "Leap into the air and spin in a wide arc, delivering a sweeping kick that hits all nearby enemies.",
+      "d": "Leap into the air and spin in a wide arc, delivering a sweeping kick that hits all nearby enemies 3 times for <span class=\"tx-TraitDamage\">250% damage</span> each.",
       "v": 1
      },
      {
@@ -1843,7 +1903,8 @@
     "h": "1h",
     "type": "Skill",
     "arch": "Power Strike",
-    "v": 1
+    "v": 1,
+    "d": "Kick for <span class=\"tx-TraitDamage\">40% damage</span>, then slash for <span class=\"tx-TraitDamage\">70% damage</span>. If the kick hits, the slash is a <span class=\"tx-TraitAction\">Critical Hit</span>."
    },
    {
     "n": "Pocket Thunder",
@@ -1905,7 +1966,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "AoE / Combo",
-    "v": 1
+    "v": 1,
+    "d": "Spin 3 times, hitting enemies around you for <span class=\"tx-TraitDamage\">80% damage</span> each."
    },
    {
     "n": "Smuggler's Satchel",
@@ -1917,7 +1979,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "AoE / Ranged / Aimed",
-    "v": 1
+    "v": 1,
+    "d": "Aim, then throw 3 <span class=\"tx-Heavy\">Pocket Bombs</span> that explode near the target for <span class=\"tx-TraitDamage\">90% base damage</span> each. Their element cycles through <span class=\"tx-TraitFire\">Fire</span>, <span class=\"tx-TraitIce\">Ice</span>, <span class=\"tx-TraitLightning\">Lightning</span> and <span class=\"tx-TraitPlague\">Plague</span> with each use. Counts as a <span class=\"tx-TraitAction\">Bomb</span>.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 75 after you use a <span class=\"tx-TraitAction\">Spell</span> with a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> of 100 or more."
    }
   ],
   "m": [
@@ -2005,7 +2068,8 @@
     "h": "spell",
     "type": "Spell",
     "arch": "AoE",
-    "v": 1
+    "v": 1,
+    "d": "Create an explosion of fire under your target for <span class=\"tx-TraitFire\">280% Fire damage</span>.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 25 after you use 3 <span class=\"tx-TraitAction\">Skills</span>."
    },
    {
     "n": "Heat Enchantment",
@@ -2016,7 +2080,8 @@
     "rc": 50,
     "type": "Spell",
     "arch": "Buff",
-    "v": 1
+    "v": 1,
+    "d": "Gain <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFireDamage.webp\" alt=\"\"></span><span class=\"tx-TraitFire\">Fire</span></span> Infusion for 60 seconds."
    },
    {
     "n": "Flame Sweep",
@@ -2029,7 +2094,8 @@
     "rl": 11,
     "type": "Skill",
     "arch": "AoE / Basic",
-    "v": 1
+    "v": 1,
+    "d": "Spin your weapon in a full circle for <span class=\"tx-TraitFire\">200% Fire damage</span> to enemies around you."
    },
    {
     "n": "Fire Burst",
@@ -2056,7 +2122,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "AoE / Ranged / Aimed",
-    "v": 1
+    "v": 1,
+    "d": "Charge, then call down an explosion of fire where you aim for <span class=\"tx-TraitFire\">1200% Fire damage</span>.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 100 after you use a <span class=\"tx-TraitAction\">Spell</span> with a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> of 100 or more."
    }
   ],
   "m": [
@@ -2177,7 +2244,8 @@
       "h": "spell",
       "type": "Spell",
       "arch": "Area Denial",
-      "v": 1
+      "v": 1,
+      "d": "For 60 seconds, leave a trail of fire behind you that deals <span class=\"tx-DamageInstance\">20%</span> base <span class=\"tx-Fire\">Fire</span> damage to enemies inside every 1.1 seconds."
      }
     ]
    }
@@ -2220,7 +2288,8 @@
     "rl": 17,
     "type": "Skill",
     "arch": "Combo / Block Breaker / Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Kick for <span class=\"tx-TraitDamage\">50% damage</span> and <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatStaggerDamage.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Massive</span></span><span class=\"tx-TraitStat\"> Poise Damage</span>, then fire 3 arrows for <span class=\"tx-TraitDamage\">50% damage</span> each."
    },
    {
     "n": "Heartseeker",
@@ -2245,7 +2314,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "AoE / Ranged / Aimed",
-    "v": 1
+    "v": 1,
+    "d": "Aim, then fire an arrow skyward. 10 arrows rain on the marked area for <span class=\"tx-TraitDamage\">60% damage</span> each.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 100 after you use a <span class=\"tx-TraitAction\">Spell</span> with a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> of 100 or more."
    }
   ],
   "m": [
@@ -2261,7 +2331,7 @@
       "rc": 100,
       "type": "Spell",
       "arch": "AoE",
-      "d": "Leap high into the air and drive an arrow straight down, unleashing a violent shockwave on impact that ripples outward from the point of impact.",
+      "d": "Leap high into the air and drive an arrow straight down, unleashing a violent shockwave on impact that deals <span class=\"tx-TraitDamage\">300% damage</span> as it ripples outward from the point of impact.",
       "v": 1
      },
      {
@@ -2273,7 +2343,7 @@
       "rc": 125,
       "type": "Spell",
       "arch": "Knockdown",
-      "d": "Launch an upward kick to propel yourself into a tight backflip, loosing three rapid arrows mid-rotation to strike your foe as you slip out of reach.",
+      "d": "Launch an upward kick for <span class=\"tx-TraitDamage\">50% damage</span> to propel yourself into a tight backflip, loosing 5 rapid arrows mid-rotation that strike your foe for <span class=\"tx-TraitDamage\">150% damage</span> each as you slip out of reach.",
       "v": 1
      },
      {
@@ -2285,7 +2355,7 @@
       "rc": 100,
       "type": "Spell",
       "arch": "Evasion",
-      "d": "Execute a swift backward somersault while loosing three arrows in rapid succession, maintaining pressure even as you evade danger.",
+      "d": "Execute a swift backward somersault while loosing 6 arrows in rapid succession for <span class=\"tx-TraitDamage\">130% damage</span> each, maintaining pressure even as you evade danger.",
       "v": 1
      },
      {
@@ -2297,7 +2367,7 @@
       "rc": 100,
       "type": "Spell",
       "arch": "Combo",
-      "d": "Unleash a rapid volley of arrows, striking several foes in a single, breath-taking display of archery prowess.",
+      "d": "Unleash a rapid volley of arrows for <span class=\"tx-TraitDamage\">80% damage</span> each, striking several foes in a single, breath-taking display of archery prowess.",
       "v": 1
      },
      {
@@ -2309,7 +2379,7 @@
       "rc": 100,
       "type": "Spell",
       "arch": "Gap Closer",
-      "d": "Glide forward in a low, controlled slide, loosing three rapid arrows mid-motion to pressure and punish foes in your path.",
+      "d": "Glide forward in a low, controlled slide, loosing 3 rapid arrows mid-motion for <span class=\"tx-TraitDamage\">100% damage</span> each to pressure and punish foes in your path.",
       "v": 1
      },
      {
@@ -2352,7 +2422,8 @@
     "h": "2h",
     "type": "Skill",
     "arch": "Combo / Gap Closer",
-    "v": 1
+    "v": 1,
+    "d": "Barge forward for <span class=\"tx-TraitDamage\">75% damage</span>, then strike for <span class=\"tx-TraitDamage\">175% damage</span>.<br>Costs <span class=\"tx-TraitLoss\">20%</span> of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>."
    },
    {
     "n": "Berserker Mode",
@@ -2364,7 +2435,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "Buff",
-    "v": 1
+    "v": 1,
+    "d": "For 15 seconds, <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatDamage.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Damage</span></span> is increased by 25%, but <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatDamageTaken.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Damage</span></span><span class=\"tx-TraitStat\"> Resistance</span> is reduced by <span class=\"tx-TraitLoss\">15%</span>. <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatHealthRally.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Regainable</span></span><span class=\"tx-TraitStat\"> Health</span> from the damage you take is increased by 33% during that time."
    },
    {
     "n": "Ram Through",
@@ -2377,7 +2449,8 @@
     "rl": 17,
     "type": "Spell",
     "arch": "Gap Closer",
-    "v": 1
+    "v": 1,
+    "d": "Charge at your target with <span class=\"tx-Heavy\">Strong Power Armor</span>, ramming every enemy in your path for <span class=\"tx-TraitDamage\">70% damage</span> and <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatStaggerDamage.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Heavy</span></span><span class=\"tx-TraitStat\"> Poise Damage</span>."
    },
    {
     "n": "Wrathful Scream",
@@ -2389,7 +2462,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "AoE / Buff",
-    "v": 1
+    "v": 1,
+    "d": "Scream for <span class=\"tx-TraitDamage\">300% base damage</span> and <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatStaggerDamage.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Massive</span></span><span class=\"tx-TraitStat\"> Poise Damage</span> to enemies within 5 units, and restore 25% of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced by 1 for every 1% of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span> you lose, down to 50."
    }
   ],
   "m": [
@@ -2506,7 +2580,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "Combo",
-    "v": 1
+    "v": 1,
+    "d": "Vanish around your target and slash through it 4 times for <span class=\"tx-TraitDamage\">125% damage</span> each. While slashing, gain <span class=\"tx-Heavy\">Strong Power Armor</span>.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced to 100 after you use a <span class=\"tx-TraitAction\">Spell</span> with a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> of 100 or more."
    }
   ],
   "m": [
@@ -2582,7 +2657,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "Power Strike",
-    "v": 1
+    "v": 1,
+    "d": "Strike with both daggers for <span class=\"tx-TraitDamage\">100% damage</span> each, then strike again for <span class=\"tx-TraitDamage\">150% damage</span> each."
    },
    {
     "n": "Bleed Knife",
@@ -2666,7 +2742,7 @@
       "h": "dual",
       "type": "Spell",
       "arch": "Combo",
-      "d": "Stab 12 times in quick succession for <span class=\"tx-TraitDamage\">15% damage</span> each.",
+      "d": "Stab 13 times in quick succession for <span class=\"tx-TraitDamage\">15% damage</span> each.",
       "v": 1
      },
      {
@@ -2679,7 +2755,8 @@
       "h": "dual",
       "type": "Skill",
       "arch": "Power Strike",
-      "v": 1
+      "v": 1,
+      "d": "Slash with both daggers for <span class=\"tx-TraitDamage\">50% damage</span> each, then strike down from above for <span class=\"tx-TraitDamage\">100% damage</span> each."
      },
      {
       "n": "Dagger Throw",
@@ -2691,7 +2768,8 @@
       "h": "dual",
       "type": "Spell",
       "arch": "Ranged",
-      "v": 1
+      "v": 1,
+      "d": "Strike with both daggers for <span class=\"tx-TraitDamage\">100% damage</span> each, then strike again for <span class=\"tx-TraitDamage\">150% damage</span> each."
      }
     ]
    }
@@ -2709,7 +2787,8 @@
     "h": "2h",
     "type": "Skill",
     "arch": "Buff",
-    "v": 1
+    "v": 1,
+    "d": "Slash 2 times for <span class=\"tx-TraitBleed\">30% and 130% Bleed damage</span>. If the second slash hits, gain 2 <span class=\"tx-Heavy\">Serration</span>.<br>Costs <span class=\"tx-TraitLoss\">15%</span> of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>."
    },
    {
     "n": "Butcher's Wheel",
@@ -2722,7 +2801,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "AoE / Exploit",
-    "v": 1
+    "v": 1,
+    "d": "Spin low for <span class=\"tx-TraitBleed\">165% Bleed damage</span> to enemies around you. Each enemy hit has 1 <span class=\"tx-Heavy\">Blood Blob</span> torn out of it.<br>Against a <span class=\"tx-TraitBleed\">Bleeding</span> enemy, deal <span class=\"tx-TraitBleed\">200% Bleed damage</span>, consume its <span class=\"tx-TraitBleed\">Bleed</span> and tear out 3 <span class=\"tx-Heavy\">Blood Blobs</span> instead."
    },
    {
     "n": "Cull",
@@ -2735,7 +2815,8 @@
     "rl": 17,
     "type": "Spell",
     "arch": "Combo / Exploit",
-    "v": 1
+    "v": 1,
+    "d": "Spin and strike 2 times for <span class=\"tx-TraitBleed\">90% Bleed damage</span> each. An enemy left below 25% <span class=\"tx-TraitStat\">Health</span> <span class=\"tr-si\"><img src=\"img/stat/StatHealth.webp\" alt=\"\"></span> by a strike dies outright, a boss below 10%. Each enemy killed this way has 2 <span class=\"tx-Heavy\">Blood Blobs</span> torn out of it."
    },
    {
     "n": "Massacre",
@@ -2748,7 +2829,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "Combo",
-    "v": 1
+    "v": 1,
+    "d": "Strike 4 times for <span class=\"tx-TraitBleed\">40%, 60%, 80% and 140% Bleed damage</span>. Each strike tears out 1 <span class=\"tx-Heavy\">Blood Blob</span>. While striking, gain <span class=\"tx-Heavy\">Strong Power Armor</span>."
    }
   ],
   "m": [
@@ -2765,7 +2847,8 @@
       "h": "2h",
       "type": "Spell",
       "arch": "Power Strike",
-      "v": 1
+      "v": 1,
+      "d": "Strike for <span class=\"tx-TraitDamage\">75% damage</span>, then strike again for <span class=\"tx-TraitDamage\">190% damage</span>."
      },
      {
       "n": "Raging Spiral",
@@ -2790,7 +2873,8 @@
       "h": "2h",
       "type": "Spell",
       "arch": "Power Strike",
-      "v": 1
+      "v": 1,
+      "d": "Cleave in a wide arc for <span class=\"tx-TraitBleed\">190% Bleed damage</span>.<br>Costs <span class=\"tx-TraitLoss\">10%</span> of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>."
      },
      {
       "n": "Cleaver Rush",
@@ -2802,7 +2886,8 @@
       "h": "2h",
       "type": "Skill",
       "arch": "Gap Closer",
-      "v": 1
+      "v": 1,
+      "d": "Surge forward and slash for <span class=\"tx-TraitBleed\">35% Bleed damage</span> with <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatBleed.webp\" alt=\"\"></span><span class=\"tx-TraitBleed\">Bleed</span></span><span class=\"tx-TraitBleed\"> buildup</span> increased by 150%, then slash again for <span class=\"tx-TraitPhysical\">75% Physical damage</span>."
      }
     ]
    }
@@ -2949,7 +3034,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "Buff",
-    "v": 1
+    "v": 1,
+    "d": "Requires a one-handed club.<br>Roar for <span class=\"tx-TraitDamage\">40% damage</span>. For 30 seconds, <span class=\"tx-TraitAction\">Attack hits</span> also deal <span class=\"tx-TraitDamage\">20% base Retaliation damage</span>."
    },
    {
     "n": "Hunker",
@@ -2961,7 +3047,8 @@
     "rl": 17,
     "type": "Spell",
     "arch": "AoE / Buff",
-    "v": 1
+    "v": 1,
+    "d": "Hold to crouch in a shell of spikes for up to 3 seconds, becoming <span class=\"tx-Heavy\">Uninterruptible</span> and gaining a <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatBarrier.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Barrier</span></span> of 15% of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>.<br>Release to explode the shell for <span class=\"tx-TraitDamage\">120% Retaliation damage</span>, or <span class=\"tx-TraitDamage\">360% Retaliation damage</span> if you were hit while crouched."
    },
    {
     "n": "Quill Storm",
@@ -2974,7 +3061,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "Exploit / Ranged",
-    "v": 1
+    "v": 1,
+    "d": "Slam for <span class=\"tx-TraitDamage\">40% damage</span> and throw 5 quills forward for <span class=\"tx-TraitDamage\">45% Retaliation damage</span> each. At Max <span class=\"tx-Heavy\">Carapace</span>, throw a second volley. Spends all <span class=\"tx-Heavy\">Carapace</span>."
    }
   ],
   "m": [
@@ -2991,7 +3079,8 @@
       "h": "1h",
       "type": "Spell",
       "arch": "Combo",
-      "v": 1
+      "v": 1,
+      "d": "Strike 2 times for <span class=\"tx-TraitDamage\">50% damage</span> each, then strike again for <span class=\"tx-TraitDamage\">60% Retaliation damage</span>, or <span class=\"tx-TraitDamage\">150% Retaliation damage</span> against an enemy that hit you in the last 5 seconds."
      },
      {
       "n": "Crush",
@@ -3047,7 +3136,8 @@
     "rc": 50,
     "type": "Spell",
     "arch": "Buff",
-    "v": 1
+    "v": 1,
+    "d": "Restore 25% of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>."
    },
    {
     "n": "Antiphon",
@@ -3060,7 +3150,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "Gap Closer / Debuff",
-    "v": 1
+    "v": 1,
+    "d": "Dash forward for <span class=\"tx-TraitDamage\">100% damage</span> and apply <span class=\"tx-Heavy\">Weak</span> to enemies hit for 10 seconds."
    },
    {
     "n": "Resonance",
@@ -3072,7 +3163,8 @@
     "rl": 17,
     "type": "Spell",
     "arch": "Buff / Aura",
-    "v": 1
+    "v": 1,
+    "d": "For 30 seconds, you and allies within 5 units have <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatDamageTaken.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Damage</span></span><span class=\"tx-TraitStat\"> Resistance</span> increased by 10%, <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatStamina.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Stamina</span></span><span class=\"tx-TraitStat\"> Cost</span> reduced by 10% and <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMovementSpeed.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Movement</span></span><span class=\"tx-TraitStat\"> Speed</span> increased by 10%."
    },
    {
     "n": "Heal Aura",
@@ -3160,7 +3252,8 @@
     "h": "2h",
     "type": "Skill",
     "arch": "Gap Closer",
-    "v": 1
+    "v": 1,
+    "d": "Leap in and slam down for <span class=\"tx-TraitDamage\">60% damage</span>. Hitting an enemy at or above 75% <span class=\"tx-TraitStat\">Health</span> <span class=\"tr-si\"><img src=\"img/stat/StatHealth.webp\" alt=\"\"></span> grants 1 <span class=\"tx-Heavy\">Savagery</span>."
    },
    {
     "n": "Bonebreaker",
@@ -3173,7 +3266,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "Block Breaker",
-    "v": 1
+    "v": 1,
+    "d": "Smash down for <span class=\"tx-TraitDamage\">150% damage</span> with <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatStaggerDamage.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Poise</span></span><span class=\"tx-TraitStat\"> Damage</span> increased by 75%. <span class=\"tx-TraitAction\">Staggering</span> an enemy with it grants 1 <span class=\"tx-Heavy\">Savagery</span>."
    },
    {
     "n": "Savage Reprisal",
@@ -3186,7 +3280,8 @@
     "rl": 17,
     "type": "Spell",
     "arch": "Combo",
-    "v": 1
+    "v": 1,
+    "d": "Swing 3 times for <span class=\"tx-TraitDamage\">87% damage</span> each.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced by 5 for every 10% of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span> you are missing, up to 50."
    },
    {
     "n": "Aftershock",
@@ -3199,7 +3294,8 @@
     "rl": 21,
     "type": "Spell",
     "arch": "AoE",
-    "v": 1
+    "v": 1,
+    "d": "Strike for <span class=\"tx-TraitDamage\">50% damage</span>, then slam down for <span class=\"tx-TraitDamage\">70% damage</span>, sending out a shockwave for <span class=\"tx-TraitDamage\">220% damage</span> and <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatStaggerDamage.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Heavy</span></span><span class=\"tx-TraitStat\"> Poise Damage</span> to enemies within 5.5 units.<br>Its <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span><span class=\"tx-TraitStat\"> Cost</span> is reduced by 50 each time you <span class=\"tx-TraitAction\">Stagger</span> an enemy, up to 2 times."
    }
   ],
   "m": [
