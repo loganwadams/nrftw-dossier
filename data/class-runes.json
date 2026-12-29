@@ -1066,19 +1066,6 @@
       "arch": "Buff",
       "d": "Chop for <span class=\"tx-TraitDamage\">100% damage</span>. If it hits, your weapon gains 2 <span class=\"tx-Heavy\">Winter's Bite</span>.",
       "v": 1
-     },
-     {
-      "n": "Cold Snap",
-      "id": "359544804104548616",
-      "ic": "frostblade",
-      "c": 700,
-      "res": "StatStamina",
-      "rc": 15,
-      "h": "1h",
-      "type": "Skill",
-      "arch": "Exploit",
-      "v": 1,
-      "d": "Spin and strike 2 times for <span class=\"tx-TraitDamage\">90% damage</span> each.<br>Can only be used within 10 seconds of <span class=\"tx-Heavy\">Shattering</span> an enemy."
      }
     ]
    }
@@ -1873,19 +1860,6 @@
       "arch": "Power Strike",
       "d": "Leap into the air and spin in a wide arc, delivering a sweeping kick that hits all nearby enemies 3 times for <span class=\"tx-TraitDamage\">250% damage</span> each.",
       "v": 1
-     },
-     {
-      "n": "Recoil Strike",
-      "id": "1851837574400786201",
-      "ic": "recoilstrike",
-      "c": 400,
-      "res": "StatFocus",
-      "rc": 50,
-      "h": "dual",
-      "type": "Spell",
-      "arch": "Evasion",
-      "d": "Dash back to avoid danger, then rebound with a lunging uppercut that launches enemies into the air.",
-      "v": 1
      }
     ]
    }
@@ -1953,7 +1927,7 @@
     "res": "StatHealth",
     "rc": "10%",
     "rl": 17,
-    "type": "Skill",
+    "type": "&nbsp;",
     "arch": "Buff",
     "d": "For 10 seconds, <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatCritical.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Critical</span></span><span class=\"tx-TraitStat\"> Chance</span> is increased by 15% and <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatCritical.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Critical</span></span><span class=\"tx-TraitStat\"> Damage</span> by 30%, then you suffer <span class=\"tx-Heavy\">Withdrawal</span>. Usable again once it ends.<br>Counts as using a <span class=\"tx-TraitAction\">Food Item</span>.<br>Costs <span class=\"tx-TraitLoss\">10%</span> of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>.",
     "v": 1
@@ -2423,7 +2397,7 @@
     "res": "StatHealth",
     "rc": "20%",
     "h": "2h",
-    "type": "Skill",
+    "type": "&nbsp;",
     "arch": "Combo / Gap Closer",
     "v": 1,
     "d": "Barge forward for <span class=\"tx-TraitDamage\">75% damage</span>, then strike for <span class=\"tx-TraitDamage\">175% damage</span>.<br>Costs <span class=\"tx-TraitLoss\">20%</span> of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>."
@@ -2510,19 +2484,6 @@
       "type": "Spell",
       "arch": "Power Strike",
       "d": "Dash to an enemy and strike for <span class=\"tx-TraitIce\">300% Ice damage</span>.",
-      "v": 1
-     },
-     {
-      "n": "Slashing Spin",
-      "id": "814650376550364149",
-      "ic": "slashingspin",
-      "c": 400,
-      "res": "StatFocus",
-      "rc": 100,
-      "h": "2h",
-      "type": "Spell",
-      "arch": "Power Strike",
-      "d": "Spin and slash for <span class=\"tx-TraitDamage\">350% damage</span>.",
       "v": 1
      }
     ]
@@ -2788,7 +2749,7 @@
     "res": "StatHealth",
     "rc": "15%",
     "h": "2h",
-    "type": "Skill",
+    "type": "&nbsp;",
     "arch": "Buff",
     "v": 1,
     "d": "Slash 2 times for <span class=\"tx-TraitBleed\">30% and 130% Bleed damage</span>. If the second slash hits, gain 2 <span class=\"tx-Heavy\">Serration</span>.<br>Costs <span class=\"tx-TraitLoss\">15%</span> of your <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatMaxHealth.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Max</span></span><span class=\"tx-TraitStat\"> Health</span>."
