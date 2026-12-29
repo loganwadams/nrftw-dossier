@@ -6694,7 +6694,7 @@ ui();
     function loadCards(){
       if(cards) return Promise.resolve(cards);
       if(cardsLoading) return cardsLoading;
-      cardsLoading=fetch('data/cards.json?v=1229j').then(function(r){return r.json()}).then(function(j){
+      cardsLoading=fetch('data/cards.json?v=1229k').then(function(r){return r.json()}).then(function(j){
         cards=j; window.__cardsRef=j;
         allItems=Object.keys(j).map(function(k){
           var v=j[k], parts=k.split('/');
@@ -8202,7 +8202,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // An armor piece is its own multiplier x (60 + 20 x level). Shields block the same share at every level.
     // Sell value the way the game works it out: base item value plus a share per enchantment and rune slot, 20% of that,
     // then the upgrade tax for every level above the one the item drops at (all in the game's own fixed-point rounding).
-    var SELL=null; try{ fetch('data/sell.json?v=2').then(function(r){ return r.json(); }).then(function(j){ SELL=j.v; }).catch(function(){}); }catch(x){}
+    var SELL=null; try{ fetch('data/sell.json?v=3').then(function(r){ return r.json(); }).then(function(j){ SELL=j.v; }).catch(function(){}); }catch(x){}
     var SELL_TAX=[[1,1.1599],[4,1.5669],[7,1.8839],[10,2.1308],[13,2.3231],[16,2.4728]];
     function sellAt(key,m,lv,kinds){
       var d=SELL&&SELL[key]; if(!d) return null;
@@ -11285,7 +11285,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
 (function(){
   var cards=null, loading=null, tip=null, timer=null, cur=null;
   function load(){ if(cards) return Promise.resolve(cards); if(loading) return loading;
-    loading=fetch('data/cards.json?v=1229j').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
+    loading=fetch('data/cards.json?v=1229k').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
   // Exposed so the Trove's own item-detail page (ITEMPAGE block, below) can reuse the same
   // lazily-loaded item database instead of fetching data/cards.json a second time.
   window.__ttLoad=load;
@@ -12318,7 +12318,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     return o; }
   function loadCards(cb){ if(cb){ if(cardText) cb(); else cardWaiters.push(cb); }
     if(cardText||cardsLoading) return; cardsLoading=true;
-    fetch('data/cards.json?v=1229j').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1229k').then(function(r){ return r.json(); }).then(function(j){
       cardText={}; cardNorm={}; info={}; typeWords={};
       Object.keys(j).forEach(function(k){ var c=j[k]; cardText[k]=WDCARD.text(c); cardNorm[k]=norm(cardText[k]); try{ info[k]=parseInfo(k,c); }catch(e){}
         (norm(c.t).split(/[\s-]+/)).forEach(function(w){ if(w.length>2) typeWords[w]=1; }); });
@@ -13042,7 +13042,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     el.style.backgroundColor='transparent';
   }
   function sweep(root){ var n=(root.querySelectorAll?root.querySelectorAll('.m-ic:not([data-slot])'):[]); for(var i=0;i<n.length;i++) paint(n[i]); if(root.matches&&root.matches('.m-ic')) paint(root); }
-  fetch('data/cards.json?v=1229j').then(function(r){return r.json()}).then(function(j){
+  fetch('data/cards.json?v=1229k').then(function(r){return r.json()}).then(function(j){
     C=j; sweep(document);
     new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(nd){ if(nd.nodeType===1) sweep(nd); }); }); }).observe(document.body,{childList:true,subtree:true});
   }).catch(function(){});
@@ -13086,7 +13086,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   var AB={Strength:'STR',Dexterity:'DEX',Intelligence:'INT',Faith:'FAI'};
   function run(){
     var cards=document.querySelectorAll('#catalog .m-card[data-k]'); if(!cards.length||!window.WDCARD) return;
-    fetch('data/cards.json?v=1229j').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1229k').then(function(r){ return r.json(); }).then(function(j){
       cards.forEach(function(el){
         if(el.querySelector('.m-card-req')) return;
         var c=j[el.getAttribute('data-k')]; if(!c) return;
