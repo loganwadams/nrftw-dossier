@@ -3089,7 +3089,10 @@ body.cb-shared .cb-core-slot{pointer-events:none}
 .cb-trait-group>.cb-trait-label:first-child{margin-left:.14em}
 .cb-bind-slot:not(.filled):hover i:after{filter:brightness(1.6)}
 .cb-trait-slot{transition:filter .15s}
-.cb-trait-slot:hover,.cb-trait-slot:focus-visible{filter:brightness(1.6)}
+.cb-trait-slot:not(.on):hover,.cb-trait-slot:not(.on):focus-visible{filter:brightness(1.6)}
+.cb-trait-slot:hover .cb-slot-edit,.cb-trait-slot:focus-visible .cb-slot-edit{opacity:1;background:rgba(10,8,6,.95)}
+.cb-trait-slot:hover .cb-slot-clear,.cb-trait-slot .cb-slot-clear:focus-visible{opacity:1}
+.cb-trait-slot .cb-slot-clear{top:6px;right:6px}
 body.cb-shared .cb-trait-slot:hover{filter:none}
 body.cb-shared .cb-trait-slot:after,body.cb-shared .cb-bind-slot i:after,body.cb-shared .cb-core-plus:after{display:none}
 .cb-trait-glyph{width:46px;height:auto;opacity:.95;pointer-events:none}
@@ -3296,7 +3299,8 @@ body.cb-cfg-open,html:has(body.cb-cfg-open){overflow:hidden;overscroll-behavior:
   .cb-cfg{padding:0;align-items:stretch}
   .cb-cfg-panel{width:100%;height:100%;max-height:none;border:0}
   @supports (height:100dvh){.cb-cfg-panel{height:100dvh}}
-  .cb-cfg-head{padding:14px 16px 10px;padding-top:calc(14px + env(safe-area-inset-top))}
+  .cb-cfg-head{padding:14px 16px 10px;padding-top:calc(14px + env(safe-area-inset-top));flex-wrap:wrap}
+  .cb-cfg-head>div:first-child{flex:1;min-width:0}.cb-cfg-tools{order:3;width:100%;margin:0}
   .cb-cfg-body{flex:1 1 auto;padding:6px 16px 14px}
   .cb-cfg-foot{padding:10px 16px calc(12px + env(safe-area-inset-bottom));flex:none}
   .cb-cfg-hint{display:none}
@@ -3311,7 +3315,7 @@ body.cb-cfg-open,html:has(body.cb-cfg-open){overflow:hidden;overscroll-behavior:
 .ek-none{padding:9px 12px;font-size:13px;color:var(--w1,#8f8f8f);font-style:italic}
 
 .cb-detail-hint{display:block;width:100%;color:#a4512a;font-size:11.5px;font-style:italic}
-.gm-ic{flex:0 0 34px;width:34px;height:34px;overflow:hidden}.gm-ic .m-ic{display:block;transform:scale(.7);transform-origin:0 0;background-color:transparent;border:none}.gm-d{color:#c9bfae;font-size:12.5px}.gm-row{align-items:center}.ek-sep{padding:12px 12px 4px;font:400 14px/1.2 "MarcellusSC","Marcellus",serif;color:#a9a597}.cb-clrw.cb-eg{position:relative}.cb-eg>.cb-gs-ic{position:absolute;left:0;top:0;width:28px;height:28px;border:0;background:none;z-index:1;pointer-events:none}.cb-clrw.cb-eg>input.cb-detail-slot{padding-left:36px!important}.cb-fuse-b{flex:none;width:84px;height:32px;border-radius:0;text-align:center;cursor:pointer}.cb-detail-hint.cb-match{display:block;color:#fff;margin:6px 0}.fz-pair{--f:34px;margin-bottom:14px}.fz-gems{position:relative}.fz-row{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:0 12px;align-items:center;padding:2px 0}.fz-row .cb-gs{width:100%}.fz-pair .fz-row .cb-gs-ic{width:var(--f);border-color:transparent;background:none}.fz-pair.on .fz-gems::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--f);background:url(img/ui-border.webp) 50% 0/100% 2px no-repeat,url(img/ui-border.webp) 50% 100%/100% 2px no-repeat,url(img/ui-border-v.webp) 0 50%/2px 100% no-repeat,url(img/ui-border-v.webp) 100% 50%/2px 100% no-repeat;pointer-events:none}.fz-fx,.fz-tx{font:400 15px/1.35 Arcon,Marcellus,sans-serif;color:#a3a3a3}.fz-out{position:relative;display:flex;align-items:flex-start;gap:8px;padding:8px 0 0 var(--f)}.fz-pair:not(.on) .fz-tx,.fz-pair:not(.on) .fz-sw,.fz-pair:not(.on) .fz-elbow{opacity:.6}.fz-elbow{position:absolute;left:calc(var(--f)/2 - 1px);top:0;width:calc(var(--f)/2 - 2px);height:23px;background:url(img/ui-border.webp) 0 100%/100% 2px no-repeat,url(img/ui-border-v.webp) 0 0/2px 100% no-repeat}.fz-sw{flex:none;width:30px;height:30px;filter:brightness(1.15)}.fz-tx{flex:1;min-width:0;padding-top:4px}.fz-h{display:block;font-weight:400;color:#fff}.fz-ln{display:block}.fz-ic{display:inline-block;width:18px;height:18px;object-fit:contain;vertical-align:-3px;margin-right:4px}.fz-fx b,.fz-tx b,.fz-l b{font-weight:400;letter-spacing:.02em;-webkit-text-stroke:.03em currentColor}.fz-n{color:#7cc08c}.fz-n.bad{color:#ee7259}.fz-out .fz-n{color:inherit}.fz-Physical{color:#fff}.fz-Bleed{color:#ee5f4e}.fz-Fire{color:#f08a3c}.fz-Ice{color:#74b6ee}.fz-Lightning{color:#e2dc62}.fz-Plague{color:#a98bf0}.fz-l{display:flex;align-items:center;gap:8px;min-height:32px;color:#a9a9a9}.fz-c{--f:32px;margin:0;width:100%}.fz-c .fz-l{gap:7px}.fz-c .fz-gems .wd-gem-ic{margin-left:2px}.wd-card .fz-tx{font:inherit;color:#a9a9a9}@media(max-width:620px){.fz-row{grid-template-columns:1fr}.fz-row .fz-fx{padding:3px 0 4px 42px}.fz-out{flex-wrap:wrap}.fz-tx{flex:1 1 60%}.fz-out .cb-fuse-b{margin-left:38px}}.gm-row.gm-none .gm-d{font-style:italic;color:var(--w3,#6f6758)}
+.gm-ic{flex:0 0 34px;width:34px;height:34px;overflow:hidden}.gm-ic .m-ic{display:block;transform:scale(.7);transform-origin:0 0;background-color:transparent;border:none}.gm-d{color:#c9bfae;font-size:12.5px}.gm-row{align-items:center}.ek-sep{padding:12px 12px 4px;font:400 14px/1.2 "MarcellusSC","Marcellus",serif;color:#a9a597}.cb-clrw.cb-eg{position:relative}.cb-eg>.cb-gs-ic{position:absolute;left:0;top:0;width:28px;height:28px;border:0;background:none;z-index:1;pointer-events:none}.cb-clrw.cb-eg>input.cb-detail-slot{padding-left:36px!important}.cb-fuse-b{flex:none;width:84px;height:32px;border-radius:0;text-align:center;cursor:pointer}.cb-detail-hint.cb-match{display:block;color:#fff;margin:6px 0}.fz-pair{--f:34px;margin-bottom:14px}.fz-gems{position:relative}.fz-row{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:0 12px;align-items:center;padding:2px 0}.fz-row.fz-xr{grid-template-columns:minmax(0,46%) minmax(0,1fr) auto}.fz-row .cb-exalt{min-width:78px}.cb-clrw.cb-eg>.cb-ench-fill{padding-left:36px}.fz-row .cb-gs{width:100%}.fz-pair .fz-row .cb-gs-ic{width:var(--f);border-color:transparent;background:none}.fz-pair.on .fz-gems::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--f);background:url(img/ui-border.webp) 50% 0/100% 2px no-repeat,url(img/ui-border.webp) 50% 100%/100% 2px no-repeat,url(img/ui-border-v.webp) 0 50%/2px 100% no-repeat,url(img/ui-border-v.webp) 100% 50%/2px 100% no-repeat;pointer-events:none}.fz-fx,.fz-tx{font:400 15px/1.35 Arcon,Marcellus,sans-serif;color:#a3a3a3}.fz-out{position:relative;display:flex;align-items:flex-start;gap:8px;padding:8px 0 0 var(--f)}.fz-pair:not(.on) .fz-tx,.fz-pair:not(.on) .fz-sw,.fz-pair:not(.on) .fz-elbow{opacity:.6}.fz-elbow{position:absolute;left:calc(var(--f)/2 - 1px);top:0;width:calc(var(--f)/2 - 2px);height:23px;background:url(img/ui-border.webp) 0 100%/100% 2px no-repeat,url(img/ui-border-v.webp) 0 0/2px 100% no-repeat}.fz-sw{flex:none;width:30px;height:30px;filter:brightness(1.15)}.fz-tx{flex:1;min-width:0;padding-top:4px}.fz-h{display:block;font-weight:400;color:#fff}.fz-ln{display:block}.fz-ic{display:inline-block;width:18px;height:18px;object-fit:contain;vertical-align:-3px;margin-right:4px}.fz-fx b,.fz-tx b,.fz-l b{font-weight:400;letter-spacing:.02em;-webkit-text-stroke:.03em currentColor}.fz-n{color:#7cc08c}.fz-n.bad{color:#ee7259}.fz-out .fz-n{color:inherit}.fz-Physical{color:#fff}.fz-Bleed{color:#ee5f4e}.fz-Fire{color:#f08a3c}.fz-Ice{color:#74b6ee}.fz-Lightning{color:#e2dc62}.fz-Plague{color:#a98bf0}.fz-l{display:flex;align-items:center;gap:8px;min-height:32px;color:#a9a9a9}.fz-c{--f:32px;margin:0;width:100%}.fz-c .fz-l{gap:7px}.fz-c .fz-gems .wd-gem-ic{margin-left:2px}.wd-card .fz-tx{font:inherit;color:#a9a9a9}@media(max-width:620px){.fz-row,.fz-row.fz-xr{grid-template-columns:1fr}.fz-row .cb-exalt{margin:0 0 6px 42px}.fz-row .fz-fx{padding:3px 0 4px 42px}.fz-out{flex-wrap:wrap}.fz-tx{flex:1 1 60%}.fz-out .cb-fuse-b{margin-left:38px}}.gm-row.gm-none .gm-d{font-style:italic;color:var(--w3,#6f6758)}
 .ek-row.ek-dis{opacity:.38;cursor:not-allowed}
 .ek-row.ek-dis:hover{background:none}
 .cb-detail-hint.cb-warn,.cb-mf-sum .cb-warn{color:#d0604f;font-style:normal}
@@ -6633,7 +6637,7 @@ ui();
       }
       var gemSlots=m.id&&!takesGems(m.id)?0:gemSlotsForRarity(m.rarity); if(m.rarity!=='standard') m.links=null;
       while(m.gems.length<gemSlots) m.gems.push('');
-      m.gems=m.gems.slice(0,gemSlots);
+      m.gems=m.gems.slice(0,gemSlots); if(m.gx) m.gx=m.gx.slice(0,gemSlots);
       var hasGem=m.gems.some(function(g){ return g; });
       var enchantSlots=enchantSlotsForRarity(m.rarity,m.level);
       if(m.rarity==='unique'&&m.uniqN) enchantSlots=m.uniqN;
@@ -6654,7 +6658,7 @@ ui();
     function loadCards(){
       if(cards) return Promise.resolve(cards);
       if(cardsLoading) return cardsLoading;
-      cardsLoading=fetch('data/cards.json?v=1229b').then(function(r){return r.json()}).then(function(j){
+      cardsLoading=fetch('data/cards.json?v=1229c').then(function(r){return r.json()}).then(function(j){
         cards=j; window.__cardsRef=j;
         allItems=Object.keys(j).map(function(k){
           var v=j[k], parts=k.split('/');
@@ -7074,7 +7078,21 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     function gemStep(name){ var t=String(name||'').trim().toLowerCase(); if(t==='small skull') return 3; return {chipped:0,tiny:0,small:0,mottled:5,medium:5,clear:10,large:10}[t.split(' ')[0]]; }
     function gemEff(name){ return GEM_EFF[gemFamily(name)]||null; }
     // Full value of a gem's line, before rounding; k scales it (exalts, or several gems of one family)
-    function gemLine(name,k,exact){ var e=gemEff(name), l=gemStep(name); if(!e||l==null) return ''; var v=stepVal(e[1],l)*(k==null?1:k); return e[0].replace('__',exact?String(Math.round(v*1000)/1000):String(Math.floor(v+.5+1e-6))); }
+    function gemLine(name,k,exact,step){ var e=gemEff(name), l=step==null?gemStep(name):step; if(!e||l==null) return ''; var v=stepVal(e[1],l)*(k==null?1:k); return e[0].replace('__',exact?String(Math.round(v*1000)/1000):String(Math.floor(v+.5+1e-6))); }
+    // An enchantment that came from a gem can stand at any step from the gem's own up to 7; only a Clear gem starts higher, at 10.
+    var GEM_STEPS=[0,1,2,3,4,5,6,7,10];
+    function gemAt(fam,step){ var gx=gemIndex(), best=''; Object.keys(gx).forEach(function(k){ var n=gx[k].n; if(gemFamily(n)===fam&&gemStep(n)<=step&&(!best||gemStep(n)>gemStep(best))) best=n; }); return best; }
+    // Every way a gem family can show the number: fewest exalts first
+    function gemWays(fam,want,left){
+      var e=GEM_EFF[fam], out=[]; if(!e||!e[2]) return out;
+      for(var x=0;x<=left;x++) GEM_STEPS.forEach(function(st){ if(Math.floor(stepVal(e[1],st)*(1+EXALT_BONUS[x])+.5+1e-6)===want) out.push({gem:gemAt(fam,st),step:st,ex:x}); });
+      return out;
+    }
+    function exaltOf(a,i){ return 1+(EXALT_BONUS[(a||[])[i]||0]||0); }
+    function gemFillHtml(v,name){
+      var e=gemEff(name); if(!e||!e[2]) return ''; var sg=e[0].split('__'), n=/\d+(?:\.\d+)?/.exec(String(v||'')); if(sg.length<2||!n) return '';
+      return '<span class="cb-ench-fill" data-tpl="'+dmgEsc(e[0])+'">'+dmgEsc(sg[0])+'<input type="number" step="any" class="cb-ench-num" data-k="0" value="'+n[0]+'" aria-label="Value">'+dmgEsc(sg[1])+'</span>';
+    }
     // Each family's effect shrinks with the number of its gems socketed across everything equipped
     var GEM_SHARE=[[1,1],[3,.66],[4,.58],[5,.53],[6,.5],[9,.44]];
     function gemShares(){
@@ -7093,8 +7111,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     function linkedFusions(id,m){ if(!canFuse(id,m)) return []; return [0,1].map(function(l){ return (m.links||[])[l]?fusionOf(m,l):null; }); }
     // Every bonus line on an item as the stats should count it: rolled enchantments, gem effects at their real strength, and fusions
     function statLines(id,m,share){
-      var out=[]; (m.enchants||[]).forEach(function(t,i){ var g=(m.eg||[])[i], e=g&&gemEff(g); out.push(e&&t?gemLine(g,(1+(EXALT_BONUS[(m.exalts||[])[i]||0]||0))*(e[2]?share[gemFamily(g)]:1),true):t); });
-      (m.gems||[]).forEach(function(g){ var e=g&&gemEff(g); if(e) out.push(gemLine(g,e[2]?share[gemFamily(g)]:1,true)); });
+      var out=[]; (m.enchants||[]).forEach(function(t,i){ var g=(m.eg||[])[i], e=g&&gemEff(g); out.push(e&&t?gemLine(g,exaltOf(m.exalts,i)*(e[2]?share[gemFamily(g)]:1),true,(m.es||[])[i]):t); });
+      (m.gems||[]).forEach(function(g,i){ var e=g&&gemEff(g); if(e) out.push(gemLine(g,e[2]?exaltOf(m.gx,i)*share[gemFamily(g)]:1,true)); });
       linkedFusions(id,m).forEach(function(f){ if(f) out=out.concat(fusionLines(f,true,share)); });
       return out;
     }
@@ -7108,7 +7126,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Gem editor laid out like the item in the game: linked gems share a frame, with their fusion hanging below
     function gemPanel(id,m){
       var pc=detailSlotInputs(id,'gems',m.gems,'Gem').split('<span class="cb-gs">').slice(1), fz=canFuse(id,m), lab=gemSlotLabel(id), idx=gemIndex(), out='';
-      var row=function(i){ if(pc[i]==null) return ''; var g=String(m.gems[i]||'').trim(), gi=g&&idx[g.toLowerCase()], t=gi&&gi.fx[lab]; return '<div class="fz-row"><span class="cb-gs">'+pc[i]+'<span class="fz-fx">'+(t?fxHtml(t):g?'Not a known gem':'')+'</span></div>'; };
+      var row=function(i){ if(pc[i]==null) return ''; var g=String(m.gems[i]||'').trim(), gi=g&&idx[g.toLowerCase()], t=gi&&gi.fx[lab], x=t&&(gemEff(g)||[])[2]&&m.cat!=='ring'; if(x&&(m.gx||[])[i]) t=gemLine(g,exaltOf(m.gx,i)); return '<div class="fz-row'+(x?' fz-xr':'')+'"><span class="cb-gs">'+pc[i]+'<span class="fz-fx">'+(t?fxHtml(t):g?'Not a known gem':'')+'</span>'+(x?exaltCtrlHtml(id,m,i,null,true,true):'')+'</div>'; };
       for(var i=0;i<m.gems.length;i+=2){
         if(!fz){ out+=row(i)+row(i+1); continue; }
         var l=i/2, on=!!(m.links||[])[l], f=fusionOf(m,l), both=m.gems[i]&&m.gems[i+1];
@@ -7368,22 +7386,22 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Rings, gems/runes and a Plagued item's downside
     // roll (etype 2) can't be exalted at all (both confirmed in game).
     function cbExaltTotal(mm){
-      var ex=mm.exalts||[], t=0; for(var k=0;k<ex.length;k++) t+=ex[k]||0; return t;
+      var t=0; (mm.exalts||[]).concat(mm.gx||[]).forEach(function(n){ t+=n||0; }); return t; // enchantments and socketed gems share the same three
     }
     function exaltBudgetHtml(mm){
       if(mm.cat==='ring') return '';
       var t=cbExaltTotal(mm);
-      return '<span class="cb-exalt-budget'+(t>=EXALT_MAX?' full':'')+'" title="In the game each exalt lands on a random enchantment. Here you choose where they go, to plan a result."><b>'+t+'</b> / '+EXALT_MAX+' exalted</span>';
+      return '<span class="cb-exalt-budget'+(t>=EXALT_MAX?' full':'')+'" title="In the game each exalt lands on a random enchantment or gem. Here you choose where they go, to plan a result."><b>'+t+'</b> / '+EXALT_MAX+' exalted</span>';
     }
-    function exaltCtrlHtml(id,mm,i,pl,eligible){
+    function exaltCtrlHtml(id,mm,i,pl,eligible,gem){
       if(!eligible) return '';
-      var ex=(mm.exalts&&mm.exalts[i])||0, total=cbExaltTotal(mm);
+      var ex=((gem?mm.gx:mm.exalts)||[])[i]||0, total=cbExaltTotal(mm);
       var pips='';
       for(var n=1;n<=EXALT_MAX;n++){
         var on=n<=ex, canLight=on||total<EXALT_MAX;
         pips+='<span class="cb-exalt-pip'+(on?' on':'')+(canLight?'':' locked')+'" data-n="'+n+'" role="button" tabindex="0" aria-label="Exalt step '+n+'"></span>';
       }
-      return '<div class="cb-exalt" data-id="'+id+'" data-i="'+i+'"><span class="cb-exalt-lbl">Exalt</span><div class="cb-exalt-row"><div class="cb-exalt-pips">'+pips+'</div><span class="cb-exalt-boost'+(ex?' on':'')+'">'+(ex?('+'+Math.round((EXALT_BONUS[ex]||0)*100)+'%'):'&mdash;')+'</span></div></div>';
+      return '<div class="cb-exalt" data-id="'+id+'" data-i="'+i+'"'+(gem?' data-g="1"':'')+'><span class="cb-exalt-lbl">Exalt</span><div class="cb-exalt-row"><div class="cb-exalt-pips">'+pips+'</div><span class="cb-exalt-boost'+(ex?' on':'')+'">'+(ex?('+'+Math.round((EXALT_BONUS[ex]||0)*100)+'%'):'&mdash;')+'</span></div></div>';
     }
     function detailSlotInputs(id,group,values,placeholder){
       var mm=itemMeta[id]||{}, plan=(group==='enchants'&&mm.cat!=='ring')?enchantPlan(mm.rarity,mm.level):null;
@@ -7399,7 +7417,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         }
         var clr='<button type="button" class="cb-clr" tabindex="-1" aria-label="Clear" title="Clear">&times;</button>';
         var egN=group==='enchants'&&v?((mm.eg||[])[i]||''):'';
-        var fillH=(group==='enchants'&&!locked&&!egN)?enchFillHtml(v,enchKindFor(id),!!ownT,ownR):'';
+        var fillH=(group==='enchants'&&!locked)?(egN?gemFillHtml(v,egN):enchFillHtml(v,enchKindFor(id),!!ownT,ownR)):'';
         var exEligible=group==='enchants'&&!locked&&mm.cat!=='ring'&&(egN?!!(gemEff(egN)||[])[2]:!!fillH)&&!(pl&&pl.type===2);
         var ex=(mm.exalts&&mm.exalts[i])||0;
         if(fillH&&ex) fillH=fillH.replace('class="cb-ench-fill','class="cb-ench-fill cb-ex-on');
@@ -7450,7 +7468,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       html+=detailFieldRow('Creation Level (1&ndash;15)','<input type="number" inputmode="numeric" pattern="[0-9]*" class="cb-detail-creation" data-id="'+id+'" min="'+uniqFloor(id)+'" max="15" value="'+Math.min(m.creation||m.level,m.level)+'"><small class="cb-detail-hint cb-rule">Upgrade level can\u2019t be lower than creation level, so raising creation raises upgrade too.</small>');
       html+=detailFieldRow('Upgrade Level (1&ndash;15)','<input type="number" inputmode="numeric" pattern="[0-9]*" class="cb-detail-level" data-id="'+id+'" min="'+uniqFloor(id)+'" max="15" value="'+m.level+'">');
       
-      if(m.gems.length) html+=detailFieldRow('Gems ('+m.gems.length+')','<div class="cb-gemfx-box">'+gemPanel(id,m)+'</div><small class="cb-detail-hint cb-rule">'+gemRuleText(m.rarity)+'</small>');
+      if(m.gems.length) html+=detailFieldRow('Gems ('+m.gems.length+')'+(m.enchants.length?'':exaltBudgetHtml(m)),'<div class="cb-gemfx-box">'+gemPanel(id,m)+'</div><small class="cb-detail-hint cb-rule">'+gemRuleText(m.rarity)+'</small>');
       html+=m.enchants.length
         ? detailFieldRow('Enchant'+(m.enchants.length>1?'s':'')+' ('+m.enchants.length+')'+exaltBudgetHtml(m),'<span class="cb-detail-slots cb-ench-col">'+detailSlotInputs(id,'enchants',m.enchants,'Enchant')+'</span>'+(m.matchNote?'<small class="cb-detail-hint cb-match" role="status">'+dmgEsc(m.matchNote)+'</small>':'')+'<small class="cb-detail-hint cb-rule">'+enchRuleText(m.rarity,m.level)+(/^(magical|plagued)$/.test(m.rarity)?' Type the number the game shows, exalted or not, and the builder works out the rest.':'')+'</small>'+enchShortfall(m).map(function(w){ return '<small class="cb-detail-hint cb-warn">'+w+'</small>'; }).join(''))
         : detailFieldRow('Enchants','<small class="cb-detail-hint cb-rule">'+enchRuleText(m.rarity,m.level)+'</small>');
@@ -7548,7 +7566,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       box.querySelectorAll('.cb-trait-slot').forEach(function(el){
         var k=el.dataset.type+el.dataset.i, nm=traitSel[k];
         el.classList.toggle('on',!!nm); el.removeAttribute('title');
-        el.innerHTML=nm?'<img class="cb-trait-glyph" src="img/cb-class-'+(traitCls[k]||CB_CLASS)+'.webp" alt=""><span class="cb-trait-nm">'+dmgEsc(nm)+'</span>':'';
+        el.innerHTML=nm?'<img class="cb-trait-glyph" src="img/cb-class-'+(traitCls[k]||CB_CLASS)+'.webp" alt=""><span class="cb-trait-nm">'+dmgEsc(nm)+'</span><span class="cb-slot-edit">Edit</span><button type="button" class="cb-slot-clear" aria-label="Remove '+dmgEsc(nm)+'">&times;</button>':'';
       });
       try{ renderHits(); }catch(x){}
     }
@@ -7565,7 +7583,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       function close(){ pop.hidden=true; curEl=null; }
       box.addEventListener('click',function(e){
         var sl=e.target.closest('.cb-trait-slot'); if(!sl||document.body.classList.contains('cb-shared')) return;
-        e.stopPropagation(); if(!CB_CLASSES) return; curEl=sl;
+        e.stopPropagation(); if(e.target.closest('.cb-slot-clear')){ var ck=sl.dataset.type+sl.dataset.i; delete traitSel[ck]; delete traitCls[ck]; renderTraitSlots(); try{ renderProfile(); }catch(x){} saveBuildSoon(); return; }
+        if(!CB_CLASSES) return; curEl=sl;
         var type=sl.dataset.type, key=type+sl.dataset.i, taken={};
         Object.keys(traitSel).forEach(function(k){ if(k!==key&&traitSel[k]) taken[traitSel[k]]=1; });
         if(typeof openTraitPicker==='function'){ curEl=null; openTraitPicker(type,key); return; }
@@ -7647,7 +7666,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     function refreshFill(inp){
       var w=inp&&inp.closest('.cb-clrw'); if(!w) return;
       var old=w.querySelector('.cb-ench-fill'); if(old) old.remove();
-      var html=inp.dataset.edit?'':enchFillHtml(inp.value,inp.getAttribute('data-pool'),!!inp.getAttribute('data-ulock'));
+      var gm0=((itemMeta[inp.dataset.id]||{}).eg||[])[+inp.dataset.i], html=inp.dataset.edit?'':gm0?gemFillHtml(inp.value,gm0):enchFillHtml(inp.value,inp.getAttribute('data-pool'),!!inp.getAttribute('data-ulock'));
       w.classList.toggle('cb-has-fill',!!html);
       if(html) inp.insertAdjacentHTML('afterend',html);
     }
@@ -7725,17 +7744,43 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       }
       return close;
     }
+    // Gem families that give this line and aren't already an enchantment on the item
+    function gemFamsFor(m,i,tpl){ return Object.keys(GEM_EFF).filter(function(f){ return GEM_EFF[f][0]===tpl&&!(m.eg||[]).some(function(g,j){ return g&&j!==i&&gemFamily(g)===f; }); }); }
+    // A new number typed on an enchantment that came from a gem. Only numbers the game can show are kept.
+    function typedGem(id,m,i,was,text){
+      var e=gemEff(was), fam=gemFamily(was); if(!e) return false;
+      var mt=new RegExp('^\\s*'+e[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace('__','(-?\\d+(?:\\.\\d+)?)')+'\\s*$','i').exec(String(text||'')); if(!mt) return false;
+      var u=/__%/.test(e[0])?'%':'', want=Math.round(+mt[1]), left=EXALT_MAX-(cbExaltTotal(m)-((m.exalts||[])[i]||0)), val=function(st){ return Math.floor(stepVal(e[1],st)+.5+1e-6); };
+      if(!e[2]){ m.eg[i]=was; m.enchants[i]=gemLine(was); return true; } // this line is the same for every size of the gem
+      var ways=gemWays(fam,want,left), w=ways[0];
+      if(!w){
+        var pool=enchKindFor(id), L=enchLimits(text,pool), rolled=(m.enchants||[]).some(function(t,j){ return j!==i&&t&&!(m.eg||[])[j]&&L&&(enchLimits(t,pool)||{}).tpl===L.tpl; });
+        if(L&&!rolled&&want>=L.lo&&want<=L.hi) return false; // a normal roll
+        var best=GEM_STEPS[0]; GEM_STEPS.forEach(function(st){ if(Math.abs(val(st)-want)<Math.abs(val(best)-want)) best=st; }); w={gem:gemAt(fam,best),step:best,ex:0};
+        m.matchNote=want+u+' isn\u2019t possible here. This line runs from '+val(0)+u+' to '+val(7)+u+', or '+val(10)+u+' from a '+gemAt(fam,10)+'. More than that takes exalts.';
+      } else m.matchNote=gemNote(want+u,fam,ways);
+      setGemEnch(id,m,i,w); return true;
+    }
+    function gemNote(n,fam,ways){
+      var say=function(w){ return (/\d+%?/.exec(gemLine(w.gem,1,false,w.step))||[''])[0]+' with '+w.ex+' exalt'+(w.ex>1?'s':''); }, w=ways[0], alt=ways.filter(function(x){ return x.ex>w.ex; })[0], nm=fam.replace(/(^| )\w/g,function(c){ return c.toUpperCase(); });
+      return n+(w.ex?' is a '+nm+' enchantment, '+say(w):' fits a '+nm+' enchantment with no exalts')+(alt?'. It could also be '+say(alt):'')+'.';
+    }
+    function setGemEnch(id,m,i,w){
+      if(!m.eg) m.eg=[]; if(!m.es) m.es=[]; if(!m.exalts) m.exalts=[]; if(m.exBase) delete m.exBase[i];
+      m.eg[i]=w.gem; m.es[i]=w.step===gemStep(w.gem)?null:w.step; m.exalts[i]=0; m.enchants[i]=gemLine(w.gem,1,false,m.es[i]);
+      if(w.ex) cbExaltApply(id,i,w.ex);
+    }
     // A number above the normal roll can still be real: an exalted roll, or a gem's version of the line. Finds the
     // combination that shows exactly that number with the fewest exalts, within the item's remaining exalts.
     function matchTyped(id,m,i,L){
       if(m.cat==='ring'||m.rarity==='unique'||!(L.val>L.hi)) return null;
       var left=EXALT_MAX-(cbExaltTotal(m)-((m.exalts||[])[i]||0)), want=Math.round(L.val), rnd=function(v){ return Math.floor(v+.5+1e-6); };
-      var gems=[]; if(/^(magical|plagued)$/.test(m.rarity)&&takesGems(id)){ var gx=gemIndex(), used={}; (m.eg||[]).forEach(function(g,j){ if(g&&j!==i) used[gemFamily(g)]=1; });
-        Object.keys(gx).forEach(function(k){ var n=gx[k].n, e=gemEff(n); if(e&&e[0]===L.tpl&&!used[gemFamily(n)]) gems.push(n); }); gems.sort(function(a,b){ return gemTierRank(a)-gemTierRank(b); }); }
+      var fams=/^(magical|plagued)$/.test(m.rarity)&&takesGems(id)?gemFamsFor(m,i,L.tpl):[], ways=[];
+      fams.forEach(function(f){ ways=ways.concat(gemWays(f,want,left)); });
       for(var x=0;x<=left;x++){
         var k=1+EXALT_BONUS[x];
         if(x) for(var v=Math.floor(L.hi);v>=L.lo;v--) if(rnd(exactRoll(L.tpl,v)*k)===want) return {base:v,ex:x};
-        for(var g=0;g<gems.length;g++){ var e2=gemEff(gems[g]); if((x===0||e2[2])&&gemLine(gems[g],k)===L.tpl.replace('__',String(want))) return {gem:gems[g],ex:x}; }
+        for(var g=0;g<ways.length;g++) if(ways[g].ex===x) return ways[g];
       }
       return null;
     }
@@ -7756,12 +7801,12 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var id=e.target.dataset.id; if(!id) return;
       var m=itemMeta[id]; if(!m) return;
       if(e.target.classList.contains('cb-detail-rarity')){
-        var cg=m.rarity==='standard'&&/^(magical|plagued)$/.test(e.target.value)?(m.gems||[]).filter(function(g){ return g&&gemEff(g); }):[];
-        if(m.rarity!==e.target.value){ m.enchants=[]; m.eg=[]; m.exalts=[]; m.exBase={}; if(cg.length) m.gems=[]; } // each rarity rolls its own kind of enchantment
+        var cg=m.rarity==='standard'&&/^(magical|plagued)$/.test(e.target.value)?(m.gems||[]).map(function(g,j){ return g&&gemEff(g)?[g,(m.gx||[])[j]||0]:null; }).filter(Boolean):[];
+        if(m.rarity!==e.target.value){ m.enchants=[]; m.eg=[]; m.es=[]; m.exalts=[]; m.exBase={}; m.gx=[]; m.matchNote=''; if(cg.length) m.gems=[]; } // each rarity rolls its own kind of enchantment
         m.rarity=e.target.value;
         normalizeItemMeta(m);
         // making a Common item Magical or Plagued turns its gems into enchantments, as in the game
-        cg.slice(0,4).forEach(function(g,i){ m.enchants[i]=gemLine(g); m.eg[i]=g; });
+        cg.slice(0,4).forEach(function(c,i){ m.eg[i]=c[0]; m.exalts[i]=c[1]; m.enchants[i]=gemLine(c[0],exaltOf(m.exalts,i)); });
         if(m.rarity==='unique'&&uniqueOwn(id)) applyUniqueEnchants(id);
         renderManifest();
         return;
@@ -7802,16 +7847,17 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           var utpl=e.target.getAttribute('data-ulock'), ure=new RegExp('^'+utpl.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/__/g,'-?\\d+(?:\\.\\d+)?')+'$');
           if(!ure.test(e.target.value)) e.target.value=utpl;
         }
-        if(group==='enchants'){ var eg=e.target.dataset.eg||''; delete e.target.dataset.eg; if(!m.eg) m.eg=[]; m.eg[i]=eg; }
-        if(group==='enchants') m.matchNote='';
+        if(group==='enchants'){ var eg=e.target.dataset.eg||''; delete e.target.dataset.eg; if(!m.eg) m.eg=[]; var was=m.eg[i]; m.matchNote='';
+          if(!eg&&was&&typedGem(id,m,i,was,e.target.value)){ e.target.value=m.enchants[i]; renderManifest(); if(window.cbRefreshCfgBody) window.cbRefreshCfgBody(id); return; }
+          m.eg[i]=eg; if(m.es) m.es[i]=null; }
         if(group==='enchants'&&!m.eg[i]&&!e.target.getAttribute('data-ulock')&&+((enchantPlan(m.rarity,m.level)[i]||{}).type)===0){
           var lm=enchLimits(e.target.value,e.target.getAttribute('data-pool')||'weapon_melee'), hitM=lm&&matchTyped(id,m,i,lm), pc=lm&&lm.pct?'%':'';
           if(!m.exalts) m.exalts=[]; if(!m.exBase) m.exBase={};
           if(hitM){
             m.exalts[i]=0; delete m.exBase[i]; var exT=hitM.ex?' with '+hitM.ex+' exalt'+(hitM.ex>1?'s':''):'';
-            if(hitM.gem){ m.eg[i]=hitM.gem; m.enchants[i]=gemLine(hitM.gem); m.matchNote=lm.val+pc+' matches a '+hitM.gem+(hitM.ex?' ('+(/\d+(?:\.\d+)?%?/.exec(gemLine(hitM.gem))||[''])[0]+')'+exT:'')+'.'; }
+            if(hitM.gem){ setGemEnch(id,m,i,hitM); m.matchNote=gemNote(lm.val+pc,gemFamily(hitM.gem),gemWays(gemFamily(hitM.gem),Math.round(lm.val),EXALT_MAX-cbExaltTotal(m)+(m.exalts[i]||0))); }
             else { m.enchants[i]=lm.tpl.replace('__',String(hitM.base)); m.matchNote=lm.val+pc+' matches a roll of '+hitM.base+pc+exT+'.'; }
-            if(hitM.ex) cbExaltApply(id,i,hitM.ex);
+            if(hitM.ex&&!hitM.gem) cbExaltApply(id,i,hitM.ex);
             renderManifest(); if(window.cbRefreshCfgBody) window.cbRefreshCfgBody(id); return;
           }
           if(lm&&lm.val>lm.hi) m.matchNote=lm.val+pc+' isn\u2019t reachable with the exalts left on this item. The highest roll is '+lm.hi+pc+', before exalts.';
@@ -7828,6 +7874,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           if(okr) e.target.value=okr.n;
           else { e.target.value=''; e.target.placeholder='That rune doesn\u2019t fit this weapon'; e.target.classList.add('cb-need'); setTimeout(function(){ e.target.classList.remove('cb-need'); e.target.placeholder='Rune '+(i+1); },1800); }
         }
+        if(group==='gems'&&m.gx&&m[group][i]!==e.target.value) m.gx[i]=0;
         m[group][i]=e.target.value;
         if(group==='gems'||group==='runes'){ var ic=e.target.parentNode&&e.target.parentNode.querySelector('.cb-gs-ic'); if(ic) ic.innerHTML=slotIconHtml(e.target.value); }
         if(group==='gems'){ normalizeItemMeta(m); try{ var gb=e.target.closest('.cb-mf-detail').querySelector('.cb-gemfx-box'); if(gb) gb.innerHTML=gemPanel(id,m); }catch(err){} }
@@ -7867,6 +7914,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         '<div class="cb-cfg-foot"><span class="cb-cfg-hint">You can reopen this any time by clicking the item in the Equipment board.</span><button type="button" class="cb-cfg-done" id="cbCfgDone">Done</button></div></div>';
       document.body.appendChild(ov);
       var body=ov.querySelector('#cbCfgBody');
+      ['click','input','change'].forEach(function(ev){ ov.addEventListener(ev,saveBuildSoon,true); }); // this window sits outside the builder section, so it asks for its own autosave
       // iOS Safari ignores overflow:hidden on the page, so pin the page in place (and restore the scroll spot after)
       var lockY=0, locked=false;
       function lockPage(){ if(locked) return; locked=true; lockY=window.pageYOffset||document.documentElement.scrollTop||0; var b=document.body.style; b.position='fixed'; b.top=(-lockY)+'px'; b.left='0'; b.right='0'; b.width='100%'; }
@@ -7932,7 +7980,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var cur=m.exalts[i]||0, total=cbExaltTotal(m), budgetLeft=EXALT_MAX-(total-cur);
       want=Math.max(0,Math.min(want,budgetLeft,EXALT_MAX));
       if(want===cur) return false;
-      if((m.eg||[])[i]){ m.exalts[i]=want; m.enchants[i]=gemLine(m.eg[i],1+(EXALT_BONUS[want]||0)); return true; }
+      if((m.eg||[])[i]){ m.exalts[i]=want; m.enchants[i]=gemLine(m.eg[i],1+(EXALT_BONUS[want]||0),false,(m.es||[])[i]); return true; }
       var info=enchTplOf(m.enchants[i],enchKindFor(id));
       if(!info||!info.tpl||info.tpl.split('__').length<2||info.nums[0]==='') return false;
       if(!m.exBase) m.exBase={};
@@ -7951,8 +7999,9 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var wrap=pip.closest('.cb-exalt'); if(!wrap) return;
       var id=wrap.getAttribute('data-id'), i=+wrap.getAttribute('data-i'), n=+pip.getAttribute('data-n');
       var m=itemMeta[id]; if(!m) return;
-      var cur=(m.exalts&&m.exalts[i])||0, want=(n===cur)?n-1:n;
-      if(!cbExaltApply(id,i,want)) return;
+      var gem=wrap.getAttribute('data-g'), cur=((gem?m.gx:m.exalts)||[])[i]||0, want=(n===cur)?n-1:n;
+      if(gem){ want=Math.max(0,Math.min(want,EXALT_MAX-(cbExaltTotal(m)-cur))); if(want===cur) return; if(!m.gx) m.gx=[]; m.gx[i]=want; }
+      else if(!cbExaltApply(id,i,want)) return;
       renderManifest();
       if(window.cbRefreshCfgBody) window.cbRefreshCfgBody(id);
     });
@@ -8444,10 +8493,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       if(gi>-1 && (m.gems||[]).length){
         var items=[], empty=0, gidx={}; Object.keys(cards||{}).forEach(function(k){ if(k.indexOf('/item/gem/')===0) gidx[dmgNorm(cards[k].n)]=k; });
         var gl=gemSlotLabel(id), gI=gemIndex(), lkd=linkedFusions(id,m), skip=0;
-        var gRow=function(g){ var gi2=gI[String(g).trim().toLowerCase()], t=gi2&&gi2.fx[gl]; return '<div class="fz-l">'+(gi2&&gi2.p?'<span class="wd-gem-ic" style="background-position:'+(-gi2.p[0]*28)+'px '+(-gi2.p[1]*28)+'px"></span>':'')+'<span>'+(t?fxHtml(t):dmgEsc(g))+'</span></div>'; };
+        var gRow=function(g,gn){ var gi2=gI[String(g).trim().toLowerCase()], t=gi2&&gi2.fx[gl]; if(t&&(m.gx||[])[gn]) t=gemLine(g,exaltOf(m.gx,gn)); return '<div class="fz-l">'+(gi2&&gi2.p?'<span class="wd-gem-ic" style="background-position:'+(-gi2.p[0]*28)+'px '+(-gi2.p[1]*28)+'px"></span>':'')+'<span>'+(t?fxHtml(t):dmgEsc(g))+'</span></div>'; };
         (m.gems||[]).forEach(function(g,gn){ if(skip){ skip=0; return; } if(!String(g||'').trim()){ empty++; return; }
-          var fu=gn%2===0&&lkd[gn/2]; if(fu){ skip=1; items.push({parts:[{h:'<div class="fz-pair on fz-c"><div class="fz-gems">'+gRow(g)+gRow(m.gems[gn+1])+'</div>'+fusionOut(fu)+'</div>'}]}); }
-          else items.push({parts:[{h:gRow(g)}]}); });
+          var fu=gn%2===0&&lkd[gn/2]; if(fu){ skip=1; items.push({parts:[{h:'<div class="fz-pair on fz-c"><div class="fz-gems">'+gRow(g,gn)+gRow(m.gems[gn+1],gn+1)+'</div>'+fusionOut(fu)+'</div>'}]}); }
+          else items.push({parts:[{h:gRow(g,gn)}]}); });
         if(empty) items.push({empty:empty});
         s[gi]=Object.assign({},s[gi],{items:items});
       }
@@ -8478,7 +8527,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var slot=anchor.closest&&anchor.closest('.cb-slot,.cb-sh-item'); if(!slot) return c;
       var id=slot.dataset.slot, m=itemMeta[id], key=equipped[id]; if(!m||!key) return c;
       var out=Object.assign({},c), lv=Math.max(1,Math.min(15,+m.level||+c.lv||1));
-      out.lv=lv; out.ex=(function(){ var t=0; (m.exalts||[]).forEach(function(n){ t+=n||0; }); return t>=3; })(); out.r=m.rarity||c.r; out.cr=Math.max(1,Math.min(lv,+(m.creation||+c.lv)||+c.lv||lv)); if(/^(unique|legendary)$/.test(out.r)) out.cr=Math.max(out.cr,Math.min(lv,+c.lv||1));
+      out.lv=lv; out.ex=cbExaltTotal(m)>=EXALT_MAX; out.r=m.rarity||c.r; out.cr=Math.max(1,Math.min(lv,+(m.creation||+c.lv)||+c.lv||lv)); if(/^(unique|legendary)$/.test(out.r)) out.cr=Math.max(out.cr,Math.min(lv,+c.lv||1));
       try{
         var cardLv=+c.lv||lv, folder=key.split('/')[3]||'', isShield=(key.split('/')[2]||'')==='shield';
         var fx=WDCARD.facts(c), adj={stat:{},lvReq:levelReq(out.cr)};
@@ -8849,7 +8898,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var m={}; Object.keys(itemMeta).forEach(function(id){
         if(!equipped[id]) return; var v=itemMeta[id];
         m[id]={r:v.rarity,l:v.level,c:v.creation,f:v.facet||'',g:v.gems||[],e:v.enchants||[],u:v.runes||[],x:v.resists||null};
-        if((v.eg||[]).some(Boolean)) m[id].xg=v.eg.slice(0,5); if((v.links||[]).some(Boolean)) m[id].fl=v.links.map(function(x){ return x?1:0; });
+        if((v.eg||[]).some(Boolean)) m[id].xg=v.eg.slice(0,5); if((v.es||[]).some(Boolean)) m[id].xs=v.es.slice(0,5).map(function(n){ return n||0; }); if((v.gx||[]).some(Boolean)) m[id].xh=v.gx.slice(0,4).map(function(n){ return n||0; }); if((v.links||[]).some(Boolean)) m[id].fl=v.links.map(function(x){ return x?1:0; });
         if(v.exalts&&v.exalts.some(function(n){ return n>0; })){ m[id].xa=v.exalts.slice(0,5); m[id].xb=v.exBase||{}; }
       });
       var out={v:1,lv:+document.getElementById('cbLevel').value,a:a,e:Object.assign({},equipped),m:m};
@@ -8901,7 +8950,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         Object.keys(o.m||{}).forEach(function(id){
           var cur=itemMeta[id], sv=o.m[id]; if(!cur||!equipped[id]) return;
           cur.rarity=sv.r||'standard'; cur.level=Math.max(1,Math.min(16,+sv.l||1)); cur.creation=Math.max(1,Math.min(cur.level,+sv.c||+sv.l||1)); cur.facet=sv.f||'';
-          cur.gems=(sv.g||[]).slice(); cur.enchants=(sv.e||[]).slice(); cur.eg=(sv.xg||[]).map(function(g){ return g&&gemEff(g)?g:''; }); cur.links=sv.fl&&sv.r==='standard'?[!!sv.fl[0],!!sv.fl[1]]:null; cur.runes=takesRunes(equipped[id])?(sv.u||[]).slice():[]; if(sv.xa){ cur.exalts=sv.xa.slice(0,5); cur.exBase=sv.xb||{}; } if(cur.cat==='ring'&&sv.x) cur.resists=sv.x.slice(0,2).map(function(r){ return {k:r&&r.k||'',v:r&&r.v||''}; });
+          cur.gems=(sv.g||[]).slice(); cur.enchants=(sv.e||[]).slice(); cur.eg=(sv.xg||[]).map(function(g){ return g&&gemEff(g)?g:''; }); cur.es=(sv.xs||[]).map(function(n,j){ n=+n||0; return n>gemStep(cur.eg[j])&&n<=7?n:null; }); cur.gx=[]; (sv.xh||[]).slice(0,4).forEach(function(n,j){ cur.gx[j]=Math.max(0,Math.min(EXALT_MAX,+n||0)); }); cur.links=sv.fl&&sv.r==='standard'?[!!sv.fl[0],!!sv.fl[1]]:null; cur.runes=takesRunes(equipped[id])?(sv.u||[]).slice():[]; if(sv.xa){ cur.exalts=sv.xa.slice(0,5); cur.exBase=sv.xb||{}; } if(cbExaltTotal(cur)>EXALT_MAX) cur.gx=[]; if(cur.cat==='ring'&&sv.x) cur.resists=sv.x.slice(0,2).map(function(r){ return {k:r&&r.k||'',v:r&&r.v||''}; });
           clampUniqLv(id); normalizeItemMeta(cur); reconcileOwn(id);
           var lb=slotEls[id].el.querySelector('.cb-slot-lv'); if(lb) lb.textContent=cur.level;
         });
@@ -11073,7 +11122,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
 (function(){
   var cards=null, loading=null, tip=null, timer=null, cur=null;
   function load(){ if(cards) return Promise.resolve(cards); if(loading) return loading;
-    loading=fetch('data/cards.json?v=1229b').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
+    loading=fetch('data/cards.json?v=1229c').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
   // Exposed so the Trove's own item-detail page (ITEMPAGE block, below) can reuse the same
   // lazily-loaded item database instead of fetching data/cards.json a second time.
   window.__ttLoad=load;
@@ -12106,7 +12155,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     return o; }
   function loadCards(cb){ if(cb){ if(cardText) cb(); else cardWaiters.push(cb); }
     if(cardText||cardsLoading) return; cardsLoading=true;
-    fetch('data/cards.json?v=1229b').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1229c').then(function(r){ return r.json(); }).then(function(j){
       cardText={}; cardNorm={}; info={}; typeWords={};
       Object.keys(j).forEach(function(k){ var c=j[k]; cardText[k]=WDCARD.text(c); cardNorm[k]=norm(cardText[k]); try{ info[k]=parseInfo(k,c); }catch(e){}
         (norm(c.t).split(/[\s-]+/)).forEach(function(w){ if(w.length>2) typeWords[w]=1; }); });
@@ -12829,7 +12878,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     el.style.backgroundColor='transparent';
   }
   function sweep(root){ var n=(root.querySelectorAll?root.querySelectorAll('.m-ic:not([data-slot])'):[]); for(var i=0;i<n.length;i++) paint(n[i]); if(root.matches&&root.matches('.m-ic')) paint(root); }
-  fetch('data/cards.json?v=1229b').then(function(r){return r.json()}).then(function(j){
+  fetch('data/cards.json?v=1229c').then(function(r){return r.json()}).then(function(j){
     C=j; sweep(document);
     new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(nd){ if(nd.nodeType===1) sweep(nd); }); }); }).observe(document.body,{childList:true,subtree:true});
   }).catch(function(){});
@@ -12873,7 +12922,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   var AB={Strength:'STR',Dexterity:'DEX',Intelligence:'INT',Faith:'FAI'};
   function run(){
     var cards=document.querySelectorAll('#catalog .m-card[data-k]'); if(!cards.length||!window.WDCARD) return;
-    fetch('data/cards.json?v=1229b').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1229c').then(function(r){ return r.json(); }).then(function(j){
       cards.forEach(function(el){
         if(el.querySelector('.m-card-req')) return;
         var c=j[el.getAttribute('data-k')]; if(!c) return;
