@@ -117,7 +117,7 @@
     "type": "Spell",
     "arch": "Ranged",
     "v": 1,
-    "d": "Throw your weapon for <span class=\"tx-TraitFire\">150% Fire damage</span>, up to <span class=\"tx-TraitFire\">179.99% Fire damage</span> against distant enemies. It hits again on the way back."
+    "d": "Throw your weapon for <span class=\"tx-TraitFire\">150% Fire damage</span>, up to <span class=\"tx-TraitFire\">180% Fire damage</span> against distant enemies. It hits again on the way back."
    },
    {
     "n": "Trinity Barrage",
