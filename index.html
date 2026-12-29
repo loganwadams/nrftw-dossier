@@ -7135,11 +7135,17 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     }
     function fusionLines(f,exact,share){ return f.fx.map(function(r){ if(!r[1]) return r[0]; var v=stepVal(r[1],f.step); if(/^Interruption Damage/.test(r[0])&&share) v*=share.granite; return r[0].replace('__',exact?String(Math.round(v*1000)/1000):String(Math.floor(v+.5+1e-6))); }); }
     function linkedFusions(id,m){ if(!canFuse(id,m)) return []; return [0,1].map(function(l){ return (m.links||[])[l]?fusionOf(m,l):null; }); }
+    // The game counts the same fusion once however many pieces carry it. Pieces load in this order and the last copy sets the strength.
+    var FUSION_ORDER=['helm','chest','legs','gloves'];
+    function countedFusions(id,m){
+      var all=[]; Object.keys(equipped).forEach(function(k){ var x=itemMeta[k]; if(!equipped[k]||!x) return; var o=FUSION_ORDER.indexOf(x.cat); linkedFusions(k,x).forEach(function(f,l){ if(f) all.push({id:k,l:l,f:f,o:(o<0?9:o)*2+l}); }); });
+      return linkedFusions(id,m).filter(function(f,l){ if(!f) return false; var me=all.filter(function(x){ return x.id===id&&x.l===l; })[0]; return !me||!all.some(function(x){ return x.f.fx===f.fx&&x.o>me.o; }); });
+    }
     // Every bonus line on an item as the stats should count it: rolled enchantments, gem effects at their real strength, and fusions
     function statLines(id,m,share){
       var out=[]; (m.enchants||[]).forEach(function(t,i){ var g=(m.eg||[])[i], e=g&&gemEff(g); out.push(e&&t?gemLine(g,exaltOf(m.exalts,i)*(e[2]?share[gemFamily(g)]:1),true,(m.es||[])[i]):t); });
       (m.gems||[]).forEach(function(g,i){ var e=g&&gemEff(g); if(e) out.push(gemLine(g,e[2]?exaltOf(m.gx,i)*share[gemFamily(g)]:1,true)); });
-      linkedFusions(id,m).forEach(function(f){ if(f) out=out.concat(fusionLines(f,true,share)); });
+      countedFusions(id,m).forEach(function(f){ out=out.concat(fusionLines(f,true,share)); });
       return out;
     }
     // The game's own wording for gem and fusion lines, with its stat icons and damage colours
