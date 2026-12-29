@@ -2982,6 +2982,9 @@ html body.cb-shared #cbShTop .cb-sh-hero .cb-shared-btns .cb-share-msg:empty{dis
 .cb-core-unl{display:flex;align-items:center;gap:10px}.cb-core-unl+.cb-core-cap{margin-top:10px}
 #cbCoreUnl{width:58px;height:28px;box-sizing:border-box;padding:0 6px;text-align:center;font:400 15px/1 "Marcellus",var(--display);color:#f1ede2;background:rgba(0,0,0,.35);border:1px solid #4a4a4c;border-radius:0}#cbCoreUnl:focus-visible{outline:1px solid #c8a04a}#cbCoreUnl:disabled{opacity:1;border-color:transparent;background:none}
 .cb-core-card{max-width:560px}
+#cbCoreQ{display:block;width:100%;box-sizing:border-box;flex:none;margin:0 0 16px;padding:8px 2px 12px}
+.cb-core-nores{padding:18px 0;font:400 16px/1.2 Arcon,Marcellus,sans-serif;color:#a9a597}
+#cbCoreList{height:62vh}
 #cbCoreList{display:flex;flex-direction:column;gap:8px;max-height:62vh;overflow:auto;padding-right:6px}
 .cb-core-opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:10px 12px;background:url(img/ui-border.webp) 50% 0/100% 2px no-repeat,url(img/ui-border.webp) 50% 100%/100% 2px no-repeat,url(img/ui-border-v.webp) 0 50%/2px 100% no-repeat,url(img/ui-border-v.webp) 100% 50%/2px 100% no-repeat,rgba(255,255,255,.03);border:0;color:#d8d2c0;cursor:pointer;font:400 15px/1.3 "Marcellus",var(--display)}
 .cb-core-opt:hover,.cb-core-opt:focus-visible{background:url(img/ui-border.webp) 50% 0/100% 2px no-repeat,url(img/ui-border.webp) 50% 100%/100% 2px no-repeat,url(img/ui-border-v.webp) 0 50%/2px 100% no-repeat,url(img/ui-border-v.webp) 100% 50%/2px 100% no-repeat,rgba(255,255,255,.09);outline:0}
@@ -6359,7 +6362,7 @@ ui();
     <div class="cb-panel cb-statbox" id="cbStatBox"><div class="cb-statgrid" id="cbStatGrid"></div></div>
 
     <div class="cb-modal" id="cbModal" hidden role="dialog" aria-modal="true" aria-labelledby="cbModalT"><div class="cb-modal-card"><button type="button" class="cb-modal-x" id="cbModalX" aria-label="Close">&times;</button><h3 id="cbModalT"></h3><div id="cbModalB"></div></div>
-    <div class="cb-modal" id="cbCoreModal" hidden role="dialog" aria-modal="true" aria-labelledby="cbCoreModalT"><div class="cb-modal-card cb-core-card"><button type="button" class="cb-modal-x" id="cbCoreModalX" aria-label="Close">&times;</button><h3 id="cbCoreModalT">Cerim Cores</h3><div id="cbCoreList"></div></div></div></div>
+    <div class="cb-modal" id="cbCoreModal" hidden role="dialog" aria-modal="true" aria-labelledby="cbCoreModalT"><div class="cb-modal-card cb-core-card"><button type="button" class="cb-modal-x" id="cbCoreModalX" aria-label="Close">&times;</button><h3 id="cbCoreModalT">Cerim Cores</h3><input type="text" class="cb-picker-search" id="cbCoreQ" placeholder="Search by name or effect&hellip;" aria-label="Search cores" autocomplete="off" spellcheck="false"><div class="cb-core-nores" id="cbCoreNone" role="status" hidden>No cores match</div><div id="cbCoreList"></div></div></div></div>
 
     <div id="cbManifest" hidden></div><!-- the old manifest list; kept as an inert hook for the editing code -->
 
@@ -8637,13 +8640,24 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       coreAt=i; var l=loadCores(), h='';
       if(coreSel[i]) h+='<button type="button" class="cb-core-opt cb-core-none" data-id="">Remove this core</button>';
       l.forEach(function(c){ var at=coreSel.indexOf(c.id); if(at>-1&&at!==i) return; h+='<button type="button" class="cb-core-opt" data-id="'+c.id+'">'+coreIcon(c)+'<span class="cb-core-t"><span class="cb-core-n">'+c.name+'</span><span class="cb-core-e">'+c.fx+'</span></span><span class="cb-core-k">Capacity '+c.cost+'</span></button>'; });
-      document.getElementById('cbCoreList').innerHTML=h; document.getElementById('cbCoreModal').hidden=false;
+      document.getElementById('cbCoreList').innerHTML=h; document.getElementById('cbCoreModal').hidden=false; var cq=document.getElementById('cbCoreQ'); cq.value=''; coreFilter(); document.getElementById('cbCoreList').scrollTop=0; if(window.matchMedia&&matchMedia('(hover:hover)').matches) setTimeout(function(){ cq.focus(); },0);
+    }
+    // Every word typed has to appear in the core's name, effect or capacity
+    function coreFilter(){
+      var w=document.getElementById('cbCoreQ').value.toLowerCase().split(/\s+/).filter(Boolean), n=0;
+      document.querySelectorAll('#cbCoreList .cb-core-opt').forEach(function(b){
+        var t=b.textContent.replace(/\s+/g,' ').toLowerCase(), rm=b.classList.contains('cb-core-none');
+        var ok=rm?!w.length:w.every(function(x){ return t.indexOf(x)>-1; });
+        b.style.display=ok?'':'none'; if(ok&&!rm) n++;
+      });
+      document.getElementById('cbCoreNone').hidden=n>0;
     }
     (function(){
       var md=document.getElementById('cbCoreModal'); if(!md) return;
       if(md.parentNode!==document.body) document.body.appendChild(md);
       function close(){ md.hidden=true; }
       document.getElementById('cbCoreModalX').addEventListener('click',close);
+      document.getElementById('cbCoreQ').addEventListener('input',function(){ coreFilter(); document.getElementById('cbCoreList').scrollTop=0; });
       md.addEventListener('click',function(e){ if(e.target===md) close(); });
       document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!md.hidden) close(); });
       document.getElementById('cbCoreList').addEventListener('click',function(e){
