@@ -1185,19 +1185,6 @@
       "arch": "Power Strike",
       "d": "Dash to an enemy and strike for <span class=\"tx-TraitFire\">300% Fire damage</span>.",
       "v": 1
-     },
-     {
-      "n": "Berserk Flurry",
-      "id": "3675049373013426272",
-      "ic": "berserkflurry",
-      "c": 400,
-      "res": "StatFocus",
-      "rc": 100,
-      "h": "2h",
-      "type": "Spell",
-      "arch": "Combo",
-      "v": 1,
-      "d": "Surge forward and swing 4 times for <span class=\"tx-TraitDamage\">100% damage</span> each."
      }
     ]
    }
