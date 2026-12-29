@@ -2767,6 +2767,8 @@ section{padding-block:48px}
 body.cb-shared .cb-reset-wrap,body.cb-shared .cb-slot-clear,body.cb-shared .cb-slot-edit,body.cb-shared .cb-stepper button,body.cb-shared #cerim-builder .standfirst,body.cb-shared #cerim-builder .cb-notice,body.cb-shared #cerim-builder .cb-note,body.cb-shared .cb-panel:has(#cbClassDrop),body.cb-shared .coming-soon-badge{display:none!important}
 body.cb-shared .cb-sh-side .cb-panel{display:block}
 body.cb-shared .cb-slot{cursor:default}
+body.cb-shared .cb-row-con:not(:has(.filled)),body.cb-shared .cb-row-con .cb-slot:not(.filled){display:none!important}
+#cerim-builder .cb-gp .cb-row-con .cb-row-icon img{filter:grayscale(1) brightness(.9);width:50px}
 body.cb-shared #cbLevel,body.cb-shared .cb-attr-input{pointer-events:none}
 #cbReport .cb-dmg-cond{display:none}
 .cb-sh-head{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;font-family:var(--data);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--w2,#7c7265)}
@@ -6558,7 +6560,8 @@ ui();
       {label:'Main Hand',icon:'weapon',cells:[{kind:'item',cat:'weapon'}]},
       {label:'Off Hand',icon:'shield',cells:[{kind:'item',cat:'offhand'}]},
       {label:'Armor',icon:'armor',cells:[{kind:'item',cat:'helm'},{kind:'item',cat:'chest'},{kind:'item',cat:'legs'},{kind:'item',cat:'gloves'}]},
-      {label:'Rings',icon:'ring',cells:[{kind:'item',cat:'ring'},{kind:'item',cat:'ring'},{kind:'item',cat:'ring'}]}
+      {label:'Rings',icon:'ring',cells:[{kind:'item',cat:'ring'},{kind:'item',cat:'ring'},{kind:'item',cat:'ring'}]},
+      {label:'Consumables',icon:'potion',cells:[{kind:'item',cat:'oil'},{kind:'item',cat:'potion'},{kind:'item',cat:'meal'}]}
     ];
     var CAT_META={
       weapon:{title:'Main Hand'},
@@ -6568,6 +6571,9 @@ ui();
       legs:{title:'Pants'},
       gloves:{title:'Gloves'},
       ring:{title:'Ring'},
+      oil:{title:'Weapon Oil'},
+      potion:{title:'Potion'},
+      meal:{title:'Meal'},
       rune:{title:'Utility Rune'},
       inf:{title:'Infusion'}
     };
@@ -6678,14 +6684,17 @@ ui();
       weapon:'img/cb/icon-weapon.webp',
       shield:'img/cb/icon-shield.webp',
       armor:'img/cb/icon-armor.webp',
-      ring:'img/cb/icon-ring.webp'
+      ring:'img/cb/icon-ring.webp',
+      potion:'img/cb/icon-potion.webp'
     };
 
     var cards=null, cardsLoading=null, allItems=null;
+    // Oils, potions and meals that change a stat, with the changes from the game's own records.
+    var CONSUM=null; try{ fetch('data/consumables.json?v=1').then(function(r){ return r.json(); }).then(function(j){ CONSUM=j; try{ renderProfile(); }catch(x){} }).catch(function(){}); }catch(x){}
     function loadCards(){
       if(cards) return Promise.resolve(cards);
       if(cardsLoading) return cardsLoading;
-      cardsLoading=fetch('data/cards.json?v=1229i').then(function(r){return r.json()}).then(function(j){
+      cardsLoading=fetch('data/cards.json?v=1229j').then(function(r){return r.json()}).then(function(j){
         cards=j; window.__cardsRef=j;
         allItems=Object.keys(j).map(function(k){
           var v=j[k], parts=k.split('/');
@@ -6711,6 +6720,7 @@ ui();
         case 'legs': return item.cat==='armour' && /Pants$/.test(item.t||'');
         case 'gloves': return item.cat==='armour' && /Gloves$/.test(item.t||'');
         case 'ring': return item.cat==='trinket';
+        case 'oil': case 'potion': case 'meal': return !!CONSUM&&!!CONSUM[item.k]&&CONSUM[item.k][0]===cat;
         case 'rune': return item.cat==='rune' && /Slot this Rune into a Utility Slot/.test(cards&&cards[item.k]?WDCARD.text(cards[item.k]):''); // weapon runes (Armageddon, Dual Flurry...) belong in a weapon's rune sockets
         case 'inf': return item.cat==='gem';
       }
@@ -6730,7 +6740,7 @@ ui();
       var wrap=document.getElementById('cbRows');
       wrap.innerHTML='';
       ROWS.forEach(function(row,ri){
-        var r=document.createElement('div'); r.className='cb-row';
+        var r=document.createElement('div'); r.className='cb-row'+(row.icon==='potion'?' cb-row-con':'');
         var ic=document.createElement('div'); ic.className='cb-row-icon';
         ic.innerHTML='<img src="'+(ROW_ICON_IMG[row.icon]||'')+'" alt="" loading="lazy" decoding="async">';
         ic.title=row.label;
@@ -8255,6 +8265,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         else if(e[0]==='h') fx.hits.push([e[1],e[2]*k]); else if(e[0]==='cd') fx.crit.push([e[1],e[2]*k]); else if(e[0]==='i') fx.inf.push(e); else if(e[0]==='c') fx.conv.push(e);
         else if(e[0]==='b') fx.back+=e[1]*k; else if(e[0]==='t') fx.taken+=e[1]*k; else if(e[0]==='r') fx.reach=true; else if(e[0]==='k') fx.sneak=e; else if(e[0]==='kb') fx.sneakBack=e; else if(e[0]==='km') fx.sneakMelee+=e[1];
       }); };
+      Object.keys(equipped).forEach(function(id){ var q=CONSUM&&CONSUM[equipped[id]]; if(q){ put(q[1],1); if(q[0]==='oil'&&cards[equipped[id]]) fx.oil=cards[equipped[id]].n; } });
       var B=buildBuffs(), on={}, hp=buffHp/100, lost=1-hp; fx.on=on; B.forEach(function(b){ on[b.id]=buffN(b); });
       var plate=['helm','chest','legs','gloves'].every(function(c){ var id=bindingIds(c)[0], it=id&&cards[equipped[id]]; return it&&/^Plate /.test(it.t||''); });
       var two=/^Two-Handed /.test((mainItem()||{}).t||'');
@@ -8730,14 +8741,14 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     }
     function hitRows(){
       var c=hitCtx, out={weapon:[],runes:[],extra:[],none:[]}; if(!c||!HIT_DATA) return out;
-      var fx=traitFx||{hits:[],crit:[],inf:[],back:0,taken:0}, far=hasTrait('Distance Discipline'); out.inf=c.infuse||'';
+      var fx=traitFx||{hits:[],crit:[],inf:[],back:0,taken:0}, far=hasTrait('Distance Discipline'); out.inf=fx.oil?((fx.inf.filter(function(e){ return e[2]===0; })[0]||[])[1]||c.infuse||''):(c.infuse||''); out.oil=fx.oil||'';
       var wt=String(c.item.t||'').replace(/^(One-Handed|Two-Handed|Dual Wielding) /,''), bow=wt==='Bow'||fx.reach, verdict=hasTrait("Butcher's Verdict");
       var L=HIT_DATA.w[String(c.key).split('/').pop()]||[];
       // What a hit counts as: attack, charged, skill, spell, aimed. An effect with a damage type after the colon needs the hit to deal that type.
       var fits=function(scope,tags,school){ var x=scope.split(':'); if(x[1]&&x[1]!==school) return false; var a=x[0];
         return a==='all'||(a==='uncharged'?!!tags.attack&&!tags.charged:a==='bloodlust'?(tags.rune?verdict:!!tags.attack):a==='ranged'?!!tags.aimed||(!!tags.attack&&bow):!!tags[a]); };
       // Infusions: the higher priority wins, then traits, then a gem fusion, then the weapon's own type.
-      var schoolOf=function(tags){ var w=null; fx.inf.forEach(function(e){ if(fits(e[3],tags,'')&&(!w||e[2]>w[2])) w=e; }); if(w&&c.infuse&&w[2]===0&&w[1]!==c.infuse) out.tie=w[1]; return w?w[1]:(c.infuse||c.school); };
+      var schoolOf=function(tags){ var w=null; fx.inf.forEach(function(e){ if(fits(e[3],tags,'')&&(!w||e[2]>w[2])) w=e; }); if(w&&w[2]===0&&((c.infuse&&w[1]!==c.infuse)||fx.inf.some(function(e){ return e[2]===0&&e[1]!==w[1]&&fits(e[3],tags,''); }))) out.tie=w[1]; return w?w[1]:(c.infuse||c.school); };
       var add=function(to,name,pct,own,base,hits,rune,tags){
         var school=own||(tags.rune?schoolOf({attack:1,rune:1}):schoolOf(tags)), H=0, cr=c.critDamage;
         fx.hits.forEach(function(e){ if(fits(e[0],tags,school)) H+=e[1]; }); fx.crit.forEach(function(e){ if(fits(e[0],tags,school)) cr+=e[1]; });
@@ -8817,7 +8828,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       };
       var hd=function(t){ return '<tr class="cb-dmg-sec"><th colspan="5" scope="colgroup">'+dmgEsc(t)+'</th></tr>'; };
       body.innerHTML=hd(hitCtx.item.n)+(H.weapon.length?H.weapon.map(tr).join(''):'<tr><td colspan="5" class="cb-dmg-empty">Attacks for this weapon type aren\u2019t worked out yet</td></tr>')+(H.runes.length?hd('Runes')+H.runes.map(tr).join(''):'')+(H.extra.length?hd('Trait hits')+H.extra.map(tr).join(''):'');
-      if(note){ note.hidden=false; note.textContent='Damage before the enemy\u2019s armor and resistances. Charged attacks are fully charged. '+(H.tie?'A gem fusion and a trait both infuse this weapon with the same priority. The game files don\u2019t say which one wins, so the trait\u2019s '+DMG_SCHOOL_LABEL[H.tie]+' is shown. ':H.inf?'Your gem fusion turns weapon hits into '+DMG_SCHOOL_LABEL[H.inf]+' damage, so '+(H.inf==='bleed'?'Bleed and Physical bonuses raise them. ':'only '+DMG_SCHOOL_LABEL[H.inf]+' bonuses raise them. '):'')+(H.runes.some(function(r){ return r.aim; })?'Distance Discipline is counted: 5% more damage for each unit of distance to the target, up to 30% at 6 units. ':'')+'Traits are counted, with stacks and situations set under Buffs. '+(H.extra.length?'Trait hits are shown separately and can\u2019t be critical. \u201cBase damage\u201d ones ignore the weapon type and Damage bonuses. ':'')+(traitFx&&traitFx.sneak?'Sneak Attacks deal 20% more, or 10% at range. This is counted on weapon attacks but not on runes. ':'')+(noHitTraits().length?'No damage number yet for: '+noHitTraits().join(', ')+'.':'')+''+(H.none.length?' No damage number for: '+H.none.join(', ')+'.':''); }
+      if(note){ note.hidden=false; note.textContent='Damage before the enemy\u2019s armor and resistances. Charged attacks are fully charged. '+(H.tie?(H.oil?'Your '+H.oil+' and another effect both infuse this weapon with the same priority. The game files don\u2019t say which one wins, so the oil\u2019s ':'A gem fusion and a trait both infuse this weapon with the same priority. The game files don\u2019t say which one wins, so the trait\u2019s ')+DMG_SCHOOL_LABEL[H.tie]+' is shown. ':H.inf?(H.oil?'Your '+H.oil:'Your gem fusion')+' turns weapon hits into '+DMG_SCHOOL_LABEL[H.inf]+' damage, so '+(H.inf==='bleed'?'Bleed and Physical bonuses raise them. ':'only '+DMG_SCHOOL_LABEL[H.inf]+' bonuses raise them. '):'')+(H.runes.some(function(r){ return r.aim; })?'Distance Discipline is counted: 5% more damage for each unit of distance to the target, up to 30% at 6 units. ':'')+'Traits are counted, with stacks and situations set under Buffs. '+(H.extra.length?'Trait hits are shown separately and can\u2019t be critical. \u201cBase damage\u201d ones ignore the weapon type and Damage bonuses. ':'')+(traitFx&&traitFx.sneak?'Sneak Attacks deal 20% more, or 10% at range. This is counted on weapon attacks but not on runes. ':'')+(noHitTraits().length?'No damage number yet for: '+noHitTraits().join(', ')+'.':'')+''+(H.none.length?' No damage number for: '+H.none.join(', ')+'.':''); }
     }
 
     // The analysis is written to the builder's owner ("your gear", "fill your slots"). On a shared
@@ -9028,7 +9039,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       }
       meta.el.classList.add('filled'); syncSlotGlow();
       meta.el.innerHTML='<span class="cb-slot-main m-ic" data-k="'+key+'" style="background-position:-'+(item.p?item.p[0]*48:0)+'px -'+(item.p?item.p[1]*48:0)+'px'+iconShift(item)+'"></span>'+
-        (item.lv&&!(window.wdNoLv&&wdNoLv(item))?'<span class="cb-slot-lv">'+item.lv+'</span>':'')+
+        (item.lv&&!/^(oil|potion|meal)$/.test(meta.cat)&&!(window.wdNoLv&&wdNoLv(item))?'<span class="cb-slot-lv">'+item.lv+'</span>':'')+
         (itemMeta[id]?'<span class="cb-slot-edit">Edit</span>':'')+
         '<button type="button" class="cb-slot-clear" aria-label="Remove">&times;</button>';
       meta.el.removeAttribute('title');
@@ -11274,7 +11285,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
 (function(){
   var cards=null, loading=null, tip=null, timer=null, cur=null;
   function load(){ if(cards) return Promise.resolve(cards); if(loading) return loading;
-    loading=fetch('data/cards.json?v=1229i').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
+    loading=fetch('data/cards.json?v=1229j').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
   // Exposed so the Trove's own item-detail page (ITEMPAGE block, below) can reuse the same
   // lazily-loaded item database instead of fetching data/cards.json a second time.
   window.__ttLoad=load;
@@ -12307,7 +12318,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     return o; }
   function loadCards(cb){ if(cb){ if(cardText) cb(); else cardWaiters.push(cb); }
     if(cardText||cardsLoading) return; cardsLoading=true;
-    fetch('data/cards.json?v=1229i').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1229j').then(function(r){ return r.json(); }).then(function(j){
       cardText={}; cardNorm={}; info={}; typeWords={};
       Object.keys(j).forEach(function(k){ var c=j[k]; cardText[k]=WDCARD.text(c); cardNorm[k]=norm(cardText[k]); try{ info[k]=parseInfo(k,c); }catch(e){}
         (norm(c.t).split(/[\s-]+/)).forEach(function(w){ if(w.length>2) typeWords[w]=1; }); });
@@ -13031,7 +13042,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     el.style.backgroundColor='transparent';
   }
   function sweep(root){ var n=(root.querySelectorAll?root.querySelectorAll('.m-ic:not([data-slot])'):[]); for(var i=0;i<n.length;i++) paint(n[i]); if(root.matches&&root.matches('.m-ic')) paint(root); }
-  fetch('data/cards.json?v=1229i').then(function(r){return r.json()}).then(function(j){
+  fetch('data/cards.json?v=1229j').then(function(r){return r.json()}).then(function(j){
     C=j; sweep(document);
     new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(nd){ if(nd.nodeType===1) sweep(nd); }); }); }).observe(document.body,{childList:true,subtree:true});
   }).catch(function(){});
@@ -13075,7 +13086,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   var AB={Strength:'STR',Dexterity:'DEX',Intelligence:'INT',Faith:'FAI'};
   function run(){
     var cards=document.querySelectorAll('#catalog .m-card[data-k]'); if(!cards.length||!window.WDCARD) return;
-    fetch('data/cards.json?v=1229i').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1229j').then(function(r){ return r.json(); }).then(function(j){
       cards.forEach(function(el){
         if(el.querySelector('.m-card-req')) return;
         var c=j[el.getAttribute('data-k')]; if(!c) return;
