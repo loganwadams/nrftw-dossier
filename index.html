@@ -1427,7 +1427,7 @@ body.cb-shared #cbShareBuild,body.cb-shared #cbShareMsg,#cbShareMsg:empty{displa
 #cmPfList .mb-card .cb-bl-act .mb-lab,#cmPfList .mb-card .cb-bl-act .mb-toggle{letter-spacing:.05em!important}
 #cmPfList .mb-card .cb-bl-act .mb-toggle{gap:7px!important;margin-left:0!important}
 #cmPfList .mb-card .cb-bl-act button:not(.mb-toggle) svg{width:17px;height:17px}
-#cbSharedDel{order:4}#cbSharedDel[hidden]{display:none!important}
+@media(max-width:620px){body.cb-shared #cbSharedBar{flex-wrap:wrap!important}body.cb-shared #cbSharedBar .cb-shh-t{flex:1 1 100%!important;min-width:0}}#cbSharedEdit{order:3}#cbSharedDel{order:4}#cbSharedEdit[hidden],#cbSharedDel[hidden]{display:none!important}
 #cmArtBtn{position:fixed;right:18px;bottom:18px;z-index:90;display:none;padding:10px 16px;border:1px solid var(--edge);background:rgba(10,10,10,.94);color:#fff;font:400 14px var(--display);cursor:pointer}
 html.wd-own #community-builds.pg-on #cmArtBtn{display:block}
 #cmArtStage{position:fixed;inset:0;z-index:2000;display:flex;background:#060606;color:#fff}
@@ -8743,7 +8743,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       document.getElementById('cbCoreUnl').addEventListener('change',function(){ var v=parseInt(this.value,10); coreUnl=isNaN(v)?null:Math.max(0,Math.min(54,v)); renderCores(); saveBuildSoon(); });
       renderCores();
     })();
-    function resetBuild(){
+    function resetBuild(){ try{ sessionStorage.removeItem('cbEditing'); }catch(e){}
       coreSel=[]; coreUnl=null; renderCores();
       try{ traitSel={}; traitCls={}; renderTraitSlots(); }catch(x){}
       // equipment + utility rune slots
@@ -8917,11 +8917,16 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           var db=document.createElement('button'); db.type='button'; db.className='cb-tool cb-sh-del'; db.id='cbSharedDel'; db.hidden=true; db.title='Delete this build'; db.setAttribute('aria-label','Delete this build');
           db.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5h17"/><path d="M9 6.5V4h6v2.5"/><path d="M5.5 6.5l1 14h11l1-14"/><path d="M10 10.5v6M14 10.5v6"/></svg>';
           cp.insertAdjacentElement('afterend',db);
+          // Temporary: Edit button on your own builds. Remove this block (and the eb line in ownCheck) to take it away.
+          var eb=document.createElement('button'); eb.type='button'; eb.className='cb-tool cb-sh-del'; eb.id='cbSharedEdit'; eb.hidden=true; eb.title='Edit this build'; eb.setAttribute('aria-label','Edit this build');
+          eb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
+          db.insertAdjacentElement('beforebegin',eb);
+          eb.addEventListener('click',function(){ window.__cbEditBuild(info); });
           db.addEventListener('click',function(){ if(db.disabled) return; db.disabled=true; window.__cbDeleteBuild(cbId,info.name||'This build').then(function(ok){ if(ok){ location.href=location.origin+'/community-builds'; return; } db.disabled=false; }).catch(function(e){ db.disabled=false; window.siteConfirm('Couldn\u2019t delete that',String(e&&e.message||'Try again in a moment.'),'OK'); }); });
           var n=0, on=false, busy=false;
           function paint(){ hb.classList.toggle('on',on); hb.setAttribute('aria-pressed',on?'true':'false'); hb.querySelector('span').textContent=n; }
           function load(){ window.__cbLikes.info(cbId).then(function(r){ if(r){ n=r.likes; on=r.liked; paint(); } }); }
-          function ownCheck(){ var uid=window.__cbAcct&&window.__cbAcct.userId&&window.__cbAcct.userId(); var own=!!(uid&&info.user_id&&uid===info.user_id); hb.disabled=own; db.hidden=!own; hb.classList.toggle('cm-like-own',own); hb.title=own?'You can\u2019t like your own build':'Like this build'; }
+          function ownCheck(){ var uid=window.__cbAcct&&window.__cbAcct.userId&&window.__cbAcct.userId(); var own=!!(uid&&info.user_id&&uid===info.user_id); hb.disabled=own; db.hidden=!own; eb.hidden=!own; hb.classList.toggle('cm-like-own',own); hb.title=own?'You can\u2019t like your own build':'Like this build'; }
           function nowUser(){ var id=window.__cbAcct&&window.__cbAcct.userId&&window.__cbAcct.userId(); return id?{id:id}:null; }
           ownCheck(nowUser());
           load(); if(window.__cbAcct&&window.__cbAcct.onUser) window.__cbAcct.onUser(function(u){ ownCheck(u||nowUser()); if(u) load(); });
@@ -9330,11 +9335,22 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       // A build opened from the Community page carries its listing id (?cb=): fetch the listing so
       // the shared view can show the published name, author and blurb instead of the generic header.
       window.__cbCommunityInfo=function(id){
-        return client().then(function(c){ return c.from('community_builds').select('id,name,description,author_name,user_id').eq('id',id).maybeSingle().then(function(r){ if(r&&r.data) return r;
+        return client().then(function(c){ return c.from('community_builds').select('id,name,code,description,author_name,user_id').eq('id',id).maybeSingle().then(function(r){ if(r&&r.data) return r;
             // not listed: only its owner can read it, and it shows as private
             return c.from('builds').select('id,name,code,description,author_name,user_id,published_at').eq('id',id).maybeSingle().then(function(x){ if(x&&x.data) x.data.priv=true; return x; }); }); })
           .then(function(r){ return (r&&r.data)||null; }).catch(function(){ return null; });
       };
+      // Edit one of your own builds from its page: name and description here, or open it in the builder.
+      window.__cbEditBuild=function(r){
+        siteEdit(r).then(function(v){ if(!v) return;
+          if(v.load){ editing(r); try{ localStorage.setItem('cbBuildV1',r.code); }catch(e){} location.href=location.origin+'/cerim-builder'; return; }
+          client().then(function(c){ return c.from('builds').update({name:v.name,description:v.desc||null}).eq('id',r.id).select('id'); })
+            .then(function(x){ if(x.error) throw x.error; if(!x.data||!x.data.length) throw new Error('That build could not be found on your account.'); location.reload(); })
+            .catch(function(err){ openModal('Edit build',"<p>Couldn&rsquo;t save that. "+escH(cleanErr(err))+'</p>'); });
+        });
+      };
+      // Remembers which saved build is open in the builder, so Save offers its name (and with it, to replace it)
+      function editing(r){ try{ if(r) sessionStorage.setItem('cbEditing',r.name||''); else sessionStorage.removeItem('cbEditing'); }catch(e){} }
       // Publish or unpublish one of your own builds from its page. The first publish asks for the description, as on the profile.
       window.__cbSetPublic=function(r,on){
         if(on&&!r.published_at){ publishBuild(r); return Promise.resolve(false); }
@@ -9391,6 +9407,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
 
       // ---- save
       function defaultName(){
+        try{ var en=sessionStorage.getItem('cbEditing'); if(en) return en; }catch(e){}
         var b=serializeBuild(), ids=Object.keys(b.e).sort(slotOrder), it=ids.length&&cards&&cards[b.e[ids[0]]];
         return it?(it.n+' build'):'My build';
       }
@@ -9521,7 +9538,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
             (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(url):Promise.reject()).then(function(){ msg('Share link copied.'); },function(){ msg('Copy failed.',1); });
           }else if(a==='ren'&&mbPage){
             siteEdit(r).then(function(v){ if(!v) return;
-              if(v.load){ var o1=decodeBuild(r.code); if(!o1){ msg('That saved build could not be read.',1); return; } applyBuild(o1); saveBuildSoon(); if(window.__pgGoto) window.__pgGoto('cerim-builder'); return; }
+              if(v.load){ var o1=decodeBuild(r.code); if(!o1){ msg('That saved build could not be read.',1); return; } editing(r); applyBuild(o1); saveBuildSoon(); if(window.__pgGoto) window.__pgGoto('cerim-builder'); return; }
               if(v.name===r.name&&v.desc===(r.description||'')) return;
               client().then(function(c){ return c.from('builds').update({name:v.name,description:v.desc||null,updated_at:new Date().toISOString()}).eq('id',r.id); })
                 .then(function(x){ if(x.error) throw x.error; if(r.is_public&&window.__cmRefresh) window.__cmRefresh(); listBuilds(); }).catch(function(e){ msg(cleanErr(e),1); });
@@ -9983,7 +10000,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
             if(pb.dataset.a==='del'){ removeBuild(pr); }
             else if(pb.dataset.a==='ren'){
               siteEdit(pr).then(function(v){ if(!v) return;
-                if(v.load){ var o1=decodeBuild(pr.code); if(o1){ applyBuild(o1); saveBuildSoon(); if(window.__pgGoto) window.__pgGoto('cerim-builder'); } return; }
+                if(v.load){ var o1=decodeBuild(pr.code); if(o1){ editing(pr); applyBuild(o1); saveBuildSoon(); if(window.__pgGoto) window.__pgGoto('cerim-builder'); } return; }
                 client().then(function(c){ return c.from('builds').update({name:v.name,description:v.desc||null}).eq('id',pr.id); })
                   .then(function(x){ if(x.error) throw x.error; pr.name=v.name; pr.description=v.desc||null; if(window.__cmRefresh) window.__cmRefresh(); else renderProfileList(); })
                   .catch(function(err){ openModal('Edit build',"<p>Couldn&rsquo;t save that. "+escH(cleanErr(err))+'</p>'); });
