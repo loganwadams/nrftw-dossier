@@ -1916,7 +1916,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "AoE / Ranged / Aimed",
-    "v": 1
+    "v": 1,
+    "d": "Throw a bomb that explodes for <span class=\"tx-TraitLightning\">150% base Lightning damage</span>. Counts as a <span class=\"tx-TraitAction\">Bomb</span>."
    },
    {
     "n": "Pocket Inferno",
@@ -1928,7 +1929,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "AoE / Ranged / Aimed",
-    "v": 1
+    "v": 1,
+    "d": "Throw a bomb that explodes for <span class=\"tx-TraitFire\">160% base Fire damage</span> with <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFireDamage.webp\" alt=\"\"></span><span class=\"tx-TraitFire\">Burn</span></span><span class=\"tx-TraitFire\"> buildup</span> increased by 100%. Counts as a <span class=\"tx-TraitAction\">Bomb</span>."
    },
    {
     "n": "Pocket Winter",
@@ -1940,7 +1942,8 @@
     "rl": 11,
     "type": "Spell",
     "arch": "AoE / Ranged / Aimed",
-    "v": 1
+    "v": 1,
+    "d": "Throw a bomb that explodes for <span class=\"tx-TraitIce\">160% base Ice damage</span> with <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatColdDamage.webp\" alt=\"\"></span><span class=\"tx-TraitIce\">Frost</span></span><span class=\"tx-TraitIce\"> buildup</span> increased by 100%. Counts as a <span class=\"tx-TraitAction\">Bomb</span>."
    },
    {
     "n": "Moon Dust",
