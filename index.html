@@ -6685,7 +6685,7 @@ ui();
     function loadCards(){
       if(cards) return Promise.resolve(cards);
       if(cardsLoading) return cardsLoading;
-      cardsLoading=fetch('data/cards.json?v=1229h').then(function(r){return r.json()}).then(function(j){
+      cardsLoading=fetch('data/cards.json?v=1229i').then(function(r){return r.json()}).then(function(j){
         cards=j; window.__cardsRef=j;
         allItems=Object.keys(j).map(function(k){
           var v=j[k], parts=k.split('/');
@@ -8192,11 +8192,12 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // An armor piece is its own multiplier x (60 + 20 x level). Shields block the same share at every level.
     // Sell value the way the game works it out: base item value plus a share per enchantment and rune slot, 20% of that,
     // then the upgrade tax for every level above the one the item drops at (all in the game's own fixed-point rounding).
-    var SELL=null; try{ fetch('data/sell.json?v=1').then(function(r){ return r.json(); }).then(function(j){ SELL=j.v; }).catch(function(){}); }catch(x){}
+    var SELL=null; try{ fetch('data/sell.json?v=2').then(function(r){ return r.json(); }).then(function(j){ SELL=j.v; }).catch(function(){}); }catch(x){}
     var SELL_TAX=[[1,1.1599],[4,1.5669],[7,1.8839],[10,2.1308],[13,2.3231],[16,2.4728]];
     function sellAt(key,m,lv,kinds){
       var d=SELL&&SELL[key]; if(!d) return null;
       var R=65536, v=d[0]*R, x=v+Math.floor((d[1]-1)*v), up=lv-d[2], tax=R;
+      if(d[4]) kinds=d[4].concat(kinds.slice(d[4].length));
       kinds.forEach(function(t){ var e=t===3?85197:(t===0||t===1)?72090:R; x+=Math.floor(((e-R)*v+32768)/R); });
       if(up>0){ var a=SELL_TAX[0], y=a[1]; for(var i=1;i<SELL_TAX.length;i++){ var b=SELL_TAX[i]; if(up>=a[0]) y=a[1]+(b[1]-a[1])*(Math.min(up,b[0])-a[0])/(b[0]-a[0]); if(up<=b[0]) break; a=b; } tax=R+Math.floor((y-1)*d[3]*R); }
       return Math.floor((Math.floor((x*13107+32768)/R)*tax+32768)/(R*R));
@@ -8658,7 +8659,6 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           if(d2!==durBase){ adj.statT={StatDurability:String(Math.round(d2))}; } }
         out.s=cbCardBlocks(c,id,m,key); 
         var pl=enchantPlan(m.rarity,m.level), ek=[]; (m.enchants||[]).forEach(function(t,i){ t=String(t||'').trim(); if(t&&t.indexOf('__')<0) ek.push(m.rarity==='unique'?3:pl[i]?pl[i].type:0); });
-        if(m.rarity==='unique'&&!ek.length) (c.s||[]).forEach(function(b){ if(b.k==='ench') b.items.forEach(function(){ ek.push(3); }); });
         var sv=sellAt(key,m,lv,ek);
         if(sv!=null) out.s=out.s.map(function(b){ return b.k!=='info'?b:Object.assign({},b,{rows:b.rows.map(function(r){ return r.label!=='Sell Value'?r:Object.assign({},r,{parts:(sv>=100?[{ic:'moneySilver'},{t:String(Math.floor(sv/100))}]:[]).concat(sv%100||sv<100?[{ic:'moneyBronze'},{t:String(sv%100)}]:[])}); })}); });
         out.h=WDCARD.html(out,adj);
@@ -11274,7 +11274,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
 (function(){
   var cards=null, loading=null, tip=null, timer=null, cur=null;
   function load(){ if(cards) return Promise.resolve(cards); if(loading) return loading;
-    loading=fetch('data/cards.json?v=1229h').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
+    loading=fetch('data/cards.json?v=1229i').then(function(r){return r.json()}).then(function(j){cards=j; window.__cardsRef=j; return j}); return loading; }
   // Exposed so the Trove's own item-detail page (ITEMPAGE block, below) can reuse the same
   // lazily-loaded item database instead of fetching data/cards.json a second time.
   window.__ttLoad=load;
@@ -12307,7 +12307,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     return o; }
   function loadCards(cb){ if(cb){ if(cardText) cb(); else cardWaiters.push(cb); }
     if(cardText||cardsLoading) return; cardsLoading=true;
-    fetch('data/cards.json?v=1229h').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1229i').then(function(r){ return r.json(); }).then(function(j){
       cardText={}; cardNorm={}; info={}; typeWords={};
       Object.keys(j).forEach(function(k){ var c=j[k]; cardText[k]=WDCARD.text(c); cardNorm[k]=norm(cardText[k]); try{ info[k]=parseInfo(k,c); }catch(e){}
         (norm(c.t).split(/[\s-]+/)).forEach(function(w){ if(w.length>2) typeWords[w]=1; }); });
@@ -13031,7 +13031,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
     el.style.backgroundColor='transparent';
   }
   function sweep(root){ var n=(root.querySelectorAll?root.querySelectorAll('.m-ic:not([data-slot])'):[]); for(var i=0;i<n.length;i++) paint(n[i]); if(root.matches&&root.matches('.m-ic')) paint(root); }
-  fetch('data/cards.json?v=1229h').then(function(r){return r.json()}).then(function(j){
+  fetch('data/cards.json?v=1229i').then(function(r){return r.json()}).then(function(j){
     C=j; sweep(document);
     new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(nd){ if(nd.nodeType===1) sweep(nd); }); }); }).observe(document.body,{childList:true,subtree:true});
   }).catch(function(){});
@@ -13075,7 +13075,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
   var AB={Strength:'STR',Dexterity:'DEX',Intelligence:'INT',Faith:'FAI'};
   function run(){
     var cards=document.querySelectorAll('#catalog .m-card[data-k]'); if(!cards.length||!window.WDCARD) return;
-    fetch('data/cards.json?v=1229h').then(function(r){ return r.json(); }).then(function(j){
+    fetch('data/cards.json?v=1229i').then(function(r){ return r.json(); }).then(function(j){
       cards.forEach(function(el){
         if(el.querySelector('.m-card-req')) return;
         var c=j[el.getAttribute('data-k')]; if(!c) return;
