@@ -8221,7 +8221,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     }
     // Trait effects. Always-on ones come from the picked traits; stacks and situations are set in the Buffs row.
     var TRAIT_MODS=null, buffSel={}, buffHp=100, traitFx=null;
-    try{ fetch('data/trait-mods.json?v=2').then(function(r){ return r.json(); }).then(function(j){ TRAIT_MODS=j; try{ renderProfile(); }catch(x){} }).catch(function(){}); }catch(x){}
+    try{ fetch('data/trait-mods.json?v=3').then(function(r){ return r.json(); }).then(function(j){ TRAIT_MODS=j; try{ renderProfile(); }catch(x){} }).catch(function(){}); }catch(x){}
     function hasTrait(n){ return Object.keys(traitSel).some(function(k){ return traitSel[k]===n; }); }
     function mainItem(){ var id=bindingIds('weapon')[0]; return id&&cards&&cards[equipped[id]]||null; }
     // Buffs this build can get, with the changes its other traits make to them (Blood Feud raises Savagery to 6, for one).
@@ -8749,7 +8749,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       });
       // Hits that traits create. 'w' ones scale with the weapon's damage; 'b' ones ("base damage" in their text) with plain weapon damage at the item's level. They don't crit.
       (TRAIT_MODS&&TRAIT_MODS.extra||[]).forEach(function(x){
-        var t=x.from.filter(hasTrait)[0]; if(!t||(x.off||[]).some(hasTrait)) return;
+        var t=x.from.filter(hasTrait)[0]; if(!t||(x.off||[]).some(hasTrait)||(x.need&&!x.need.some(hasTrait))) return;
         var a=(x.alt||[]).filter(function(y){ return hasTrait(y.t); })[0]; if(a) x=Object.assign({},x,a);
         var on=fx.on||{}, p=x.p, n=1; if(x.plus) p+=x.plus[1]*(on[x.plus[0]]||0);
         if(x.per){ n=on[x.per]||0; if(x.div) n=Math.floor(n/x.div); n=Math.max(1,n); p*=n; }
@@ -8782,7 +8782,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       return '<span class="cb-dmg-pic" aria-hidden="true">'+(art?'<span class="cb-dmg-art" style="background-image:url(img/runeart/'+art+'.webp)"></span>':(it&&it.p?'<span class="m-ic" style="background-position:-'+(it.p[0]*48)+'px -'+(it.p[1]*48)+'px"></span>':''))+'</span>';
     }
     // Traits that deal damage in a way that isn't worked out
-    var HIT_LESS=['Hammerfall','Final Ember','Kinship','Spirit Bond','Keep Distance','Conductor','Capacitor','Stormcrown','Parting Gift',"Dead Man's Drop",'Powder Keg','Light the Fuse',"Fool's Fortune",'Patient Zero','Thin Ice','The Last Bastion','Death by a Thousand Cuts','Stoneshell','Riposte Shade','Ghost Tempo','Shade Rite','Spirit Veil','Echoing Steps'];
+    var HIT_LESS=['Hammerfall','Final Ember','Kinship','Spirit Bond','Keep Distance','Conductor','Capacitor','Stormcrown','Parting Gift',"Dead Man's Drop",'Powder Keg','Light the Fuse',"Fool's Fortune",'Patient Zero','The Last Bastion','Death by a Thousand Cuts','Stoneshell','Riposte Shade','Ghost Tempo','Shade Rite','Spirit Veil','Echoing Steps'];
     function noHitTraits(){ return HIT_LESS.filter(hasTrait); }
     function renderHits(){
       var body=document.getElementById('cbDmgBody'), note=document.getElementById('cbDmgNote'); if(!body) return;
