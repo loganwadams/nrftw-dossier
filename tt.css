@@ -522,3 +522,64 @@
 .wd-card .wd-cols:has(.wd-ic[data-ic="iconItemShieldArmor"]) .wd-sl,.wd-card .wd-cols:has(.wd-ic[data-ic="StatStaminaRegen"]) .wd-sl{overflow:visible;text-overflow:clip;letter-spacing:0;font-size:14.5px}
 .tt:not(.ip-tt) .wd-card .wd-cols:has(.wd-ic[data-ic="iconItemShieldArmor"]) .wd-sl,.tt:not(.ip-tt) .wd-card .wd-cols:has(.wd-ic[data-ic="StatStaminaRegen"]) .wd-sl{font-size:12.5px}
 .wd-card .wd-cols:has(.wd-ic[data-ic="StatStaminaRegen"]){row-gap:6px}
+
+/* a Common item with its gem slots filled: the game swaps in its masterwork panel (panel, smoke, top piece), lights the emblem behind the gems,
+   and the card is laid out to the measurements of the in-game card (--s = one pixel of a 543px wide in-game card) */
+.tt.r-standard.tt-mw{--s:calc(min(372px,100vw - 24px)/543);overflow:visible;background:none;box-shadow:none;padding-bottom:calc(var(--s)*8)}
+.tt.r-standard.tt-mw:after{display:none}
+.tt.r-standard.tt-mw .lay.shade{z-index:-2}
+.tt.r-standard.tt-mw .lay.bg,.tt.r-standard.tt-mw .lay.vein{display:block;filter:none;inset:calc(var(--s)*6) calc(var(--s)*-10) calc(var(--s)*-15) calc(var(--s)*-10.7);background:url(img/card/rl-mw-bg.webp) 0 0/100% 100% no-repeat}
+.tt.r-standard.tt-mw .lay.vein{background-image:url(img/card/rl-mw-fx.webp);opacity:.42;animation:ttMw 6.28s ease-in-out infinite}
+.tt.r-standard.tt-mw .lay.top{display:block;opacity:1;inset:calc(var(--s)*11) calc(var(--s)*-10) auto calc(var(--s)*-10.7);height:calc(var(--s)*264);background:url(img/card/rl-mw-top.webp) 0 0/100% 100% no-repeat}
+@keyframes ttMw{0%,100%{opacity:.37}50%{opacity:.47}}
+@media (prefers-reduced-motion:reduce){.tt.r-standard.tt-mw .lay.vein{animation:none}}
+.tt.r-standard.tt-mw .tt-head{display:block;position:relative;box-sizing:border-box;height:calc(var(--s)*108);padding:calc(var(--s)*37) calc(var(--s)*100) 0 calc(var(--s)*19)}
+.tt.r-standard.tt-mw .tt-head>div:not(.tt-lv){padding:0;margin:0}
+.tt.r-standard.tt-mw .tt-name{font:400 calc(var(--s)*31.5)/calc(var(--s)*36) "MarcellusSC","Marcellus",serif;font-variant:normal;letter-spacing:0;color:#fff;margin:0;padding:0}
+.tt.r-standard.tt-mw .tt-type{font-size:calc(var(--s)*19.8);line-height:calc(var(--s)*24);color:#858282;margin:0;padding:0;position:relative;top:calc(var(--s)*-.5)}
+.tt.r-standard.tt-mw .tt-lv{position:absolute;right:calc(var(--s)*17.5);top:calc(var(--s)*30);width:calc(var(--s)*76);height:calc(var(--s)*76);margin:0;font:400 calc(var(--s)*34)/1 "Marcellus",serif;color:#eee}
+.tt.r-standard.tt-mw .tt-lv:before{left:19%;top:19%;width:62%;height:62%;background:#0a1016}
+.tt.r-standard.tt-mw .tt-lv .lvf{display:none}
+.tt.r-standard.tt-mw .tt-lv:after{filter:brightness(1.5)}
+.tt.r-standard.tt-mw .wd-card{margin:0;padding:0;background:none}
+.tt.r-standard.tt-mw .wd-hr{height:calc(var(--s)*4);margin:calc(var(--s)*-2) calc(var(--s)*17) calc(var(--s)*-2) calc(var(--s)*19);background:url(img/card/c-separator.webp) center/100% calc(var(--s)*4) no-repeat;filter:none;opacity:.62;position:relative}
+.tt.r-standard.tt-mw .wd-cols:has(.wd-sl){padding:0;row-gap:0}
+.tt.r-standard.tt-mw .wd-cols:has(.wd-sl)>.wd-row{grid-template-columns:calc(var(--s)*58) minmax(0,1fr);grid-template-rows:calc(var(--s)*25) calc(var(--s)*31);column-gap:calc(var(--s)*6.4);align-content:start;align-items:start;box-sizing:border-box;min-height:0;height:calc(var(--s)*82);padding:calc(var(--s)*13) 0 0 calc(var(--s)*18);margin:0;border:0}
+.tt.r-standard.tt-mw .wd-cols:has(.wd-sl):first-child>.wd-row{height:calc(var(--s)*70.4);padding-top:calc(var(--s)*13.6)}
+.tt.r-standard.tt-mw .wd-cols:has(.wd-sl)>.wd-row:nth-child(2n){padding-left:0;margin-left:calc(var(--s)*0.5)}
+.tt.r-standard.tt-mw .wd-cols:has(.wd-sl)>.wd-row>.wd-ic,.tt.r-standard.tt-mw .wd-cols:has(.wd-sl)>.wd-row>.wd-si{width:calc(var(--s)*52);height:calc(var(--s)*52);padding:0!important;margin:calc(var(--s)*1.5) 0 0 calc(var(--s)*4);align-self:start;justify-self:center}
+.tt.r-standard.tt-mw .wd-cols:has(.wd-sl)>.wd-row>.wd-sl{font:400 calc(var(--s)*20.7)/calc(var(--s)*25) "MarcellusSC","Marcellus",serif!important;letter-spacing:0;color:#898584;align-self:start;overflow:visible;text-overflow:clip;white-space:nowrap}
+.tt.r-standard.tt-mw .wd-cols:has(.wd-sl)>.wd-row>.wd-num{font-size:calc(var(--s)*31.5);line-height:calc(var(--s)*31);margin-top:calc(var(--s)*-7.5);-webkit-text-stroke:calc(var(--s)*.5) currentColor;color:#cececc}
+.tt.r-standard.tt-mw .wd-h:has(.wd-hn){position:relative;font:400 calc(var(--s)*21.6)/calc(var(--s)*26) "MarcellusSC","Marcellus",serif;font-variant:normal;letter-spacing:0;color:#8a8786;padding:calc(var(--s)*4.6) 0 calc(var(--s)*3.8) calc(var(--s)*19)}
+.tt.r-standard.tt-mw .wd-h:has(.wd-hn):before{content:"";position:absolute;left:calc(var(--s)*12);right:calc(var(--s)*11);top:0;height:calc(var(--s)*163);background:url(img/card/gem-bg-full.webp) 0 0/100% 100% no-repeat;z-index:-1;pointer-events:none}
+.tt.r-standard.tt-mw .wd-hn{margin-left:calc(var(--s)*13.5)}
+.tt.r-standard.tt-mw .wd-gems{display:block;padding:0 0 calc(var(--s)*3) calc(var(--s)*22)}
+.tt.r-standard.tt-mw .wd-gems .wd-slot{display:block;padding:0;margin:0;min-height:0}
+.tt.r-standard.tt-mw .wd-gem-fx{display:block;width:auto}
+.tt.r-standard.tt-mw .fz-pair{--f:calc(var(--s)*31)}
+.tt.r-standard.tt-mw .fz-l{position:relative;top:calc(var(--s)*-1);gap:0;height:auto;min-height:calc(var(--s)*31.4);font-size:calc(var(--s)*22.7);line-height:calc(var(--s)*31.4);color:#8d8b8a}
+.tt.r-standard.tt-mw .fz-l .wd-gem-ic{flex:none;width:28px;height:28px;margin:-5px calc(var(--s)*34.5 - 28px) -5px 0;transform:scale(calc(31*.685/28));transform-origin:0 50%}
+.tt.r-standard.tt-mw .fz-ic{width:calc(var(--s)*27);height:calc(var(--s)*27);margin:calc(var(--s)*-6) calc(var(--s)*-1) calc(var(--s)*-6) calc(var(--s)*-4);vertical-align:middle;position:relative;top:calc(var(--s)*-1.5)}
+.tt.r-standard.tt-mw .fz-l b,.tt.r-standard.tt-mw .fz-ln b{color:#8f8d8c;letter-spacing:calc(var(--s)*1.55);-webkit-text-stroke:calc(var(--s)*1) currentColor}
+.tt.r-standard.tt-mw .fz-n{color:#6f9672}
+.tt.r-standard.tt-mw .fz-out{gap:0;padding:0 0 0 calc(var(--s)*27.6);flex-wrap:nowrap;min-height:calc(var(--s)*48);top:calc(var(--s)*-1)}
+.tt.r-standard.tt-mw .fz-elbow{left:calc(var(--s)*13);width:calc(var(--s)*14);height:calc(var(--s)*15)}
+.tt.r-standard.tt-mw .fz-sw{width:calc(var(--s)*28);height:calc(var(--s)*28);margin-top:calc(var(--s)*7);filter:none}
+.tt.r-standard.tt-mw .fz-tx{padding:0 0 0 calc(var(--s)*5.4);font-size:calc(var(--s)*22.7);line-height:calc(var(--s)*22.5);color:#8d8b8a}
+.tt.r-standard.tt-mw .fz-h{color:#fff;letter-spacing:calc(var(--s)*1.5);-webkit-text-stroke:calc(var(--s)*1) currentColor}
+.tt.r-standard.tt-mw .fz-out .fz-n{color:inherit}
+.tt.r-standard.tt-mw .wd-desc{font-size:calc(var(--s)*22.8);line-height:calc(var(--s)*27.5);color:#cbcaca;padding:calc(var(--s)*5) calc(var(--s)*89) calc(var(--s)*11) calc(var(--s)*19)}
+.tt.r-standard.tt-mw .wd-card>.wd-kv{padding:0 0 0 calc(var(--s)*19);height:calc(var(--s)*38);align-items:center;box-sizing:border-box;gap:calc(var(--s)*7)}
+.tt.r-standard.tt-mw .wd-card>.wd-kv .wd-k{font:400 calc(var(--s)*20.1)/1 "MarcellusSC","Marcellus",serif;font-variant:normal;letter-spacing:0;color:#878483;margin:0}
+.tt.r-standard.tt-mw .wd-card>.wd-kv .wd-v{font-size:calc(var(--s)*24.6);line-height:1;color:#c5c4c3}
+.tt.r-standard.tt-mw .wd-card>.wd-row:has([data-ic="StatDurability"]){position:relative;height:calc(var(--s)*40);padding:0 0 0 calc(var(--s)*46.8);box-sizing:border-box;font-size:calc(var(--s)*23.8);line-height:calc(var(--s)*40);color:#c5c2c1;display:block}
+.tt.r-standard.tt-mw .wd-card>.wd-row [data-ic="StatDurability"],.tt.r-standard.tt-mw .wd-card>.wd-row [data-ic="StatWeight"]{position:absolute;top:50%;margin:-11px 0 0;transform:scale(calc(20*.685/18))}
+.tt.r-standard.tt-mw .wd-card>.wd-row [data-ic="StatDurability"]{left:calc(var(--s)*13.5)}
+.tt.r-standard.tt-mw .wd-card>.wd-row [data-ic="StatWeight"]{left:calc(var(--s)*192)}
+.tt.r-standard.tt-mw .wd-card>.wd-row [data-ic="StatWeight"]~.wd-num{position:absolute;left:calc(var(--s)*225);top:0;font-size:calc(var(--s)*25);line-height:calc(var(--s)*40);font-weight:400;color:#c5c2c1;margin:0}
+.tt.r-standard.tt-mw .wd-info{background:none;padding:0}
+.tt.r-standard.tt-mw .wd-kv.wd-sell{height:calc(var(--s)*56);padding:0 0 calc(var(--s)*6) calc(var(--s)*19);align-items:center;box-sizing:border-box}
+.tt.r-standard.tt-mw .wd-sell .wd-k{font-size:calc(var(--s)*22.6);line-height:1;min-width:calc(var(--s)*165);color:#a9a5a2}
+.tt.r-standard.tt-mw .wd-sell .wd-v{font-size:calc(var(--s)*31);line-height:1;color:#ceccce;display:flex;align-items:center;gap:calc(var(--s)*8)}
+.tt.r-standard.tt-mw .fz-pair.on .fz-gems::after{background:none;border:calc(var(--s)*1.4) solid #b9b8b8;box-sizing:border-box;top:0;bottom:0}
+.tt.r-standard.tt-mw .fz-elbow{background:none;border:solid #e6e6e6;border-width:0 0 calc(var(--s)*1.6) calc(var(--s)*1.6);box-sizing:border-box}

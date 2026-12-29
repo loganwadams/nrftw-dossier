@@ -165,7 +165,7 @@ window.wdClsTag=function(c){ if(!c||!c.kc) return ''; var s=c.kc==='Storm Bringe
   function blockHtml(b,adj){
     switch(b.k){
       case 'hr': return '<div class="wd-hr'+(b.full?' full':'')+'"></div>';
-      case 'h': return '<div class="wd-h">'+esc(b.t)+'</div>';
+      case 'h': return '<div class="wd-h">'+esc(b.t)+(b.n?'<span class="wd-hn">'+esc(b.n)+'</span>':'')+'</div>';
       case 'cols': return '<div class="wd-cols">'+b.rows.map(function(r){ return blockHtml(r,adj); }).join('')+'</div>';
       case 'row': if(b.parts&&b.parts.length>1&&('bf' in b.parts[0])) { var gs=[[]]; b.parts.slice(1).forEach(function(p){ if('nl' in p) gs.push([]); else gs[gs.length-1].push(p); }); return '<div class="wd-row">'+parts([b.parts[0]],adj)+gs.map(function(g){ return '<span class="wd-bfx">'+parts(g,adj)+'</span>'; }).join('<i class="wd-nl"></i>')+'</div>'; }
         return '<div class="wd-row">'+parts(b.parts,adj)+'</div>';
@@ -250,7 +250,7 @@ window.wdClsTag=function(c){ if(!c||!c.kc) return ''; var s=c.kc==='Storm Bringe
   window.wdTorso=function(t){ return String(t==null?'':t).replace(/\bBody$/,'Torso'); };
   window.WDCARD={html:cardHtml,text:cardText,facts:cardFacts,icon:icon,src:srcChip,SRC:SRC,ABBR:ABBR,esc:esc};
 })();
-</script><link rel="stylesheet" href="/tt.css?v=1229a"><!-- TT:css -->
+</script><link rel="stylesheet" href="/tt.css?v=1229c"><!-- TT:css -->
 <!-- PG:css --><style>
 /* Until the router (end of the file) has picked the page, keep everything below the masthead
    out of sight - otherwise a fresh load paints Home first and the real page replaces it a
@@ -1510,6 +1510,7 @@ body.cb-shared #cbShTop>.cb-sh-hero,body.cb-shared #cbShTop>.cb-panel{background
 /* common items: no box behind the icon */
 #cerim-builder .cb-gp .cb-slot.filled:not(.cb-slot-mag):not(.cb-slot-plag):not(.cb-slot-uniq){background:#0a0d12 url(img/card/rl-std-bg.webp) center -40px/auto no-repeat!important;box-shadow:none!important}
 #cerim-builder .cb-gp .cb-slot.filled:not(.cb-slot-mag):not(.cb-slot-plag):not(.cb-slot-uniq):before{display:none!important}
+#cerim-builder .cb-gp .cb-slot.filled.cb-slot-mw:not(.cb-slot-mag):not(.cb-slot-plag):not(.cb-slot-uniq){background:#0a0d12 url(img/card/rl-mw-slot.webp) center/100% 100% no-repeat!important}
 /* the icon carried its own standard-rarity frame image that sat on top of the slot's rarity background */
 #cerim-builder .cb-gp .cb-slot.filled .cb-slot-main.m-ic{background-image:url(img/items-sheet.webp?v=1229b)!important;background-color:transparent!important}
 /* plagued (not exalted) cards: the game's veined border wraps the top corners and hangs outside the card */
@@ -7532,11 +7533,12 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       {cat:'ring',title:'Rings'},{cat:'rune',title:'Utility Runes'}
     ];
     // Unique rarity gives the item's slot a golden glow, matching the damage breakdown row.
+    function isMasterwork(id){ var m=itemMeta[id]; return !!(m&&m.rarity==='standard'&&takesGems(id)&&(m.gems||[]).some(function(g){ return String(g||'').trim(); })); }
     function syncSlotGlow(){
       Object.keys(slotEls).forEach(function(id){
         var el=slotEls[id]&&slotEls[id].el; if(!el) return;
         var rr=equipped[id]&&itemMeta[id]&&itemMeta[id].rarity;
-        el.classList.toggle('cb-slot-uniq',rr==='unique'); el.classList.toggle('cb-slot-plag',rr==='plagued'); el.classList.toggle('cb-slot-mag',rr==='magical');
+        el.classList.toggle('cb-slot-uniq',rr==='unique'); el.classList.toggle('cb-slot-plag',rr==='plagued'); el.classList.toggle('cb-slot-mag',rr==='magical'); el.classList.toggle('cb-slot-mw',!!rr&&isMasterwork(id));
       });
     }
     // Weapon Bindings panel: shows the runes socketed in the equipped main-hand and off-hand weapons; clicking a slot opens that weapon's settings.
@@ -8594,7 +8596,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         (m.gems||[]).forEach(function(g,gn){ if(skip){ skip=0; return; } if(!String(g||'').trim()){ empty++; return; }
           var fu=gn%2===0&&lkd[gn/2]; if(fu){ skip=1; items.push({parts:[{h:'<div class="fz-pair on fz-c"><div class="fz-gems">'+gRow(g,gn)+gRow(m.gems[gn+1],gn+1)+'</div>'+fusionOut(fu)+'</div>'}]}); }
           else items.push({parts:[{h:gRow(g,gn)}]}); });
-        if(empty) items.push({empty:empty});
+        var mw=isMasterwork(id); if(empty&&!mw) items.push({empty:empty});
+        if(mw){ var gh=s.findIndex(function(b){ return b.k==='h'&&b.t==='Gems'; }), gf=(m.gems||[]).filter(function(g){ return String(g||'').trim(); }).length; if(gh>-1) s[gh]=Object.assign({},s[gh],{n:gf+'/'+gf}); }
         s[gi]=Object.assign({},s[gi],{items:items});
       }
       // enchantments (plus the facet), inserted where the game puts them: above the Gems heading
@@ -8624,7 +8627,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var slot=anchor.closest&&anchor.closest('.cb-slot,.cb-sh-item'); if(!slot) return c;
       var id=slot.dataset.slot, m=itemMeta[id], key=equipped[id]; if(!m||!key) return c;
       var out=Object.assign({},c), lv=Math.max(1,Math.min(GEAR_MAX_LV,+m.level||+c.lv||1));
-      out.lv=lv; out.ex=cbExaltTotal(m)>=EXALT_MAX; out.r=m.rarity||c.r; out.cr=Math.max(1,Math.min(lv,+(m.creation||+c.lv)||+c.lv||lv)); if(/^(unique|legendary)$/.test(out.r)) out.cr=Math.max(out.cr,Math.min(lv,+c.lv||1));
+      out.lv=lv; out.ex=cbExaltTotal(m)>=EXALT_MAX; out.r=m.rarity||c.r; out.mw=isMasterwork(id); out.cr=Math.max(1,Math.min(lv,+(m.creation||+c.lv)||+c.lv||lv)); if(/^(unique|legendary)$/.test(out.r)) out.cr=Math.max(out.cr,Math.min(lv,+c.lv||1));
       try{
         var cardLv=+c.lv||lv, folder=key.split('/')[3]||'', isShield=(key.split('/')[2]||'')==='shield';
         var fx=WDCARD.facts(c), adj={stat:{},lvReq:levelReq(out.cr)};
@@ -8644,6 +8647,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           if(d2!==durBase){ adj.statT={StatDurability:String(Math.round(d2))}; } }
         out.s=cbCardBlocks(c,id,m,key); 
         out.h=WDCARD.html(out,adj);
+        if(out.mw){ out.t=String(out.t||'').replace(/^(Cloth|Leather|Mesh|Plate) (\w+)$/,function(x,a,b){ return a+' | '+(b==='Body'?'Body Armor':b); });
+          out.h=out.h.replace(/(data-ic="StatDurability"[^>]*>(?:<span>[^<]*<\/span>)?<\/i>\s*)(<b[^>]*>)?(\d+)/,'$1$2$3/$3').replace(/stat\/Stat(?:MaxHealth|HealthRegen)\.webp/g,'stat/StatHealth.webp').replace(/stat\/StatStaminaRegen\.webp/g,'stat/StatStamina.webp').replace(/stat\/StatMaxFocus\.webp/g,'stat/StatFocus.webp'); }
       }catch(err){}
       return out;
     };
@@ -8858,7 +8863,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var meta=slotEls[id]; if(!meta) return;
       delete equipped[id];
       delete itemMeta[id];
-      meta.el.classList.remove('filled'); meta.el.classList.remove('cb-slot-uniq'); meta.el.classList.remove('cb-slot-plag'); meta.el.classList.remove('cb-slot-mag');
+      meta.el.classList.remove('filled'); meta.el.classList.remove('cb-slot-uniq'); meta.el.classList.remove('cb-slot-plag'); meta.el.classList.remove('cb-slot-mag'); meta.el.classList.remove('cb-slot-mw');
       meta.el.innerHTML='<span class="cb-slot-plus">+</span>';
     }
     var CORES=null, coreUnl=null, coreSel=[], coreTiers=null, coreAt=-1;
@@ -11334,7 +11339,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
       try{ if(window.cbTipAdjust&&tipAnchor&&tipAnchor.getAttribute('data-k')===k) c=window.cbTipAdjust(tipAnchor,c)||c; }catch(err){}
       c=scribeCraft(c,k);
       var t=el();
-      t.className='tt r-'+(c.r||'standard');
+      t.className='tt r-'+(c.r||'standard')+(c.mw?' tt-mw':'');
       var rk=(c.n||'').toLowerCase().replace(/[^a-z0-9]/g,''); if(c.t==='Rune'&&RUNE_HI.indexOf(rk)>-1){ t.style.setProperty('--ra','url(img/rune/'+rk+'.webp)'); t.classList.add('tt-rune-hi'); } else t.classList.remove('tt-rune-hi');
       t.classList.remove('tt-qhi');
       if((c.t==='Potion'||c.t==='Weapon Oil'||c.t==='Ember'||c.t==='Readable')&&window.__QUICK_HI.indexOf(rk)>-1){ t.style.setProperty('--ra','url(img/quick/'+rk+'.webp?v=2)'); t.classList.add('tt-rune-hi','tt-qhi'); }
