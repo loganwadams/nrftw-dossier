@@ -1648,6 +1648,7 @@ body.paged #cerim-builder .cb-gmstats section,body.paged #cerim-builder .cb-gmst
 #cmPfList .mb-toggle.on .mb-sw{border-color:#c8a04a;background:rgba(200,160,74,.22)}
 #cmPfList .mb-toggle.on .mb-sw i{transform:translateX(18px);background:#c8a04a}
 #cmPfList .mb-toggle.on:hover .mb-sw{border-color:#fff}
+#cbSharedPub{display:inline-flex;align-items:center;gap:10px;margin:12px 0 0;padding:4px 0;background:none;border:0;cursor:pointer;color:#c4c4c4;font-family:var(--data);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase}#cbSharedPub[hidden]{display:none}#cbSharedPub.on{color:#fff}#cbSharedPub .mb-sw{position:relative;flex:none;width:38px;height:20px;border:2px solid #8e8e90;box-sizing:border-box;border-radius:11px;transition:background .15s,border-color .15s}#cbSharedPub .mb-sw i{position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#8e8e90;transition:transform .15s,background .15s}#cbSharedPub.on .mb-sw{border-color:#c8a04a;background:rgba(200,160,74,.22)}#cbSharedPub.on .mb-sw i{transform:translateX(18px);background:#c8a04a}#cbSharedPub:hover .mb-sw{border-color:#fff}#cbSharedPub:disabled{opacity:.5}
 #cmPfList .mb-card .cb-bl-act{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;margin-top:12px}
 #cmPfList .mb-card .cb-bl-act button{display:inline-flex!important;align-items:center;gap:8px;line-height:1!important;padding:8px 10px!important;margin:0!important;color:#d8d8d8;border:0;background:none;cursor:pointer;font-family:var(--data);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 #cmPfList .mb-card .cb-bl-act button svg{width:20px;height:20px}
@@ -8944,7 +8945,16 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         }
         if(info.description){ var d=document.createElement('p'); d.className='cb-sh-community'; d.textContent='\u201c'+info.description+'\u201d'; var row=hero.querySelector('.cb-shh-t'); if(row) row.appendChild(d); }
         try{ document.title=(info.name||'Shared Cerim Build')+' \u2014 Community Builds \u2014 Wicked Dossier'; }catch(e){}
-        if(info.priv){ var ph=document.createElement('p'); ph.className='cb-sh-community'; ph.textContent='Private. Only you can open this page.'; var pr=hero.querySelector('.cb-shh-t'); if(pr) pr.appendChild(ph); var lkb=document.getElementById('cbSharedLike'); if(lkb) lkb.remove(); }
+        // Owner only: the same public/private switch as on the profile
+        (function(){
+          var tw=document.createElement('button'), row1=hero.querySelector('.cb-shh-t'), pub=!info.priv; if(!row1) return;
+          tw.type='button'; tw.id='cbSharedPub'; tw.className='mb-toggle'+(pub?' on':''); tw.setAttribute('role','switch'); tw.setAttribute('aria-checked',String(pub)); tw.title=pub?'Listed on Community Builds - click to make it private':'Only you can open this page - click to publish to Community Builds';
+          tw.innerHTML='<span class="mb-sw"><i></i></span><span class="mb-sw-l">'+(pub?'Public':'Private')+'</span>'; tw.hidden=!info.priv; row1.appendChild(tw);
+          function own(){ var uid=window.__cbAcct&&window.__cbAcct.userId&&window.__cbAcct.userId(); tw.hidden=!(uid&&info.user_id&&uid===info.user_id); }
+          own(); if(window.__cbAcct&&window.__cbAcct.onUser) window.__cbAcct.onUser(function(){ own(); });
+          tw.addEventListener('click',function(){ if(tw.disabled) return; tw.disabled=true; window.__cbSetPublic(info,!pub).then(function(ok){ if(ok) location.reload(); else tw.disabled=false; }).catch(function(e){ tw.disabled=false; window.siteConfirm('Couldn\u2019t save that',String(e&&e.message||'Try again in a moment.'),'OK'); }); });
+        })();
+        if(info.priv){ var lkb=document.getElementById('cbSharedLike'); if(lkb) lkb.remove(); }
         else renderComments(cbId,info.user_id||null);
       });
     }
@@ -9322,8 +9332,13 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       window.__cbCommunityInfo=function(id){
         return client().then(function(c){ return c.from('community_builds').select('id,name,description,author_name,user_id').eq('id',id).maybeSingle().then(function(r){ if(r&&r.data) return r;
             // not listed: only its owner can read it, and it shows as private
-            return c.from('builds').select('id,name,description,author_name,user_id').eq('id',id).maybeSingle().then(function(x){ if(x&&x.data) x.data.priv=true; return x; }); }); })
+            return c.from('builds').select('id,name,code,description,author_name,user_id,published_at').eq('id',id).maybeSingle().then(function(x){ if(x&&x.data) x.data.priv=true; return x; }); }); })
           .then(function(r){ return (r&&r.data)||null; }).catch(function(){ return null; });
+      };
+      // Publish or unpublish one of your own builds from its page. The first publish asks for the description, as on the profile.
+      window.__cbSetPublic=function(r,on){
+        if(on&&!r.published_at){ publishBuild(r); return Promise.resolve(false); }
+        return client().then(function(c){ return c.from('builds').update({is_public:on}).eq('id',r.id).select('id'); }).then(function(x){ if(x.error) throw x.error; if(!x.data||!x.data.length) throw new Error('That build could not be found on your account.'); return true; });
       };
       window.__cbComments={
         list:function(id){ return client().then(function(c){ return c.from('build_comments').select('id,user_id,author_name,body,created_at').eq('build_id',id).order('created_at',{ascending:true}).limit(300); })
@@ -9717,7 +9732,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
           var an=authorName(), ds=$('cbPubDesc').value.trim();
           msg('Publishing…');
           client().then(function(c){ return c.from('builds').update({is_public:true,author_name:an,description:ds||null,published_at:new Date().toISOString()}).eq('id',r.id); })
-            .then(function(x){ if(x.error) throw x.error; if(window.__cmRefresh) window.__cmRefresh(); if(document.body.classList.contains('pf-view')) closeModal(); else listBuilds(); })
+            .then(function(x){ if(x.error) throw x.error; if(window.__cmRefresh) window.__cmRefresh(); if($('cbSharedPub')&&document.body.classList.contains('cb-shared')){ location.reload(); return; } if(document.body.classList.contains('pf-view')) closeModal(); else listBuilds(); })
             .catch(function(e){ msg(cleanErr(e),1); });
         });
       }
