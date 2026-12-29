@@ -8883,11 +8883,12 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       el.textContent=t?(t+'. If you publish this build, the listing will credit them as the original builder.'):'';
     }
     var CB_SHARED_INFO=null;
+    function linkName(){ try{ return (new URLSearchParams(location.search).get('n')||'').trim().slice(0,60); }catch(e){ return ''; } }
     function renderSharedHero(o,shareId){
       var hero=document.getElementById('cbSharedBar'); if(!hero) return;
       var mainId=Object.keys(equipped).filter(function(id){ return cards&&cards[equipped[id]]; }).sort(slotOrder)[0];
       var item=mainId?cards[equipped[mainId]]:null;
-      hero.innerHTML='<div class="cb-shh-t"><h2 class="cb-sh-title">'+(item?escH(item.n)+' build':'Cerim build')+'</h2><div class="cb-sh-user">Shared build</div></div>'+
+      hero.innerHTML='<div class="cb-shh-t"><h2 class="cb-sh-title">'+(linkName()?escH(linkName()):item?escH(item.n)+' build':'Cerim build')+'</h2><div class="cb-sh-user">Shared build</div></div>'+
         '<div class="cb-shared-btns"><button type="button" class="cb-tool primary" id="cbSharedSave" title="Save build" aria-label="Save build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 -1v22l6-4 6 4V-1"/></svg></button><button type="button" class="cb-tool share" id="cbSharedCopy" title="Copy link" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button><span class="cb-share-msg" id="cbSharedMsg" role="status" aria-live="polite"></span></div>';
       hero.hidden=false;
       if(o.cr&&o.cr.a){ var cl=document.createElement('p'); cl.className='cb-sh-community cb-credit-line'; cl.textContent=creditLine(o.cr); var row0=hero.querySelector('.cb-shh-t'); if(row0) row0.appendChild(cl); }
@@ -8943,7 +8944,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         }
         if(info.description){ var d=document.createElement('p'); d.className='cb-sh-community'; d.textContent='\u201c'+info.description+'\u201d'; var row=hero.querySelector('.cb-shh-t'); if(row) row.appendChild(d); }
         try{ document.title=(info.name||'Shared Cerim Build')+' \u2014 Community Builds \u2014 Wicked Dossier'; }catch(e){}
-        renderComments(cbId,info.user_id||null);
+        if(info.priv){ var ph=document.createElement('p'); ph.className='cb-sh-community'; ph.textContent='Private. Only you can open this page.'; var pr=hero.querySelector('.cb-shh-t'); if(pr) pr.appendChild(ph); var lkb=document.getElementById('cbSharedLike'); if(lkb) lkb.remove(); }
+        else renderComments(cbId,info.user_id||null);
       });
     }
     function renderComments(cbId,ownerId){
@@ -9018,7 +9020,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var cp=document.getElementById('cbSharedCopy'), msg=document.getElementById('cbSharedMsg');
       function say(t){ msg.textContent=t; setTimeout(function(){ msg.textContent=''; },3500); }
       cp.addEventListener('click',function(){
-        var url=shareId?base:(base+'?s='+code);
+        var pvt=CB_SHARED_INFO&&CB_SHARED_INFO.priv, nm=pvt?CB_SHARED_INFO.name:linkName();
+        var url=shareId&&!pvt?base:((pvt?location.origin+'/cerim-builder':base)+'?s='+code+(nm?'&n='+encodeURIComponent(nm):''));
         function oldCopy(){ try{ var ta=document.createElement('textarea'); ta.value=url; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;left:-9999px;top:0'; document.body.appendChild(ta); ta.select(); var ok=document.execCommand('copy'); document.body.removeChild(ta); say(ok?'Link copied':'Copy failed'); }catch(e){ say('Copy failed'); } }
         if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ say('Link copied'); },oldCopy); else oldCopy();
       });
@@ -9057,7 +9060,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     window.__cbOpenSharedId=function(id){
       loadCards().then(function(){
         if(!window.__cbAcct||!window.__cbAcct.client){ document.documentElement.classList.remove('cb-shared-pending'); return; }
-        window.__cbAcct.client().then(function(c){ return c.from('community_builds').select('code').eq('id',id).maybeSingle(); })
+        window.__cbAcct.client().then(function(c){ return c.from('community_builds').select('code').eq('id',id).maybeSingle().then(function(r){ return r&&r.data?r:c.from('builds').select('code').eq('id',id).maybeSingle(); }); })
           .then(function(r){
             var code=r&&r.data&&r.data.code, o=code&&decodeBuild(code);
             document.documentElement.classList.remove('cb-shared-pending');
@@ -9317,7 +9320,9 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       // A build opened from the Community page carries its listing id (?cb=): fetch the listing so
       // the shared view can show the published name, author and blurb instead of the generic header.
       window.__cbCommunityInfo=function(id){
-        return client().then(function(c){ return c.from('community_builds').select('id,name,description,author_name,user_id').eq('id',id).maybeSingle(); })
+        return client().then(function(c){ return c.from('community_builds').select('id,name,description,author_name,user_id').eq('id',id).maybeSingle().then(function(r){ if(r&&r.data) return r;
+            // not listed: only its owner can read it, and it shows as private
+            return c.from('builds').select('id,name,description,author_name,user_id').eq('id',id).maybeSingle().then(function(x){ if(x&&x.data) x.data.priv=true; return x; }); }); })
           .then(function(r){ return (r&&r.data)||null; }).catch(function(){ return null; });
       };
       window.__cbComments={
@@ -9497,7 +9502,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
             var o=decodeBuild(r.code); if(!o){ msg('That saved build could not be read.',1); return; }
             applyBuild(o); saveBuildSoon(); if(mbPage){ if(window.__pgGoto) window.__pgGoto('cerim-builder'); } else closeModal();
           }else if(a==='link'){
-            var url=location.href.split('#')[0].split('?')[0]+'?s='+r.code;
+            var url=location.origin+'/cerim-builder?s='+r.code+'&n='+encodeURIComponent(r.name||'');
             (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(url):Promise.reject()).then(function(){ msg('Share link copied.'); },function(){ msg('Copy failed.',1); });
           }else if(a==='ren'&&mbPage){
             siteEdit(r).then(function(v){ if(!v) return;
@@ -9953,7 +9958,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
           document.addEventListener('click',function(){ box.classList.remove('open'); });
           document.addEventListener('keydown',function(e){ if(e.key==='Escape') box.classList.remove('open'); });
         })();
-        function open(r){ if(r.is_public===false&&!pfLocalPub[r.id]){ location.href=location.origin+'/cerim-builder?s='+r.code; return; } location.href=location.origin+'/community-builds/'+encodeURIComponent(r.id); }
+        function open(r){ location.href=location.origin+'/community-builds/'+encodeURIComponent(r.id); }
         function onListClick(e){
           var pb=e.target.closest('button[data-pid]');
           if(pb){
@@ -9969,7 +9974,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
                   .catch(function(err){ openModal('Edit build',"<p>Couldn&rsquo;t save that. "+escH(cleanErr(err))+'</p>'); });
               });
             } else if(pb.dataset.a==='link'){
-              var url=pr.is_public===false&&!pfLocalPub[pr.id]?location.origin+'/cerim-builder?s='+pr.code:location.origin+'/community-builds/'+encodeURIComponent(pr.id);
+              var url=pr.is_public===false&&!pfLocalPub[pr.id]?location.origin+'/cerim-builder?s='+pr.code+'&n='+encodeURIComponent(pr.name||''):location.origin+'/community-builds/'+encodeURIComponent(pr.id);
               try{ if(navigator.clipboard) navigator.clipboard.writeText(url); }catch(x){}
             } else if(pb.dataset.a==='unpub'||pb.dataset.a==='pub'){
               var toPub=pb.dataset.a==='pub';
