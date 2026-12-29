@@ -10030,7 +10030,7 @@ var MB_LB={ren:'Edit',link:'Share',del:'Delete'};
             return '<div class="cm-slot" data-id="'+escH(String(r.id))+'"><article class="cm-card" data-id="'+escH(String(r.id))+'" tabindex="0" role="link" aria-label="Open build '+escH(r.name)+'">'+
               '<div class="cm-flip"><div class="cm-face cm-front"'+(cl&&cl.hex?' style="--fac:'+cl.hex+'"':'')+'>'+(cl?'<i class="cm-art" data-k="'+cl.k+'" style="background-image:url(img/class-'+cl.art+'.webp);'+artVars(cl.k)+'"></i>':'')+'<i class="cm-shade"></i><i class="cm-ember"></i>'+
               '<div class="cm-body"><div class="cm-name">'+escH(r.name)+'</div>'+(cl?'<div class="cm-cl"><img src="img/cb-class-'+cl.glyph+'.webp" alt="">'+escH(cl.n)+'</div>':(sm.type?'<div class="cm-cl">'+escH(sm.type)+'</div>':''))+loadoutHtml(sm)+
-              (r.description?'<p class="cm-desc">&ldquo;'+escH(r.description)+'&rdquo;</p>':'')+footHtml(r,actsHtml(r))+'</div></div>'+
+              footHtml(r,actsHtml(r))+'</div></div>'+
               '</div>'+
               '</article></div>';
         }
