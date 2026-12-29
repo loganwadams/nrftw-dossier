@@ -527,7 +527,7 @@
    and the card is laid out to the measurements of the in-game card (--s = one pixel of a 543px wide in-game card) */
 .tt.r-standard.tt-mw{--s:calc(min(372px,100vw - 24px)/543);overflow:visible;background:none;box-shadow:none;padding-bottom:calc(var(--s)*8)}
 .tt.r-standard.tt-mw:after{display:none}
-.tt.r-standard.tt-mw .lay.shade{z-index:-2}
+.tt.r-standard.tt-mw .lay.shade{display:none}
 .tt.r-standard.tt-mw .lay.bg,.tt.r-standard.tt-mw .lay.vein{display:block;filter:none;inset:calc(var(--s)*6) calc(var(--s)*-10) calc(var(--s)*-15) calc(var(--s)*-10.7);background:url(img/card/rl-mw-bg.webp) 0 0/100% 100% no-repeat}
 .tt.r-standard.tt-mw .lay.vein{background-image:url(img/card/rl-mw-fx.webp);opacity:.42;animation:ttMw 6.28s ease-in-out infinite}
 .tt.r-standard.tt-mw .lay.top{display:block;opacity:1;inset:calc(var(--s)*11) calc(var(--s)*-10) auto calc(var(--s)*-10.7);height:calc(var(--s)*264);background:url(img/card/rl-mw-top.webp) 0 0/100% 100% no-repeat}
