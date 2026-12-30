@@ -8274,12 +8274,18 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     function hasTrait(n){ return Object.keys(traitSel).some(function(k){ return traitSel[k]===n; }); }
     function mainItem(){ var id=bindingIds('weapon')[0]; return id&&cards&&cards[equipped[id]]||null; }
     // Buffs this build can get, with the changes its other traits make to them (Blood Feud raises Savagery to 6, for one).
+    // An item and a trait asking the same thing share one switch. Target is Bleeding shows only when it changes something: Bloodlust traits need the Bloodlust attack on first.
     function buildBuffs(){
       if(!TRAIT_MODS) return [];
-      return TRAIT_MODS.buffs.filter(function(b){
+      var L=TRAIT_MODS.buffs.filter(function(b){
         if(b.rune) return ['weapon','offhand'].some(function(c){ var id=bindingIds(c)[0], m=id&&itemMeta[id]; return (m&&m.runes||[]).some(function(r){ return String(r||'').toLowerCase()===b.rune; }); });
         return (b.always||b.from.some(hasTrait))&&(!b.need||b.need.some(hasTrait));
-      }).map(function(b){ var a=(b.alt||[]).filter(function(x){ return hasTrait(x.t); })[0]; return a?Object.assign({},b,a):b; }).concat(itemBuffs());
+      }).map(function(b){ var a=(b.alt||[]).filter(function(x){ return hasTrait(x.t); })[0]; return a?Object.assign({},b,a):b; });
+      itemBuffs().forEach(function(x){ var d=L.filter(function(b){ return b.n===x.n&&b.max===1&&x.max===1; })[0]; if(d) L[L.indexOf(d)]=Object.assign({},d,{e:(d.e||[]).concat(x.e),top:(d.top||[]).concat(x.top||[])}); else L.push(x); });
+      return L.filter(function(b){
+        if(b.id!=='bleedt'||b.e.length||['Reckless Butcher','Bleed Out','Blood Drinker','Tear Them Apart'].some(hasTrait)) return true;
+        var a=L.filter(function(x){ return x.id==='bloodlust'; })[0]; return !!a&&buffN(a)>0;
+      });
     }
     // Item lines that only count in a situation (enchantments, gem fusions, rings and uniques). Each situation is one switch under Buffs; the same situation on two items adds up.
     var ITEM_COND=[
