@@ -8770,7 +8770,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Damage per hit before the target's armor: weapon damage (Rune Damage for rune attacks) x Power x the attack's own percentage x the bonus for its damage type.
     // Attack percentages are each weapon's own; rune percentages are the ones the rune's text gives.
     var HIT_DATA=null, hitCtx=null;
-    try{ fetch('data/hit-data.json?v=12').then(function(r){ return r.json(); }).then(function(j){ HIT_DATA=j; renderHits(); }).catch(function(){}); }catch(x){}
+    try{ fetch('data/hit-data.json?v=13').then(function(r){ return r.json(); }).then(function(j){ HIT_DATA=j; renderHits(); }).catch(function(){}); }catch(x){}
     // A linked fusion that gives an infusion changes the damage type of every weapon hit
     function gearInfusion(){
       var out=''; Object.keys(equipped).forEach(function(id){ var m=itemMeta[id]; if(!m||out) return; linkedFusions(id,m).forEach(function(f){ (f?f.fx:[]).forEach(function(x){ var t=/^Gain (Fire|Ice|Lightning|Plague|Bleed) Infusion$/.exec(x[0]); if(t&&!out) out=t[1].toLowerCase(); }); }); });
@@ -8789,7 +8789,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var add=function(to,name,pct,own,base,hits,rune,tags,each,q,plus1){
         var school=own||(tags.rune?schoolOf({attack:1,rune:1}):schoolOf(tags)), H=0, cr=c.critDamage;
         fx.hits.forEach(function(e){ if(fits(e[0],tags,school)) H+=e[1]; }); fx.crit.forEach(function(e){ if(fits(e[0],tags,school)) cr+=e[1]; });
-        var sneakBase=0; if(fx.sneak){ var ranged=fx.reach||(tags.rune?!!tags.ranged:!!tags.attack&&wt==='Bow'&&!tags.run); H+=fx.sneak[ranged?2:1]+(ranged?0:fx.sneakMelee); if(fx.sneakBack) sneakBase=fx.sneakBack[tags.attack||tags.rune?(ranged?2:1):3]; }
+        var sneakBase=0; if(fx.sneak){ var ranged=fx.reach||(tags.rune||tags.dart?!!tags.ranged:!!tags.attack&&wt==='Bow'&&!tags.run); H+=fx.sneak[ranged?2:1]+(ranged?0:fx.sneakMelee); if(fx.sneakBack) sneakBase=fx.sneakBack[tags.attack||tags.rune?(ranged?2:1):3]; }
         var w=c.flat+(tags.charged?c.charged:tags.attack?c.basic:0)+(tags.skill?c.skill:tags.spell?c.spell:0);
         // Part of some hits' own percentage sits in the same group as Sneak Attack and trait bonuses, so those bonuses move such a hit more (or less): Regal Cleft's first charged hit, 79 on the dummy.
         var ek=q&&q.map(function(x){ return (1+x+H)/(1+x)/(1+H); });
@@ -8808,13 +8808,15 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var mv=[]; ['Running','Quickstep','Roll'].forEach(function(t){ var a=L.filter(function(x){ return x[0]===t; })[0]; if(!a) return; var m=mv.filter(function(x){ return x.p===a[2]&&x.h===(a[4]||1)&&String(x.e||'')===String(a[6]||'')&&String(x.q||'')===String(a[8]||''); })[0]; if(m) m.t.push(t); else mv.push({p:a[2],h:a[4]||1,e:a[6]||null,q:a[8]||null,t:[t]}); });
       mv.forEach(function(m){ var t=m.t.map(function(x,i){ return i?x.toLowerCase():x; }); add(out.weapon,(t.length>1?t.slice(0,-1).join(', ')+' and '+t[t.length-1]:t[0])+' attack'+(t.length>1?'s':''),m.p,'',c.dmg,m.h,null,m.t[0]==='Running'?{attack:1,run:1}:AT,m.e,m.q); });
       L.filter(function(a){ return a[0]==='Plunge'; }).forEach(function(a){ add(out.weapon,'Plunge attack',a[2],schoolOf(AT),c.dmg,a[4],null,{},a[6]); });
+      // Some swings also throw a dart. It hits separately and counts as ranged.
+      (HIT_DATA.d&&HIT_DATA.d[String(c.key).split('/').pop()]||[]).forEach(function(a){ if(a[1]==='Basic'||a[2]===1) add(out.weapon,a[0]+', '+a[1].toLowerCase()+' attack'+(a[1]==='Basic'?' '+a[2]:''),a[3],a[4],c.dmg,a[5],null,{attack:1,dart:1,ranged:1}); });
       var rm=RUNE_DMG[wt], seen={};
       (c.runes||[]).forEach(function(r){
         if(!r||seen[r]) return; seen[r]=1;
         var R=HIT_DATA.r[String(r).toLowerCase()], g=runeIndex()[String(r).toLowerCase()];
         if(!R||!rm){ out.none.push(r); return; }
         var cat=g&&cards[g.k]?(/Category (Skill|Spell)/.exec(WDCARD.text(cards[g.k]))||[])[1]:'';
-        var base=CBEngine.weaponDamage(rm,c.level), aimed=/Aimed/.test(g&&cards[g.k]&&cards[g.k].arch||''), tags={rune:1,ranged:/Ranged|Aimed/.test(g&&cards[g.k]&&cards[g.k].arch||''),skill:cat==='Skill',spell:cat==='Spell',aimed:aimed};
+        var base=CBEngine.weaponDamage(rm,c.level), aimed=/Aimed/.test(g&&cards[g.k]&&cards[g.k].arch||''), tags={rune:1,ranged:/Ranged|Aimed/.test(g&&cards[g.k]&&cards[g.k].arch||'')||/^(icebolt|fireball|plague breath)$/i.test(r),skill:cat==='Skill',spell:cat==='Spell',aimed:aimed};
         R.forEach(function(x){ add(out.runes,r,x[0],x[1]||'',base,x[2],r,tags,null,x[5]?[x[5]]:null,x[4]); out.runes[out.runes.length-1].lab=x[3]||''; if(far&&aimed) out.runes[out.runes.length-1].aim=1; });
       });
       // Hits that traits create. 'w' ones scale with the weapon's damage; 'b' ones ("base damage" in their text) with plain weapon damage at the item's level. They don't crit.
