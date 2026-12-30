@@ -5177,6 +5177,10 @@ footer li{color:#6f665b}
 
 /* Damage Output as the game's weapon table: no panel, italic headers over a single hairline */
 #cbReport #cbDmg>h3{margin:0 0 14px;font:400 14px/1 "Marcellus",var(--display);letter-spacing:.06em;text-transform:uppercase;color:#e9e4d6}
+#cbDmgCrit{display:inline-flex;align-items:center;margin-left:26px;text-transform:none;letter-spacing:0;color:#9c988a;font-size:15px;line-height:1;vertical-align:-4px}
+#cbDmgCrit[hidden]{display:none}
+#cbDmgCrit img{width:20px;height:20px;margin-right:6px}
+#cbDmgCrit b{font-weight:400;color:#fff;font-size:17px;margin-left:8px}
 #cbReport #cbDmg .panel{background:none!important;border:0!important;box-shadow:none!important;padding:0 22px!important}
 #cbReport #cbDmg .panel:before,#cbReport #cbDmg .panel:after{display:none!important}
 #cbReport #cbDmg .cb-dmg-table thead th{font:normal 400 15px/1.2 "Marcellus",var(--display)!important;letter-spacing:.02em!important;text-transform:none!important;color:#9c988a!important;padding:8px 14px;background:none!important}
@@ -6422,7 +6426,7 @@ ui();
     <div class="cb-panel cb-buffbox" id="cbBuffBox" hidden><h3>Buffs</h3><div class="cb-buffs" id="cbBuffList"></div></div>
     <div class="cb-report" id="cbReport" hidden>
       <div class="cb-dmg" id="cbDmg" hidden>
-        <h3>Damage Output</h3>
+        <h3>Damage Output<span class="cb-dmg-cc" id="cbDmgCrit" hidden><img src="img/stat/StatCritical.webp" alt="" width="20" height="20">Critical Chance <b></b></span></h3>
         <div class="panel">
         <div class="cb-out" id="cbDmgBody"></div>
         <p class="cb-dmg-note" id="cbDmgNote" hidden></p>
@@ -8433,6 +8437,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     }
     // Stats screen (Vitals / Offense / Defense / Utility), laid out like the game's. Only numbers the game data supports are shown; a dash means not modelled yet.
     function renderStats(){
+      var ccv='';
       var g=document.getElementById('cbStatGrid'); if(!g||!window.CBEngine) return;
       var cs=computeCharStats(), lv=+document.getElementById('cbLevel').value, hs=CBEngine.heroStats(lv);
       var wid=bindingIds('weapon')[0], witem=wid&&cards[equipped[wid]], wm=wid&&itemMeta[wid]||{};
@@ -8498,12 +8503,13 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         +grp([row('StatFocus','Focus',R(cs.focus)),row('StatFocusRegen','Innate Focus',of('Innate Focus')?D:PC(B(134)+o('Innate Focus'))),row('StatFocusGain','Focus Gain on Attack',R(gain)),row('StatFocusGain','Focus Gain on Block',oitem&&/Shield/.test(oitem.t||'')?D:'0'),row('StatFocusGain','Focus Gain on Parry',P(47)||P(62)||o('Focus Gain')?D:N(50+B(62)))])
         +grp([row('StatMaxStamina','Stamina',R(cs.stamina)),row('StatStaminaRegen','Stamina Regen',sreg),row('StatStamina','Attack Cost',R(acost)),row('StatStamina','Parry Cost',pcost),row('StatStamina','Dodge Cost',dcost)]);
       var pw=(hs.power+((cs.coreMods&&cs.coreMods.base[9])||0))*(1+((cs.coreMods&&cs.coreMods.pct[9])||0))*((cs.coreMods&&cs.coreMods.comp[9]!=null)?cs.coreMods.comp[9]:1); var off=row('StatPower','Power',R(Math.round(pw*100)))+head(witem,runes,rtot)
-        +grp([row('StatMovementSpeed','Attack Speed',PC(P(72)+ln('attack speed'))),row('StatDamage','Attack Damage',R(atk)),row('PoiseDamage','Poise Damage',pdmg==null?D:N(pdmg)),row('StatStaggerDamage','Stagger Damage',sdmg==null?D:N(sdmg)),row('IconSkull','Backstab Damage',bstab==null?D:N(bstab)),row('StatCritical','Critical Chance',PC(hs.critChance+B(23)+ln('critical hit chance'))),row('StatCritical','Critical Damage',PC(hs.critDamage+B(21)+ln('critical damage')))].concat(bon));
+        +grp([row('StatMovementSpeed','Attack Speed',PC(P(72)+ln('attack speed'))),row('StatDamage','Attack Damage',R(atk)),row('PoiseDamage','Poise Damage',pdmg==null?D:N(pdmg)),row('StatStaggerDamage','Stagger Damage',sdmg==null?D:N(sdmg)),row('IconSkull','Backstab Damage',bstab==null?D:N(bstab)),row('StatCritical','Critical Chance',ccv=PC(hs.critChance+B(23)+ln('critical hit chance'))),row('StatCritical','Critical Damage',PC(hs.critDamage+B(21)+ln('critical damage')))].concat(bon));
       var offh=head(oitem,oruns,otot)+(oitem?grp([row('StatPoiseonBlock','Block Poise',N(pdef))]):'');
       var def=grp([row('StatArmor','Armor',R(cs.armor)),row('StatPoiseDefense','Poise Defense',N(pdef)),row('StatStaggerResistance','Stagger Resistance',o('Stagger Resistance')||P(44)?D:PC(sres)),Math.abs(pres-dres)>.0005||Math.abs(dres)>.0005?row('StatPhysicalDamageTaken','Physical Resistance Bonus',PC(pres)):'',row('StatFireArmor','Fire Resistance Bonus',res('fire')),row('StatColdArmor','Ice Resistance Bonus',res('cold')),row('StatLightningArmor','Lightning Resistance Bonus',res('lightning')),row('StatPlagueArmor','Plague Resistance Bonus',res('plague'))]);
       var utl=grp([row('StatMovementSpeed','Movement Speed',PC(cs.cls.mv*(1+B(45)+P(45)+o('Movement Speed'))*K(45))),row('StatExperience','Experience Gain Bonus',PC(P(57)+o('Experience Gain'))),row('StatParry','Parry Window Bonus',PC(B(8)+ln('parry window'))),row('StatDodge','Dodge Window Bonus',PC(B(123)+ln('dodge window')))]);
       g.innerHTML='<div class="cb-stat-col"><h4>Vitals</h4>'+vit+'</div><div class="cb-stat-col"><h4>Offense</h4>'+off+'</div><div class="cb-stat-col"><h4 class="cb-stat-h-empty">&nbsp;</h4>'+offh+'</div><div class="cb-stat-col"><h4>Defense</h4>'+def+'<h4 class="cb-stat-h2">Utility</h4>'+utl+'</div>'
         +'<p class="cb-stat-note">Effects on Afflictions, focus gain and Regainable Health are not included yet.</p>';
+      var ccEl=document.getElementById('cbDmgCrit'); if(ccEl) ccEl.lastElementChild.innerHTML=ccv;
     }
     function renderProfile(){
       try{ renderBuffs(); }catch(x){}
@@ -8912,8 +8918,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     function renderHits(){
       var body=document.getElementById('cbDmgBody'), note=document.getElementById('cbDmgNote'); if(!body) return;
       var empty=function(t){ body.innerHTML='<p class="cb-dmg-empty">'+t+'</p>'; if(note) note.hidden=true; };
+      var cc=document.getElementById('cbDmgCrit'); if(cc) cc.hidden=true;
       if(!hitCtx){ empty('No weapon selected'); return; }
       var H=hitRows(); if(!H.weapon.length&&!H.runes.length&&!H.extra.length){ empty('Damage for this weapon isn\u2019t worked out yet'); return; }
+      if(cc) cc.hidden=!cc.lastElementChild.innerHTML;
       var plus=' <i>+</i> ';
       var val=function(r,v){ return (r.each?r.each.map(function(p,i){ return Math.round(v*p/r.pct*(r.ek?r.ek[i]:1)); }).join(plus):String(Math.round(v))); };
       var pct=function(r){ return r.each?r.each.map(function(x){ return dmgFmt(x)+'%'; }).join(' + '):dmgFmt(r.pct)+'%'; };
