@@ -3212,7 +3212,9 @@ body.on-cerim .cb-row-icon.is-rune img{filter:grayscale(1) brightness(.76) contr
 .cb-slot.filled .m-ic{background-color:transparent}
 .cb-slot-main{width:100%;height:100%;display:block}
 .cb-slot .m-ic{width:48px;height:48px;flex:none;border:none}
-.cb-slot-lv{position:absolute;right:2px;bottom:1px;font-family:var(--data);font-size:9px;color:var(--gold);background:rgba(10,8,7,.75);padding:0 3px;line-height:1.5}
+/* Item level in the game's slot diamond: 45% of the slot wide, centered 81% across and 88% down, number in Marcellus */
+.cb-slot-lv{position:absolute;left:81.2%;top:87.8%;width:45%;aspect-ratio:1;translate:-50% -50%;display:grid;place-items:center;isolation:isolate;font:400 14px/1 "Marcellus",var(--display);letter-spacing:0;color:#b9b9bd;pointer-events:none}
+.cb-slot-lv:before{content:"";position:absolute;z-index:-1;left:14.65%;top:14.65%;width:70.7%;height:70.7%;box-sizing:border-box;rotate:45deg;background:#0b1216;border:.8px solid #6d6e71}
 .cb-slot-clear{position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:1px solid var(--edge-hot);color:var(--muted);font-size:11px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .15s,color .15s,border-color .15s}
 .cb-slot:hover .cb-slot-clear,.cb-slot-clear:focus-visible{opacity:1}
 .cb-slot-clear{z-index:6}
