@@ -8770,7 +8770,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Damage per hit before the target's armor: weapon damage (Rune Damage for rune attacks) x Power x the attack's own percentage x the bonus for its damage type.
     // Attack percentages are each weapon's own; rune percentages are the ones the rune's text gives.
     var HIT_DATA=null, hitCtx=null;
-    try{ fetch('data/hit-data.json?v=10').then(function(r){ return r.json(); }).then(function(j){ HIT_DATA=j; renderHits(); }).catch(function(){}); }catch(x){}
+    try{ fetch('data/hit-data.json?v=11').then(function(r){ return r.json(); }).then(function(j){ HIT_DATA=j; renderHits(); }).catch(function(){}); }catch(x){}
     // A linked fusion that gives an infusion changes the damage type of every weapon hit
     function gearInfusion(){
       var out=''; Object.keys(equipped).forEach(function(id){ var m=itemMeta[id]; if(!m||out) return; linkedFusions(id,m).forEach(function(f){ (f?f.fx:[]).forEach(function(x){ var t=/^Gain (Fire|Ice|Lightning|Plague|Bleed) Infusion$/.exec(x[0]); if(t&&!out) out=t[1].toLowerCase(); }); }); });
@@ -8786,14 +8786,14 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         return a==='all'||(a==='uncharged'?!!tags.attack&&!tags.charged:a==='bloodlust'?(tags.rune?verdict:!!tags.attack):a==='ranged'?!!tags.aimed||(!!tags.attack&&bow):!!tags[a]); };
       // Infusions: the higher priority wins, then traits, then a gem fusion, then the weapon's own type.
       var schoolOf=function(tags){ var w=null; fx.inf.forEach(function(e){ if(fits(e[3],tags,'')&&(!w||e[2]>w[2])) w=e; }); if(w&&w[2]===0&&((c.infuse&&w[1]!==c.infuse)||fx.inf.some(function(e){ return e[2]===0&&e[1]!==w[1]&&fits(e[3],tags,''); }))) out.tie=w[1]; return w?w[1]:(c.infuse||c.school); };
-      var add=function(to,name,pct,own,base,hits,rune,tags,each,q){
+      var add=function(to,name,pct,own,base,hits,rune,tags,each,q,plus1){
         var school=own||(tags.rune?schoolOf({attack:1,rune:1}):schoolOf(tags)), H=0, cr=c.critDamage;
         fx.hits.forEach(function(e){ if(fits(e[0],tags,school)) H+=e[1]; }); fx.crit.forEach(function(e){ if(fits(e[0],tags,school)) cr+=e[1]; });
-        var sneakBase=0; if(fx.sneak&&!tags.rune){ var ranged=!!tags.attack&&(fx.reach||(wt==='Bow'&&!tags.run)); H+=fx.sneak[ranged?2:1]+(ranged?0:fx.sneakMelee); if(fx.sneakBack) sneakBase=fx.sneakBack[tags.attack?(ranged?2:1):3]; }
+        var sneakBase=0; if(fx.sneak){ var ranged=fx.reach||(tags.rune?!!tags.ranged:!!tags.attack&&wt==='Bow'&&!tags.run); H+=fx.sneak[ranged?2:1]+(ranged?0:fx.sneakMelee); if(fx.sneakBack) sneakBase=fx.sneakBack[tags.attack||tags.rune?(ranged?2:1):3]; }
         var w=c.flat+(tags.charged?c.charged:tags.attack?c.basic:0)+(tags.skill?c.skill:tags.spell?c.spell:0);
         // Part of some hits' own percentage sits in the same group as Sneak Attack and trait bonuses, so those bonuses move such a hit more (or less): Regal Cleft's first charged hit, 79 on the dummy.
         var ek=q&&q.map(function(x){ return (1+x+H)/(1+x)/(1+H); });
-        var h=(ek&&!each?ek[0]:1)*(base*w*c.mult+(tags.rune?0:(fx.back+sneakBase)*c.back))*c.power*pct/100*(1+H)*(1+(c.bonus[school]||0))*(1+fx.taken);
+        var h=(ek&&!each?ek[0]:1)*(base*w*c.mult+(plus1||0)/c.power+(tags.rune?0:(fx.back+sneakBase)*c.back))*c.power*pct/100*(1+H)*(1+(c.bonus[school]||0))*(1+fx.taken);
         to.push({n:name,pct:pct,school:school,d:h,crit:h*(1+cr),hits:hits||1,rune:rune||null,far:(1+H+.3)/(1+H),each:each||null,ek:ek||null});
       }; // each: the hits of one swing when they aren't equally strong
       var AT={attack:1}, CH={attack:1,charged:1};
@@ -8814,8 +8814,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         var R=HIT_DATA.r[String(r).toLowerCase()], g=runeIndex()[String(r).toLowerCase()];
         if(!R||!rm){ out.none.push(r); return; }
         var cat=g&&cards[g.k]?(/Category (Skill|Spell)/.exec(WDCARD.text(cards[g.k]))||[])[1]:'';
-        var base=CBEngine.weaponDamage(rm,c.level), aimed=/Aimed/.test(g&&cards[g.k]&&cards[g.k].arch||''), tags={rune:1,skill:cat==='Skill',spell:cat==='Spell',aimed:aimed};
-        R.forEach(function(x){ add(out.runes,r,x[0],x[1]||'',base,x[2],r,tags); out.runes[out.runes.length-1].lab=x[3]||''; if(far&&aimed) out.runes[out.runes.length-1].aim=1; });
+        var base=CBEngine.weaponDamage(rm,c.level), aimed=/Aimed/.test(g&&cards[g.k]&&cards[g.k].arch||''), tags={rune:1,ranged:/Ranged|Aimed/.test(g&&cards[g.k]&&cards[g.k].arch||''),skill:cat==='Skill',spell:cat==='Spell',aimed:aimed};
+        R.forEach(function(x){ add(out.runes,r,x[0],x[1]||'',base,x[2],r,tags,null,null,x[4]); out.runes[out.runes.length-1].lab=x[3]||''; if(far&&aimed) out.runes[out.runes.length-1].aim=1; });
       });
       // Hits that traits create. 'w' ones scale with the weapon's damage; 'b' ones ("base damage" in their text) with plain weapon damage at the item's level. They don't crit.
       (TRAIT_MODS&&TRAIT_MODS.extra||[]).forEach(function(x){
@@ -8869,7 +8869,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       };
       var hd=function(t){ return '<tr class="cb-dmg-sec"><th colspan="5" scope="colgroup">'+dmgEsc(t)+'</th></tr>'; };
       body.innerHTML=hd(hitCtx.item.n)+(H.weapon.length?H.weapon.map(tr).join(''):'<tr><td colspan="5" class="cb-dmg-empty">Attacks for this weapon type aren\u2019t worked out yet</td></tr>')+(H.runes.length?hd('Runes')+H.runes.map(tr).join(''):'')+(H.extra.length?hd('Trait hits')+H.extra.map(tr).join(''):'');
-      if(note){ note.hidden=false; note.textContent='Damage before the enemy\u2019s armor and resistances. Charged attacks are fully charged. '+(H.tie?(H.oil?'Your '+H.oil+' and another effect both infuse this weapon with the same priority. The game files don\u2019t say which one wins, so the oil\u2019s ':'A gem fusion and a trait both infuse this weapon with the same priority. The game files don\u2019t say which one wins, so the trait\u2019s ')+DMG_SCHOOL_LABEL[H.tie]+' is shown. ':H.inf?(H.oil?'Your '+H.oil:'Your gem fusion')+' turns weapon hits into '+DMG_SCHOOL_LABEL[H.inf]+' damage, so '+(H.inf==='bleed'?'Bleed and Physical bonuses raise them. ':'only '+DMG_SCHOOL_LABEL[H.inf]+' bonuses raise them. '):'')+(H.runes.some(function(r){ return r.aim; })?'Distance Discipline is counted: 5% more damage for each unit of distance to the target, up to 30% at 6 units. ':'')+'Traits are counted, with stacks and situations set under Buffs. '+(H.extra.length?'Trait hits are shown separately and can\u2019t be critical. \u201cBase damage\u201d ones ignore the weapon type and Damage bonuses. ':'')+(traitFx&&traitFx.sneak?'Sneak Attacks deal 20% more, or 10% at range. This is counted on weapon attacks but not on runes. ':'')+(noHitTraits().length?'No damage number yet for: '+noHitTraits().join(', ')+'.':'')+''+(H.none.length?' No damage number for: '+H.none.join(', ')+'.':''); }
+      if(note){ note.hidden=false; note.textContent='Damage before the enemy\u2019s armor and resistances. Charged attacks are fully charged. '+(H.tie?(H.oil?'Your '+H.oil+' and another effect both infuse this weapon with the same priority. The game files don\u2019t say which one wins, so the oil\u2019s ':'A gem fusion and a trait both infuse this weapon with the same priority. The game files don\u2019t say which one wins, so the trait\u2019s ')+DMG_SCHOOL_LABEL[H.tie]+' is shown. ':H.inf?(H.oil?'Your '+H.oil:'Your gem fusion')+' turns weapon hits into '+DMG_SCHOOL_LABEL[H.inf]+' damage, so '+(H.inf==='bleed'?'Bleed and Physical bonuses raise them. ':'only '+DMG_SCHOOL_LABEL[H.inf]+' bonuses raise them. '):'')+(H.runes.some(function(r){ return r.aim; })?'Distance Discipline is counted: 5% more damage for each unit of distance to the target, up to 30% at 6 units. ':'')+'Traits are counted, with stacks and situations set under Buffs. '+(H.extra.length?'Trait hits are shown separately and can\u2019t be critical. \u201cBase damage\u201d ones ignore the weapon type and Damage bonuses. ':'')+(traitFx&&traitFx.sneak?'Sneak Attacks deal 20% more, or 10% at range. This is counted on weapon attacks and runes. ':'')+(noHitTraits().length?'No damage number yet for: '+noHitTraits().join(', ')+'.':'')+''+(H.none.length?' No damage number for: '+H.none.join(', ')+'.':''); }
     }
 
     // The analysis is written to the builder's owner ("your gear", "fill your slots"). On a shared
