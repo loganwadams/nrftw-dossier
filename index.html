@@ -8507,7 +8507,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var def=grp([row('StatArmor','Armor',R(cs.armor)),row('StatPoiseDefense','Poise Defense',N(pdef)),row('StatStaggerResistance','Stagger Resistance',o('Stagger Resistance')||P(44)?D:PC(sres)),Math.abs(pres-dres)>.0005||Math.abs(dres)>.0005?row('StatPhysicalDamageTaken','Physical Resistance Bonus',PC(pres)):'',row('StatFireArmor','Fire Resistance Bonus',res('fire')),row('StatColdArmor','Ice Resistance Bonus',res('cold')),row('StatLightningArmor','Lightning Resistance Bonus',res('lightning')),row('StatPlagueArmor','Plague Resistance Bonus',res('plague'))]);
       var utl=grp([row('StatMovementSpeed','Movement Speed',PC(cs.cls.mv*(1+B(45)+P(45)+o('Movement Speed'))*K(45))),row('StatExperience','Experience Gain Bonus',PC(P(57)+o('Experience Gain'))),row('StatParry','Parry Window Bonus',PC(B(8)+ln('parry window'))),row('StatDodge','Dodge Window Bonus',PC(B(123)+ln('dodge window')))]);
       g.innerHTML='<div class="cb-stat-col"><h4>Vitals</h4>'+vit+'</div><div class="cb-stat-col"><h4>Offense</h4>'+off+'</div><div class="cb-stat-col"><h4 class="cb-stat-h-empty">&nbsp;</h4>'+offh+'</div><div class="cb-stat-col"><h4>Defense</h4>'+def+'<h4 class="cb-stat-h2">Utility</h4>'+utl+'</div>'
-        +'<p class="cb-stat-note">Burn and Bleed damage over time, Focus Gain bonuses and Regainable Health are not included yet.</p>';
+        +'<p class="cb-stat-note">Bleed damage over time, Focus Gain bonuses and Regainable Health are not included yet.</p>';
       var ccEl=document.getElementById('cbDmgCrit'); if(ccEl) ccEl.lastElementChild.innerHTML=ccv;
     }
     function renderProfile(){
@@ -8916,6 +8916,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var deals=function(k){ return H.weapon.concat(H.runes,H.extra).some(function(r){ return r.school===k; }); };
       var elv=+document.getElementById('cbLevel').value||1, ehp=CBEngine.curve(ENEMY_HEALTH,elv), aff=[];
       var affRow=function(k,t,share,sub){ aff.push({t:t,sub:sub,r:{n:t,school:k,pct:share*100,hits:1,crit:null,d:ehp*share*(1+(hitCtx.bonus[k]||0))*(k==='fire'?1+(hitCtx.dot.fire||0):1)}}); };
+      if(deals('fire')){ affRow('fire','Burn',.01,'per second at first, level '+elv+' enemy'); affRow('fire','Burn',.03,'per second after 10 seconds'); affRow('fire','Burn',.06,'per second after 50 seconds, the most'); }
       if(deals('lightning')) affRow('lightning','Shock Bolt',.2,'when Shock triggers on a level '+elv+' enemy');
       if(aff.length) out.push({n:'Afflictions',r:aff[0].r,rows:aff});
       return out;
