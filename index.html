@@ -8507,7 +8507,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var def=grp([row('StatArmor','Armor',R(cs.armor)),row('StatPoiseDefense','Poise Defense',N(pdef)),row('StatStaggerResistance','Stagger Resistance',o('Stagger Resistance')||P(44)?D:PC(sres)),Math.abs(pres-dres)>.0005||Math.abs(dres)>.0005?row('StatPhysicalDamageTaken','Physical Resistance Bonus',PC(pres)):'',row('StatFireArmor','Fire Resistance Bonus',res('fire')),row('StatColdArmor','Ice Resistance Bonus',res('cold')),row('StatLightningArmor','Lightning Resistance Bonus',res('lightning')),row('StatPlagueArmor','Plague Resistance Bonus',res('plague'))]);
       var utl=grp([row('StatMovementSpeed','Movement Speed',PC(cs.cls.mv*(1+B(45)+P(45)+o('Movement Speed'))*K(45))),row('StatExperience','Experience Gain Bonus',PC(P(57)+o('Experience Gain'))),row('StatParry','Parry Window Bonus',PC(B(8)+ln('parry window'))),row('StatDodge','Dodge Window Bonus',PC(B(123)+ln('dodge window')))]);
       g.innerHTML='<div class="cb-stat-col"><h4>Vitals</h4>'+vit+'</div><div class="cb-stat-col"><h4>Offense</h4>'+off+'</div><div class="cb-stat-col"><h4 class="cb-stat-h-empty">&nbsp;</h4>'+offh+'</div><div class="cb-stat-col"><h4>Defense</h4>'+def+'<h4 class="cb-stat-h2">Utility</h4>'+utl+'</div>'
-        +'<p class="cb-stat-note">Effects on Afflictions, focus gain and Regainable Health are not included yet.</p>';
+        +'<p class="cb-stat-note">Burn and Bleed damage over time, Focus Gain bonuses and Regainable Health are not included yet.</p>';
       var ccEl=document.getElementById('cbDmgCrit'); if(ccEl) ccEl.lastElementChild.innerHTML=ccv;
     }
     function renderProfile(){
@@ -8912,8 +8912,14 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       });
       out.forEach(function(g){ if(g.rune&&g.rows.length>1&&!g.rows[0].t) g.rows[0].t='Tap'; });
       if(H.extra.length) out.push({n:'From Your Traits',r:H.extra[0],rows:H.extra.map(function(r){ return {r:r,t:r.n==='Ice Shard'?'Ice Shard, stepped on':r.n,by:r.from}; })});
+      // Shock: one bolt for 20% of the Health the game expects of an enemy at that level, raised only by Lightning bonuses. Armor and Sneak Attack don't change it.
+      if(H.weapon.concat(H.runes,H.extra).some(function(r){ return r.school==='lightning'; })){
+        var elv=+document.getElementById('cbLevel').value||1, sb={n:'Shock Bolt',school:'lightning',pct:20,hits:1,crit:null,d:.2*CBEngine.curve(ENEMY_HEALTH,elv)*(1+(hitCtx.bonus.lightning||0))};
+        out.push({n:'Afflictions',r:sb,rows:[{r:sb,t:'Shock Bolt',sub:'when Shock triggers on a level '+elv+' enemy'}]});
+      }
       return out;
     }
+    var ENEMY_HEALTH=[[1,80],[5,104.7918],[11,179.1673],[16,350],[21,630.5092],[31,1100],[41,1639.9801],[51,2314.9551],[60,3500]];
     function renderHits(){
       var body=document.getElementById('cbDmgBody'), note=document.getElementById('cbDmgNote'); if(!body) return;
       var empty=function(t){ body.innerHTML='<p class="cb-dmg-empty">'+t+'</p>'; if(note) note.hidden=true; };
@@ -8929,7 +8935,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var crit=function(x){ var r=x.r, c=r.crit==null?'\u2013':val(r,r.crit); return c+(x.dart&&x.dart.r.crit!=null?plus+val(x.dart.r,x.dart.r.crit):''); };
       var row=function(g,x){
         var r=x.r, e=x.dart;
-        return '<div class="cb-stat-row cb-dmg-row'+(r.each&&r.each.length>2?' lg':'')+'"><span>'+dmgEsc(x.t||'Hit')+(r.school!==g.r.school?type(r.school):'')+(e?'<small>with '+dmgEsc(e.n)+(e.r.school!==g.r.school?type(e.r.school):'')+'</small>':'')+(x.by&&x.by!==r.n?'<small>'+dmgEsc(x.by)+'</small>':'')+'<small class="cb-out-p">'+pct(r)+(x.by&&r.lab?' '+dmgEsc(r.lab):'')+(e?' + '+pct(e.r):'')+'</small></span>'+
+        return '<div class="cb-stat-row cb-dmg-row'+(r.each&&r.each.length>2?' lg':'')+'"><span>'+dmgEsc(x.t||'Hit')+(r.school!==g.r.school?type(r.school):'')+(e?'<small>with '+dmgEsc(e.n)+(e.r.school!==g.r.school?type(e.r.school):'')+'</small>':'')+(x.by&&x.by!==r.n?'<small>'+dmgEsc(x.by)+'</small>':'')+'<small class="cb-out-p">'+(x.sub?dmgEsc(x.sub):pct(r))+(x.by&&r.lab?' '+dmgEsc(r.lab):'')+(e?' + '+pct(e.r):'')+'</small></span>'+
           '<b>'+val(r,r.d)+(r.hits>1&&!r.each?' <i>\u00d7 '+r.hits+'</i>':'')+(e?plus+val(e.r,e.r.d)+(e.r.hits>1?' <i>\u00d7 '+e.r.hits+'</i>':''):'')+far(r,r.d)+'</b><span class="cb-out-c">'+crit(x)+far(r,r.crit)+'</span></div>';
       };
       body.innerHTML=(H.weapon.length?'':'<p class="cb-dmg-empty">Attacks for this weapon type aren\u2019t worked out yet</p>')+dmgGroups(H).map(function(g){
