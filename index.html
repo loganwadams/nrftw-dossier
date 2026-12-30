@@ -8222,6 +8222,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Listed weapon damage is rounded, so level changes start from the exact weapon-type multiplier when it matches the card.
     var WEAPON_DMG={'Axe':1.4,'Club':1.2,'Curved Sword':1.6,'Hammer':2,'Knife':.8,'Mace':1.6,'Rapier':1,'Spear':1.4,'Straight Sword':1.4,'Wakizashi':1.3,'Wand':1,'Bow':1,'Curved Greatsword':3,'Great Axe':2.4,'Great Club':2.8,'Great Hammer':3,'Great Sword':2.8,'Halberd':2.4,'Scythe':2.4,'Staff':1.2,'Double Dagger':1.1,'Gauntlet':1};
     var RUNE_DMG={'Bow':1,'Wand':1,'Staff':1,'Gauntlet':1,'Double Dagger':1,'Halberd':2.5,'Scythe':2.5,'Curved Greatsword':2.5,'Great Axe':2.5,'Great Club':2.5,'Great Hammer':2.5,'Great Sword':2.5,'Axe':1.25,'Club':1.25,'Curved Sword':1.25,'Hammer':1.25,'Knife':1.25,'Mace':1.25,'Rapier':1.25,'Spear':1.25,'Straight Sword':1.25,'Wakizashi':1.25};
+    // Measured in game on these weapon types: the rune hits from the weapon's Damage instead of its Rune Damage.
+    var RUNE_FROM_DMG={'slashing dodge':'Wakizashi','dual breaker':'Double Dagger'};
     function weaponAtLevel(item,d,L){
       var lv=+item.lv||1, m=WEAPON_DMG[String(item.t||'').replace(/^(One-Handed|Two-Handed|Dual Wielding) /,'')];
       return m&&Math.abs(CBEngine.weaponDamage(m,lv)-d)<=.51?CBEngine.weaponDamage(m,L):CBEngine.scaleWeapon(d,lv,L);
@@ -8814,7 +8816,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         var R=HIT_DATA.r[String(r).toLowerCase()], g=runeIndex()[String(r).toLowerCase()];
         if(!R||!rm){ out.none.push(r); return; }
         var cat=g&&cards[g.k]?(/Category (Skill|Spell)/.exec(WDCARD.text(cards[g.k]))||[])[1]:'';
-        var base=CBEngine.weaponDamage(rm,c.level), aimed=/Aimed/.test(g&&cards[g.k]&&cards[g.k].arch||''), tags={rune:1,ranged:/Ranged|Aimed/.test(g&&cards[g.k]&&cards[g.k].arch||''),skill:cat==='Skill',spell:cat==='Spell',aimed:aimed};
+        var base=CBEngine.weaponDamage(RUNE_FROM_DMG[String(r).toLowerCase()]===wt?WEAPON_DMG[wt]:rm,c.level), aimed=/Aimed/.test(g&&cards[g.k]&&cards[g.k].arch||''), tags={rune:1,ranged:/Ranged|Aimed/.test(g&&cards[g.k]&&cards[g.k].arch||''),skill:cat==='Skill',spell:cat==='Spell',aimed:aimed};
         R.forEach(function(x){ add(out.runes,r,x[0],x[1]||'',base,x[2],r,tags,null,x[5]?[x[5]]:null,x[4]); out.runes[out.runes.length-1].lab=x[3]||''; if(far&&aimed) out.runes[out.runes.length-1].aim=1; });
       });
       // Hits that traits create. 'w' ones scale with the weapon's damage; 'b' ones ("base damage" in their text) with plain weapon damage at the item's level. They don't crit.
