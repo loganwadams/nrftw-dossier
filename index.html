@@ -1387,6 +1387,28 @@ body.cb-shared #cbShareBuild,body.cb-shared #cbShareMsg,#cbShareMsg:empty{displa
 #cerim-builder .cb-attr-row:not(:last-child):after{bottom:-6px}
 /* Build Analysis heading on a shared build */
 #cbReport .cb-report-head{border-bottom:0;position:relative}
+/* Damage Output: the same rows as the stats above it, in columns that fill the width and drop to two, then one */
+#cbReport #cbDmg .cb-out{columns:3 400px;column-gap:clamp(36px,4vw,72px);margin-top:36px}
+.cb-out-g{break-inside:avoid;padding-bottom:28px}
+.cb-out-n{display:flex;flex-wrap:wrap;align-items:center;gap:5px 13px;flex:1;min-width:0}
+.cb-out-h{display:flex;align-items:flex-end;gap:12px;min-height:24px;margin:0 0 10px;padding-right:16px}
+.cb-out-h h4{margin:0;font:400 16px/1.15 "Marcellus SC",Marcellus,serif;letter-spacing:.06em;text-transform:uppercase;color:#f0ece0;white-space:nowrap}
+.cb-out-h .cb-dmg-pic{margin:-14px 0 -6px}
+.cb-out-h em{font:normal 400 13px/1.3 Marcellus,serif;color:#a9a597;text-align:right}
+.cb-out-h em:last-child{width:var(--cw);margin-left:10px}
+.cb-out-t{display:inline-flex;align-items:center;gap:6px;font:400 13px/1 Marcellus,serif;color:#a9a597;white-space:nowrap}
+.cb-out-t img{width:20px;height:20px;object-fit:contain;margin:-5px 0}
+.cb-dmg-row .cb-out-t{margin-left:7px;vertical-align:-4px}
+.cb-out .cb-stat-row{height:auto;min-height:32px;margin-bottom:7px;gap:0}
+.cb-out .cb-stat-row>span:first-of-type{flex:1;min-width:0;padding:6px 0}
+.cb-out .cb-stat-row small{font:400 13px/1.2 Marcellus,serif;color:#918d80;margin-left:9px;white-space:nowrap}
+.cb-out .cb-stat-row b{font-size:18px;line-height:1.2;white-space:nowrap;padding-left:12px;text-align:right}
+.cb-out .cb-stat-row i{font:normal 400 13px/1 Marcellus,serif;color:#b5b1a5}
+.cb-out .cb-out-c{flex:none;width:var(--cw);padding-left:22px;box-sizing:content-box;text-align:right;white-space:nowrap;font-size:15px;color:#bdb9ae}
+.cb-out b small,.cb-out .cb-out-c small{display:block}
+.cb-out .lg .cb-out-p{display:block;margin:2px 0 0}
+.cb-out .cb-dmg-empty{margin:0 0 26px;text-align:center;color:#a9a597;column-span:all}
+@media(max-width:560px){.cb-out .cb-stat-row small.cb-out-p{display:block;margin:2px 0 0}.cb-out .cb-stat-row.lg{flex-wrap:wrap;padding-bottom:7px}.cb-out .cb-stat-row.lg>span:first-of-type{flex:1 1 100%}.cb-out .cb-stat-row.lg b{flex:1;padding:0;text-align:left}}
 /* Damage Output on a shared build: sprite lines under the header row and above the notes */
 #cbReport .cb-dmg-table thead th{border-bottom:0!important}
 #cbReport .cb-dmg-table thead tr{background:url(img/ui-underline.webp) var(--ul-x,50%) 100%/var(--ul-s,100%) 12px no-repeat}
@@ -6406,20 +6428,7 @@ ui();
       <div class="cb-dmg" id="cbDmg" hidden>
         <h3>Damage Output</h3>
         <div class="panel">
-        <div class="cb-dmg-scroll">
-          <table class="cb-dmg-table">
-            <thead>
-              <tr>
-                <th>Attack</th>
-                <th style="text-align:left">Damage Type</th>
-                <th>Attack %</th>
-                <th class="cb-dmg-derived">Damage<br>Per Hit</th>
-                <th class="cb-dmg-derived">Critical<br>Hit</th>
-              </tr>
-            </thead>
-            <tbody id="cbDmgBody"></tbody>
-          </table>
-        </div>
+        <div class="cb-out" id="cbDmgBody"></div>
         <p class="cb-dmg-note" id="cbDmgNote" hidden></p>
         </div>
       </div>
@@ -8856,21 +8865,49 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Traits that deal damage in a way that isn't worked out
     var HIT_LESS=['Hammerfall','Final Ember','Kinship','Spirit Bond','Keep Distance','Conductor','Capacitor','Stormcrown','Parting Gift',"Dead Man's Drop",'Powder Keg','Light the Fuse',"Fool's Fortune",'Patient Zero','The Last Bastion','Death by a Thousand Cuts','Stoneshell','Riposte Shade','Ghost Tempo','Shade Rite','Spirit Veil','Echoing Steps'];
     function noHitTraits(){ return HIT_LESS.filter(hasTrait); }
+    var DMG_ICON={physical:'StatPhysicalDamage',fire:'StatFireDamage',ice:'StatColdDamage',lightning:'StatLightningDamage',plague:'StatPlagueDamage',bleed:'StatBleed'};
+    // Damage Output: one block per set of attacks and per rune, in the same rows as the stats above it. The damage type sits by the heading, and on a row only where that row differs.
+    function dmgGroups(H){
+      var out=[], bow=/Bow$/.test(hitCtx.item.t||''), word=bow?'Shot':'Swing';
+      var find=function(n){ return out.filter(function(g){ return g.n===n; })[0]; };
+      H.weapon.forEach(function(r){
+        var dart=/^(.+), (basic|running|quickstep|roll) attack ?(\d*)$/.exec(r.n);
+        if(dart){
+          var to=null; out.forEach(function(g){ g.rows.forEach(function(x){ if(!to&&(dart[2]==='basic'?g.n==='Basic Attacks'&&(!x.i||x.i===dart[3]):g.n==='Other Moves'&&new RegExp(dart[2],'i').test(x.t))) to=x; }); });
+          if(to){ to.dart={n:dart[1].toLowerCase(),r:r}; return; }
+        }
+        var m=/^(Basic|Charged) attack ?(\d*)$/.exec(r.n), n=m?m[1]+' Attacks':'Other Moves', g=find(n);
+        if(!g) out.push(g={n:n,r:r,pic:!out.length,rows:[]});
+        g.rows.push({r:r,i:m?m[2]:'',t:m?(m[2]?word+' '+m[2]:'Every '+word.toLowerCase()):r.n.replace(/ attacks?$/,'')});
+      });
+      H.runes.concat(H.extra).forEach(function(r){
+        var g=out.filter(function(x){ return x.own&&x.n===r.n&&x.rune===!!r.rune; })[0];
+        if(!g) out.push(g={n:r.n,r:r,pic:true,own:true,rune:!!r.rune,rows:[]});
+        g.rows.push({r:r,t:r.lab?r.lab.charAt(0).toUpperCase()+r.lab.slice(1):''});
+      });
+      out.forEach(function(g){ if(g.rune&&g.rows.length>1&&!g.rows[0].t) g.rows[0].t='Tap'; });
+      return out;
+    }
     function renderHits(){
       var body=document.getElementById('cbDmgBody'), note=document.getElementById('cbDmgNote'); if(!body) return;
-      var empty=function(t){ body.innerHTML='<tr><td colspan="5" class="cb-dmg-empty">'+t+'</td></tr>'; if(note) note.hidden=true; };
+      var empty=function(t){ body.innerHTML='<p class="cb-dmg-empty">'+t+'</p>'; if(note) note.hidden=true; };
       if(!hitCtx){ empty('No weapon selected'); return; }
       var H=hitRows(); if(!H.weapon.length&&!H.runes.length&&!H.extra.length){ empty('Damage for this weapon isn\u2019t worked out yet'); return; }
-      var plus=function(l){ return l.map(function(x,i){ return '<span class="cb-dmg-ea">'+x+(i<l.length-1?'<i> +</i>':'')+'</span>'; }).join(' '); };
-      var eachOf=function(r,v){ return r.each?plus(r.each.map(function(p,i){ return Math.round(v*p/r.pct*(r.ek?r.ek[i]:1)); })):Math.round(v); };
-      var tr=function(r){
-        return '<tr class="cb-dmg-row"><td class="cb-dmg-w"><span class="cb-dmg-lead">'+hitIcon(r)+'<span class="cb-dmg-name"'+(r.rune?' data-rune="'+dmgEsc(r.rune)+'"':'')+'>'+dmgEsc(r.n)+(r.lab?'<small>'+dmgEsc(r.lab)+'</small>':'')+'</span></span></td>'+
-          '<td class="cb-dmg-t"><span class="cb-dmg-type t-'+r.school+'"><img class="cb-dmg-ic" src="img/stat/'+({physical:'StatPhysicalDamage',fire:'StatFireDamage',ice:'StatColdDamage',lightning:'StatLightningDamage',plague:'StatPlagueDamage',bleed:'StatBleed'}[r.school]||'StatPhysicalDamage')+'.webp" alt="" loading="lazy" decoding="async" title="'+DMG_SCHOOL_LABEL[r.school]+'"><span class="cb-dmg-tl">'+DMG_SCHOOL_LABEL[r.school]+'</span></span></td>'+
-          '<td>'+(r.each?plus(r.each.map(function(x){ return dmgFmt(x)+'%'; })):dmgFmt(r.pct)+'%')+'</td><td class="cb-dmg-derived cb-dmg-final"><span class="cb-dmg-big">'+eachOf(r,r.d)+'</span>'+(r.hits>1&&!r.each?' <span class="cb-dmg-x">\u00d7 '+r.hits+' hits</span>':'')+(r.aim?'<span class="cb-dmg-x cb-dmg-far">up to '+Math.round(r.d*r.far)+'</span>':'')+'</td>'+
-          '<td class="cb-dmg-derived"><span class="cb-dmg-big">'+(r.crit==null?'\u2014':eachOf(r,r.crit))+'</span>'+(r.aim?'<span class="cb-dmg-x cb-dmg-far">up to '+Math.round(r.crit*r.far)+'</span>':'')+'</td></tr>';
+      var plus=' <i>+</i> ';
+      var val=function(r,v){ return (r.each?r.each.map(function(p,i){ return Math.round(v*p/r.pct*(r.ek?r.ek[i]:1)); }).join(plus):String(Math.round(v))); };
+      var pct=function(r){ return r.each?r.each.map(function(x){ return dmgFmt(x)+'%'; }).join(' + '):dmgFmt(r.pct)+'%'; };
+      var type=function(k,word){ return '<span class="cb-out-t"><img src="img/stat/'+(DMG_ICON[k]||DMG_ICON.physical)+'.webp" alt="'+(word?'':DMG_SCHOOL_LABEL[k])+'" title="'+DMG_SCHOOL_LABEL[k]+'" width="20" height="20" loading="lazy" decoding="async">'+(word?DMG_SCHOOL_LABEL[k]:'')+'</span>'; };
+      var far=function(r,v){ return r.aim?'<small>up to '+Math.round(v*r.far)+'</small>':''; };
+      var crit=function(x){ var r=x.r, c=r.crit==null?'\u2013':val(r,r.crit); return c+(x.dart&&x.dart.r.crit!=null?plus+val(x.dart.r,x.dart.r.crit):''); };
+      var row=function(g,x){
+        var r=x.r, e=x.dart;
+        return '<div class="cb-stat-row cb-dmg-row'+(r.each&&r.each.length>2?' lg':'')+'"><span>'+dmgEsc(x.t||'Hit')+(r.school!==g.r.school?type(r.school):'')+(e?'<small>with '+dmgEsc(e.n)+(e.r.school!==g.r.school?type(e.r.school):'')+'</small>':'')+'<small class="cb-out-p">'+pct(r)+(e?' + '+pct(e.r):'')+'</small></span>'+
+          '<b>'+val(r,r.d)+(r.hits>1&&!r.each?' <i>\u00d7 '+r.hits+'</i>':'')+(e?plus+val(e.r,e.r.d)+(e.r.hits>1?' <i>\u00d7 '+e.r.hits+'</i>':''):'')+far(r,r.d)+'</b><span class="cb-out-c">'+crit(x)+far(r,r.crit)+'</span></div>';
       };
-      var hd=function(t){ return '<tr class="cb-dmg-sec"><th colspan="5" scope="colgroup">'+dmgEsc(t)+'</th></tr>'; };
-      body.innerHTML=hd(hitCtx.item.n)+(H.weapon.length?H.weapon.map(tr).join(''):'<tr><td colspan="5" class="cb-dmg-empty">Attacks for this weapon type aren\u2019t worked out yet</td></tr>')+(H.runes.length?hd('Runes')+H.runes.map(tr).join(''):'')+(H.extra.length?hd('Trait hits')+H.extra.map(tr).join(''):'');
+      body.innerHTML=(H.weapon.length?'':'<p class="cb-dmg-empty">Attacks for this weapon type aren\u2019t worked out yet</p>')+dmgGroups(H).map(function(g){
+        var w=0; g.rows.forEach(function(x){ w=Math.max(w,(crit(x)+(x.r.aim?'      ':'')).replace(/<[^>]*>/g,'').length); });
+        return '<div class="cb-out-g" style="--cw:'+Math.max(36,Math.round(w*8.4))+'px"><div class="cb-out-h">'+(g.pic?hitIcon(g.r):'')+'<div class="cb-out-n"><h4'+(g.rune?' data-rune="'+dmgEsc(g.n)+'"':'')+'>'+dmgEsc(g.n)+'</h4>'+type(g.r.school,true)+'</div><em>Damage</em><em>Crit</em></div>'+g.rows.map(function(x){ return row(g,x); }).join('')+'</div>';
+      }).join('');
       if(note){ note.hidden=false; note.textContent='Damage before the enemy\u2019s armor and resistances. Charged attacks are fully charged. '+(/Bow$/.test(hitCtx.item.t||'')?'Arrows that cost Stamina do full damage up to about 6 meters, then lose it quickly and do nothing past 10. ':'')+(H.tie?(H.oil?'Your '+H.oil+' and another effect both infuse this weapon with the same priority. The game files don\u2019t say which one wins, so the oil\u2019s ':'A gem fusion and a trait both infuse this weapon with the same priority. The game files don\u2019t say which one wins, so the trait\u2019s ')+DMG_SCHOOL_LABEL[H.tie]+' is shown. ':H.inf?(H.oil?'Your '+H.oil:'Your gem fusion')+' turns weapon hits into '+DMG_SCHOOL_LABEL[H.inf]+' damage, so '+(H.inf==='bleed'?'Bleed and Physical bonuses raise them. ':'only '+DMG_SCHOOL_LABEL[H.inf]+' bonuses raise them. '):'')+(H.runes.some(function(r){ return r.aim; })?'Distance Discipline is counted: 5% more damage for each unit of distance to the target, up to 30% at 6 units. ':'')+'Traits are counted, with stacks and situations set under Buffs. '+(H.extra.length?'Trait hits are shown separately and can\u2019t be critical. \u201cBase damage\u201d ones ignore the weapon type and Damage bonuses. ':'')+(traitFx&&traitFx.sneak?'Sneak Attacks deal 20% more, or 10% at range. This is counted on weapon attacks and runes. ':'')+(noHitTraits().length?'No damage number yet for: '+noHitTraits().join(', ')+'.':'')+''+(H.none.length?' No damage number for: '+H.none.join(', ')+'.':''); }
     }
 
