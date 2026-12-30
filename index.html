@@ -8185,8 +8185,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       {max:.75,name:'Heavy',rec:.6,mv:.95,roll:14},{max:.9,name:'Encumbered',rec:.5,mv:.95,roll:16},{max:Infinity,name:'Overloaded',rec:.4,mv:.9,roll:18}
     ];
     // Per weapon type: attack stamina cost multiplier (x9) and backstab damage multiplier (x40)
-    var WEAPON_COST={'Axe':1.5,'Club':1.5,'Curved Sword':1.5,'Hammer':1.5,'Knife':1,'Mace':1.5,'Rapier':1,'Spear':1.5,'Straight Sword':1.5,'Wakizashi':1.25,'Wand':1,'Curved Greatsword':2,'Great Axe':2,'Great Club':2.5,'Great Hammer':2.5,'Great Sword':2.25,'Halberd':2,'Scythe':2.4,'Staff':1.5,'Double Dagger':1.5,'Gauntlet':1.5};
-    var WEAPON_BACK={'Knife':1.5,'Rapier':1.5,'Wakizashi':1.5,'Double Dagger':1.5,'Bow':.75,'Wand':.75,'Curved Greatsword':1.25,'Great Axe':1.25,'Great Club':1.25,'Great Hammer':1.25,'Great Sword':1.25,'Halberd':1.25,'Scythe':1.25,'Axe':1,'Club':1,'Curved Sword':1,'Hammer':1,'Mace':1,'Spear':1,'Straight Sword':1,'Staff':1,'Gauntlet':1};
+    var WEAPON_COST={'Axe':1.5,'Bow':2.5,'Club':1.5,'Curved Sword':1.5,'Hammer':1.5,'Knife':1,'Mace':1.5,'Rapier':1,'Spear':1.5,'Straight Sword':1.5,'Wakizashi':1.25,'Wand':1,'Curved Greatsword':2,'Great Axe':2,'Great Club':2.5,'Great Hammer':2.5,'Great Sword':2.25,'Halberd':2,'Scythe':2.4,'Staff':1.5,'Double Dagger':1.5,'Gauntlet':1.5};
+    var WEAPON_BACK={'Knife':1.5,'Rapier':1.5,'Wakizashi':1.5,'Double Dagger':1.5,'Bow':1,'Wand':.75,'Curved Greatsword':1.25,'Great Axe':1.25,'Great Club':1.25,'Great Hammer':1.25,'Great Sword':1.25,'Halberd':1.25,'Scythe':1.25,'Axe':1,'Club':1,'Curved Sword':1,'Hammer':1,'Mace':1,'Spear':1,'Straight Sword':1,'Staff':1,'Gauntlet':1};
     var STAGGER_DMG=[[0,0],[1,10],[2,25],[3,50],[4,80],[5,120]], STAGGER_RES=[[0,0],[1,.1],[2,.2],[3,.35],[4,.5],[5,.7]];
     function csCurve(c,x){
       if(x<=c[0][0]) return c[0][1];
