@@ -233,7 +233,7 @@
     "type": "Skill",
     "arch": "Basic / Ranged",
     "v": 1,
-    "d": "Throw a dart of ice for <span class=\"tx-TraitIce\">115% Ice damage</span>. Counts as a <span class=\"tx-TraitAction\">Basic Attack</span>."
+    "d": "Throw a dart of ice for <span class=\"tx-DamageInstance\">115%</span> <span class=\"tx-Ice\">Ice</span> damage  <span class=\"tr-si p\"><img src=\"img/stat/StatColdDamage.webp\" alt=\"\"></span>. Counts as a <span class=\"tx-TraitTerm\">Basic Attack</span>."
    },
    {
     "n": "Cold Sling",
@@ -389,7 +389,7 @@
     "type": "Skill",
     "arch": "Basic / Ranged",
     "v": 1,
-    "d": "Throw a dart of lightning for <span class=\"tx-TraitLightning\">115% Lightning damage</span>. Counts as a <span class=\"tx-TraitAction\">Basic Attack</span>."
+    "d": "Throw a dart of lightning for <span class=\"tx-DamageInstance\">115%</span> <span class=\"tx-Lightning\">Lightning</span> damage  <span class=\"tr-si p\"><img src=\"img/stat/StatLightningDamage.webp\" alt=\"\"></span>. Counts as a <span class=\"tx-TraitTerm\">Basic Attack</span>."
    },
    {
     "n": "Lightning Flash",
@@ -1203,7 +1203,7 @@
     "type": "Skill",
     "arch": "Basic / Ranged",
     "v": 1,
-    "d": "Throw a dart of plague for <span class=\"tx-TraitPlague\">115% Plague damage</span>. Counts as a <span class=\"tx-TraitAction\">Basic Attack</span>."
+    "d": "Throw a dart of plague for <span class=\"tx-DamageInstance\">115%</span> <span class=\"tx-Plague\">Plague</span> damage  <span class=\"tr-si p\"><img src=\"img/stat/StatPlagueDamage.webp\" alt=\"\"></span>. Counts as a <span class=\"tx-TraitTerm\">Basic Attack</span>."
    },
    {
     "n": "Plague Smite",
@@ -1313,7 +1313,7 @@
       "h": "spell",
       "type": "Spell",
       "arch": "AoE",
-      "d": "Raise 3 plague columns that fire at <span class=\"tx-TraitCondition\">Nearby</span> enemies for <span class=\"tx-DamageInstance\">80%</span> base <span class=\"tx-Plague\">Plague</span> damage per bolt.",
+      "d": "Raise <span class=\"tx-SimpleNumber\">3</span> plague columns that fire at <span class=\"tx-TraitCondition\">Nearby</span> enemies for <span class=\"tx-DamageInstance\">80%</span> base <span class=\"tx-Plague\">Plague</span> damage  <span class=\"tr-si e\"><img src=\"img/stat/StatPlagueDamage.webp\" alt=\"\"></span>   per bolt.",
       "v": 1
      },
      {
@@ -1553,7 +1553,7 @@
     "rc": 5,
     "type": "Spell",
     "arch": "Buff",
-    "d": "Become <span class=\"tx-Heavy\">Cloaked</span> until you use it again or run out of <span class=\"tx-TraitStat\">Focus</span>, losing <span class=\"tx-TraitLoss\">5</span> <span class=\"nw\"><span class=\"tr-si\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span><span class=\"tx-TraitStat\">Focus</span></span> every second.",
+    "d": "Become <span class=\"tx-Heavy\">Cloaked</span> until you use it again or run out of <span class=\"tx-TraitStat\">Focus</span>, losing <span class=\"tx-TraitLoss\">5</span> <span class=\"tx-TraitStat\">Focus</span> <span class=\"tr-si e\"><img src=\"img/stat/StatFocus.webp\" alt=\"\"></span> every second.",
     "v": 1
    },
    {
@@ -2020,7 +2020,7 @@
     "type": "Skill",
     "arch": "Basic / Ranged",
     "v": 1,
-    "d": "Throw a dart of fire for <span class=\"tx-TraitFire\">115% Fire damage</span>. Counts as a <span class=\"tx-TraitAction\">Basic Attack</span>."
+    "d": "Throw a dart of fire for <span class=\"tx-DamageInstance\">115%</span> <span class=\"tx-Fire\">Fire</span> damage  <span class=\"tr-si p\"><img src=\"img/stat/StatFireDamage.webp\" alt=\"\"></span>. Counts as a <span class=\"tx-TraitTerm\">Basic Attack</span>."
    },
    {
     "n": "Fire Blast",
@@ -2209,7 +2209,7 @@
       "type": "Spell",
       "arch": "Area Denial",
       "v": 1,
-      "d": "For 60 seconds, leave a trail of fire behind you that deals <span class=\"tx-DamageInstance\">20%</span> base <span class=\"tx-Fire\">Fire</span> damage to enemies inside every 1.1 seconds."
+      "d": "For <span class=\"tx-SimpleNumber\">60</span> seconds, leave a trail of fire behind you that deals <span class=\"tx-DamageInstance\">20%</span> base <span class=\"tx-Fire\">Fire</span> damage  <span class=\"tr-si e\"><img src=\"img/stat/StatFireDamage.webp\" alt=\"\"></span> to enemies inside every <span class=\"tx-SimpleNumber\">1.1</span> seconds."
      }
     ]
    }
