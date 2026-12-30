@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Damage Output</title><style>
+@font-face{font-family:Marcellus;src:url(/fonts/Marcellus-Regular.ttf);font-display:swap}
+html,body{height:100%;margin:0;background:#070708}body{display:flex;flex-direction:column}
+nav{display:flex;flex-wrap:wrap;gap:2px 26px;padding:9px 20px;font:16px/1 Marcellus,serif;background:#000}
+nav div{display:flex;flex-wrap:wrap;gap:2px 18px}button{font:inherit;color:#9c988a;background:none;border:0;padding:9px 0;cursor:pointer}button:hover{color:#fff}button.on{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}button:focus-visible{outline:1px solid #fff;outline-offset:3px}
+iframe{flex:1;width:100%;border:0;min-height:0}</style></head><body><nav><div id="v"></div><div id="w"></div></nav><iframe id="f" title="Build"></iframe>
+<script>
+var B=[["Endless Winter", "/cerim-builder?s=eyJ2IjoxLCJsdiI6MjUsImEiOnt9LCJlIjp7InIwYzAiOiIvaXRlbS93ZWFwb24vc3RhZmYvMzc3MDAwMzg2MTA4NTI1MTg5NiIsInIxYzAiOiIvaXRlbS93ZWFwb24vbGlnaHQvNzUzNjY5NzMxMjc0NDczOTI0IiwicjJjMCI6Ii9pdGVtL2FybW91ci9sZWF0aGVyLzIyMjc4MjQxMjM1MTExOTcyNzQiLCJyMmMxIjoiL2l0ZW0vYXJtb3VyL2xlYXRoZXIvMTAzNzI1NzAwOTIwNjMyNDIzMCIsInIyYzIiOiIvaXRlbS9hcm1vdXIvbGVhdGhlci8zNDE0NzY2MTYwNjg2ODMzOTkzIiwicjJjMyI6Ii9pdGVtL2FybW91ci9sZWF0aGVyLzgwNjE5MTYwMjAzNTU5MzM3NiJ9LCJtIjp7InIwYzAiOnsiciI6InN0YW5kYXJkIiwibCI6OCwiYyI6OCwidSI6WyJIb21pbmcgRnJvc3QiLCJJY2UgRGFydCIsIkljZWJvbHQiXX0sInIyYzAiOnsiciI6Im1hZ2ljYWwiLCJsIjo3LCJjIjo3LCJlIjpbIk1heCBGb2N1cyBpbmNyZWFzZWQgYnkgMTgiLCJQb3dlciBpbmNyZWFzZWQgYnkgNyUiXX0sInIyYzEiOnsiciI6InN0YW5kYXJkIiwibCI6OCwiYyI6OH0sInIyYzIiOnsiciI6Im1hZ2ljYWwiLCJsIjo2LCJjIjo2LCJlIjpbIlBsYWd1ZSBEYW1hZ2UgaW5jcmVhc2VkIGJ5IDUlIiwiR2FpbiAxMCBTdGFtaW5hIG9uIEJhY2tzdGFiIiwiU3RhbWluYSBSZWNvdmVyeSBpbmNyZWFzZWQgYnkgNiUiLCJNYXggRm9jdXMgaW5jcmVhc2VkIGJ5IDEyIl19LCJyMmMzIjp7InIiOiJzdGFuZGFyZCIsImwiOjgsImMiOjgsImciOlsiQ2hpcHBlZCBCbG9vZCBTdG9uZSIsIkNoaXBwZWQgRW1lcmFsZCIsIiIsIiJdLCJmbCI6WzEsMF19fSwiayI6WyJyYWdpbmciLCJzY2hvbGFyIiwic3RlYWR5LWJyZWF0aCIsImZlcm9jaW91cyJdLCJrdSI6NTQsInQiOnsiT2ZmZW5zaXZlMSI6WyJTaGFyZHN0b3JtIiwiZnJvc3QtbWFnZSJdLCJEZWZlbnNpdmUwIjpbIldpbmQgU2hlYXIiLCJkcmFnb29uIl0sIkRlZmVuc2l2ZTEiOlsiRmVpbnQgYW5kIENvdW50ZXIiLCJkcmFnb29uIl0sIkFzY2Vuc2lvbjAiOlsiRnJvc3RidXJzdCIsImZyb3N0LW1hZ2UiXX19&n=Endless%20Winter%20Frost%20Staff"], ["Short Bow", "/cerim-builder?s=eyJ2IjoxLCJsdiI6MjUsImEiOnt9LCJlIjp7InIwYzAiOiIvaXRlbS93ZWFwb24vZ3JlYXRib3cvNDUwMTAzNDM3OTYzMzU2MjQxNSIsInIxYzAiOiIvaXRlbS93ZWFwb24vbGlnaHQvNzUzNjY5NzMxMjc0NDczOTI0IiwicjJjMCI6Ii9pdGVtL2FybW91ci9sZWF0aGVyLzIyMjc4MjQxMjM1MTExOTcyNzQiLCJyMmMxIjoiL2l0ZW0vYXJtb3VyL2xlYXRoZXIvMTAzNzI1NzAwOTIwNjMyNDIzMCIsInIyYzIiOiIvaXRlbS9hcm1vdXIvbGVhdGhlci8zNDE0NzY2MTYwNjg2ODMzOTkzIiwicjJjMyI6Ii9pdGVtL2FybW91ci9sZWF0aGVyLzgwNjE5MTYwMjAzNTU5MzM3NiJ9LCJtIjp7InIwYzAiOnsiciI6InN0YW5kYXJkIiwibCI6OSwiYyI6OSwidSI6WyJTa3lmYWxsIFNob3QiLCJFdmFzaXZlIFNob3QiLCJCcmVha3N0ZXAiLCJGbGlwa2ljayBCdXJzdCJdfSwicjJjMCI6eyJyIjoibWFnaWNhbCIsImwiOjcsImMiOjcsImUiOlsiTWF4IEZvY3VzIGluY3JlYXNlZCBieSAxOCIsIlBvd2VyIGluY3JlYXNlZCBieSA3JSJdfSwicjJjMSI6eyJyIjoic3RhbmRhcmQiLCJsIjo4LCJjIjo4fSwicjJjMiI6eyJyIjoibWFnaWNhbCIsImwiOjYsImMiOjYsImUiOlsiUGxhZ3VlIERhbWFnZSBpbmNyZWFzZWQgYnkgNSUiLCJHYWluIDEwIFN0YW1pbmEgb24gQmFja3N0YWIiLCJTdGFtaW5hIFJlY292ZXJ5IGluY3JlYXNlZCBieSA2JSIsIk1heCBGb2N1cyBpbmNyZWFzZWQgYnkgMTIiXX0sInIyYzMiOnsiciI6InN0YW5kYXJkIiwibCI6OCwiYyI6OCwiZyI6WyJDaGlwcGVkIEJsb29kIFN0b25lIiwiQ2hpcHBlZCBFbWVyYWxkIiwiIiwiIl0sImZsIjpbMSwwXX19LCJrIjpbInJhZ2luZyIsInNjaG9sYXIiLCJzdGVhZHktYnJlYXRoIiwiZmVyb2Npb3VzIl0sImt1Ijo1NCwidCI6eyJPZmZlbnNpdmUxIjpbIlNoYXJkc3Rvcm0iLCJmcm9zdC1tYWdlIl0sIkRlZmVuc2l2ZTAiOlsiV2luZCBTaGVhciIsImRyYWdvb24iXSwiRGVmZW5zaXZlMSI6WyJGZWludCBhbmQgQ291bnRlciIsImRyYWdvb24iXSwiQXNjZW5zaW9uMCI6WyJGcm9zdGJ1cnN0IiwiZnJvc3QtbWFnZSJdfX0&n=Short%20Bow%20Archer"], ["Iron Knuckle", "/cerim-builder?s=eyJ2IjoxLCJsdiI6MjUsImEiOnt9LCJlIjp7InIwYzAiOiIvaXRlbS93ZWFwb24vbWFjZS8xNTMyMTIwNjU3OTgwNTM0NDExIiwicjFjMCI6Ii9pdGVtL3dlYXBvbi9saWdodC83NTM2Njk3MzEyNzQ0NzM5MjQiLCJyMmMwIjoiL2l0ZW0vYXJtb3VyL2xlYXRoZXIvMjIyNzgyNDEyMzUxMTE5NzI3NCIsInIyYzEiOiIvaXRlbS9hcm1vdXIvbGVhdGhlci8xMDM3MjU3MDA5MjA2MzI0MjMwIiwicjJjMiI6Ii9pdGVtL2FybW91ci9sZWF0aGVyLzM0MTQ3NjYxNjA2ODY4MzM5OTMiLCJyMmMzIjoiL2l0ZW0vYXJtb3VyL2xlYXRoZXIvODA2MTkxNjAyMDM1NTkzMzc2In0sIm0iOnsicjBjMCI6eyJyIjoic3RhbmRhcmQiLCJsIjo5LCJjIjo5LCJ1IjpbIlNsYXNoaW5nIERvZGdlIiwiSnVtcCBDdXQiXX0sInIyYzAiOnsiciI6Im1hZ2ljYWwiLCJsIjo3LCJjIjo3LCJlIjpbIk1heCBGb2N1cyBpbmNyZWFzZWQgYnkgMTgiLCJQb3dlciBpbmNyZWFzZWQgYnkgNyUiXX0sInIyYzEiOnsiciI6InN0YW5kYXJkIiwibCI6OCwiYyI6OH0sInIyYzIiOnsiciI6Im1hZ2ljYWwiLCJsIjo2LCJjIjo2LCJlIjpbIlBsYWd1ZSBEYW1hZ2UgaW5jcmVhc2VkIGJ5IDUlIiwiR2FpbiAxMCBTdGFtaW5hIG9uIEJhY2tzdGFiIiwiU3RhbWluYSBSZWNvdmVyeSBpbmNyZWFzZWQgYnkgNiUiLCJNYXggRm9jdXMgaW5jcmVhc2VkIGJ5IDEyIl19LCJyMmMzIjp7InIiOiJzdGFuZGFyZCIsImwiOjgsImMiOjgsImciOlsiQ2hpcHBlZCBCbG9vZCBTdG9uZSIsIkNoaXBwZWQgRW1lcmFsZCIsIiIsIiJdLCJmbCI6WzEsMF19fSwiayI6WyJyYWdpbmciLCJzY2hvbGFyIiwic3RlYWR5LWJyZWF0aCIsImZlcm9jaW91cyJdLCJrdSI6NTQsInQiOnsiT2ZmZW5zaXZlMSI6WyJTaGFyZHN0b3JtIiwiZnJvc3QtbWFnZSJdLCJEZWZlbnNpdmUwIjpbIldpbmQgU2hlYXIiLCJkcmFnb29uIl0sIkRlZmVuc2l2ZTEiOlsiRmVpbnQgYW5kIENvdW50ZXIiLCJkcmFnb29uIl19fQ&n=Iron%20Knuckle%20Mace"], ["Rogue Messer", "/cerim-builder?s=eyJ2IjoxLCJsdiI6MjUsImEiOnt9LCJlIjp7InIwYzAiOiIvaXRlbS93ZWFwb24vZG91YmxlZGFnZ2VyLzI5NTg4OTMyMjMzNjY1NDMxMDgiLCJyMWMwIjoiL2l0ZW0vd2VhcG9uL2xpZ2h0Lzc1MzY2OTczMTI3NDQ3MzkyNCIsInIyYzAiOiIvaXRlbS9hcm1vdXIvbGVhdGhlci8yMjI3ODI0MTIzNTExMTk3Mjc0IiwicjJjMSI6Ii9pdGVtL2FybW91ci9sZWF0aGVyLzEwMzcyNTcwMDkyMDYzMjQyMzAiLCJyMmMyIjoiL2l0ZW0vYXJtb3VyL2xlYXRoZXIvMzQxNDc2NjE2MDY4NjgzMzk5MyIsInIyYzMiOiIvaXRlbS9hcm1vdXIvbGVhdGhlci84MDYxOTE2MDIwMzU1OTMzNzYifSwibSI6eyJyMGMwIjp7InIiOiJzdGFuZGFyZCIsImwiOjEwLCJjIjoxMCwidSI6WyJEdWFsIEJyZWFrZXIiXX0sInIyYzAiOnsiciI6Im1hZ2ljYWwiLCJsIjo3LCJjIjo3LCJlIjpbIk1heCBGb2N1cyBpbmNyZWFzZWQgYnkgMTgiLCJQb3dlciBpbmNyZWFzZWQgYnkgNyUiXX0sInIyYzEiOnsiciI6InN0YW5kYXJkIiwibCI6OCwiYyI6OH0sInIyYzIiOnsiciI6Im1hZ2ljYWwiLCJsIjo2LCJjIjo2LCJlIjpbIlBsYWd1ZSBEYW1hZ2UgaW5jcmVhc2VkIGJ5IDUlIiwiR2FpbiAxMCBTdGFtaW5hIG9uIEJhY2tzdGFiIiwiU3RhbWluYSBSZWNvdmVyeSBpbmNyZWFzZWQgYnkgNiUiLCJNYXggRm9jdXMgaW5jcmVhc2VkIGJ5IDEyIl19LCJyMmMzIjp7InIiOiJzdGFuZGFyZCIsImwiOjgsImMiOjgsImciOlsiQ2hpcHBlZCBCbG9vZCBTdG9uZSIsIkNoaXBwZWQgRW1lcmFsZCIsIiIsIiJdLCJmbCI6WzEsMF19fSwiayI6WyJyYWdpbmciLCJzY2hvbGFyIiwic3RlYWR5LWJyZWF0aCIsImZlcm9jaW91cyJdLCJrdSI6NTQsInQiOnsiT2ZmZW5zaXZlMSI6WyJTaGFyZHN0b3JtIiwiZnJvc3QtbWFnZSJdLCJEZWZlbnNpdmUwIjpbIldpbmQgU2hlYXIiLCJkcmFnb29uIl0sIkRlZmVuc2l2ZTEiOlsiRmVpbnQgYW5kIENvdW50ZXIiLCJkcmFnb29uIl19fQ&n=Rogue%20Messer%20Daggers"], ["Regal Cleft", "/cerim-builder?s=eyJ2IjoxLCJsdiI6MjUsImEiOnt9LCJlIjp7InIwYzAiOiIvaXRlbS93ZWFwb24vaGFsYmVyZC8xODMwMTA5Mzk1MjExMTY5MDY1IiwicjFjMCI6Ii9pdGVtL3dlYXBvbi9saWdodC83NTM2Njk3MzEyNzQ0NzM5MjQiLCJyMmMwIjoiL2l0ZW0vYXJtb3VyL2xlYXRoZXIvMjIyNzgyNDEyMzUxMTE5NzI3NCIsInIyYzEiOiIvaXRlbS9hcm1vdXIvbGVhdGhlci8xMDM3MjU3MDA5MjA2MzI0MjMwIiwicjJjMiI6Ii9pdGVtL2FybW91ci9sZWF0aGVyLzM0MTQ3NjYxNjA2ODY4MzM5OTMiLCJyMmMzIjoiL2l0ZW0vYXJtb3VyL2xlYXRoZXIvODA2MTkxNjAyMDM1NTkzMzc2In0sIm0iOnsicjBjMCI6eyJyIjoic3RhbmRhcmQiLCJsIjo2LCJjIjo2LCJ1IjpbIldhcmRlbidzIFRvbGwiXX0sInIyYzAiOnsiciI6Im1hZ2ljYWwiLCJsIjo3LCJjIjo3LCJlIjpbIk1heCBGb2N1cyBpbmNyZWFzZWQgYnkgMTgiLCJQb3dlciBpbmNyZWFzZWQgYnkgNyUiXX0sInIyYzEiOnsiciI6InN0YW5kYXJkIiwibCI6OCwiYyI6OH0sInIyYzIiOnsiciI6Im1hZ2ljYWwiLCJsIjo2LCJjIjo2LCJlIjpbIlBsYWd1ZSBEYW1hZ2UgaW5jcmVhc2VkIGJ5IDUlIiwiR2FpbiAxMCBTdGFtaW5hIG9uIEJhY2tzdGFiIiwiU3RhbWluYSBSZWNvdmVyeSBpbmNyZWFzZWQgYnkgNiUiLCJNYXggRm9jdXMgaW5jcmVhc2VkIGJ5IDEyIl19LCJyMmMzIjp7InIiOiJzdGFuZGFyZCIsImwiOjgsImMiOjgsImciOlsiQ2hpcHBlZCBCbG9vZCBTdG9uZSIsIkNoaXBwZWQgRW1lcmFsZCIsIiIsIiJdLCJmbCI6WzEsMF19fSwiayI6WyJyYWdpbmciLCJzY2hvbGFyIiwic3RlYWR5LWJyZWF0aCIsImZlcm9jaW91cyJdLCJrdSI6NTQsInQiOnsiT2ZmZW5zaXZlMSI6WyJTaGFyZHN0b3JtIiwiZnJvc3QtbWFnZSJdLCJEZWZlbnNpdmUwIjpbIldpbmQgU2hlYXIiLCJkcmFnb29uIl0sIkRlZmVuc2l2ZTEiOlsiRmVpbnQgYW5kIENvdW50ZXIiLCJkcmFnb29uIl19fQ&n=Regal%20Cleft%20Halberd"]], V=['Stats','Written out'], h=location.hash.slice(1).split('-'), v=Math.min(1,+h[0]||0), w=Math.min(4,+h[1]||0), f=document.getElementById('f');
+var CSS=`
+#cbReport #cbDmg .cb-dmg-scroll{display:none!important}
+#nd{margin-top:36px}
+.nd-a{columns:3 400px;column-gap:clamp(36px,4vw,72px)}
+.nd-g{break-inside:avoid;padding-bottom:26px}
+.nd-h{display:flex;align-items:flex-end;gap:12px;min-height:22px;margin:0 0 10px;padding-right:16px}
+.nd-h h4{flex:1;margin:0;font:400 16px/1.15 "Marcellus SC",Marcellus,serif;letter-spacing:.06em;text-transform:uppercase;color:#f0ece0}
+.nd-h i{font:400 13px/1.2 Marcellus,serif;color:#a9a597;width:var(--cw,46px);text-align:right}
+.nd-h i:nth-of-type(1){width:auto}.nd-h i:nth-of-type(2){margin-left:10px}
+.nd-h .nd-p{width:44px;height:44px;margin:-14px 0 -6px}
+#nd .cb-stat-row{height:auto;min-height:32px;margin-bottom:7px;gap:0}
+#nd .cb-stat-row .cb-stat-ic{margin-right:14px;flex:none}
+#nd .cb-stat-row span{flex:1;min-width:0;padding:6px 0}
+#nd .cb-stat-row small{font:400 13px/1.2 Marcellus,serif;color:#918d80;margin-left:9px;white-space:nowrap}
+#nd .cb-stat-row b{font-size:18px;line-height:1.2;white-space:nowrap;padding-left:12px}
+#nd .cb-stat-row b em,#nd .nd-c em{font:400 13px/1 Marcellus,serif;color:#b5b1a5}
+#nd .nd-c{font:400 15px/1.2 Marcellus,serif;color:#bdb9ae;width:var(--cw,46px);text-align:right;padding-left:22px;box-sizing:content-box;white-space:nowrap}
+.nd-p{position:relative;display:block;flex:none;overflow:hidden}.nd-p .cb-dmg-art{width:100%!important;height:100%!important}.nd-p .m-ic{position:absolute;left:0;top:0;border:0!important;background-color:transparent!important;box-shadow:none!important;transform-origin:0 0;transform:scale(calc(var(--s,44)/48))}.nd-p img{width:100%;height:100%;object-fit:contain}
+.nd-b{columns:2 480px;column-gap:clamp(40px,6vw,110px)}
+.nd-b .nd-g{display:flex;gap:22px;padding-bottom:34px;align-items:flex-start}
+.nd-b .nd-p{width:72px;height:72px;--s:72}
+.nd-b h4{margin:3px 0 7px;font:400 16px/1.15 "Marcellus SC",Marcellus,serif;letter-spacing:.06em;text-transform:uppercase;color:#f0ece0}
+.nd-b p{margin:0;font:300 16px/1.55 Arcon,sans-serif;color:#b9b6ac;max-width:58ch}
+.nd-b p b{font-weight:400;color:#fff}.nd-b p.nd-s{font-size:14px;color:#8f8b7f;margin-top:3px}
+.nd-b u{text-decoration:none;white-space:nowrap}
+.t-ICE{color:#a9dcf0}.t-FIRE{color:#f2a266}.t-LIGHTNING{color:#f0de82}.t-PLAGUE{color:#a496ff}.t-BLEED{color:#ee7466}.t-PHYSICAL{color:#fff}
+#nd .lg small.nd-pc{display:block;margin:2px 0 0}@media(max-width:560px){#nd .lg{flex-wrap:wrap;padding-bottom:7px}#nd .lg span:not(.nd-c){flex:1 1 calc(100% - 60px)}#nd .lg b{margin-left:38px;flex:1;padding:0}.nd-b .nd-g{gap:14px}.nd-b .nd-p{width:48px;height:48px;--s:48}#nd .cb-stat-row small.nd-pc{display:block;margin:2px 0 0}}
+`;
+var IC={PHYSICAL:'StatPhysicalDamage',FIRE:'StatFireDamage',ICE:'StatColdDamage',LIGHTNING:'StatLightningDamage',PLAGUE:'StatPlagueDamage',BLEED:'StatBleed'};
+function low(t){ return t.charAt(0).toUpperCase()+t.slice(1).toLowerCase(); }
+function read(d){
+  var o={name:'',pic:'',type:'',G:[],R:[],T:[],w:/^Arrows|\. Arrows/.test(d.getElementById('cbDmgNote').textContent)?'shot':'swing'}, sec='', first=true;
+  [].forEach.call(d.querySelectorAll('#cbDmgBody tr'),function(t){
+    if(t.classList.contains('cb-dmg-sec')){ sec=t.innerText.trim().toUpperCase(); if(first){ o.name=t.textContent.trim(); first=false; sec='W'; } return; }
+    var n=t.querySelector('.cb-dmg-name'); if(!n) return;
+    var c=t.children, x={n:n.childNodes[0].textContent,lab:(n.querySelector('small')||{}).textContent||'',pic:t.querySelector('.cb-dmg-pic').innerHTML,type:t.querySelector('.cb-dmg-tl').textContent.trim().toUpperCase(),p:c[2].textContent.trim(),d:num(c[3].textContent),c:num(c[4].textContent)};
+    if(sec==='W'){
+      if(!o.pic){ o.pic=x.pic; o.type=x.type; }
+      var dart=/^(.+), (basic|running|quickstep|roll) attack ?(\d*)$/.exec(x.n);
+      if(dart){ var to=null; o.G.forEach(function(g){ g.r.forEach(function(r){ if(dart[2]==='basic'?g.n==='Basic attacks'&&(r.i===dart[3]||g.r.length===1):new RegExp(dart[2],'i').test(r.t)) to=to||r; }); }); if(to){ to.x={n:dart[1].toLowerCase(),d:x.d,c:x.c,p:x.p,type:x.type}; return; } }
+      var m=/^(Basic|Charged) attack ?(\d*)$/.exec(x.n), g=m?m[1]+' attacks':'Other moves', G=o.G.filter(function(y){ return y.n===g; })[0]; if(!G) o.G.push(G={n:g,r:[]});
+      x.i=m?m[2]:''; x.t=m?(m[2]?low(o.w)+'\u00a0'+m[2]:'Every '+o.w):x.n.replace(/ attacks?$/,''); G.r.push(x); return; }
+    var L=sec==='RUNES'?o.R:o.T, R=L.filter(function(y){ return y.n===x.n; })[0]; if(!R) L.push(R={n:x.n,pic:x.pic,type:x.type,r:[]});
+    x.t=x.lab==='base damage'?'Base damage':x.lab; R.r.push(x);
+  });
+  o.R.forEach(function(R){ if(R.r.length>1&&!R.r[0].t) R.r[0].t='Tap'; });
+  return o;
+}
+function num(s){ s=s.replace(/\s*hits?$/,'').replace(/up to.*/,'').replace(/\s+/g,' ').trim(); var m=/^(\d+) × (\d+)/.exec(s); return m?{a:[m[1]],k:+m[2]}:{a:s==='—'?[]:s.split(' + '),k:1}; }
+function A(o){
+  var n=function(z){ return z.a.join(' <em>+</em> ')+(z.k>1?' <em>× '+z.k+'</em>':''); };
+  var row=function(x){ var e=x.x; return '<div class="cb-stat-row'+(x.d.a.length>2?' lg':'')+'"><img class="cb-stat-ic" src="img/stat/'+IC[x.type]+'.webp" alt="'+low(x.type)+'" title="'+low(x.type)+'" width="24" height="24"><span>'+(x.t||'Hit')+(e?'<small>with '+e.n+'</small>':'')+'<small class="nd-pc">'+x.p+(e?' + '+e.p:'')+'</small></span><b>'+n(x.d)+(e?' <em>+</em> '+n(e.d):'')+'</b><span class="nd-c" style="flex:none">'+(x.c.a.length?n(x.c)+(e?' <em>+</em> '+n(e.c):''):'–')+'</span></div>'; };
+  var w=function(rows){ var l=0; rows.forEach(function(x){ var s=x.c.a.join(' + ')+(x.x?' + '+x.x.c.a.join(''):''); l=Math.max(l,s.length); }); return Math.max(36,Math.round(l*8.4)); };
+  var g=function(t,rows,p){ return '<div class="nd-g" style="--cw:'+w(rows)+'px"><div class="nd-h">'+(p?'<span class="nd-p">'+p+'</span>':'')+'<h4>'+t+'</h4><i>Damage</i><i>Crit</i></div>'+rows.map(row).join('')+'</div>'; };
+  return '<div class="nd-a">'+o.G.map(function(G,i){ return g(G.n,G.r,i?'':o.pic); }).join('')+o.R.concat(o.T).map(function(R){ return g(R.n,R.r,R.pic); }).join('')+'</div>';
+}
+function list(a){ return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]; }
+function T(o){
+  var one=function(x,ty){ var s=list(x.d.a.map(function(q){ return '<u class="t-'+ty+'">'+q+'</u>'; })); return s+(x.d.k===2?' twice':x.d.k>2?' '+x.d.k+' times':''); };
+  var cr=function(x){ return '<b>'+list(x.c.a)+'</b>'; };
+  var blk=function(p,t,s,pc){ return '<div class="nd-g"><span class="nd-p">'+p+'</span><div><h4>'+t+'</h4>'+s.map(function(q){ return '<p>'+q+'</p>'; }).join('')+'<p class="nd-s">'+pc+'</p></div></div>'; };
+  var out=o.G.map(function(G){
+    var same=G.r.length>1&&G.r.every(function(x){ return !x.x&&x.d.k===1&&x.d.a.join()===G.r[0].d.a.join(); }), sw=G.n!=='Other moves', s=[], L=low(o.type)+' damage';
+    if(sw&&same) s=['Each of the '+G.r.length+' '+o.w+'s hits for '+one(G.r[0],o.type)+' '+L+'.','Critical hits deal '+cr(G.r[0])+'.'];
+    else if(sw) s=[(G.r.length>1?low(o.w)+'s hit for ':'Every '+o.w+' hits for ')+G.r.map(function(x){ return one(x,x.type)+(x.x?' plus '+(/^[aeiou]/.test(x.x.n)?'an ':'a ')+x.x.n+' for '+one(x.x,x.x.type):''); }).join(', then ')+' '+L+'.','Critical hits deal '+G.r.map(function(x){ return cr(x)+(x.x?' plus '+cr(x.x):''); }).join(', then ')+'.'];
+    else s=G.r.map(function(x){ return x.t+' attacks hit for '+one(x,x.type)+', or '+cr(x)+' on a critical hit.'; });
+    return blk(o.pic,G.n,s,G.r.map(function(x){ return x.p+(x.x?' plus '+x.x.p:''); }).join(', ')+' of Attack Damage'); });
+  o.R.concat(o.T).forEach(function(R){ var L=low(R.type)+' damage', f=R.r[0], s=[];
+    if(R.r.every(function(x){ return !x.t||/^(Tap|Half|Fully|Charged)/.test(x.t); })){
+      s.push((f.d.k>1?'Hits '+(f.d.k===2?'twice':f.d.k+' times')+' for ':'Hits for ')+one({d:{a:f.d.a,k:1}},R.type)+' '+L+(f.d.k>1?' each':'')+'.');
+      R.r.slice(1).forEach(function(x){ s.push(x.t+', '+one({d:{a:x.d.a,k:1}},R.type)+'.'); });
+    } else R.r.forEach(function(x){ var pl=/s$/.test(x.t); s.push(x.t+(pl?' hit ':' hits ')+(x.d.k>1?(x.d.k===2?'twice':x.d.k+' times')+' for ':'for ')+one({d:{a:x.d.a,k:1}},R.type)+' '+L+(x.d.k>1?' each':'')+'.'); });
+    if(f.t==='Base damage') s=['Deals '+one(f,R.type)+' '+L+'. Can’t be a critical hit.'];
+    else s.push('Critical hits deal '+R.r.map(cr).join(', ')+'.');
+    out.push(blk(R.pic,R.n,s,R.r.map(function(x){ return x.p; }).join(', ')+(f.t==='Base damage'?' of base damage':' damage'))); });
+  return '<div class="nd-b">'+out.join('')+'</div>';
+}
+var obs=null;
+function paint(){ var d=f.contentDocument, tb=d.getElementById('cbDmgBody'); if(!tb||!tb.querySelector('.cb-dmg-name')) return false;
+  if(!d.getElementById('ndcss')){ var s=d.createElement('style'); s.id='ndcss'; s.textContent=CSS; d.head.appendChild(s); }
+  var n=d.getElementById('nd'); if(!n){ n=d.createElement('div'); n.id='nd'; var t=d.querySelector('#cbDmg .cb-dmg-scroll'); t.parentNode.insertBefore(n,t); }
+  n.innerHTML=[A,T][v](read(d)); if(!obs){ obs=new MutationObserver(function(){ paint(); }); obs.observe(tb,{childList:true}); } return true; }
+function bar(){ document.getElementById('v').innerHTML=V.map(function(n,i){ return '<button data-v="'+i+'" class="'+(i===v?'on':'')+'">'+n+'</button>'; }).join(''); document.getElementById('w').innerHTML=B.map(function(n,i){ return '<button data-w="'+i+'" class="'+(i===w?'on':'')+'">'+n[0]+'</button>'; }).join(''); history.replaceState(null,'','#'+v+'-'+w); }
+function go(){ var d=f.contentDocument.getElementById('cbDmg'); var W=f.contentWindow; if(d) W.scrollTo({top:d.getBoundingClientRect().top+W.pageYOffset-110,behavior:'instant'}); }
+function load(){ obs=null; f.src=B[w][1]; f.onload=function(){ var k=0, t=setInterval(function(){ if(paint()){ clearInterval(t); [300,1200,2400].forEach(function(q){ setTimeout(go,q); }); } else if(++k>80) clearInterval(t); },150); }; }
+document.querySelector('nav').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; if(b.dataset.v){ v=+b.dataset.v; paint(); } else { w=+b.dataset.w; load(); } bar(); });
+bar(); load();
+</script></body></html>

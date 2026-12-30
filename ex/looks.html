@@ -100,7 +100,7 @@ var D={"Endless Winter Frost Staff": [{"sec": "ENDLESS WINTER"}, {"n": "Basic at
 var WHY=['Each combo reads left to right, swing by swing. Runes show their charge stages the same way.','Every group and rune gets its own card. Cards fill the width and drop to the next line when the window shrinks.','Still a table, but weapon attacks sit on the left and runes on the right, with the picture and damage type shown once.','Every hit is a slash. Harder hits cut longer, and a swing with several hits leaves several marks.','Every attack is a tower. The solid part is a normal hit and the dashed outline is a crit, all on the same scale.','The weapon is the star. Its attacks sit on the left and its runes on the right.','Pick an attack and watch the hits land. Click the weapon to strike again.'];
 var NM=['1 Strips','2 Cards','3 Columns','4 Slashes','5 Skyline','6 Centerpiece','7 Strike'];
 var IC={PHYSICAL:'StatPhysicalDamage',FIRE:'StatFireDamage',ICE:'StatColdDamage',LIGHTNING:'StatLightningDamage',PLAGUE:'StatPlagueDamage',BLEED:'StatBleed'};
-var look=Math.min(7,Math.max(1,+(location.hash.slice(1).split('-')[0])||4)), names=Object.keys(D), wi=Math.min(names.length-1,+(location.hash.split('-')[1])||0);
+var look=Math.min(7,Math.max(1,+(location.hash.slice(1).split('-')[0])||6)), names=Object.keys(D), wi=Math.min(names.length-1,+(location.hash.split('-')[1])||0);
 function ty(t){ return '<span class="ty"><img src="/img/stat/'+IC[t]+'.webp" alt="">'+t.charAt(0)+t.slice(1).toLowerCase()+'</span>'; }
 function big(v){ return '<span class="big">'+v.replace(/ × (\d+) hits/,' <span class="x">× $1 hits</span>')+'</span>'; }
 function up(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
@@ -173,7 +173,7 @@ function strike(i){
   use.forEach(function(v,k){ tm.push(setTimeout(function(){ var e=document.createElement('span'); e.className='pop'+(crit&&can?' cr':''); e.textContent=v; e.style.left=(use.length>1?16+((k*37)%60):40)+'%'; e.style.top=(use.length>1?20+((k*23)%44):34)+'%'; st.appendChild(e); var w=st.querySelector('.w'); w.classList.remove('hit'); void w.offsetWidth; w.classList.add('hit'); if(!matchMedia('(prefers-reduced-motion:reduce)').matches) setTimeout(function(){ e.remove(); },1500); },k*(use.length>4?110:240))); });
 }
 function draw(){
-  document.getElementById('lk').innerHTML=[4,5,6,7,1,2,3].map(function(i){ return '<button data-l="'+i+'" class="'+(i===look?'on':'')+'">'+NM[i-1]+'</button>'; }).join('');
+  document.getElementById('lk').innerHTML=[6,7,1,2,3].map(function(i){ return '<button data-l="'+i+'" class="'+(i===look?'on':'')+'">'+NM[i-1]+'</button>'; }).join('');
   document.getElementById('wp').innerHTML=names.map(function(n,i){ return '<button data-w="'+i+'" class="'+(i===wi?'on':'')+'">'+parse(D[n]).name+'</button>'; }).join('');
   var o=parse(D[names[wi]]); document.getElementById('why').textContent=WHY[look-1]; document.getElementById('m').innerHTML=[L1,L2,L3,L4,L5,L6,L7][look-1](o)+'<p class="note">'+o.note+'</p>'; history.replaceState(null,'','#'+look+'-'+wi); if(look===7) strike(0);
 }
