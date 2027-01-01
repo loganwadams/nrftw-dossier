@@ -8804,7 +8804,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Damage per hit before the target's armor: weapon damage (Rune Damage for rune attacks) x Power x the attack's own percentage x the bonus for its damage type.
     // Attack percentages are each weapon's own; rune percentages are the ones the rune's text gives.
     var HIT_DATA=null, hitCtx=null;
-    try{ fetch('data/hit-data.json?v=15').then(function(r){ return r.json(); }).then(function(j){ HIT_DATA=j; renderHits(); }).catch(function(){}); }catch(x){}
+    try{ fetch('data/hit-data.json?v=16').then(function(r){ return r.json(); }).then(function(j){ HIT_DATA=j; renderHits(); }).catch(function(){}); }catch(x){}
     // A linked fusion that gives an infusion changes the damage type of every weapon hit
     function gearInfusion(){
       var out=''; Object.keys(equipped).forEach(function(id){ var m=itemMeta[id]; if(!m||out) return; linkedFusions(id,m).forEach(function(f){ (f?f.fx:[]).forEach(function(x){ var t=/^Gain (Fire|Ice|Lightning|Plague|Bleed) Infusion$/.exec(x[0]); if(t&&!out) out=t[1].toLowerCase(); }); }); });
@@ -8893,7 +8893,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     var DMG_ICON={physical:'StatPhysicalDamage',fire:'StatFireDamage',ice:'StatColdDamage',lightning:'StatLightningDamage',plague:'StatPlagueDamage',bleed:'StatBleed'};
     // Damage Output: one block per set of attacks and per rune, in the same rows as the stats above it. The damage type sits by the heading, and on a row only where that row differs.
     function dmgGroups(H){
-      var out=[], bow=/Bow$/.test(hitCtx.item.t||''), word=bow?'Shot':'Swing';
+      var out=[], bow=/Bow$/.test(hitCtx.item.t||''), word=bow?'Shot':'Swing', draw=H.weapon.some(function(r){ return /^Charged/.test(r.n); });
       var find=function(n){ return out.filter(function(g){ return g.n===n; })[0]; };
       H.weapon.forEach(function(r){
         var dart=/^(.+), (basic|running|quickstep|roll) attack ?(\d*)$/.exec(r.n);
@@ -8903,7 +8903,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         }
         var m=/^(Basic|Charged) attack ?(\d*)$/.exec(r.n), n=m?m[1]+' Attacks':'Other Moves', g=find(n);
         if(!g) out.push(g={n:n,r:r,pic:!out.length,rows:[]});
-        g.rows.push({r:r,i:m?m[2]:'',t:m?(m[2]?word+' '+m[2]:'Every '+word.toLowerCase()):r.n.replace(/ attacks?$/,'')});
+        g.rows.push({r:r,i:m?m[2]:'',t:m?(m[2]?word+' '+m[2]:bow&&draw?(m[1]==='Charged'?'Full draw':'Quick release'):'Every '+word.toLowerCase()):r.n.replace(/ attacks?$/,'')});
       });
       H.runes.forEach(function(r){
         var g=out.filter(function(x){ return x.rune&&x.n===r.n; })[0];
