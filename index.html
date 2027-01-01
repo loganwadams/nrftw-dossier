@@ -1406,6 +1406,11 @@ body.cb-shared #cbShareBuild,body.cb-shared #cbShareMsg,#cbShareMsg:empty{displa
 .cb-out .cb-stat-row i{font:normal 400 13px/1 Marcellus,serif;color:#b5b1a5}
 .cb-out .cb-out-c{flex:none;width:var(--cw);padding-left:22px;box-sizing:content-box;text-align:right;white-space:nowrap;font-size:15px;color:#bdb9ae}
 .cb-out b small,.cb-out .cb-out-c small{display:block}
+.cb-out .cb-dmg-row.xl{flex-wrap:wrap;height:auto;row-gap:2px}
+.cb-out .cb-dmg-row.xl>span:first-child{flex:1 0 100%}
+.cb-out .cb-dmg-row.xl{padding-bottom:7px}
+.cb-out .cb-dmg-row.xl>b{margin:0;padding:0}
+.cb-out .cb-dmg-row.xl .cb-out-c{width:auto;margin-left:auto}
 .cb-out .lg .cb-out-p{display:block;margin:2px 0 0}
 .cb-out .cb-dmg-empty{margin:0 0 26px;text-align:center;color:#a9a597;column-span:all}
 @media(max-width:560px){.cb-out .cb-stat-row small.cb-out-p{display:block;margin:2px 0 0}.cb-out .cb-stat-row.lg{flex-wrap:wrap;padding-bottom:7px}.cb-out .cb-stat-row.lg>span:first-of-type{flex:1 1 100%}.cb-out .cb-stat-row.lg b{flex:1;padding:0;text-align:left}}
@@ -8278,7 +8283,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     }
     // Trait effects. Always-on ones come from the picked traits; stacks and situations are set in the Buffs row.
     var TRAIT_MODS=null, buffSel={}, buffHp=100, traitFx=null;
-    try{ fetch('data/trait-mods.json?v=4').then(function(r){ return r.json(); }).then(function(j){ TRAIT_MODS=j; try{ renderProfile(); }catch(x){} }).catch(function(){}); }catch(x){}
+    try{ fetch('data/trait-mods.json?v=5').then(function(r){ return r.json(); }).then(function(j){ TRAIT_MODS=j; try{ renderProfile(); }catch(x){} }).catch(function(){}); }catch(x){}
     function hasTrait(n){ return Object.keys(traitSel).some(function(k){ return traitSel[k]===n; }); }
     function mainItem(){ var id=bindingIds('weapon')[0]; return id&&cards&&cards[equipped[id]]||null; }
     // Buffs this build can get, with the changes its other traits make to them (Blood Feud raises Savagery to 6, for one).
@@ -8828,7 +8833,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     // Damage per hit before the target's armor: weapon damage (Rune Damage for rune attacks) x Power x the attack's own percentage x the bonus for its damage type.
     // Attack percentages are each weapon's own; rune percentages are the ones the rune's text gives.
     var HIT_DATA=null, hitCtx=null;
-    try{ fetch('data/hit-data.json?v=16').then(function(r){ return r.json(); }).then(function(j){ HIT_DATA=j; renderHits(); }).catch(function(){}); }catch(x){}
+    try{ fetch('data/hit-data.json?v=17').then(function(r){ return r.json(); }).then(function(j){ HIT_DATA=j; renderHits(); }).catch(function(){}); }catch(x){}
     // A linked fusion that gives an infusion changes the damage type of every weapon hit
     function gearInfusion(){
       var out=''; Object.keys(equipped).forEach(function(id){ var m=itemMeta[id]; if(!m||out) return; linkedFusions(id,m).forEach(function(f){ (f?f.fx:[]).forEach(function(x){ var t=/^Gain (Fire|Ice|Lightning|Plague|Bleed) Infusion$/.exec(x[0]); if(t&&!out) out=t[1].toLowerCase(); }); }); });
@@ -8859,7 +8864,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var same=function(i){ return B.every(function(a){ return a[i]===B[0][i]; }); };
       if(B.length){
         if(same(2)&&same(4)&&!B.some(function(a){ return a[6]||a[8]; })) add(out.weapon,'Basic attack',B[0][2],'',c.dmg,B[0][4],null,AT);
-        else B.forEach(function(a){ add(out.weapon,'Basic attack '+a[1],a[2],'',c.dmg,a[4],null,AT,a[6],a[8]); });
+        else B.forEach(function(a){ add(out.weapon,'Basic attack'+(B.length>1?' '+a[1]:''),a[2],'',c.dmg,a[4],null,AT,a[6],a[8]); });
         var C=B.filter(function(a){ return a[3]!=null; });
         C.forEach(function(a){ add(out.weapon,'Charged attack'+(C.length>1?' '+a[1]:''),a[3],'',c.dmg,a[5],null,CH,a[7],a[9]); });
       }
@@ -8885,7 +8890,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         if(x.per){ n=on[x.per]||0; if(x.div) n=Math.floor(n/x.div); n=Math.max(1,n); p*=n; }
         if(x.weight&&hasTrait(x.weight[0])) p+=Math.min(c.weight*x.weight[1],x.weight[2]);
         if(x.lances) p+=['Feint and Counter','Distance Discipline'].filter(hasTrait).length;
-        var sc=x.s==='physical'&&!x.fix?schoolOf({attack:1}):x.s, H=0, tags={aimed:x.lances&&hasTrait('Studied Kill')}; fx.hits.forEach(function(e){ if(fits(e[0],tags,sc)) H+=e[1]; });
+        var sc=x.s==='physical'&&!x.fix?schoolOf({attack:1}):x.s, H=0, tags={aimed:x.lances&&hasTrait('Studied Kill')}; fx.hits.forEach(function(e){ if(fits(e[0],tags,sc)) H+=e[1]; }); if(x.sneak&&fx.sneak) H+=fx.sneak[1];
         var d=(x.k==='w'?c.dmg*c.flat*c.mult:c.base)*c.power*p*(1+H)*(1+(c.bonus[sc]||0))*(1+fx.taken)*(x.ret?1+c.ret:1)*(x.dot?1+(c.dot[sc]||0):1)*(x.bomb?1+c.bomb:1);
         var lab=[x.k==='b'?'base damage':'',x.ret?'Retaliation':'',x.per&&n>=1?(on[x.per]?'':'with '+(x.div||1)+' '+(x.div?'stacks':'stack')):'',x.lab||''].filter(Boolean).join(', ');
         out.extra.push({n:x.n,pct:p*100,school:sc,d:d,crit:null,hits:x.hits||1,rune:null,lab:lab,cls:Object.keys(traitSel).filter(function(k){ return traitSel[k]===t; }).map(traitClass)[0]||'',from:t+(a&&a.t!==t?' and '+a.t:'')});
@@ -8953,14 +8958,14 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var crit=function(x){ var r=x.r, c=r.crit==null?'\u2013':val(r,r.crit); return c+(x.dart&&x.dart.r.crit!=null?plus+val(x.dart.r,x.dart.r.crit):''); };
       var row=function(g,x){
         var r=x.r, e=x.dart;
-        return '<div class="cb-stat-row cb-dmg-row'+(r.each&&r.each.length>2?' lg':'')+'"><span>'+dmgEsc(x.t||'Hit')+(r.school!==g.r.school?type(r.school):'')+(e?'<small>with '+dmgEsc(e.n)+(e.r.school!==g.r.school?type(e.r.school):'')+'</small>':'')+(x.by&&x.by!==r.n?'<small>'+dmgEsc(x.by)+'</small>':'')+'<small class="cb-out-p">'+pct(r)+(x.by&&r.lab?' '+dmgEsc(r.lab):'')+(e?' + '+pct(e.r):'')+'</small></span>'+
+        return '<div class="cb-stat-row cb-dmg-row'+(r.each&&r.each.length>2?' lg':'')+(r.each&&r.each.length>3?' xl':'')+'"><span>'+dmgEsc(x.t||'Hit')+(r.school!==g.r.school?type(r.school):'')+(e?'<small>with '+dmgEsc(e.n)+(e.r.school!==g.r.school?type(e.r.school):'')+'</small>':'')+(x.by&&x.by!==r.n?'<small>'+dmgEsc(x.by)+'</small>':'')+'<small class="cb-out-p">'+pct(r)+(x.by&&r.lab?' '+dmgEsc(r.lab):'')+(e?' + '+pct(e.r):'')+'</small></span>'+
           '<b>'+val(r,r.d)+(r.hits>1&&!r.each?' <i>\u00d7 '+r.hits+'</i>':'')+(e?plus+val(e.r,e.r.d)+(e.r.hits>1?' <i>\u00d7 '+e.r.hits+'</i>':''):'')+far(r,r.d)+'</b><span class="cb-out-c">'+crit(x)+far(r,r.crit)+'</span></div>';
       };
       body.innerHTML=(H.weapon.length?'':'<p class="cb-dmg-empty">Attacks for this weapon type aren\u2019t worked out yet</p>')+dmgGroups(H).map(function(g){
-        var w=0; g.rows.forEach(function(x){ w=Math.max(w,(crit(x)+(x.r.aim?'      ':'')).replace(/<[^>]*>/g,'').length); });
+        var w=0; g.rows.forEach(function(x){ if(x.r.each&&x.r.each.length>3) return; w=Math.max(w,(crit(x)+(x.r.aim?'      ':'')).replace(/<[^>]*>/g,'').length); });
         return '<div class="cb-out-g" style="--cw:'+Math.max(36,Math.round(w*8.4))+'px"><div class="cb-out-h">'+(g.pic?hitIcon(g.r):'')+'<div class="cb-out-n"><h4'+(g.rune?' data-rune="'+dmgEsc(g.n)+'"':'')+'>'+dmgEsc(g.n)+'</h4>'+type(g.r.school,true)+'</div><em>Damage</em><em>Crit</em></div>'+g.rows.map(function(x){ return row(g,x); }).join('')+'</div>';
       }).join('');
-      if(note){ note.hidden=false; note.textContent='Damage before the enemy\u2019s armor and resistances. Charged attacks are fully charged. '+(/Bow$/.test(hitCtx.item.t||'')?'Arrows that cost Stamina do full damage up to about 6 meters, then lose it quickly and do nothing past 10. ':'')+(H.tie?(H.oil?'Your '+H.oil+' and another effect both infuse this weapon with the same priority. The game files don\u2019t say which one wins, so the oil\u2019s ':'A gem fusion and a trait both infuse this weapon with the same priority. The game files don\u2019t say which one wins, so the trait\u2019s ')+DMG_SCHOOL_LABEL[H.tie]+' is shown. ':H.inf?(H.oil?'Your '+H.oil:'Your gem fusion')+' turns weapon hits into '+DMG_SCHOOL_LABEL[H.inf]+' damage, so '+(H.inf==='bleed'?'Bleed and Physical bonuses raise them. ':'only '+DMG_SCHOOL_LABEL[H.inf]+' bonuses raise them. '):'')+(H.runes.some(function(r){ return r.aim; })?'Distance Discipline is counted: 5% more damage for each unit of distance to the target, up to 30% at 6 units. ':'')+'Traits are counted, with stacks and situations set under Buffs. '+(H.extra.length?'Trait hits are shown separately and can\u2019t be critical. \u201cBase damage\u201d ones ignore the weapon type and Damage bonuses. ':'')+(traitFx&&traitFx.sneak?'Sneak Attacks deal 20% more, or 10% at range. This is counted on weapon attacks and runes. ':'')+(noHitTraits().length?'No damage number yet for: '+noHitTraits().join(', ')+'.':'')+''+(H.none.length?' No damage number for: '+H.none.join(', ')+'.':''); }
+      if(note){ note.hidden=false; note.textContent='Damage before the enemy\u2019s armor and resistances. Charged attacks are fully charged. '+(/Bow$/.test(hitCtx.item.t||'')?'Arrows that cost Stamina do full damage up to about 6 meters, then lose it quickly and do nothing past 10. '+(H.weapon.some(function(r){ return r.each; })?'Numbers joined with a plus are the arrows of one shot when they all hit the same enemy. ':''):'')+(H.tie?(H.oil?'Your '+H.oil+' and another effect both infuse this weapon with the same priority. The game files don\u2019t say which one wins, so the oil\u2019s ':'A gem fusion and a trait both infuse this weapon with the same priority. The game files don\u2019t say which one wins, so the trait\u2019s ')+DMG_SCHOOL_LABEL[H.tie]+' is shown. ':H.inf?(H.oil?'Your '+H.oil:'Your gem fusion')+' turns weapon hits into '+DMG_SCHOOL_LABEL[H.inf]+' damage, so '+(H.inf==='bleed'?'Bleed and Physical bonuses raise them. ':'only '+DMG_SCHOOL_LABEL[H.inf]+' bonuses raise them. '):'')+(H.runes.some(function(r){ return r.aim; })?'Distance Discipline is counted: 5% more damage for each unit of distance to the target, up to 30% at 6 units. ':'')+'Traits are counted, with stacks and situations set under Buffs. '+(H.extra.length?'Trait hits are shown separately and can\u2019t be critical. \u201cBase damage\u201d ones ignore the weapon type and Damage bonuses. ':'')+(traitFx&&traitFx.sneak?'Sneak Attacks deal 20% more, or 10% at range. This is counted on weapon attacks and runes. ':'')+(noHitTraits().length?'No damage number yet for: '+noHitTraits().join(', ')+'.':'')+''+(H.none.length?' No damage number for: '+H.none.join(', ')+'.':''); }
     }
 
     // The analysis is written to the builder's owner ("your gear", "fill your slots"). On a shared
