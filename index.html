@@ -8283,7 +8283,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
     }
     // Trait effects. Always-on ones come from the picked traits; stacks and situations are set in the Buffs row.
     var TRAIT_MODS=null, buffSel={}, buffHp=100, traitFx=null;
-    try{ fetch('data/trait-mods.json?v=5').then(function(r){ return r.json(); }).then(function(j){ TRAIT_MODS=j; try{ renderProfile(); }catch(x){} }).catch(function(){}); }catch(x){}
+    try{ fetch('data/trait-mods.json?v=6').then(function(r){ return r.json(); }).then(function(j){ TRAIT_MODS=j; try{ renderProfile(); }catch(x){} }).catch(function(){}); }catch(x){}
     function hasTrait(n){ return Object.keys(traitSel).some(function(k){ return traitSel[k]===n; }); }
     function mainItem(){ var id=bindingIds('weapon')[0]; return id&&cards&&cards[equipped[id]]||null; }
     // Buffs this build can get, with the changes its other traits make to them (Blood Feud raises Savagery to 6, for one).
