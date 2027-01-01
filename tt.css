@@ -592,3 +592,5 @@
 .tt.r-standard.tt-mw .wd-cols:has(.wd-sl)>.wd-row>.wd-ic[data-ic="Stamina"]{background:url(img/stat/StatStamina.webp) center/contain no-repeat}
 .tt.r-standard.tt-mw .fz-l b.fz-Physical{color:#fff}
 .tt.r-standard.tt-mw .wd-cols:has(.wd-sl)>.wd-row>.wd-ic:is([data-ic="StatDamage"],[data-ic="Stamina"],[data-ic="PoiseDamage"]){transform:scale(1.35)}
+.tt.tt-mw:has(.wd-buff) .wd-h:has(.wd-hn):after{content:none}
+.tt.r-standard.tt-mw:has(.wd-buff) .wd-card>.wd-row [data-ic="StatWeight"]{top:50%!important;bottom:auto!important;margin:-11px 0 0!important}

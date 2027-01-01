@@ -250,7 +250,7 @@ window.wdClsTag=function(c){ if(!c||!c.kc) return ''; var s=c.kc==='Storm Bringe
   window.wdTorso=function(t){ return String(t==null?'':t).replace(/\bBody$/,'Torso'); };
   window.WDCARD={html:cardHtml,text:cardText,facts:cardFacts,icon:icon,src:srcChip,SRC:SRC,ABBR:ABBR,esc:esc};
 })();
-</script><link rel="stylesheet" href="/tt.css?v=1231a"><!-- TT:css -->
+</script><link rel="stylesheet" href="/tt.css?v=1231c"><!-- TT:css -->
 <!-- PG:css --><style>
 /* Until the router (end of the file) has picked the page, keep everything below the masthead
    out of sight - otherwise a fresh load paints Home first and the real page replaces it a
@@ -8749,10 +8749,10 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         var pl=enchantPlan(m.rarity,m.level), ek=[]; (m.enchants||[]).forEach(function(t,i){ t=String(t||'').trim(); if(t&&t.indexOf('__')<0) ek.push(m.rarity==='unique'?3:pl[i]?pl[i].type:0); });
         var sv=sellAt(key,m,lv,ek);
         if(sv!=null) out.s=out.s.map(function(b){ return b.k!=='info'?b:Object.assign({},b,{rows:b.rows.map(function(r){ return r.label!=='Sell Value'?r:Object.assign({},r,{parts:(sv>=100?[{ic:'moneySilver'},{t:String(Math.floor(sv/100))}]:[]).concat(sv%100||sv<100?[{ic:'moneyBronze'},{t:String(sv%100)}]:[])}); })}); });
-        if(out.mw&&ic0==='weapon'||out.mw&&ic0==='offhand'&&/^(One-Handed|Two-Handed|Dual Wielding) /.test(out.t||'')) out.s=mwWeapon(out.s);
+        if(out.mw&&ic0==='weapon'||out.mw&&ic0==='offhand'&&/^(One-Handed|Two-Handed|Dual Wielding|Off-Hand) /.test(out.t||'')) out.s=mwWeapon(out.s);
         out.h=WDCARD.html(out,adj);
-        if(out.mw){ out.t=String(out.t||'').replace(/^(One-Handed|Two-Handed|Dual Wielding) /,'$1 | '); out.t=String(out.t||'').replace(/^(Cloth|Leather|Mesh|Plate) (\w+)$/,function(x,a,b){ return a+' | '+(b==='Body'?'Body Armor':b); });
-          out.h=out.h.replace(/(data-ic="StatDurability"[^>]*>(?:<span>[^<]*<\/span>)?<\/i>\s*)(<b[^>]*>)?(\d+)/,'$1$2$3/$3').replace(/stat\/Stat(?:MaxHealth|HealthRegen)\.webp/g,'stat/StatHealth.webp').replace(/stat\/StatStaminaRegen\.webp/g,'stat/StatStamina.webp').replace(/stat\/StatMaxFocus\.webp/g,'stat/StatFocus.webp'); }
+        if(out.mw){ out.t=String(out.t||'').replace(/^(One-Handed|Two-Handed|Dual Wielding|Off-Hand) /,'$1 | '); out.t=String(out.t||'').replace(/^(Cloth|Leather|Mesh|Plate) (\w+)$/,function(x,a,b){ return a+' | '+(b==='Body'?'Body Armor':b); });
+          out.h=out.h.replace(/(data-ic="StatDurability"[^>]*>(?:<span>[^<]*<\/span>)?<\/i>\s*)(<b[^>]*>)?(\d+)(?![\d\/])/,'$1$2$3/$3').replace(/stat\/Stat(?:MaxHealth|HealthRegen)\.webp/g,'stat/StatHealth.webp').replace(/stat\/StatStaminaRegen\.webp/g,'stat/StatStamina.webp').replace(/stat\/StatMaxFocus\.webp/g,'stat/StatFocus.webp'); }
       }catch(err){}
       return out;
     };
