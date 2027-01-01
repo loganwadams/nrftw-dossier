@@ -173,7 +173,7 @@ window.wdClsTag=function(c){ if(!c||!c.kc) return ''; var s=c.kc==='Storm Bringe
       case 'craft': return '<div class="wd-craft"><div class="wd-craft-h"><span>Crafting Requirements</span>'+(b.crafts?'<span>Crafts '+esc(b.crafts)+'</span>':'')+'</div>'+b.ing.map(function(g){ return '<div class="wd-craft-r"><span class="wd-li-ic'+(g.p?'':' none')+'"'+(g.p?' style="background-position:'+(-g.p[0]*18)+'px '+(-g.p[1]*18)+'px"':'')+'></span><span class="wd-craft-n">'+esc(g.name)+'</span><span class="wd-craft-c">'+esc(g.n)+'</span></div>'; }).join('')+'</div>';
       case 'research': return '<div class="wd-research"><span class="wd-research-k">Research</span>'+'<span class="wd-li-ic wd-rp" style="width:24px;height:24px;flex-basis:24px;background-size:768px auto;background-position:-264px -336px"></span><b class="wd-num">'+esc(b.n)+'</b></div>';
       case 'desc': return '<div class="wd-desc">'+parts(b.parts.map(function(q){ return ('t' in q&&Object.keys(q).length===1&&(q.t==='weapons'||q.t==='armor'))?{kw:q.t}:q; }),adj,true)+'</div>';
-      case 'runes': return '<div class="wd-slots wd-runes">'+b.slots.map(function(s){ return s?('<div class="wd-slot">'+(s.key?linkHtml(s):'<span class="wd-li-ic none"></span><span class="wd-li-name">'+esc(s.name)+'</span>')+'</div>'):'<div class="wd-slot empty"><span class="wd-dot"></span>Empty</div>'; }).join('')+'</div>';
+      case 'runes': return '<div class="wd-slots wd-runes">'+b.slots.map(function(s){ return s?('<div class="wd-slot">'+(s.art?'<span class="wd-ra" style="background-image:url(img/runeart/'+esc(s.art)+'.webp)"></span><span class="wd-li-name">'+esc(s.name)+'</span>':s.key?linkHtml(s):'<span class="wd-li-ic none"></span><span class="wd-li-name">'+esc(s.name)+'</span>')+'</div>'):'<div class="wd-slot empty"><span class="wd-dot"></span>Empty</div>'; }).join('')+'</div>';
       case 'gems': return '<div class="wd-slots wd-gems">'+b.items.map(function(it){ return 'empty' in it?('<div class="wd-slot empty"><span class="wd-dot"></span>Empty'+(it.empty>1?' × '+it.empty:'')+'</div>'):('<div class="wd-slot">'+parts(it.parts,adj)+'</div>'); }).join('')+'</div>';
       case 'ench': return '<div class="wd-ench">'+(b.title?'<div class="wd-h">'+esc(b.title)+'</div>':'')+b.items.map(function(e){ return '<div class="wd-en kind-'+esc(e.kind||'standard')+'"'+(e.group!=null?' data-group="'+e.group+'"':'')+'>'+parts(e.parts,adj,true)+'</div>'; }).join('')+'</div>';
       case 'gemfx': var gg=[], idx={}, AR={Body:1,Helmets:1,Pants:1,Gloves:1};
@@ -250,7 +250,7 @@ window.wdClsTag=function(c){ if(!c||!c.kc) return ''; var s=c.kc==='Storm Bringe
   window.wdTorso=function(t){ return String(t==null?'':t).replace(/\bBody$/,'Torso'); };
   window.WDCARD={html:cardHtml,text:cardText,facts:cardFacts,icon:icon,src:srcChip,SRC:SRC,ABBR:ABBR,esc:esc};
 })();
-</script><link rel="stylesheet" href="/tt.css?v=1229d"><!-- TT:css -->
+</script><link rel="stylesheet" href="/tt.css?v=1231a"><!-- TT:css -->
 <!-- PG:css --><style>
 /* Until the router (end of the file) has picked the page, keep everything below the masthead
    out of sight - otherwise a fresh load paints Home first and the real page replaces it a
@@ -3214,7 +3214,11 @@ body.on-cerim .cb-row-icon.is-rune img{filter:grayscale(1) brightness(.76) contr
 .cb-slot .m-ic{width:48px;height:48px;flex:none;border:none}
 /* Item level in the game's slot diamond, a little smaller than in game, number in Marcellus */
 .cb-slot-lv{position:absolute;left:84%;top:89%;width:38%;aspect-ratio:1;translate:-50% -50%;display:grid;place-items:center;isolation:isolate;font:400 12px/1 "Marcellus",var(--display);letter-spacing:0;color:#b9b9bd;pointer-events:none}
-.cb-slot-lv:before{content:"";position:absolute;z-index:-1;left:14.65%;top:14.65%;width:70.7%;height:70.7%;box-sizing:border-box;rotate:45deg;background:#0b1216;border:.8px solid #6d6e71}
+.cb-slot-lv:before{content:"";position:absolute;z-index:-1;left:18%;top:18%;width:64%;height:64%;rotate:45deg;background:#0b1216}
+.cb-slot-lv:after{content:"";position:absolute;z-index:-1;inset:0;background:var(--lvd,url(img/card/rl-dia-std.webp)) center/100% 100% no-repeat;clip-path:polygon(50% -3%,103% 50%,50% 103%,-3% 50%);filter:brightness(1.9)}
+.cb-slot-mag .cb-slot-lv{--lvd:url(img/card/rl-dia-mag.webp)}
+.cb-slot-plag .cb-slot-lv{--lvd:url(img/card/rl-dia-pl.webp)}
+.cb-slot-uniq .cb-slot-lv{--lvd:url(img/card/rl-dia-un.webp)}
 .cb-slot-clear{position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:1px solid var(--edge-hot);color:var(--muted);font-size:11px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .15s,color .15s,border-color .15s}
 .cb-slot:hover .cb-slot-clear,.cb-slot-clear:focus-visible{opacity:1}
 .cb-slot-clear{z-index:6}
@@ -7564,6 +7568,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       {cat:'ring',title:'Rings'},{cat:'rune',title:'Utility Runes'}
     ];
     // Unique rarity gives the item's slot a golden glow, matching the damage breakdown row.
+    // Items roll how many gem slots they have, so the gems picked here count as all of its slots.
     function isMasterwork(id){ var m=itemMeta[id]; return !!(m&&m.rarity==='standard'&&takesGems(id)&&(m.gems||[]).some(function(g){ return String(g||'').trim(); })); }
     function syncSlotGlow(){
       Object.keys(slotEls).forEach(function(id){
@@ -8480,7 +8485,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var pdef=((cs.poise||0)+B(55)*10+of('Poise Defense'))*(1+P(55)+o('Poise Defense'))*K(55), sres=CBEngine.curve(STAGGER_RES,pdef/10);
       var over=0; try{ var cu=0; coreSel.forEach(function(id){ var c=id&&coreById(id); if(c) cu+=coreCost(c); }); over=Math.max(0,cu-coreLimits(coreUnlocked()).cap); }catch(x){}
       var dt=P(33)+over*.1; res=function(k){ return PC(1-(1-(cs.res[k]||0)/100+dt)*K(33)); }; var dres=1-(1+dt)*K(33), pres=1-(1+dt+P(94))*K(33);
-      var bon=[['StatPhysicalDamage','Physical Bonus',P(61)+ln('physical damage')],['StatFireDamage','Fire Bonus',P(63)+P(34)+ln('fire damage')],['StatColdDamage','Ice Bonus',P(63)+P(35)+ln('ice damage')],['StatLightningDamage','Lightning Bonus',P(63)+P(58)+ln('lightning damage')],['StatPlagueDamage','Plague Bonus',P(63)+P(59)+ln('plague damage')],['StatSkillDamage','Rune Skill Bonus',P(121)+o('Skill Damage')],['StatSpellDamage','Spell Bonus',P(122)+o('Spell Damage')]].filter(function(b){ return Math.abs(b[2])>.0005; }).map(function(b){ return row(b[0],b[1],PC(b[2])); });
+      var kitDmg={melee:0,ranged:0}; Object.keys(equipped).forEach(function(k){ var it=cards[equipped[k]]; if(!it||String(equipped[k]).indexOf('/item/armour/')!==0) return; (it.s||[]).forEach(function(b){ (b.rows||[]).forEach(function(q){ var l=(q.parts||[]).filter(function(x){ return x.sl; })[0], v=(q.parts||[]).filter(function(x){ return x.sv; })[0], w=l&&v&&/^(Melee|Ranged) Damage$/.exec(l.sl); if(w) kitDmg[w[1].toLowerCase()]+=parseFloat(v.sv)/100; }); }); });
+      var bon=[['StatPhysicalDamage','Physical Bonus',P(61)+ln('physical damage')],['StatFireDamage','Fire Bonus',P(63)+P(34)+ln('fire damage')],['StatColdDamage','Ice Bonus',P(63)+P(35)+ln('ice damage')],['StatLightningDamage','Lightning Bonus',P(63)+P(58)+ln('lightning damage')],['StatPlagueDamage','Plague Bonus',P(63)+P(59)+ln('plague damage')],['StatSkillDamage','Rune Skill Bonus',P(121)+o('Skill Damage')],['StatSpellDamage','Spell Bonus',P(122)+o('Spell Damage')],['../uistat/uiStatHeavyWeaponPowerIcon','Melee Bonus',kitDmg.melee],['StatRangedDamage','Ranged Bonus',kitDmg.ranged]].filter(function(b){ return Math.abs(b[2])>.0005; }).map(function(b){ return row(b[0],b[1],PC(b[2])); });
       // Equip load panel under the gear, laid out like the one on the game's equipment screen.
       (function(){
         var el=document.getElementById('cbLoadBox'); if(!el) return;
@@ -8496,7 +8502,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       renderRuneWarn(cs.focus,(1+P(4)+o('Focus Cost'))*K(4));
       hitCtx=hdmg==null?null:{item:witem,key:equipped[wid],level:hlv,dmg:hdmg,back:bstab||0,base:Math.max(CBEngine.weaponDamage(1,hlv),oitem?CBEngine.weaponDamage(1,+om.level||+oitem.lv||1):0),ret:B(28)+ln('retaliation damage'),bomb:o('Bomb Damage'),dot:{fire:B(77),ice:B(78),lightning:B(79),plague:B(80),bleed:B(116)},weight:cs.weight,flat:1+(cs.dmgPct||0)/100+P(11),mult:K(11),power:(hs.power+B(9))*(1+P(9))*K(9),school:DMG_SCHOOL_LABEL[WDCARD.facts(witem).school]?WDCARD.facts(witem).school:'physical',
         bonus:{physical:P(61)+ln('physical damage'),fire:P(63)+P(34)+ln('fire damage'),ice:P(63)+P(35)+ln('ice damage'),lightning:P(63)+P(58)+ln('lightning damage'),plague:P(63)+P(59)+ln('plague damage'),bleed:P(113)+P(61)+ln('physical damage')}, // Bleed Damage is a kind of Physical Damage in the game, so both bonuses count
-        infuse:gearInfusion(),
+        infuse:gearInfusion(),kit:kitDmg,
         skill:P(121)+o('Skill Damage'),spell:P(122)+o('Spell Damage'),charged:o('Charged Attack Damage')+P(98)+P(96),basic:P(97)+P(96),critDamage:hs.critDamage+B(21)+ln('critical damage'),runes:wm.runes||[]};
       var vit=grp([row('StatHealth','Health',R(cs.health)),row('StatHealthRegen','Health Regen',hreg),row('StatMaxHealth','Healing Efficiency',PC(P(43)+o('Healing'))),row('StatLifesteal','Lifesteal',PC(B(5)+ln('lifesteal'))),row('StatMaxHealth','Retribution',PC(B(28)+ln('retaliation damage'))),row('StatBarrier','Barrier Gain',PC(P(109)+o('Barrier Gain')))])
         +grp([row('StatFocus','Focus',R(cs.focus)),row('StatFocusRegen','Innate Focus',of('Innate Focus')?D:PC(B(134)+o('Innate Focus'))),row('StatFocusGain','Focus Gain on Attack',R(gain)),row('StatFocusGain','Focus Gain on Block',oitem&&/Shield/.test(oitem.t||'')?D:'0'),row('StatFocusGain','Focus Gain on Parry',P(47)||P(62)||o('Focus Gain')?D:N(50+B(62)))])
@@ -8743,12 +8749,30 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
         var pl=enchantPlan(m.rarity,m.level), ek=[]; (m.enchants||[]).forEach(function(t,i){ t=String(t||'').trim(); if(t&&t.indexOf('__')<0) ek.push(m.rarity==='unique'?3:pl[i]?pl[i].type:0); });
         var sv=sellAt(key,m,lv,ek);
         if(sv!=null) out.s=out.s.map(function(b){ return b.k!=='info'?b:Object.assign({},b,{rows:b.rows.map(function(r){ return r.label!=='Sell Value'?r:Object.assign({},r,{parts:(sv>=100?[{ic:'moneySilver'},{t:String(Math.floor(sv/100))}]:[]).concat(sv%100||sv<100?[{ic:'moneyBronze'},{t:String(sv%100)}]:[])}); })}); });
+        if(out.mw&&ic0==='weapon'||out.mw&&ic0==='offhand'&&/^(One-Handed|Two-Handed|Dual Wielding) /.test(out.t||'')) out.s=mwWeapon(out.s);
         out.h=WDCARD.html(out,adj);
-        if(out.mw){ out.t=String(out.t||'').replace(/^(Cloth|Leather|Mesh|Plate) (\w+)$/,function(x,a,b){ return a+' | '+(b==='Body'?'Body Armor':b); });
+        if(out.mw){ out.t=String(out.t||'').replace(/^(One-Handed|Two-Handed|Dual Wielding) /,'$1 | '); out.t=String(out.t||'').replace(/^(Cloth|Leather|Mesh|Plate) (\w+)$/,function(x,a,b){ return a+' | '+(b==='Body'?'Body Armor':b); });
           out.h=out.h.replace(/(data-ic="StatDurability"[^>]*>(?:<span>[^<]*<\/span>)?<\/i>\s*)(<b[^>]*>)?(\d+)/,'$1$2$3/$3').replace(/stat\/Stat(?:MaxHealth|HealthRegen)\.webp/g,'stat/StatHealth.webp').replace(/stat\/StatStaminaRegen\.webp/g,'stat/StatStamina.webp').replace(/stat\/StatMaxFocus\.webp/g,'stat/StatFocus.webp'); }
       }catch(err){}
       return out;
     };
+    function mwWeapon(s){
+      var LB={StatDamage:'Attack Damage',PoiseDamage:'Poise Damage'}, KV={Cost:'Base Stamina Cost',Gain:'Base Focus Gain'}, cost=null, o=[];
+      s=s.filter(function(b){ if(b.k==='cols'&&b.rows&&b.rows[0]&&b.rows[0].k==='kv'&&KV[b.rows[0].label]){ cost=b; return false; } return true; });
+      s.forEach(function(b,i){
+        if(b.k==='cols'&&i===0){
+          o.push(Object.assign({},b,{rows:b.rows.map(function(r){ var l=r.parts&&r.parts[0]&&LB[r.parts[0].ic]; return l?Object.assign({},r,{parts:r.parts.concat([{sl:l}])}):r; })}));
+          if(cost) o.push({k:'hr'},{k:'cols',rows:cost.rows.map(function(r){ return {k:'row',parts:r.parts.concat([{sl:KV[r.label]||r.label}])}; })});
+          return;
+        }
+        if(b.k==='kv'&&b.label==='Damage Type:'&&b.parts&&b.parts[0]&&b.parts[0].sc==='physical') return;
+        if(b.k==='row'&&b.parts&&b.parts[0]&&b.parts[0].ic==='StatDurability'){ var wi=b.parts.findIndex(function(x){ return x.ic==='StatWeight'; }); if(wi>-1) b=Object.assign({},b,{parts:b.parts.slice(0,wi)}); }
+        if(b.k==='runes'){ var f=b.slots.filter(Boolean); if(!f.length) return; b=Object.assign({},b,{slots:f.map(function(x){ var n=String(x.name||'').toLowerCase(), sq=n.replace(/[^a-z0-9]/g,''), a=RUNE_ART[n]||(RUNE_FILES[sq]?sq:''); return a?Object.assign({},x,{art:a}):x; })}); }
+        if(b.k==='hr'&&o.length&&o[o.length-1].k==='hr') return;
+        o.push(b);
+      });
+      return o;
+    }
     function weaponStats(key){
       if(weaponStatCache[key]) return weaponStatCache[key];
       var item=cards&&cards[key]; if(!item||!item.s) return null;
@@ -8823,7 +8847,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var add=function(to,name,pct,own,base,hits,rune,tags,each,q,plus1){
         var school=own||(tags.rune?schoolOf({attack:1,rune:1}):schoolOf(tags)), H=0, cr=c.critDamage;
         fx.hits.forEach(function(e){ if(fits(e[0],tags,school)) H+=e[1]; }); fx.crit.forEach(function(e){ if(fits(e[0],tags,school)) cr+=e[1]; });
-        var sneakBase=0; if(fx.sneak){ var ranged=fx.reach||(tags.rune||tags.dart?!!tags.ranged:!!tags.attack&&wt==='Bow'); H+=fx.sneak[ranged?2:1]+(ranged?0:fx.sneakMelee); if(fx.sneakBack) sneakBase=fx.sneakBack[tags.attack||tags.rune?(ranged?2:1):3]; }
+        var sneakBase=0, ranged=fx.reach||(tags.rune||tags.dart?!!tags.ranged:!!tags.attack&&wt==='Bow'); H+=(c.kit||{})[ranged?'ranged':'melee']||0; if(fx.sneak){ H+=fx.sneak[ranged?2:1]+(ranged?0:fx.sneakMelee); if(fx.sneakBack) sneakBase=fx.sneakBack[tags.attack||tags.rune?(ranged?2:1):3]; }
         var w=c.flat+(tags.charged?c.charged:tags.attack?c.basic:0)+(tags.skill?c.skill:tags.spell?c.spell:0);
         // Part of some hits' own percentage sits in the same group as Sneak Attack and trait bonuses, so those bonuses move such a hit more (or less): Regal Cleft's first charged hit, 79 on the dummy.
         var ek=q&&q.map(function(x){ return (1+x+H)/(1+x)/(1+H); });

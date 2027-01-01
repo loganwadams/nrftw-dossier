@@ -583,3 +583,12 @@
 .tt.r-standard.tt-mw .wd-sell .wd-v{font-size:calc(var(--s)*31);line-height:1;color:#ceccce;display:flex;align-items:center;gap:calc(var(--s)*8)}
 .tt.r-standard.tt-mw .fz-pair.on .fz-gems::after{background:none;border:calc(var(--s)*1.4) solid #b9b8b8;box-sizing:border-box;top:0;bottom:0}
 .tt.r-standard.tt-mw .fz-elbow{background:none;border:solid #e6e6e6;border-width:0 0 calc(var(--s)*1.6) calc(var(--s)*1.6);box-sizing:border-box}
+/* weapon with every gem slot filled: rune icons and names as in the game */
+.tt.r-standard.tt-mw .wd-runes{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:calc(var(--s)*3) 0 calc(var(--s)*3) calc(var(--s)*19)}
+.tt.r-standard.tt-mw .wd-runes .wd-slot{display:flex;align-items:center;gap:calc(var(--s)*6.4);height:calc(var(--s)*75);padding:0;margin:0;font-size:calc(var(--s)*25);color:#c5c4c3}
+.tt.r-standard.tt-mw .wd-runes .wd-ra{flex:none;width:calc(var(--s)*58);height:calc(var(--s)*58);background:center/contain no-repeat}
+.tt.r-standard.tt-mw .wd-runes .wd-li-name{font-size:inherit;color:inherit}
+.tt.r-standard.tt-mw .wd-cols:has(.wd-sl)>.wd-row>.wd-ic[data-ic="StatDamage"]{background:url(img/stat/StatDamage.webp) center/contain no-repeat}
+.tt.r-standard.tt-mw .wd-cols:has(.wd-sl)>.wd-row>.wd-ic[data-ic="Stamina"]{background:url(img/stat/StatStamina.webp) center/contain no-repeat}
+.tt.r-standard.tt-mw .fz-l b.fz-Physical{color:#fff}
+.tt.r-standard.tt-mw .wd-cols:has(.wd-sl)>.wd-row>.wd-ic:is([data-ic="StatDamage"],[data-ic="Stamina"],[data-ic="PoiseDamage"]){transform:scale(1.35)}
