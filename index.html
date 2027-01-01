@@ -8765,7 +8765,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
           if(cost) o.push({k:'hr'},{k:'cols',rows:cost.rows.map(function(r){ return {k:'row',parts:r.parts.concat([{sl:KV[r.label]||r.label}])}; })});
           return;
         }
-        if(b.k==='kv'&&b.label==='Damage Type:'&&b.parts&&b.parts[0]&&b.parts[0].sc==='physical') return;
+        if(b.k==='kv'&&b.label==='Damage Type:') return;
         if(b.k==='row'&&b.parts&&b.parts[0]&&b.parts[0].ic==='StatDurability'){ var wi=b.parts.findIndex(function(x){ return x.ic==='StatWeight'; }); if(wi>-1) b=Object.assign({},b,{parts:b.parts.slice(0,wi)}); }
         if(b.k==='runes'){ var f=b.slots.filter(Boolean); if(!f.length) return; b=Object.assign({},b,{slots:f.map(function(x){ var n=String(x.name||'').toLowerCase(), sq=n.replace(/[^a-z0-9]/g,''), a=RUNE_ART[n]||(RUNE_FILES[sq]?sq:''); return a?Object.assign({},x,{art:a}):x; })}); }
         if(b.k==='hr'&&o.length&&o[o.length-1].k==='hr') return;
