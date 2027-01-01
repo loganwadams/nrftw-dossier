@@ -8471,8 +8471,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var hr=(.2+of('Health Regeneration'))*(1+o('Health Regeneration')+P(133))*K(133), hreg=hr<=0?'0/s':(hr<1?'1/'+(Math.round(100/hr)/100)+'s':(Math.round(hr*100)/100)+'/s');
       var sreg=N((35+B(41))*(1+P(41)+o('Stamina Recovery'))*K(41)*cs.cls.rec)+'/s';
       // Stamina costs: each one adds its own bonuses to the general Stamina Cost bonuses before they are applied.
-      var stc=function(b,ids,n){ var p=1+P(31)+o('Stamina Cost')+o(n), k=K(31); ids.forEach(function(i){ b+=B(i); p+=P(i); k*=K(i); }); var v=Math.max(0,(b+B(31))*p*k), f=Math.floor(v); if(Math.abs(v-f-.5)<.002) v=f+(f%2); /* a half rounds to the even number, as in game: 13.5 shows 14, 10.5 shows 10 */ return N(v); };
-      var acost=null; if(cost!=null){ var rw=WEAPON_COST[wt]?9*WEAPON_COST[wt]:cost; if(Math.abs(rw-cost)>.5) rw=cost; acost=stc(rw,[111,38],'Attack Stamina Cost'); }
+      var stc=function(b,ids,n,up){ var p=1+P(31)+o('Stamina Cost')+o(n), k=K(31); ids.forEach(function(i){ b+=B(i); p+=P(i); k*=K(i); }); var v=Math.max(0,(b+B(31))*p*k), f=Math.floor(v); if(Math.abs(v-f-.5)<.002) v=up?f+1:f+(f%2); /* as in game: Attack Cost 13.5 shows 14 and 22.5 shows 23, Dodge Cost 10.5 shows 10 */ return N(v); };
+      var acost=null; if(cost!=null){ var rw=WEAPON_COST[wt]?9*WEAPON_COST[wt]:cost; if(Math.abs(rw-cost)>.5) rw=cost; acost=stc(rw,[111,38],'Attack Stamina Cost',true); }
       var pcost=stc(15,[95],'Parry Stamina Cost');
       var dcost=stc(cs.cls.roll+2,[37,18],'Dodge Stamina Cost');
       var pdmg=poise==null?null:poise*(1+P(12)+o('Poise Damage'))*K(12), sdmg=pdmg==null?null:CBEngine.curve(STAGGER_DMG,pdmg/10)*(1+P(65)+o('Stagger Damage'))*K(65);
@@ -8507,7 +8507,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var def=grp([row('StatArmor','Armor',R(cs.armor)),row('StatPoiseDefense','Poise Defense',N(pdef)),row('StatStaggerResistance','Stagger Resistance',o('Stagger Resistance')||P(44)?D:PC(sres)),Math.abs(pres-dres)>.0005||Math.abs(dres)>.0005?row('StatPhysicalDamageTaken','Physical Resistance Bonus',PC(pres)):'',row('StatFireArmor','Fire Resistance Bonus',res('fire')),row('StatColdArmor','Ice Resistance Bonus',res('cold')),row('StatLightningArmor','Lightning Resistance Bonus',res('lightning')),row('StatPlagueArmor','Plague Resistance Bonus',res('plague'))]);
       var utl=grp([row('StatMovementSpeed','Movement Speed',PC(cs.cls.mv*(1+B(45)+P(45)+o('Movement Speed'))*K(45))),row('StatExperience','Experience Gain Bonus',PC(P(57)+o('Experience Gain'))),row('StatParry','Parry Window Bonus',PC(B(8)+ln('parry window'))),row('StatDodge','Dodge Window Bonus',PC(B(123)+ln('dodge window')))]);
       g.innerHTML='<div class="cb-stat-col"><h4>Vitals</h4>'+vit+'</div><div class="cb-stat-col"><h4>Offense</h4>'+off+'</div><div class="cb-stat-col"><h4 class="cb-stat-h-empty">&nbsp;</h4>'+offh+'</div><div class="cb-stat-col"><h4>Defense</h4>'+def+'<h4 class="cb-stat-h2">Utility</h4>'+utl+'</div>'
-        +'<p class="cb-stat-note">Bleed damage over time, Focus Gain bonuses and Regainable Health are not included yet.</p>';
+        +'<p class="cb-stat-note">Burn, Shock and Bleed effects, Focus Gain bonuses and Regainable Health are not included.</p>';
       var ccEl=document.getElementById('cbDmgCrit'); if(ccEl) ccEl.lastElementChild.innerHTML=ccv;
     }
     function renderProfile(){
@@ -8912,16 +8912,8 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       });
       out.forEach(function(g){ if(g.rune&&g.rows.length>1&&!g.rows[0].t) g.rows[0].t='Tap'; });
       if(H.extra.length) out.push({n:'From Your Traits',r:H.extra[0],rows:H.extra.map(function(r){ return {r:r,t:r.n==='Ice Shard'?'Ice Shard, stepped on':r.n,by:r.from}; })});
-      // Afflictions go by the Health the game expects of an enemy at that level. Only bonuses of that damage type raise them; armor and Sneak Attack don't change them.
-      var deals=function(k){ return H.weapon.concat(H.runes,H.extra).some(function(r){ return r.school===k; }); };
-      var elv=+document.getElementById('cbLevel').value||1, ehp=CBEngine.curve(ENEMY_HEALTH,elv), aff=[];
-      var affRow=function(k,t,share,sub){ aff.push({t:t,sub:sub,r:{n:t,school:k,pct:share*100,hits:1,crit:null,d:ehp*share*(1+(hitCtx.bonus[k]||0))*(k==='fire'?1+(hitCtx.dot.fire||0):1)}}); };
-      if(deals('fire')){ affRow('fire','Burn',.01,'per second at first, level '+elv+' enemy'); affRow('fire','Burn',.03,'per second after 10 seconds'); affRow('fire','Burn',.06,'per second after 50 seconds, the most'); }
-      if(deals('lightning')) affRow('lightning','Shock Bolt',.2,'when Shock triggers on a level '+elv+' enemy');
-      if(aff.length) out.push({n:'Afflictions',r:aff[0].r,rows:aff});
       return out;
     }
-    var ENEMY_HEALTH=[[1,80],[5,104.7918],[11,179.1673],[16,350],[21,630.5092],[31,1100],[41,1639.9801],[51,2314.9551],[60,3500]];
     function renderHits(){
       var body=document.getElementById('cbDmgBody'), note=document.getElementById('cbDmgNote'); if(!body) return;
       var empty=function(t){ body.innerHTML='<p class="cb-dmg-empty">'+t+'</p>'; if(note) note.hidden=true; };
@@ -8937,7 +8929,7 @@ var FACET_DATA=[{"n":"Frantic","it":32,"m":[[45,1,0.1],[21,1,-0.2]],"inf":null,"
       var crit=function(x){ var r=x.r, c=r.crit==null?'\u2013':val(r,r.crit); return c+(x.dart&&x.dart.r.crit!=null?plus+val(x.dart.r,x.dart.r.crit):''); };
       var row=function(g,x){
         var r=x.r, e=x.dart;
-        return '<div class="cb-stat-row cb-dmg-row'+(r.each&&r.each.length>2?' lg':'')+'"><span>'+dmgEsc(x.t||'Hit')+(r.school!==g.r.school?type(r.school):'')+(e?'<small>with '+dmgEsc(e.n)+(e.r.school!==g.r.school?type(e.r.school):'')+'</small>':'')+(x.by&&x.by!==r.n?'<small>'+dmgEsc(x.by)+'</small>':'')+'<small class="cb-out-p">'+(x.sub?dmgEsc(x.sub):pct(r))+(x.by&&r.lab?' '+dmgEsc(r.lab):'')+(e?' + '+pct(e.r):'')+'</small></span>'+
+        return '<div class="cb-stat-row cb-dmg-row'+(r.each&&r.each.length>2?' lg':'')+'"><span>'+dmgEsc(x.t||'Hit')+(r.school!==g.r.school?type(r.school):'')+(e?'<small>with '+dmgEsc(e.n)+(e.r.school!==g.r.school?type(e.r.school):'')+'</small>':'')+(x.by&&x.by!==r.n?'<small>'+dmgEsc(x.by)+'</small>':'')+'<small class="cb-out-p">'+pct(r)+(x.by&&r.lab?' '+dmgEsc(r.lab):'')+(e?' + '+pct(e.r):'')+'</small></span>'+
           '<b>'+val(r,r.d)+(r.hits>1&&!r.each?' <i>\u00d7 '+r.hits+'</i>':'')+(e?plus+val(e.r,e.r.d)+(e.r.hits>1?' <i>\u00d7 '+e.r.hits+'</i>':''):'')+far(r,r.d)+'</b><span class="cb-out-c">'+crit(x)+far(r,r.crit)+'</span></div>';
       };
       body.innerHTML=(H.weapon.length?'':'<p class="cb-dmg-empty">Attacks for this weapon type aren\u2019t worked out yet</p>')+dmgGroups(H).map(function(g){
